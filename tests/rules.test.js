@@ -36,6 +36,13 @@ test("skills behind need more than the threshold", () => {
   const many = Array(THRESHOLDS.skillsBehind + 1).fill("s");
   assert.deepStrictEqual(run(base({ drift: { agents_md: true, claude_md: true, skills: { differs: [], missing: many, template_total: 9 } } })), ["skills-behind"]);
 });
+test("outside skills are counted apart from the owner's", () => {
+  const many = Array(THRESHOLDS.skillsBehind + 1).fill("s");
+  const withOutside = (o) => base({ drift: { agents_md: true, claude_md: true, skills: { differs: [], missing: [], template_total: 9, outside: o } } });
+  assert.deepStrictEqual(run(withOutside({ total: 90, differs: [], missing: [] })), []);
+  assert.deepStrictEqual(run(withOutside({ total: 90, differs: many, missing: [] })), ["outside-skills-behind"]);
+  assert.deepStrictEqual(run(base({ kind: "plugin", drift: { agents_md: true, claude_md: true, skills: { differs: [], missing: [], template_total: 9, outside: { total: 90, differs: many, missing: [] } } } })), []);
+});
 const dr = (agents_md, claude_md) => base({ drift: { agents_md, claude_md, skills: { differs: [], missing: [], template_total: 1 } } });
 test("an app with only CLAUDE.md is a quiet watch item, not an alarm", () => {
   const items = attention({ apps: [dr(false, true)] }, now);

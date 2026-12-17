@@ -49,7 +49,18 @@ const RULES = [
       if (!s || app.kind === "plugin") return null;
       const n = s.differs.length + s.missing.length;
       return n > ctx.thresholds.skillsBehind
-        ? `${plural(s.differs.length, "skill differs", "skills differ")} and ${s.missing.length} ${s.missing.length === 1 ? "is" : "are"} missing from the template's ${s.template_total}.`
+        ? `${plural(s.differs.length, "of the owner's skills differs", "of the owner's skills differ")} and ${s.missing.length} ${s.missing.length === 1 ? "is" : "are"} missing from the template's ${s.template_total}.`
+        : null;
+    },
+  },
+  {
+    id: "outside-skills-behind", severity: "watch",
+    test(app, ctx) {
+      const o = app.drift && app.drift.skills && app.drift.skills.outside;
+      if (!o || app.kind !== "app") return null;
+      const n = o.differs.length + o.missing.length;
+      return n > ctx.thresholds.skillsBehind
+        ? `${plural(o.differs.length, "outside skill differs", "outside skills differ")} and ${o.missing.length} ${o.missing.length === 1 ? "is" : "are"} missing from the template's ${o.total}.`
         : null;
     },
   },
@@ -276,8 +287,10 @@ if (typeof document !== "undefined") (function () {
       h("p", { class: "measure", text: d.measure }),
       app.kind === "app" ? h("p", { class: d.agents_md ? "good" : "muted", text: instructionLine(d) }) : null,
       h("p", { class: "muted", text: [sharedLine("Tools", sh.tools), sharedLine("Docs", sh.docs), sharedLine("Workflows", sh.workflows)].join(". ") + "." }),
-      listBlock("Skills that differ", s.differs, "The text is not the same as the template's."),
-      listBlock(plugin ? "Template skills not packaged" : "Skills missing here", s.missing),
+      listBlock("Owner's skills that differ", s.differs, "The text is not the same as the template's."),
+      listBlock(plugin ? "Owner's skills not packaged" : "Owner's skills missing here", s.missing),
+      s.outside && !plugin ? listBlock("Outside skills that differ", s.outside.differs, "Written by other people; the template keeps reviewed copies.") : null,
+      s.outside && !plugin ? listBlock("Outside skills missing here", s.outside.missing) : null,
       listBlock("Skills only here", s.only_in_app, "The template does not have these."),
       listBlock("Tools that differ", sh.tools.differs),
       listBlock("Docs that differ", sh.docs.differs),

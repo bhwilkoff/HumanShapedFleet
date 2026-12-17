@@ -207,6 +207,18 @@ def skill_hashes(root: Path, pattern: str) -> dict[str, str]:
     return out
 
 
+def outside_skill_names(template_root: Path) -> set[str]:
+    """Skills other people wrote, as the template records them (OUTSIDE-SKILLS.json)."""
+    f = template_root / ".claude/skills/OUTSIDE-SKILLS.json"
+    if not f.is_file():
+        return set()
+    try:
+        sources = json.loads(f.read_text()).get("sources", {})
+    except ValueError:
+        return set()
+    return {n for src in sources.values() for n in src.get("skills", {})}
+
+
 def compare_maps(template: dict[str, str], app: dict[str, str]) -> dict:
     same = sorted(k for k in template if k in app and template[k] == app[k])
     differs = sorted(k for k in template if k in app and template[k] != app[k])
@@ -217,11 +229,18 @@ def compare_maps(template: dict[str, str], app: dict[str, str]) -> dict:
 
 def compare_trees(template_root: Path, app_root: Path, kind: str = "app") -> dict:
     skill_glob = ".claude/skills/*/SKILL.md" if kind == "app" else "plugins/*/skills/*/SKILL.md"
-    t_sk = skill_hashes(template_root, ".claude/skills/*/SKILL.md")
+    t_all = skill_hashes(template_root, ".claude/skills/*/SKILL.md")
     a_sk = skill_hashes(app_root, skill_glob)
+    outside_names = outside_skill_names(template_root)
+    t_sk = {k: v for k, v in t_all.items() if k not in outside_names}
+    t_out = {k: v for k, v in t_all.items() if k in outside_names}
     skills = compare_maps(t_sk, a_sk)
+    skills["only_in_app"] = sorted(k for k in a_sk if k not in t_all)
     skills["template_total"] = len(t_sk)
     skills["app_total"] = len(a_sk)
+    out = compare_maps(t_out, a_sk)
+    skills["outside"] = {"total": len(t_out), "same": out["same"],
+                         "differs": out["differs"], "missing": out["missing"]}
 
     shared = {}
     for label, pats in (("tools", ["tools/**/*"]), ("docs", ["docs/**/*"]),
@@ -246,10 +265,20 @@ def compare_trees(template_root: Path, app_root: Path, kind: str = "app") -> dic
 def measure(skills: dict, kind: str = "app") -> str:
     total = skills["template_total"]
     cur = skills["same"]
+    out = skills.get("outside") or {"total": 0}
     if kind == "plugin":
+        if out["total"]:
+            own = f"holds all {total} of the owner's skills" if not skills["missing"] else \
+                f"holds {total - len(skills['missing'])} of the owner's {total} skills, {len(skills['missing'])} not packaged"
+            s = f"{own}, {cur} matching the template and {len(skills['differs'])} differing"
+            return s + f"; the {out['total']} others in the template are outside authors' skills kept as reviewed copies"
         s = f"{cur} of {skills['app_total']} packaged skills match the template, {len(skills['differs'])} differ"
         return s + f", {len(skills['missing'])} template skills not packaged"
-    s = f"{cur} of {total} skills current, {len(skills['differs'])} differ, {len(skills['missing'])} missing"
+    if not out["total"]:
+        s = f"{cur} of {total} skills current, {len(skills['differs'])} differ, {len(skills['missing'])} missing"
+    else:
+        s = f"{cur} of {total} of the owner's skills current, {len(skills['differs'])} differ, {len(skills['missing'])} missing"
+        s += f"; {out['same']} of {out['total']} outside skills current, {len(out['differs'])} differ, {len(out['missing'])} missing"
     if skills["only_in_app"]:
         s += f", {len(skills['only_in_app'])} only here"
     return s

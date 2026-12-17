@@ -107,6 +107,53 @@ class Drift(unittest.TestCase):
         self.assertIn("2 of 2 packaged skills match", r["measure"])
 
 
+class OutsideSkills(unittest.TestCase):
+    """Skills other people wrote are counted apart from the owner's own."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.t = Path(self.tmp.name) / "template"
+        self.a = Path(self.tmp.name) / "app"
+        for n in ("mine", "mine2", "theirs", "theirs2"):
+            write(self.t, f".claude/skills/{n}/SKILL.md", f"skill {n}")
+        write(self.t, ".claude/skills/OUTSIDE-SKILLS.json",
+              json.dumps({"sources": {"s": {"skills": {"theirs": {}, "theirs2": {}}}}}))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_counted_separately(self):
+        write(self.a, ".claude/skills/mine/SKILL.md", "skill mine")
+        write(self.a, ".claude/skills/theirs/SKILL.md", "old version")
+        write(self.a, ".claude/skills/extra/SKILL.md", "app only")
+        s = collect.compare_trees(self.t, self.a)["skills"]
+        self.assertEqual((s["same"], s["differs"], s["missing"], s["template_total"]), (1, [], ["mine2"], 2))
+        self.assertEqual(s["outside"], {"total": 2, "same": 0, "differs": ["theirs"], "missing": ["theirs2"]})
+        self.assertEqual(s["only_in_app"], ["extra"])
+        self.assertEqual(collect.compare_trees(self.t, self.a)["measure"],
+                         "1 of 2 of the owner's skills current, 0 differ, 1 missing; 0 of 2 outside skills current, 1 differ, 1 missing, 1 only here")
+
+    def test_outside_skills_in_an_app_are_not_only_here(self):
+        for n in ("mine", "mine2", "theirs", "theirs2"):
+            write(self.a, f".claude/skills/{n}/SKILL.md", f"skill {n}")
+        r = collect.compare_trees(self.t, self.a)
+        self.assertEqual(r["skills"]["only_in_app"], [])
+        self.assertIn("2 of 2 outside skills current, 0 differ, 0 missing", r["measure"])
+
+    def test_plugin_holds_all_the_owners_skills(self):
+        write(self.a, "plugins/one/skills/mine/SKILL.md", "skill mine")
+        write(self.a, "plugins/one/skills/mine2/SKILL.md", "skill mine2")
+        m = collect.compare_trees(self.t, self.a, "plugin")["measure"]
+        self.assertIn("holds all 2 of the owner's skills", m)
+        self.assertIn("the 2 others in the template are outside authors' skills kept as reviewed copies", m)
+        self.assertNotIn("missing", m)
+
+    def test_plugin_missing_one_is_said(self):
+        write(self.a, "plugins/one/skills/mine/SKILL.md", "skill mine")
+        m = collect.compare_trees(self.t, self.a, "plugin")["measure"]
+        self.assertIn("holds 1 of the owner's 2 skills, 1 not packaged", m)
+
+
 class Version(unittest.TestCase):
     def test_parse(self):
         v = collect.parse_version("// c\nMARKETING_VERSION = 1.52.23\nCURRENT_PROJECT_VERSION = 2250\n")
