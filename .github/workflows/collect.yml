@@ -22,7 +22,7 @@ jobs:
       - name: Run the tests
         run: |
           python3 -m unittest discover -s tests
-          node --test tests/rules.test.js
+          node --test tests/*.test.js
       - name: Collect
         id: collect
         env:

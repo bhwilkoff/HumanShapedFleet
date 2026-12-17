@@ -387,7 +387,7 @@ function candidates(app, data, now = new Date()) {
   const pulseSrc = { label: "Pulse", url: app.pulse || (p && p.url) || null };
   if (pulseFresh(app)) {
     for (const s of p.stores || []) {
-      if (s.class === "stop") out.push({ kind: "pulse", prio: 1, text: `${s.store} ${words(s.state)} ${shown(s.version) || ""} for ${s.platform}.`.replace(/\s+/g, " ").replace(" for", " for"), quoted: false, source: pulseSrc });
+      if (s.class === "stop") out.push({ kind: "pulse", prio: 1, text: `${s.store} ${words(s.state)} ${shown(s.version) || ""} for ${s.platform}.`.replace(/\s+/g, " "), quoted: false, source: pulseSrc });
     }
     if (p.vitals && p.vitals.live_clusters > 0) out.push({ kind: "pulse", prio: 2, text: `${plural(p.vitals.live_clusters, "live crash cluster", "live crash clusters")} on Android.`, quoted: false, source: pulseSrc });
   }
@@ -580,8 +580,20 @@ if (typeof module !== "undefined") module.exports = { currentWeek, usageThisWeek
 
 if (typeof document !== "undefined") (function () {
   const main = document.getElementById("main");
-  const collectedEl = document.getElementById("collected");
+  const weekEl = document.getElementById("weekline");
+  const usageEl = document.getElementById("usageline");
+  const tabsEl = document.getElementById("tabs");
   let data = null;
+  let usage = { state: "none", doc: null };
+
+  const VIEWS = [
+    { id: "now", label: "Now", path: "#/", test: (h) => h === "" || h === "#/" || h === "#" },
+    { id: "work", label: "Agent work", path: "#/work", test: (h) => /^#\/work(\/|$)/.test(h) },
+    { id: "apps", label: "Apps", path: "#/apps", test: (h) => /^#\/apps?(\/|$)/.test(h) },
+    { id: "prs", label: "Pull requests", path: "#/prs", test: (h) => /^#\/prs$/.test(h) },
+    { id: "template", label: "Template", path: "#/template", test: (h) => /^#\/template$/.test(h) },
+  ];
+  const tz = () => (data && data.week_config && data.week_config.time_zone) || TZ;
 
   function h(tag, props, ...kids) {
     const el = document.createElement(tag);
@@ -592,13 +604,19 @@ if (typeof document !== "undefined") (function () {
       else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
       else el.setAttribute(k, v === true ? "" : v);
     }
-    for (const kid of kids.flat()) {
+    for (const kid of kids.flat(Infinity)) {
       if (kid == null || kid === false) continue;
       el.append(kid.nodeType ? kid : document.createTextNode(kid));
     }
     return el;
   }
-  const link = (href, text) => h("a", { href, target: href.startsWith("http") ? "_blank" : null, rel: "noopener" }, text);
+  const svgEl = (tag, attrs, ...kids) => {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
+    for (const kid of kids) if (kid) el.append(kid);
+    return el;
+  };
+  const link = (href, text, cls) => h("a", { href, class: cls, target: href && href.startsWith("http") ? "_blank" : null, rel: "noopener" }, text);
 
   function ago(iso) {
     if (!iso) return "unknown";
@@ -607,12 +625,353 @@ if (typeof document !== "undefined") (function () {
     if (mins < 2880) return plural(Math.round(mins / 60), "hour", "hours") + " ago";
     return plural(Math.round(mins / 1440), "day", "days") + " ago";
   }
-  function when(iso) {
-    return new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+  const dateOnly = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: tz() });
+  const todayLocal = () => new Date().toLocaleDateString("en-CA", { timeZone: tz() });
+  const srcLink = (s) => (s && s.url ? link(s.url, s.label) : s ? s.label : null);
+
+  /* ----------------------------------------------------------- header and tabs */
+
+  function weekLine() {
+    const w = currentWeek(data);
+    const parts = [];
+    if (w) parts.push(`This week, ${fmtWeekday(w.start, tz())} ${fmtDayTime(w.start, tz())} to ${fmtWeekday(w.end, tz())} ${fmtDayTime(w.end, tz())}`);
+    if (data.collected_at) parts.push(`Collected ${localDate(data.collected_at, tz()) === todayLocal() ? "" : fmtDay(data.collected_at, tz()) + ", "}${fmtTime(data.collected_at, tz())}`);
+    weekEl.textContent = parts.join(" · ");
   }
-  function dateOnly(iso) {
-    return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
+  function usageLine() {
+    usageEl.replaceChildren();
+    if (usage.state === "error") { usageEl.append(usage.message); return; }
+    const u = usage.state === "ok" ? usageThisWeek(usage.doc, data) : null;
+    if (!u) { usageEl.append("No reading yet this week."); return; }
+    const pct = Math.round(u.percent);
+    const reset = `${fmtWeekday(u.resetsAt, tz())} ${fmtTime(u.resetsAt, tz())}`;
+    usageEl.append(h("strong", { text: `${pct}% of the week used` }), `, resets ${reset}. `,
+      h("span", { class: "muted" }, `Read ${localDate(u.readAt, tz()) === todayLocal() ? "" : fmtDay(u.readAt, tz()) + ", "}${fmtTime(u.readAt, tz())}. `));
+    if (u.series.length > 1) usageEl.append(spark(u.series));
   }
+
+  function spark(series) {
+    const W = 96, H = 18;
+    const pts = series.map((r, i) => `${(i / (series.length - 1)) * (W - 4) + 2},${H - 2 - (Math.min(r.percent, 100) / 100) * (H - 4)}`).join(" ");
+    const label = `Readings this week: ${series.map((r) => Math.round(r.percent) + "%").join(", ")}`;
+    return svgEl("svg", { class: "spark", width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": label },
+      svgEl("title", {}, document.createTextNode(label)),
+      svgEl("polyline", { points: pts, fill: "none", stroke: "currentColor", "stroke-width": 1.5, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+  }
+
+  function tabs(active) {
+    tabsEl.replaceChildren(...VIEWS.map((v) => h("a", { href: v.path, class: v.id === active ? "on" : null, "aria-current": v.id === active ? "page" : null }, v.label)));
+  }
+
+  /* ------------------------------------------------------------------- pieces */
+
+  function bars(app, scale) {
+    const w = app.work;
+    if (!w) return h("span", { class: "bad small", text: "Could not read commits." });
+    const hrs = w.weeks.map((x) => x.hours);
+    const bw = 8, gap = 3, H = 28;
+    const label = `Hours with agent commits, oldest week first: ${hrs.join(", ")}`;
+    const svg = svgEl("svg", { class: "bars", width: hrs.length * (bw + gap) - gap, height: H, viewBox: `0 0 ${hrs.length * (bw + gap) - gap} ${H}`, role: "img", "aria-label": label },
+      svgEl("title", {}, document.createTextNode(label)),
+      ...hrs.map((n, i) => {
+        const bh = n ? Math.max(2, Math.round((n / scale) * H)) : 1;
+        return svgEl("rect", { x: i * (bw + gap), y: H - bh, width: bw, height: bh, class: i === hrs.length - 1 ? "bar now" : "bar" });
+      }));
+    return svg;
+  }
+
+  const hoursLabel = (app) => (app.work ? `${plural(app.work.weeks[app.work.weeks.length - 1].hours, "hour", "hours")} this week` : "");
+
+  const dialogHost = () => document.getElementById("promptdialog") || document.body.appendChild(h("dialog", { id: "promptdialog" }));
+
+  function copyButton(app, next, unverified) {
+    const btn = h("button", { type: "button", class: "copy" }, "Copy prompt");
+    btn.addEventListener("click", async () => {
+      const text = promptFor(app, next, { unverified, today: todayLocal() });
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Copied";
+        setTimeout(() => (btn.textContent = "Copy prompt"), 2000);
+      } catch (e) {
+        const dlg = dialogHost();
+        const ta = h("textarea", { readonly: true, rows: 14, "aria-label": "Prompt to copy" }, text);
+        dlg.replaceChildren(h("p", { text: "The clipboard was refused. Select this text and copy it." }), ta,
+          h("form", { method: "dialog" }, h("button", { text: "Close" })));
+        dlg.showModal();
+        ta.select();
+      }
+    });
+    return btn;
+  }
+
+  function quoteBlock(item, clamp) {
+    return h("p", { class: `quote${clamp ? " clamp" : ""}`, text: item.quoted ? `“${item.text}”` : item.text });
+  }
+
+  function sourceLine(item, extra) {
+    const bits = [srcLink(item.source)];
+    if (item.verified) bits.push(`verified ${shortDay(item.verified)}`);
+    else if (item.dated) bits.push(h("span", { class: days(item.dated, new Date()) > THRESHOLDS.oldNextDays ? "old" : null }, `dated ${shortDay(item.dated)}`));
+    return h("p", { class: "source muted" }, bits.flatMap((b, i) => (i ? [" · ", b] : [b])), extra || null);
+  }
+
+  /* ---------------------------------------------------------------------- Now */
+
+  function needsYouBlock() {
+    const n = needsYou(data);
+    const checked = `Checked pull requests, Pulse, and ${plural((data.apps || []).filter(isActiveApp).length, "app's notes", "apps' notes")}.`;
+    const ul = h("div", { class: "rows needs" });
+    for (const r of n.rows) {
+      ul.append(h("div", { class: "row" },
+        h("h3", { class: "who" }, link(`#/app/${r.app}`, r.name)),
+        h("div", { class: "what" }, quoteBlock(r.first, true),
+          sourceLine(r.first, r.more ? [" · ", link(`#/app/${r.app}`, `${r.more} more`)] : null))));
+    }
+    return h("section", {},
+      h("h2", { text: "Needs you" }),
+      h("p", { class: "lede muted", text: "Only what an agent cannot do, and only what is confirmed." }),
+      n.rows.length ? ul : h("div", {}, h("p", { class: "clear", text: "Nothing is waiting for you." }), h("p", { class: "muted small", text: checked })),
+      n.unverifiedCount ? h("p", { class: "muted small" },
+        `${plural(n.unverifiedCount, "note says", "notes say")} something waits on you, in ${plural(n.unverifiedApps, "app", "apps")}, with no recent Verified date. Each app's page lists them.`) : null);
+  }
+
+  function nextRows() {
+    const order = dueOrder(data);
+    const scale = barScale(data);
+    const need = needsYou(data);
+    const out = h("div", { class: "rows next" });
+    for (const { app, due } of order) {
+      const nx = nextFor(app, data);
+      const item = nx.first || { text: nx.none.text, quoted: false, source: nx.none.source };
+      const row = h("div", { class: "row" },
+        h("div", { class: "who" },
+          h("h3", {}, link(`#/app/${app.id}`, app.name)),
+          h("span", { class: "muted small", text: due.none ? "no agent work in 5 weeks" : daysAgoWords(due.days) })),
+        h("div", { class: "what" }, quoteBlock(item, false), nx.first || item.source ? sourceLine(item, due.reasons.length ? [h("span", { class: "plus" }, ` · plus ${due.reasons.join(", ")}`)] : null) : null),
+        h("div", { class: "meter" }, bars(app, scale), h("span", { class: "muted small", text: hoursLabel(app) })),
+        h("div", { class: "act" }, copyButton(app, nx, need.unverified[app.id])));
+      out.append(row);
+    }
+    return out;
+  }
+
+  function sessionLine(app, s, week) {
+    return h("div", { class: "line" },
+      h("strong", { text: app.name }), " · ", link(s.url, s.name), " ",
+      h("span", { class: "muted" }, `${plural(s.commits, "commit", "commits")} · ${fmtDayTime(s.first, tz())} to ${fmtDayTime(s.last, tz())}`
+        + (s.also_in && s.also_in.length ? ` · also in ${s.also_in.map((id) => (data.apps.find((a) => a.id === id) || {}).name || id).join(", ")}` : "")));
+  }
+
+  function weekSessions(wi) {
+    const lines = [];
+    for (const app of data.apps) {
+      const wk = app.work && app.work.weeks[wi];
+      if (!wk) continue;
+      for (const s of wk.sessions) lines.push({ app, s, t: s.last });
+    }
+    return lines.sort((a, b) => (a.t < b.t ? 1 : -1));
+  }
+
+  function upkeepIn(wi) {
+    const w = data.weeks[wi];
+    return (data.upkeep || []).filter((u) => u.merged >= w.start && u.merged < w.end);
+  }
+
+  function upkeepLine(list) {
+    const repos = [...new Set(list.map((u) => u.repository.split("/")[1]))];
+    return h("div", { class: "line" }, h("strong", { text: "Fleet upkeep" }), " · ",
+      `${plural(list.length, "pull request", "pull requests")} in ${repos.join(", ")}: `,
+      list.slice(0, 3).map((u, i) => [i ? "; " : "", link(u.url, u.title)]), list.length > 3 ? `; and ${list.length - 3} more` : "", " ",
+      h("span", { class: "muted", text: "not counted as app work" }));
+  }
+
+  function workBlock() {
+    const wi = data.weeks.length - 1;
+    const sess = weekSessions(wi);
+    const up = upkeepIn(wi);
+    const nolink = data.apps.flatMap((app) => ((app.work && app.work.weeks[wi].no_session_link) || []).map((x) => ({ app, ...x })));
+    const body = h("div", { class: "lines" });
+    for (const x of sess.slice(0, 8)) body.append(sessionLine(x.app, x.s));
+    if (sess.length > 8) body.append(h("div", { class: "line muted" }, `${sess.length - 8} more sessions this week.`));
+    for (const x of nolink) body.append(h("div", { class: "line" }, h("strong", { text: x.app.name }), " · ", `${plural(x.commits, "commit", "commits")} by Claude with no session link, ${shortDay(x.day)}`));
+    if (up.length) body.append(upkeepLine(up));
+    return h("section", {},
+      h("h2", { text: "Agent work this week" }),
+      sess.length || nolink.length || up.length ? body : h("p", { class: "muted", text: "No agent work this week." }),
+      h("p", { class: "small" }, link("#/work", "Every session, pull request, and run")));
+  }
+
+  function watchRows() {
+    const ev = evaluate(data, new Date(), THRESHOLDS);
+    const keep = ["quiet-branch", "pulse-stale", "pulse-unreadable", "release-behind", "unreadable", "old-next-line", "store-review-waiting"];
+    return ev.shown.filter((i) => i.scope === "product" && keep.includes(i.rule));
+  }
+
+  function watchBlock() {
+    const rows = watchRows();
+    const ar = acceptedReport(data);
+    return h("section", {},
+      h("h2", { text: "Worth watching" }),
+      rows.length ? h("div", { class: "lines" }, rows.map((i) => h("div", { class: "line" }, h("strong", {}, link(`#/app/${i.app}`, i.name)), " ", h("span", { class: "muted", text: i.message })))) : h("p", { class: "muted", text: "Nothing to watch." }),
+      ar.entries.length ? h("p", { class: "small" }, link("#/template", `Accepted on purpose (${ar.entries.length})`)) : null);
+  }
+
+  function viewNow() {
+    if (!data.apps.length) return h("p", { class: "muted", text: "No apps in fleet.json." });
+    return h("div", {}, needsYouBlock(),
+      h("section", {}, h("h2", { text: "Next for each app" }),
+        h("p", { class: "lede muted", text: DUE.rule }),
+        h("p", { class: "muted small", text: "Bars are hours with an agent commit, five weeks, oldest first. A proxy: tokens are not in git." }),
+        nextRows()),
+      workBlock(), watchBlock());
+  }
+
+  /* --------------------------------------------------------------- Agent work */
+
+  function weekTitle(w) {
+    return `${fmtWeekday(w.start, tz())} ${fmtDay(w.start, tz())} to ${fmtWeekday(w.end, tz())} ${fmtDay(w.end, tz())}`;
+  }
+
+  function viewWork(arg) {
+    const ws = data.weeks;
+    let wi = ws.length - 1;
+    if (arg) {
+      const i = ws.findIndex((w) => localDate(w.start, tz()) === arg);
+      if (i >= 0) wi = i;
+    }
+    const w = ws[wi];
+    const nav = h("p", { class: "weeknav" },
+      wi > 0 ? link(`#/work/${localDate(ws[wi - 1].start, tz())}`, "← Earlier") : h("span", { class: "muted", text: "← Earlier" }), " ",
+      h("strong", { text: weekTitle(w) }), " ",
+      wi < ws.length - 1 ? link(wi + 1 === ws.length - 1 ? "#/work" : `#/work/${localDate(ws[wi + 1].start, tz())}`, "Later →") : h("span", { class: "muted", text: "Later →" }));
+    const rows = h("div", { class: "rows work" });
+    const quiet = [];
+    for (const app of data.apps) {
+      const wk = app.work && app.work.weeks[wi];
+      if (!app.work) { rows.append(h("div", { class: "row" }, h("h3", { class: "who" }, link(`#/app/${app.id}`, app.name)), h("p", { class: "bad small", text: "Could not read commits." }))); continue; }
+      if (!wk.agent_commits && !wk.sessions.length && !wk.ticks && !wk.automated_commits && !wk.other_commits && !wk.upkeep_commits) { quiet.push(app.name); continue; }
+      const prm = wk.prs_merged;
+      const facts = [
+        plural(wk.sessions.length, "session", "sessions"), plural(wk.agent_commits, "commit", "commits"),
+        plural(wk.hours, "hour", "hours") + " with commits",
+        `${plural(prm.agent, "pull request", "pull requests")} merged by an agent`,
+        `${wk.automated_commits} automated ${wk.automated_commits === 1 ? "commit" : "commits"}`,
+        `${plural(wk.ticks, "loop tick", "loop ticks")}`,
+      ];
+      if (wk.other_commits) facts.push(`${plural(wk.other_commits, "other commit", "other commits")}`);
+      rows.append(h("div", { class: "row" },
+        h("h3", { class: "who" }, link(`#/app/${app.id}`, app.name)),
+        h("div", { class: "what" },
+          h("p", { class: "muted small", text: facts.join(" · ") }),
+          h("div", { class: "lines" },
+            wk.sessions.map((s) => h("div", { class: "line" }, link(s.url, s.name), " ", h("span", { class: "muted" }, `${plural(s.commits, "commit", "commits")} · ${fmtDayTime(s.first, tz())} to ${fmtDayTime(s.last, tz())}${s.also_in.length ? " · also in " + s.also_in.map((id) => (data.apps.find((a) => a.id === id) || {}).name || id).join(", ") : ""}`))),
+            wk.no_session_link.map((x) => h("div", { class: "line muted" }, `${plural(x.commits, "commit", "commits")} by Claude with no session link, ${shortDay(x.day)}`))))));
+    }
+    const up = upkeepIn(wi);
+    const runs = ((data.fleet && data.fleet.scheduled_runs) || []).filter((r) => r.when >= w.start && r.when < w.end);
+    const ticks = ((data.fleet && data.fleet.ticks) || []).filter((d) => d >= localDate(w.start, tz()) && d < localDate(w.end, tz()));
+    return h("div", {},
+      h("h1", { text: "Agent work" }), nav,
+      h("p", { class: "muted small", text: "From commit trailers, merged pull requests, loop logs, and scheduled runs. Tokens are not in git, so hours with an agent commit stand in for use." }),
+      rows.children.length ? rows : h("p", { class: "muted", text: "No agent work in this week." }),
+      quiet.length ? h("p", { class: "muted small", text: `No work this week: ${quiet.join(", ")}.` }) : null,
+      h("h2", { text: "Fleet upkeep" }),
+      up.length ? h("div", { class: "lines" }, up.map((u) => h("div", { class: "line" }, link(u.url, `${u.repository.split("/")[1]} #${u.number}`), ` ${u.title} `, h("span", { class: "muted", text: `merged ${fmtDayTime(u.merged, tz())}` })))) : h("p", { class: "muted", text: "No upkeep pull requests this week." }),
+      h("h2", { text: "Scheduled runs and fleet loop" }),
+      h("p", { class: "muted", text: `${plural(ticks.length, "fleet loop tick", "fleet loop ticks")} this week.` }),
+      runs.length ? h("div", { class: "lines" }, runs.map((r) => h("div", { class: "line" }, `${fmtDayTime(r.when, tz())} · ${r.task}: ${r.outcome}`))) : h("p", { class: "muted", text: "No scheduled runs this week." }),
+      data.fleet && data.fleet.unparsed && data.fleet.unparsed.length ? h("p", { class: "bad small", text: `${plural(data.fleet.unparsed.length, "line", "lines")} of reviews/LOG.md could not be read.` }) : null);
+  }
+
+  /* -------------------------------------------------------------------- Apps */
+
+  function viewApps() {
+    if (!data.apps.length) return h("div", {}, h("h1", { text: "Apps" }), h("p", { class: "muted", text: "No apps in fleet.json." }));
+    const scale = barScale(data);
+    const rows = h("div", { class: "rows apps" });
+    for (const app of data.apps) {
+      const s = daysSinceAgent(app, new Date());
+      const pl = app.platforms && app.platforms.length ? app.platforms.map(platformName).join(", ") : app.kind;
+      rows.append(h("div", { class: "row" },
+        h("div", { class: "who" }, h("h3", {}, link(`#/app/${app.id}`, app.name)), h("span", { class: "muted small", text: app.kind })),
+        h("div", { class: "what" }, h("p", { class: "muted small", text: pl }),
+          h("p", { class: "small", text: [app.version && app.version.version ? `Version ${app.version.version}` : null, app.work ? (s.none ? "No agent work in 5 weeks" : `Agent work ${daysAgoWords(s.days)}`) : null].filter(Boolean).join(" · ") })),
+        h("div", { class: "meter" }, bars(app, scale), h("span", { class: "muted small", text: hoursLabel(app) }))));
+    }
+    return h("div", {}, h("h1", { text: "Apps" }), rows);
+  }
+
+  function featureList(title, list, render) {
+    if (!list.length) return null;
+    const first = list.slice(0, 8), more = list.length - first.length;
+    return h("div", { class: "feat" }, h("h3", { text: title }),
+      h("ul", {}, first.map(render), more ? h("li", { class: "muted", text: `${more} more in the source.` }) : null));
+  }
+
+  function appHasPlanned(f) { return f.parity.length || f.questions.length || f.reviews.length || f.issues.length; }
+
+  function detail(id) {
+    const app = data.apps.find((a) => a.id === id);
+    if (!app) return h("div", {}, h("p", { class: "crumb" }, link("#/apps", "Apps")), h("h1", { text: "Not in the fleet" }), h("p", { class: "muted", text: "No app has that name." }));
+    const nx = nextFor(app, data);
+    const need = needsYou(data);
+    const mine = need.rows.find((r) => r.app === id);
+    const unv = need.unverified[id] || [];
+    const f = featuresFor(app);
+    const errs = (data.errors || []).filter((e) => e.app === id);
+    const d = app.drift;
+    const scale = barScale(data);
+    const items = attention(data).filter((i) => i.app === id && (i.scope === "product" || i.scope === "fact"));
+    const nextRows = [nx.first, ...nx.others].filter(Boolean);
+    return h("div", { class: "detail" },
+      h("p", { class: "crumb" }, link("#/apps", "Apps")),
+      h("div", { class: "dhead" }, h("h1", { text: app.name }), copyButton(app, nx, unv)),
+      h("p", { class: "muted", text: [app.platforms && app.platforms.length ? app.platforms.map(platformName).join(", ") : app.kind, app.local_dir ? `Local folder ~/Documents/GitHub/${app.local_dir}` : null].filter(Boolean).join(" · ") }),
+      links(app),
+      h("h2", { text: "Next" }),
+      nextRows.length ? h("div", { class: "lines" }, nextRows.map((c) => h("div", { class: "line block" }, quoteBlock(c, false), sourceLine(c)))) : h("p", { class: "muted", text: nx.none.text }),
+      h("h2", { text: "Needs you" }),
+      mine ? h("div", { class: "lines" }, mine.items.map((c) => h("div", { class: "line block" }, quoteBlock(c, false), sourceLine(c)))) : h("p", { class: "muted", text: "Nothing confirmed is waiting for you." }),
+      unv.length ? h("details", {}, h("summary", { text: `${plural(unv.length, "unverified note", "unverified notes")}` }),
+        h("p", { class: "muted small", text: "These lines say something waits on you. None has a Verified date from the last 14 days, so none is shown as waiting. The copied prompt starts by checking them." }),
+        h("ul", { class: "plain" }, unv.slice(0, 40).map((o) => h("li", {}, `“${o.text}” `, srcLink(o.source), o.dated ? h("span", { class: "muted", text: ` · dated ${shortDay(o.dated)}` }) : null)),
+          unv.length > 40 ? h("li", { class: "muted", text: `${unv.length - 40} more in the source.` }) : null)) : null,
+      items.length ? h("div", {}, h("h2", { text: "Worth watching" }), attentionList(items, "")) : null,
+      h("h2", { text: "Features to consider" }),
+      appHasPlanned(f) || f.declined ? h("div", {},
+        featureList("Planned in the parity file", f.parity, (r) => h("li", {}, srcLink({ label: r.text, url: r.source.url }))),
+        featureList("Open questions", f.questions, (q) => h("li", {}, `“${q.text}” `, srcLink(q.source))),
+        featureList("From reviews", f.reviews, (r) => h("li", {}, r.text, " ", r.source.url ? link(r.source.url, "Pulse") : null)),
+        featureList("Open issues", f.issues, (i) => h("li", {}, link(i.source.url, i.text), h("span", { class: "muted", text: ` · ${ago(i.created_at).replace(" ago", "")} old, opened by ${i.opened_by === "person" ? "a person" : i.opened_by === "form" ? "a form" : "a bot"}` }))),
+        f.underWay ? h("p", { class: "muted small", text: `${plural(f.underWay, "cell is", "cells are")} built and not yet verified; they are counted, not listed.` }) : null,
+        f.declined ? h("p", { class: "muted small", text: `${plural(f.declined, "idea", "ideas")} declined on purpose.` }) : null) : h("p", { class: "muted", text: "None found in its parity file, questions, reviews, or issues." }),
+      h("h2", { text: "Five weeks of work" }),
+      app.work ? workWeeks(app, scale) : h("p", { class: "bad", text: "Could not read commits." }),
+      h("h2", { text: "Facts" }),
+      app.github ? facts(app) : h("p", { class: "bad", text: "Could not be read." }),
+      fromPulse(app, 0),
+      identifiers(app),
+      app.workflows && app.workflows.failing.length ? h("div", {}, h("h2", { text: "Failing workflows" }),
+        h("ul", {}, app.workflows.failing.map((w) => h("li", {}, link(w.url, w.name), ` on ${dateOnly(w.date)}`)))) : null,
+      d ? h("div", {}, h("h2", { text: "Skills and drift" }), drift(app, d)) : null,
+      app.next && app.next.found && app.next.found.length ? h("details", {}, h("summary", { text: "Notes read" }),
+        h("ul", { class: "plain" }, app.next.found.map((x) => h("li", {}, `${x.file}, ${x.section}: ${x.role}, ${x.open} open`)))) : null,
+      errs.length ? h("div", {}, h("h2", { text: "Could not read" }), h("ul", {}, errs.map((e) => h("li", { text: `${e.source}: ${e.message}` })))) : null);
+  }
+
+  function workWeeks(app, scale) {
+    const t = h("div", { class: "weekstable" });
+    app.work.weeks.forEach((wk, i) => {
+      const w = data.weeks[i];
+      t.append(h("div", { class: "wrow" },
+        h("span", { class: "muted", text: `${fmtDay(w.start, tz())}` + (i === app.work.weeks.length - 1 ? " (this week)" : "") }),
+        h("span", { text: `${plural(wk.hours, "hour", "hours")} · ${plural(wk.sessions.length, "session", "sessions")} · ${plural(wk.agent_commits, "agent commit", "agent commits")}` + (wk.automated_commits ? ` · ${wk.automated_commits} automated` : "") })));
+    });
+    return h("div", {}, bars(app, scale), t, app.work.history === false ? h("p", { class: "muted small", text: "Only the newest commit could be read, so these counts are low." }) : null);
+  }
+
+  /* --------------------------------------------------------- shared old pieces */
 
   function factRows(app) {
     const g = app.github, w = app.workflows, rows = [];
@@ -667,16 +1026,8 @@ if (typeof document !== "undefined") (function () {
       link(app.repository_url, "Repository"),
       app.site && link(app.site, "Site"),
       app.pulse && link(app.pulse, "Pulse"),
-      storeLinks(app.stores).map((x) => link(x.href, x.label)));
-  }
-
-  function card(app) {
-    return h("article", { class: "card" },
-      h("div", { class: "head" }, h("h3", {}, h("a", { href: `#/app/${app.id}` }, app.name)), h("span", { class: "tag", text: app.kind })),
-      app.platforms && app.platforms.length ? h("p", { class: "tag", text: app.platforms.map(platformName).join(", ") }) : null,
-      app.github ? facts(app) : h("p", { class: "bad", text: "Could not be read." }),
-      fromPulse(app, 5),
-      links(app));
+      storeLinks(app.stores).map((x) => link(x.href, x.label)),
+      link("https://claude.ai/code", "Claude Code on the web"));
   }
 
   function attentionList(items, emptyText = "Nothing needs attention.") {
@@ -695,48 +1046,26 @@ if (typeof document !== "undefined") (function () {
       state ? `, ${state}` : "");
   }
 
-  function pullRequests() {
+  function viewPrs() {
     const s = pullSummary(data);
-    if (!s.total) return h("div", {}, h("h2", { text: "Pull requests" }), h("p", { class: "clear", text: "Nothing is waiting." }));
     const group = (title, rows) => rows.length ? h("div", {}, h("h3", { text: `${title} (${rows.length})` }), h("ul", { class: "prs" }, rows.map(prRow))) : null;
-    return h("div", {},
-      h("h2", { text: "Pull requests" }),
-      h("p", { class: "muted", text: `${plural(s.total, "pull request", "pull requests")} open: ${s.byTier.automatic} automatic, ${s.byTier.claude} for Claude to review, ${s.byTier.owner} for you.` }),
-      group("Waiting for a Claude review", s.awaiting),
-      group("Held", s.held),
-      group("Automatic, stuck on a failing check", s.stuck),
-      group("Yours to decide", s.owner));
-  }
-
-  function home() {
-    const all = attention(data);
-    const items = all.filter((i) => i.severity !== "watch");
-    const watch = all.filter((i) => i.severity === "watch");
-    return h("div", {},
-      h("h1", { text: "Fleet" }),
-      h("h2", { text: "Needs attention" }),
-      attentionList(items),
-      watch.length ? h("h2", { text: "Worth watching" }) : null,
-      attentionList(watch, ""),
-      pullRequests(),
-      h("h2", { text: "Every app" }),
-      data.apps.length ? h("div", { class: "grid" }, data.apps.map(card)) : empty());
-  }
-
-  function empty() {
-    return h("p", { class: "muted", text: "No apps are listed yet. Add one to fleet.json." });
+    return h("div", {}, h("h1", { text: "Pull requests" }),
+      !s.total ? h("p", { class: "clear", text: "Nothing is waiting." }) : h("div", {},
+        h("p", { class: "muted", text: `${plural(s.total, "pull request", "pull requests")} open: ${s.byTier.automatic} automatic, ${s.byTier.claude} for Claude to review, ${s.byTier.owner} for you.` }),
+        group("Waiting for a Claude review", s.awaiting), group("Held", s.held),
+        group("Automatic, stuck on a failing check", s.stuck), group("Yours to decide", s.owner)));
   }
 
   function identifiers(app) {
     const s = app.stores, basis = app.platforms_basis;
     if (!s && !basis) return null;
-    const links = storeLinks(s);
+    const ls = storeLinks(s);
     const dl = h("dl", { class: "facts" });
-    for (const x of links) dl.append(h("dt", { text: x.label }), h("dd", {}, link(x.href, x.id)));
+    for (const x of ls) dl.append(h("dt", { text: x.label }), h("dd", {}, link(x.href, x.id)));
     if (s && s.apple_bundle_id) dl.append(h("dt", { text: "Bundle identifier" }), h("dd", { text: s.apple_bundle_id }));
     return h("div", {},
-      links.length || (s && s.apple_bundle_id) ? h("h2", { text: "Stores" }) : null,
-      links.length || (s && s.apple_bundle_id) ? dl : null,
+      ls.length || (s && s.apple_bundle_id) ? h("h3", { text: "Stores" }) : null,
+      ls.length || (s && s.apple_bundle_id) ? dl : null,
       basis ? h("details", {}, h("summary", { text: "How the platforms were found" }), h("p", { text: basis })) : null);
   }
 
@@ -745,30 +1074,6 @@ if (typeof document !== "undefined") (function () {
     return h("details", {}, h("summary", { text: `${title} (${names.length})` }),
       note ? h("p", { class: "muted", text: note }) : null,
       h("ul", {}, names.map((n) => h("li", { text: n }))));
-  }
-
-  function detail(id) {
-    const app = data.apps.find((a) => a.id === id);
-    if (!app) return h("div", {}, h("p", { class: "crumb" }, link("#/", "All apps")), h("h1", { text: "Not in the fleet" }), h("p", { class: "muted", text: "No app has that name." }));
-    const items = attention(data).filter((i) => i.app === id);
-    const d = app.drift;
-    const errs = (data.errors || []).filter((e) => e.app === id);
-    return h("div", { class: "detail" },
-      h("p", { class: "crumb" }, link("#/", "All apps")),
-      h("h1", { text: app.name }),
-      app.platforms && app.platforms.length ? h("p", { class: "muted", text: `${app.kind}: ${app.platforms.map(platformName).join(", ")}` }) : h("p", { class: "muted", text: app.kind }),
-      links(app),
-      items.length ? h("div", {}, h("h2", { text: "Needs attention" }), attentionList(items)) : null,
-      h("h2", { text: "Facts" }),
-      app.github ? facts(app) : h("p", { class: "bad", text: "Could not be read." }),
-      fromPulse(app, 0),
-      identifiers(app),
-      app.workflows && app.workflows.failing.length ? h("div", {},
-        h("h2", { text: "Failing workflows" }),
-        h("ul", {}, app.workflows.failing.map((w) => h("li", {}, link(w.url, w.name), ` on ${dateOnly(w.date)}`)))) : null,
-      h("h2", { text: "Drift from the template" }),
-      d ? drift(app, d) : h("p", { class: "muted", text: app.kind === "template" ? "This is the template." : "Not measured for this entry." }),
-      errs.length ? h("div", {}, h("h2", { text: "Could not read" }), h("ul", {}, errs.map((e) => h("li", { text: `${e.source}: ${e.message}` })))) : null);
   }
 
   function instructionLine(d) {
@@ -816,32 +1121,104 @@ if (typeof document !== "undefined") (function () {
       listBlock("Workflows that differ", sh.workflows.differs));
   }
 
-  function showError(msg) {
-    main.replaceChildren(h("div", { class: "banner err" }, msg,
-      h("button", { type: "button", onclick: load }, "Try again")));
+  /* ----------------------------------------------------------------- Template */
+
+  function viewTemplate() {
+    const ev = evaluate(data, new Date(), THRESHOLDS);
+    const fleetItems = ev.shown.filter((i) => i.scope === "fleet");
+    const ar = acceptedReport(data);
+    const up = upstreamSummary(data);
+    return h("div", {},
+      h("h1", { text: "Template" }),
+      h("p", { class: "muted", text: "How far each app has drifted from the template, and what is kept on purpose. This is the fleet loop's work, not yours." }),
+      h("h2", { text: "Drift" }),
+      fleetItems.length ? attentionList(fleetItems) : h("p", { class: "clear", text: "Nothing has drifted." }),
+      h("h2", { text: "Skills and tools by app" }),
+      h("div", { class: "rows apps" }, data.apps.filter((a) => a.drift).map((a) => h("div", { class: "row" },
+        h("h3", { class: "who" }, link(`#/app/${a.id}`, a.name)), h("div", { class: "what" }, h("p", { class: "small", text: a.drift.measure }))))),
+      up.length ? h("div", {}, h("h2", { text: "Could go upstream" }),
+        h("div", { class: "lines" }, up.map((r) => h("div", { class: "line" }, h("strong", { text: r.name }), " ", h("span", { class: "muted", text: `${r.newer} newer here, ${r.both} changed in both, ${r.only} only here` }))))) : null,
+      h("h2", { text: `Accepted on purpose (${ar.entries.length})` }),
+      ar.entries.length ? h("div", { class: "lines" }, ar.entries.map((e) => {
+        const spent = ar.spent.includes(e);
+        const app = data.apps.find((a) => a.id === e.app);
+        return h("div", { class: "line block" },
+          h("strong", {}, link(`#/app/${e.app}`, app ? app.name : e.app)), ` · ${e.rule}${e.items ? ": " + e.items.join(", ") : ""}`,
+          h("span", { class: "muted", text: ` · since ${shortDay(e.since)}` }),
+          spent ? h("span", { class: "bad", text: " · no longer needed" }) : null,
+          h("p", { class: "muted small", text: e.reason }));
+      })) : h("p", { class: "muted", text: "Nothing is accepted yet." }));
   }
 
-  function route() {
-    if (!data) return;
-    const m = location.hash.match(/^#\/app\/([\w-]+)/);
-    main.replaceChildren(banners(), m ? detail(m[1]) : home());
-    document.title = m ? `${(data.apps.find((a) => a.id === m[1]) || {}).name || "hsFleet"} - hsFleet` : "hsFleet";
-    window.scrollTo(0, 0);
+  /* ------------------------------------------------------------------- routing */
+
+  function parseHash() {
+    const hash = location.hash || "#/";
+    const view = VIEWS.find((v) => v.test(hash));
+    const m = hash.match(/^#\/app\/([\w-]+)/);
+    if (m) return { view: "apps", app: m[1] };
+    const w = hash.match(/^#\/work\/([\d-]+)/);
+    return { view: view ? view.id : null, arg: w ? w[1] : null };
+  }
+
+  function showError(msg) {
+    main.replaceChildren(h("div", { class: "banner err" }, msg, h("button", { type: "button", onclick: load }, "Try again")));
   }
 
   function banners() {
     const st = staleness(data);
     const box = h("div", {});
-    if (st.stale) box.append(h("div", { class: "banner warn", text: st.days == null ? "This data has no collection time." : `This data is ${plural(st.days, "day", "days")} old. The twice-daily collection may have stopped.` }));
+    if (st.stale) {
+      box.append(h("div", { class: "banner warn" },
+        st.hours == null ? "This data has no collection time. " : `Collected ${st.days >= 2 ? plural(st.days, "day", "days") : plural(st.hours, "hour", "hours")} ago; the schedule may have stopped. `,
+        link("https://github.com/bhwilkoff/HumanShapedFleet/actions/workflows/collect.yml", "See the runs")));
+    }
     const whole = (data.errors || []).filter((e) => !data.apps.some((a) => a.id === e.app));
     if (whole.length) box.append(h("div", { class: "banner warn", text: `Could not read: ${whole.map((e) => `${e.source} (${e.message})`).join("; ")}` }));
     return box;
   }
 
+  function route() {
+    if (!data) return;
+    const r = parseHash();
+    tabs(r.view);
+    let title = "hsFleet", body;
+    try {
+      weekLine();
+      usageLine();
+      if (r.app) {
+        body = detail(r.app);
+        title = `${(data.apps.find((a) => a.id === r.app) || {}).name || "App"} - hsFleet`;
+      } else if (r.view === "now") body = viewNow();
+      else if (r.view === "work") { body = viewWork(r.arg); title = "Agent work - hsFleet"; }
+      else if (r.view === "apps") { body = viewApps(); title = "Apps - hsFleet"; }
+      else if (r.view === "prs") { body = viewPrs(); title = "Pull requests - hsFleet"; }
+      else if (r.view === "template") { body = viewTemplate(); title = "Template - hsFleet"; }
+      else body = h("div", {}, h("h1", { text: "Not found" }), h("p", {}, "There is no page at that address. ", link("#/", "Go to Now")));
+      main.replaceChildren(banners(), body);
+    } catch (e) {
+      console.error(e);
+      main.replaceChildren(h("div", { class: "banner err", text: "A bug in fleet.js, not a data problem." }));
+    }
+    document.title = title;
+    window.scrollTo(0, 0);
+  }
+
+  async function loadUsage() {
+    try {
+      const r = await fetch("data/usage.json", { cache: "no-cache" });
+      if (r.status === 404) { usage = { state: "none", doc: null }; return; }
+      if (!r.ok) throw new Error(`it answered ${r.status}`);
+      usage = { state: "ok", doc: await r.json() };
+    } catch (e) {
+      usage = { state: "error", message: `The usage reading could not be read: ${e.message}.` };
+    }
+  }
+
   async function load() {
     main.replaceChildren(h("p", { class: "muted", text: "Loading the fleet." }));
     try {
-      const r = await fetch("data/fleet.json", { cache: "no-cache" });
+      const [r] = await Promise.all([fetch("data/fleet.json", { cache: "no-cache" }), loadUsage()]);
       if (!r.ok) throw new Error(`the data file answered ${r.status}`);
       data = await r.json();
       if (!Array.isArray(data.apps)) throw new Error("the data file has no apps");
@@ -849,7 +1226,6 @@ if (typeof document !== "undefined") (function () {
       showError(`The fleet data could not be loaded: ${e.message}.`);
       return;
     }
-    collectedEl.textContent = data.collected_at ? `Collected ${when(data.collected_at)}` : "";
     route();
   }
 
