@@ -5,7 +5,8 @@ The template's manifest (tools/template_sync.json on its main branch) names the
 `synced` class. For every app made from the template, this tool finds the synced
 files whose content differs from the template's main, prepares the branch
 `fleet/template-sync` with those files and a `.template-version` stamp, and opens
-or updates ONE pull request titled "Template sync" with auto-merge requested.
+or updates ONE pull request titled "Template sync". `--merge-ready` then squash-merges each
+such pull request that is automatic, passed all its checks, and is not held.
 
 It writes nothing outside the synced class, skips a path the app keeps on purpose
 (`accepted` in fleet.json), and leaves alone a file the app has edited: an app copy
@@ -14,6 +15,7 @@ that is not any past version of the template's own file is the app's own work.
   python3 tools/sync_apps.py --dry-run                 # the plan for every app, writes nothing
   python3 tools/sync_apps.py --dry-run --json          # the same plan as JSON
   python3 tools/sync_apps.py --only ear-drama,centmemo # really open or update the pull requests
+  python3 tools/sync_apps.py --merge-ready             # merge the sync pull requests whose checks all passed
 
 Pushing to another repository needs the person's own `gh` sign-in. The scheduled
 workflow here cannot, and holds no credential that could: it only computes this
@@ -34,6 +36,9 @@ import sys
 import tempfile
 from functools import lru_cache
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import tiers  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FLEET = ROOT / "fleet.json"
@@ -210,13 +215,15 @@ def clip(text: str, n: int = 90) -> str:
     return text if len(text) <= n else text[: n - 1].rstrip() + "..."
 
 
-def plan_app(template: Template, app_root: Path, app_id: str, accepted: list[dict] | None = None, cap: int | None = None) -> dict:
+def plan_app(template: Template, app_root: Path, app_id: str, accepted: list[dict] | None = None, cap: int | None = None,
+             add_new_files: bool = True) -> dict:
     """What the sync would write into one app. Pure reading: nothing is changed.
 
     files: synced paths to write, each `behind` (the app holds an older template
     version) or `new` (the app lacks it and the manifest adds it). edited: synced
     paths the app changed itself, left alone. accepted: synced paths the owner keeps
-    on purpose. Anything outside the synced class never appears."""
+    on purpose. Anything outside the synced class never appears. With `add_new_files`
+    false (an app that was not made from the template) a file the app lacks is never added."""
     m = template.manifest
     accepted = accepted or []
     files, edited, kept = [], [], []
@@ -226,7 +233,7 @@ def plan_app(template: Template, app_root: Path, app_id: str, accepted: list[dic
         target = app_root / path
         data = template.read(path)
         if not target.is_file():
-            if adds_missing(m, path):
+            if add_new_files and adds_missing(m, path):
                 if path_accepted(accepted, app_id, path):
                     kept.append(path)
                     continue
@@ -248,7 +255,7 @@ def plan_app(template: Template, app_root: Path, app_id: str, accepted: list[dic
         files.append({"path": path, "status": "behind", "date": date, "held": held,
                       "reason": f"the app holds the template's version of {held}; the template changed it on {date}: {clip(subject, 70)}"})
     stamp = read_stamp(app_root)
-    out = {"app": app_id, "stamp": stamp, "template_commit": template.commit,
+    out = {"app": app_id, "updates_only": not add_new_files, "stamp": stamp, "template_commit": template.commit,
            "behind_count": len(files), "edited_count": len(edited), "accepted_count": len(kept),
            "current": not files, "files": files, "edited": edited, "accepted": kept}
     if cap is not None:
@@ -281,7 +288,7 @@ def pr_body(template_repo: str, plan: dict, old_commit: str | None) -> str:
         lines += ["", f"Left alone because the app changed them: {', '.join('`' + p + '`' for p in plan['edited'][:20])}"
                   + (f" and {len(plan['edited']) - 20} more." if len(plan["edited"]) > 20 else ".")]
     lines += ["", "Only files the template manifest calls synced are written, and each is a shared file under MERGE-POLICY, "
-              "so this pull request may merge itself when the checks pass. To keep a file different on purpose, list its path "
+              "so the fleet merges this pull request once every check has passed. To keep a file different on purpose, list its path "
               "in `accepted` in the fleet's fleet.json. Opened by the fleet's `tools/sync_apps.py`.", "",
               "🤖 Generated with [Claude Code](https://claude.com/claude-code)", "",
               "https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH"]
@@ -303,7 +310,7 @@ def ours(work: Path, base: str, branch_ref: str) -> bool:
 
 
 def apply_plan(template: Template, plan: dict, repo: str, branch: str, work: Path, today: str,
-               push: bool = True, gh: str | None = "gh", auto_merge: bool = True) -> dict:
+               push: bool = True, gh: str | None = "gh") -> dict:
     """Write the plan into a clone of the app and push the branch. Returns what happened."""
     old = (plan.get("stamp") or {}).get("commit")
     remote = git(work, "ls-remote", "--heads", "origin", BRANCH).strip()
@@ -347,12 +354,90 @@ def apply_plan(template: Template, plan: dict, repo: str, branch: str, work: Pat
         made = run([gh, "pr", "create", "--repo", repo, "--base", branch, "--head", BRANCH, "--title", TITLE, "--body", body])
         url = made.stdout.strip().splitlines()[-1]
         result.update(url=url, pr=int(url.rsplit("/", 1)[-1]), pr_action="opened")
-    if not auto_merge:
-        result["auto_merge"] = "not requested"
-        return result
-    auto = run([gh, "pr", "merge", str(result["pr"]), "--repo", repo, "--auto", "--squash"], check=False)
-    result["auto_merge"] = "requested" if auto.returncode == 0 else f"not set: {(auto.stderr or auto.stdout).strip()[-200:]}"
     return result
+
+
+# ----------------------------------------------------------------- merging
+
+NO_GH = ("gh (the GitHub command line) is not installed or not signed in here, so no sync pull request "
+         "was opened or merged; run this where gh is signed in.")
+
+
+def find_gh() -> str | None:
+    """The gh to use, or None. A signed-in gh is a token in the environment or a stored login."""
+    exe = shutil.which("gh")
+    if not exe:
+        return None
+    if os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN"):
+        return exe
+    r = subprocess.run([exe, "auth", "status"], capture_output=True, text=True)
+    return exe if r.returncode == 0 else None
+
+
+def check_rollup(rollup: list[dict]) -> str:
+    """passing, failing, pending, or none, from gh's statusCheckRollup."""
+    runs, statuses = [], []
+    for c in rollup or []:
+        if c.get("__typename") == "StatusContext" or ("state" in c and "status" not in c):
+            statuses.append({"state": (c.get("state") or "").lower()})
+        else:
+            runs.append({"status": (c.get("status") or "").lower(), "conclusion": (c.get("conclusion") or "").lower()})
+    return tiers.checks_state(runs, statuses)
+
+
+def merge_verdict(pr: dict, repo_has_checks: bool) -> tuple[bool, str]:
+    """Whether a sync pull request may be merged now, and a plain reason either way.
+    `pr` is one entry of `gh pr list --json ...`. Every doubt is a no."""
+    if pr.get("isCrossRepository"):
+        return False, "it comes from a fork, not the app's own repository"
+    if pr.get("isDraft"):
+        return False, "it is a draft"
+    files = [f.get("path", "") for f in pr.get("files") or []]
+    truncated = len(files) >= 100
+    tier, why = tiers.tier_for(files, "workflow", False, truncated)
+    if tier != tiers.AUTOMATIC:
+        return False, f"it is not in the automatic tier: {why}"
+    hold = tiers.hold_state([{"author_association": c.get("authorAssociation"), "body": c.get("body")}
+                             for c in pr.get("comments") or []])
+    if hold["held"]:
+        return False, f"it is held: {hold['reason']}"
+    state = check_rollup(pr.get("statusCheckRollup") or [])
+    if state == "failing":
+        return False, "a check failed"
+    if state == "pending":
+        return False, "a check is still running"
+    if state == "none":
+        if repo_has_checks:
+            return False, "its checks have not started yet"
+        return True, "this repository has no checks, so there is nothing to wait for"
+    return True, "every check finished and passed"
+
+
+def merge_ready(entries: list[dict], gh: str, out=print) -> int:
+    """Squash-merge and delete the branch of every open sync pull request that may merge now."""
+    code = 0
+    for e in entries:
+        repo = e["repository"]
+        try:
+            listed = run([gh, "pr", "list", "--repo", repo, "--head", BRANCH, "--state", "open", "--json",
+                          "number,url,isDraft,isCrossRepository,files,statusCheckRollup,comments"])
+            prs = json.loads(listed.stdout or "[]")
+            if not prs:
+                out(f"{e['name']}: no sync pull request is open")
+                continue
+            wf = run([gh, "api", f"repos/{repo}/actions/workflows", "--jq", ".total_count"], check=False)
+            has_checks = wf.returncode != 0 or (wf.stdout.strip() or "0") != "0"
+            for pr in prs:
+                ok, why = merge_verdict(pr, has_checks)
+                if not ok:
+                    out(f"{e['name']} #{pr['number']}: left open, {why}")
+                    continue
+                run([gh, "pr", "merge", str(pr["number"]), "--repo", repo, "--squash", "--delete-branch"])
+                out(f"{e['name']} #{pr['number']}: merged ({why}); branch deleted")
+        except Exception as ex:  # one app never stops the rest
+            code = 1
+            print(f"{e['name']}: could not merge: {ex}", file=sys.stderr)
+    return code
 
 
 # --------------------------------------------------------------------- main
@@ -367,6 +452,7 @@ def print_plan(entry: dict, plan: dict) -> None:
     stamp = plan["stamp"]
     n = plan["behind_count"]
     head = f"{entry['name']}: " + ("current" if plan["current"] else f"behind by {n} file{'s' if n != 1 else ''}")
+    head += "; updates only" if plan.get("updates_only") else ""
     head += f"; stamp {stamp['commit'][:9] + ' ' + stamp.get('date', '') if stamp else 'none'}"
     print(head + f"; {plan['edited_count']} edited by the app and left alone; {plan['accepted_count']} accepted")
     for f in plan["files"]:
@@ -387,13 +473,22 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="print the plan; push and open nothing")
     ap.add_argument("--json", action="store_true", help="print the plans as JSON")
     ap.add_argument("--only", help="comma-separated app ids")
-    ap.add_argument("--no-auto-merge", action="store_true", help="open the pull request but do not request auto-merge")
+    ap.add_argument("--merge-ready", action="store_true",
+                    help="squash-merge each open sync pull request that is automatic, passed every check, and is not held")
     ap.add_argument("--fleet", default=str(FLEET))
     args = ap.parse_args(argv)
     fleet = json.loads(Path(args.fleet).read_text())
     TEMPLATE_REPO[0] = fleet["template"]
     only = set(args.only.split(",")) if args.only else None
     entries = [e for e in syncable(fleet["apps"]) if not only or e["id"] in only]
+    gh = None
+    if args.merge_ready or not args.dry_run:
+        gh = find_gh()
+        if not gh:
+            print(NO_GH)
+            return 0
+    if args.merge_ready:
+        return merge_ready(entries, gh)
     tmp = Path(tempfile.mkdtemp(prefix="hssync-"))
     code, plans = 0, []
     try:
@@ -401,16 +496,17 @@ def main(argv: list[str] | None = None) -> int:
         for e in entries:
             try:
                 work = clone(e["repository"], tmp / e["id"], e["branch"])
-                plan = plan_app(template, work, e["id"], fleet.get("accepted", []))
+                plan = plan_app(template, work, e["id"], fleet.get("accepted", []),
+                                add_new_files=(e.get("sync") or {}).get("add_new_files", True))
                 plans.append({"name": e["name"], **plan})
                 if not args.json:
                     print_plan(e, plan)
                 if args.dry_run or (plan["current"] and plan["stamp"]):
                     continue
                 today = dt.date.today().isoformat()
-                res = apply_plan(template, plan, e["repository"], e["branch"], work, today, auto_merge=not args.no_auto_merge)
+                res = apply_plan(template, plan, e["repository"], e["branch"], work, today, gh=gh)
                 print(f"  -> {res['action']}" + (f": {res['why']}" if res.get("why") else "")
-                      + (f"; pull request {res['url']} {res['pr_action']}; auto-merge {res['auto_merge']}" if res.get("pr") else ""))
+                      + (f"; pull request {res['url']} {res['pr_action']}" if res.get("pr") else ""))
             except Exception as ex:  # one app never stops the rest
                 code = 1
                 print(f"{e['name']}: could not sync: {ex}", file=sys.stderr)

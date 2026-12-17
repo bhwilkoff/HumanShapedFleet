@@ -63,7 +63,11 @@
       "active": true,
       "platforms_basis": "Checked December 17, 2026: the Xcode project builds iOS, tvOS, and macOS targets; android/ has a Gradle project; roku/ has a manifest and sources; cast/ has the receiver page; the web files sit at the root. PARITY.md has columns for tvOS, iOS, macOS, web, and Android.",
       "pulse_data": "https://archivewatch.org/ops/pulse.json",
-      "local_dir": "Archive-Watch"
+      "local_dir": "Archive-Watch",
+      "sync": {
+        "add_new_files": false,
+        "why": "It came before the template, and its own instructions do not point at the template's docs, so the template's files are updated where it already has them and none are added."
+      }
     },
     {
       "id": "ear-drama",
@@ -95,7 +99,11 @@
         "BACKLOG-LOOP.md",
         "LOOP-PLAN.md"
       ],
-      "local_dir": "Ear-Drama"
+      "local_dir": "Ear-Drama",
+      "sync": {
+        "add_new_files": true,
+        "why": "It was made from the template and its own instructions point at the template's docs, so new template files are added."
+      }
     },
     {
       "id": "tidbits-trivia",
@@ -134,7 +142,11 @@
         "realitykit-ar"
       ],
       "skills_not_ours_basis": "Twelve Apple framework skills whose text and description style match the outside swift-ios-skills collection, kept under shorter names in the first commit of the app's skills folder; they are an outside author's work, not the owner's.",
-      "local_dir": "Tidbits-Trivia"
+      "local_dir": "Tidbits-Trivia",
+      "sync": {
+        "add_new_files": false,
+        "why": "It came before the template, and its own instructions do not point at the template's docs, so the template's files are updated where it already has them and none are added."
+      }
     },
     {
       "id": "bsky-dreams",
@@ -157,7 +169,11 @@
         "file": "SCRATCHPAD.md",
         "heading": "Feature Parity Status"
       },
-      "local_dir": "Bsky-Dreams"
+      "local_dir": "Bsky-Dreams",
+      "sync": {
+        "add_new_files": false,
+        "why": "It came before the template, and its own instructions do not point at the template's docs, so the template's files are updated where it already has them and none are added."
+      }
     },
     {
       "id": "centmemo",
@@ -176,7 +192,11 @@
       },
       "active": true,
       "platforms_basis": "Checked December 17, 2026: project.yml targets iOS now, with a macOS destination declared and not yet shipped (Decision 055); android/ is the template's unchanged scaffold and PARITY.md marks Android as not planned.",
-      "local_dir": "Duet-Connect"
+      "local_dir": "Duet-Connect",
+      "sync": {
+        "add_new_files": true,
+        "why": "It was made from the template and its own instructions point at the template's docs, so new template files are added."
+      }
     },
     {
       "id": "template",

@@ -32,7 +32,8 @@ function syncLine(sync) {
   const head = n ? `Behind by ${plural(n, "file", "files")}.` : "Current.";
   const st = sync.stamp && sync.stamp.commit ? `Last sync: template ${sync.stamp.commit.slice(0, 9)}${sync.stamp.date ? ", " + sync.stamp.date : ""}.` : "Never synced.";
   const own = sync.edited_count ? ` ${plural(sync.edited_count, "synced file is", "synced files are")} the app's own edits and left alone.` : "";
-  return `${head} ${st}${own}`;
+  const only = sync.updates_only ? " Updates only: a file the app lacks is not added." : "";
+  return `${head}${only} ${st}${own}`;
 }
 
 const takesPlugins = (app) => !!(app.drift && app.drift.plugins && app.drift.plugins.takes);

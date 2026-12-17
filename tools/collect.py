@@ -914,7 +914,8 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
             a["sync"] = None
             if drifts and clone and sync_template and sync_apps.syncable([e]):
                 a["sync"] = isolated(errors, e["id"], "template sync plan", lambda: sync_apps.plan_app(
-                    sync_template, clone, e["id"], manifest.get("accepted", []), cap=SYNC_LIST_CAP))
+                    sync_template, clone, e["id"], manifest.get("accepted", []), cap=SYNC_LIST_CAP,
+                    add_new_files=(e.get("sync") or {}).get("add_new_files", True)))
             a["next"] = None
             a["work"] = None
             if clone:

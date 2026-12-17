@@ -4,7 +4,7 @@ The owner, December 17, 2026: "How can we make it so that Claude reviews the pul
 
 ## The three tiers
 
-**Automatic.** A pull request that a fleet workflow opened into an app, or that the fleet's sync tool opened from the branch `fleet/template-sync` in the app's own repository (a branch of that name from a fork does not count), and that changes only shared files (the list below), merges itself once the app's checks pass. If a check fails, it stays open and the page shows it as stuck. Nobody reads it unless it fails.
+**Automatic.** A pull request that a fleet workflow opened into an app, or that the fleet's sync tool opened from the branch `fleet/template-sync` in the app's own repository (a branch of that name from a fork does not count), and that changes only shared files (the list below), is merged by the fleet once every check has finished and passed. GitHub's own auto-merge cannot be used for this, because it waits for checks only on a branch with protection rules, and these apps have none. So `python3 tools/sync_apps.py --merge-ready` does it: for each open sync pull request it confirms the tier is automatic, that every changed file is shared, that no comment from the owner, a member, or a collaborator holds it, and that all its checks are done and green (at least one check exists, or the repository has no workflows at all, which it says plainly); then it squash-merges and deletes the branch. It never merges one with a failing or still-running check, and it leaves a pull request with no checks yet for the next run. The weekly reviewer runs it, and the owner or any session may run it at any time. Nobody reads these unless a check fails.
 
 **Claude reviews.** A pull request that changes only shared files but is not automatic: any such pull request in the template, such as an update to an outside author's skill, and any shared-files pull request opened by an agent or a person. A Claude session reads the diff against the checklist below. A clean one is merged with a comment, and a doubtful one is held.
 
@@ -52,4 +52,4 @@ A held pull request is released by a comment from the owner that begins with the
 
 ## What the reviewer never does
 
-It never changes a repository setting, never turns on auto-merge, never edits this file, never touches a repository that is not in `fleet.json`, and never merges a pull request in the Yours tier.
+It never changes a repository setting, never turns on auto-merge, never merges a sync pull request by hand when `--merge-ready` left it open, never edits this file, never touches a repository that is not in `fleet.json`, and never merges a pull request in the Yours tier.

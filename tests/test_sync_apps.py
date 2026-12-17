@@ -234,16 +234,17 @@ class Apply(Base):
         self.assertEqual(res["action"], "skipped")
         self.assertEqual(g(self.origin, "rev-parse", "fleet/template-sync").strip(), before)
 
-    def test_opens_one_pull_request_requests_auto_merge_then_updates_it(self):
+    def test_opens_one_pull_request_never_requests_auto_merge_then_updates_it(self):
         gh = self.dir / "gh"
         gh.write_text(FAKE_GH)
         gh.chmod(gh.stat().st_mode | stat.S_IXUSR)
         os.environ.update(GH_LOG=str(self.dir / "gh.log"), GH_OPEN=str(self.dir / "gh.open"))
         res, _ = self.apply(gh=str(gh))
-        self.assertEqual((res["pr_action"], res["pr"], res["auto_merge"]), ("opened", 5, "requested"))
+        self.assertEqual((res["pr_action"], res["pr"]), ("opened", 5))
         log = (self.dir / "gh.log").read_text()
         self.assertIn("pr create --repo o/app --base main --head fleet/template-sync --title Template sync", log)
-        self.assertIn("pr merge 5 --repo o/app --auto --squash", log)
+        self.assertNotIn("pr merge", log)
+        self.assertNotIn("--auto", log)
         write(self.t, "docs/a.md", "a v3\n")
         commit(self.t, "v3")
         self.template = sync_apps.Template(self.t)
@@ -252,15 +253,6 @@ class Apply(Base):
         res, _ = self.apply(gh=str(gh))
         self.assertEqual(res["pr_action"], "updated")
         self.assertEqual((self.dir / "gh.log").read_text().count("pr create"), 1)
-
-    def test_auto_merge_can_be_left_out(self):
-        gh = self.dir / "gh"
-        gh.write_text(FAKE_GH)
-        gh.chmod(gh.stat().st_mode | stat.S_IXUSR)
-        os.environ.update(GH_LOG=str(self.dir / "gh2.log"), GH_OPEN=str(self.dir / "gh2.open"))
-        res, _ = self.apply(gh=str(gh), auto_merge=False)
-        self.assertEqual(res["auto_merge"], "not requested")
-        self.assertNotIn("--auto", (self.dir / "gh2.log").read_text())
 
     def test_the_pull_request_body_lists_every_file_with_a_reason_and_the_range(self):
         plan = sync_apps.plan_app(self.template, self.app, "x")
@@ -305,3 +297,141 @@ class WithTheRealManifest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UpdatesOnly(Base):
+    def setUp(self):
+        Plan.setUp(self)
+
+    def tearDown(self):
+        Plan.tearDown(self)
+
+    def test_an_app_not_made_from_the_template_gets_no_new_files(self):
+        full = self.paths(sync_apps.plan_app(self.template, self.app, "x"))
+        only = sync_apps.plan_app(self.template, self.app, "x", add_new_files=False)
+        self.assertIn("docs/new/e.md", full)
+        self.assertNotIn("docs/new/e.md", self.paths(only))
+        self.assertTrue(only["updates_only"])
+        self.assertIn("docs/a.md", self.paths(only))  # a file it has, behind, is still updated
+
+    def test_the_default_adds_new_files(self):  # negative control
+        plan = sync_apps.plan_app(self.template, self.app, "x")
+        self.assertFalse(plan["updates_only"])
+        self.assertIn("docs/new/e.md", self.paths(plan))
+
+
+FAKE_MERGE_GH = """#!/bin/sh
+echo "$@" >> "$GH_LOG"
+case "$1 $2" in
+  "pr list") cat "$GH_PRS" ;;
+  "api repos/o/app/actions/workflows") echo "$GH_WORKFLOWS" ;;
+  "pr merge") ;;
+  *) ;;
+esac
+"""
+
+GOOD_FILES = [{"path": "docs/a.md"}, {"path": ".template-version"}, {"path": "tools/x.py"}]
+PASS = [{"__typename": "CheckRun", "status": "COMPLETED", "conclusion": "SUCCESS", "name": "build"}]
+
+
+def pr(**kw):
+    base = {"number": 7, "url": "https://github.com/o/app/pull/7", "isDraft": False, "isCrossRepository": False,
+            "files": GOOD_FILES, "statusCheckRollup": PASS, "comments": []}
+    base.update(kw)
+    return base
+
+
+class MergeReady(Base):
+    def verdict(self, **kw):
+        has = kw.pop("has_checks", True)
+        return sync_apps.merge_verdict(pr(**kw), has)
+
+    def test_every_check_finished_and_passed_merges(self):
+        ok, why = self.verdict()
+        self.assertTrue(ok)
+        self.assertIn("passed", why)
+
+    def test_a_failing_check_never_merges(self):
+        bad = PASS + [{"__typename": "CheckRun", "status": "COMPLETED", "conclusion": "FAILURE", "name": "tests"}]
+        self.assertFalse(self.verdict(statusCheckRollup=bad)[0])
+
+    def test_a_check_still_running_never_merges(self):
+        run_ = PASS + [{"__typename": "CheckRun", "status": "IN_PROGRESS", "conclusion": "", "name": "tests"}]
+        ok, why = self.verdict(statusCheckRollup=run_)
+        self.assertFalse(ok)
+        self.assertIn("still running", why)
+
+    def test_no_checks_yet_waits_when_the_repository_has_workflows_and_merges_when_it_has_none(self):
+        self.assertFalse(self.verdict(statusCheckRollup=[], has_checks=True)[0])
+        ok, why = self.verdict(statusCheckRollup=[], has_checks=False)
+        self.assertTrue(ok)
+        self.assertIn("no checks", why)
+
+    def test_a_legacy_status_that_failed_or_is_pending_never_merges(self):
+        self.assertFalse(self.verdict(statusCheckRollup=PASS + [{"__typename": "StatusContext", "state": "FAILURE"}])[0])
+        self.assertFalse(self.verdict(statusCheckRollup=PASS + [{"__typename": "StatusContext", "state": "PENDING"}])[0])
+
+    def test_a_file_outside_the_shared_list_never_merges(self):
+        ok, why = self.verdict(files=GOOD_FILES + [{"path": "js/app.js"}])
+        self.assertFalse(ok)
+        self.assertIn("js/app.js", why)
+
+    def test_an_owner_only_path_inside_a_shared_folder_never_merges(self):
+        self.assertFalse(self.verdict(files=[{"path": "tools/token_helper.py"}])[0])
+
+    def test_a_hold_comment_from_a_member_stops_it_and_a_strangers_does_not(self):
+        held = [{"authorAssociation": "OWNER", "body": "Held: the owner wants to read it"}]
+        self.assertFalse(self.verdict(comments=held)[0])
+        stranger = [{"authorAssociation": "NONE", "body": "Held: nope"}]
+        self.assertTrue(self.verdict(comments=stranger)[0])
+        released = held + [{"authorAssociation": "OWNER", "body": "Released"}]
+        self.assertTrue(self.verdict(comments=released)[0])
+
+    def test_a_fork_a_draft_and_a_truncated_file_list_never_merge(self):
+        self.assertFalse(self.verdict(isCrossRepository=True)[0])
+        self.assertFalse(self.verdict(isDraft=True)[0])
+        self.assertFalse(self.verdict(files=[{"path": f"docs/{i}.md"} for i in range(100)])[0])
+
+    def run_merge(self, prs, workflows="2"):
+        gh = self.dir / "gh"
+        gh.write_text(FAKE_MERGE_GH)
+        gh.chmod(gh.stat().st_mode | stat.S_IXUSR)
+        (self.dir / "prs.json").write_text(json.dumps(prs))
+        os.environ.update(GH_LOG=str(self.dir / "m.log"), GH_PRS=str(self.dir / "prs.json"), GH_WORKFLOWS=workflows)
+        (self.dir / "m.log").write_text("")
+        lines = []
+        code = sync_apps.merge_ready([{"name": "App", "repository": "o/app"}], str(gh), out=lines.append)
+        return code, lines, (self.dir / "m.log").read_text()
+
+    def test_a_ready_pull_request_is_squash_merged_and_its_branch_deleted(self):
+        code, lines, log = self.run_merge([pr()])
+        self.assertEqual(code, 0)
+        self.assertIn("pr merge 7 --repo o/app --squash --delete-branch", log)
+        self.assertNotIn("--auto", log)
+        self.assertIn("merged", lines[0])
+
+    def test_a_failing_one_is_left_open_and_no_merge_command_runs(self):
+        bad = [{"__typename": "CheckRun", "status": "COMPLETED", "conclusion": "FAILURE"}]
+        _, lines, log = self.run_merge([pr(statusCheckRollup=bad)])
+        self.assertNotIn("pr merge", log)
+        self.assertIn("left open", lines[0])
+
+    def test_no_pull_request_open_says_so(self):
+        _, lines, log = self.run_merge([])
+        self.assertIn("no sync pull request is open", lines[0])
+        self.assertNotIn("pr merge", log)
+
+    def test_without_gh_the_script_says_so_in_one_line_and_exits_zero(self):
+        import io
+        from contextlib import redirect_stdout
+        old = os.environ.get("PATH")
+        os.environ["PATH"] = str(self.dir)  # a folder with no gh in it
+        try:
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                code = sync_apps.main(["--merge-ready"])
+        finally:
+            os.environ["PATH"] = old
+        self.assertEqual(code, 0)
+        self.assertEqual(len(buf.getvalue().strip().splitlines()), 1)
+        self.assertIn("gh", buf.getvalue())

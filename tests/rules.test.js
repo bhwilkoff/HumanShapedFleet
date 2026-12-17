@@ -246,4 +246,7 @@ test("the sync line says current or behind, and when the app last synced", () =>
     "Behind by 1 file. Last sync: template 012345678, 2026-12-17.");
   assert.match(syncLine(sync()), /Behind by 2 files\. Never synced\. 1 synced file is the app's own edits and left alone\./);
   assert.strictEqual(syncLine(null), null);
+  assert.strictEqual(syncLine(sync({ behind_count: 0, edited_count: 0, updates_only: true })),
+    "Current. Updates only: a file the app lacks is not added. Never synced.");
+  assert.doesNotMatch(syncLine(sync({ behind_count: 0, edited_count: 0, updates_only: false })), /Updates only/);
 });
