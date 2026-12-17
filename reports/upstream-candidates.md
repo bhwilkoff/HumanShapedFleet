@@ -6,11 +6,11 @@ Compared from each app's remote default branch (`git show origin/<branch>:<path>
 
 | App | Skills compared | Only in the app | Differ | Newer in the template (stale copy) | Real candidate |
 |---|---|---|---|---|---|
-| Archive Watch | 7 | 1 | 6 | 4 | 2 (both already generalized in the template) |
-| Ear Drama | 155 | 0 | 29 | 22 | 4 (small) |
-| Tidbits Trivia | 184 | 12 (outside author's) | 5 | 1 | 3 (all older than the template's) |
+| Archive Watch | 7 | 1 | 6 | 4 | 2 (newer in app 1, changed in both 1; both already generalized in the template) |
+| Ear Drama | 155 | 0 | 29 | 24 | 5 (newer in app 1, changed in both 4; all small) |
+| Tidbits Trivia | 184 | 12 (outside author's) | 5 | 2 | 3 (changed in both; all older than the template's) |
 | Bsky Dreams | 2 regular files | 0 | 0 | 0 | 0 (its skills are symlinks to outside skills) |
-| Duet Connect (CentMemo) | 162 | 0 | 29 | 20 | 6 (small) |
+| Duet Connect (CentMemo) | 162 | 0 | 29 | 23 | 6 (newer in app 2, changed in both 4; all small) |
 
 ## Skills only in an app
 
@@ -46,4 +46,4 @@ Template pull request 4 (`upstream/skills-from-apps`): `store-submission-playboo
 
 ## Could not be decided
 
-Skill folders hold files beside `SKILL.md` (scripts, images, references). The collector compares only `SKILL.md`, so an app-only helper file inside a shared skill would not show. The page's first live collection is the check that the history logic reads the same as this report.
+Skill folders hold files beside `SKILL.md` (scripts, images, references). The collector compares only `SKILL.md`, so an app-only helper file inside a shared skill would not show. The live page's counts (newer in app: Archive Watch 1, Ear Drama 1, Duet Connect 2; changed in both: 1, 4, 3, 4 for Archive Watch, Ear Drama, Tidbits Trivia, Duet Connect) agree with this report. "Newer in app" by date alone is not proof of a new lesson: Archive Watch's `apple-app-store-cli-submission` reads that way and holds nothing the template lacks.
