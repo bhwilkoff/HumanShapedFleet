@@ -113,6 +113,27 @@ class Summary(unittest.TestCase):
         self.assertFalse(self.row(["tools/a.py"], held, template=True)["awaiting_claude"])
 
 
+class SyncBranch(unittest.TestCase):
+    def row(self, files, ref, head_repo, login="bhwilkoff", utype="User"):
+        p, f = pr(files, login=login, utype=utype)
+        p["head"] = {"ref": ref, "repo": {"full_name": head_repo}}
+        p["base"] = {"repo": {"full_name": "o/app"}}
+        return tiers.summarize(p, f, False, [], "passing", False, "2026-12-17T00:00:00Z")
+
+    def test_the_sync_branch_in_the_apps_own_repository_is_automatic(self):
+        r = self.row([".template-version", "docs/platforms/web.md"], "fleet/template-sync", "o/app")
+        self.assertEqual((r["author_kind"], r["tier"]), ("workflow", "automatic"))
+
+    def test_the_same_branch_name_from_a_fork_is_not(self):  # negative control
+        r = self.row(["docs/platforms/web.md"], "fleet/template-sync", "stranger/app")
+        self.assertEqual((r["author_kind"], r["tier"]), ("person", "claude"))
+
+    def test_the_stamp_is_shared_and_an_app_file_in_the_same_pull_request_is_not(self):
+        self.assertTrue(tiers.is_shared(".template-version"))
+        r = self.row([".template-version", "js/app.js"], "fleet/template-sync", "o/app")
+        self.assertEqual(r["tier"], "owner")
+
+
 class Queue(unittest.TestCase):
     def test_empty_says_so(self):
         self.assertEqual(review_queue.render([]), "Nothing is waiting for a Claude review.\n")

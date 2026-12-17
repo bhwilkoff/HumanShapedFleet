@@ -25,6 +25,16 @@ const storeLinks = (stores) => {
   return out;
 };
 
+/* One plain line for an app's shared files against the template's main, from its sync plan. */
+function syncLine(sync) {
+  if (!sync) return null;
+  const n = sync.behind_count || 0;
+  const head = n ? `Behind by ${plural(n, "file", "files")}.` : "Current.";
+  const st = sync.stamp && sync.stamp.commit ? `Last sync: template ${sync.stamp.commit.slice(0, 9)}${sync.stamp.date ? ", " + sync.stamp.date : ""}.` : "Never synced.";
+  const own = sync.edited_count ? ` ${plural(sync.edited_count, "synced file is", "synced files are")} the app's own edits and left alone.` : "";
+  return `${head} ${st}${own}`;
+}
+
 const takesPlugins = (app) => !!(app.drift && app.drift.plugins && app.drift.plugins.takes);
 const hexish = (v) => /^[0-9a-f]{7,}$/.test(v || "") && /[a-f]/.test(v || "");
 const shown = (v) => (v && !hexish(v) ? v : null);
@@ -164,6 +174,19 @@ const RULES = [
     },
   },
   {
+    id: "files-behind", scope: "fleet", severity: "watch",
+    items(app) {
+      const s = app.sync;
+      if (!s || !s.files) return null;
+      const list = [...s.files, ...(s.accepted || []).map((path) => ({ path }))];
+      return list.length ? list : null;
+    },
+    say: (list, app) => {
+      const n = Math.max(list.length, app.sync.behind_count || 0);
+      return `${plural(n, "shared file is", "shared files are")} behind the template; the sync pull request brings ${n === 1 ? "it" : "them"} up to date.`;
+    },
+  },
+  {
     id: "older-layout", scope: "fleet", severity: "watch",
     test(app) {
       const d = app.drift;
@@ -231,7 +254,7 @@ function evaluate(data, now, thresholds) {
         if (!list) continue;
         const mine = accepted.filter((a) => a.app === app.id && a.rule === rule.id);
         for (const a of mine) {
-          const key = (x) => (typeof x === "string" ? x : x && (x.name || x.platform));
+          const key = (x) => (typeof x === "string" ? x : x && (x.name || x.platform || x.path));
           const hit = a.items ? list.filter((x) => a.items.includes(key(x))) : list;
           seen.push({ entry: a, matched: hit.length > 0 });
           list = list.filter((x) => !hit.includes(x));
@@ -574,7 +597,7 @@ function featuresFor(app) {
   return { parity: par, questions: n.questions || [], reviews, issues, declined: n.declined || 0, underWay: (n.parity && n.parity.under_way) || 0 };
 }
 
-if (typeof module !== "undefined") module.exports = { currentWeek, usageThisWeek, candidates, nextFor, needsYou, dueOrder, dueScore, DUE, barScale, promptFor, featuresFor, acceptedReport, evaluate, fmtTime, fmtDay, fmtDayTime, shortDay, nothingKnown, storesLine, pulseLines, takesPlugins, upstreamSummary, pullSummary, TIER_NAMES, RULES, THRESHOLDS, attention, staleness, versionLike, versionTag, commitCount, storeLinks, platformName };
+if (typeof module !== "undefined") module.exports = { currentWeek, usageThisWeek, candidates, nextFor, needsYou, dueOrder, dueScore, DUE, barScale, promptFor, featuresFor, acceptedReport, evaluate, fmtTime, fmtDay, fmtDayTime, shortDay, nothingKnown, storesLine, pulseLines, takesPlugins, syncLine, upstreamSummary, pullSummary, TIER_NAMES, RULES, THRESHOLDS, attention, staleness, versionLike, versionTag, commitCount, storeLinks, platformName };
 
 /* ------------------------------------------------------------------ page */
 
@@ -1101,6 +1124,17 @@ if (typeof document !== "undefined") (function () {
       rows("Unknown", u.unknown, "Which side is newer could not be told."));
   }
 
+  function syncBlock(sync) {
+    const more = (list, total) => (total > list.length ? ` and ${total - list.length} more` : "");
+    return h("div", {},
+      h("p", { class: sync.behind_count ? "small" : "small good", text: syncLine(sync) }),
+      sync.files.length ? h("details", {}, h("summary", { text: `Files behind (${sync.behind_count})` }),
+        h("ul", {}, sync.files.map((f) => h("li", { text: `${f.path}: ${f.reason}` })))) : null,
+      sync.edited.length ? h("details", {}, h("summary", { text: `Edited in the app, left alone (${sync.edited_count})` }),
+        h("p", { class: "muted", text: "The app's copy is not any past version of the template's, so it is the app's own work, and a candidate to go upstream." }),
+        h("ul", {}, sync.edited.map((p) => h("li", { text: p })), more(sync.edited, sync.edited_count) ? h("li", { text: more(sync.edited, sync.edited_count).trim() }) : null)) : null);
+  }
+
   function drift(app, d) {
     const s = d.skills, sh = d.shared;
     const plugin = app.kind === "plugin";
@@ -1108,6 +1142,7 @@ if (typeof document !== "undefined") (function () {
     const sharedLine = (label, x) => `${label}: ${x.same} of ${x.in_both} shared files match`;
     return h("div", {},
       h("p", { class: "measure", text: d.measure }),
+      app.sync ? syncBlock(app.sync) : null,
       app.kind === "app" ? h("p", { class: d.agents_md ? "good" : "muted", text: instructionLine(d) }) : null,
       h("p", { class: "muted", text: [sharedLine("Tools", sh.tools), sharedLine("Docs", sh.docs), sharedLine("Workflows", sh.workflows)].join(". ") + "." }),
       listBlock("Owner's skills that differ", s.differs, "The text is not the same as the template's."),
@@ -1133,6 +1168,10 @@ if (typeof document !== "undefined") (function () {
       h("p", { class: "muted", text: "How far each app has drifted from the template, and what is kept on purpose. This is the fleet loop's work, not yours." }),
       h("h2", { text: "Drift" }),
       fleetItems.length ? attentionList(fleetItems) : h("p", { class: "clear", text: "Nothing has drifted." }),
+      data.apps.some((a) => a.sync) ? h("div", {}, h("h2", { text: "Shared files by app" }),
+        h("p", { class: "muted", text: `The files the template owns for apps (tools/template_sync.json), against the template's main${data.template_commit ? " at " + data.template_commit.slice(0, 9) : ""}.` }),
+        h("div", { class: "rows apps" }, data.apps.filter((a) => a.sync).map((a) => h("div", { class: "row" },
+          h("h3", { class: "who" }, link(`#/app/${a.id}`, a.name)), h("div", { class: "what" }, syncBlock(a.sync)))))) : null,
       h("h2", { text: "Skills and tools by app" }),
       h("div", { class: "rows apps" }, data.apps.filter((a) => a.drift).map((a) => h("div", { class: "row" },
         h("h3", { class: "who" }, link(`#/app/${a.id}`, a.name)), h("div", { class: "what" }, h("p", { class: "small", text: a.drift.measure }))))),

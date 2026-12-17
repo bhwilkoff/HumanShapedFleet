@@ -1,0 +1,66 @@
+name: Template sync plan
+
+# This workflow cannot push to the apps: the token a workflow gets here reaches only this
+# repository, and the fleet holds no credential for the others (and is not given one).
+# So it computes the plan, which shared files each app is behind on, and puts it where
+# the page reads it. The pull requests are opened by tools/sync_apps.py, run by a session
+# or by the weekly reviewer with the owner's own gh sign-in.
+
+on:
+  schedule:
+    - cron: "43 7 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: template-sync
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compute the plan
+        run: python3 tools/sync_apps.py --dry-run --json > plan.json
+      - name: Say which files each app is behind on
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          plans = json.load(open("plan.json"))
+          print("### Template sync plan")
+          print("Nothing was pushed. Run `python3 tools/sync_apps.py` with your own gh sign-in to open the pull requests.")
+          for p in plans:
+              n = p["behind_count"]
+              print(f"- {p['name']}: " + ("current" if p["current"] else f"behind by {n} file{'s' if n != 1 else ''}") +
+                    f"; {p['edited_count']} edited by the app and left alone")
+              for f in p["files"][:15]:
+                  print(f"  - `{f['path']}` ({f['status']})")
+              if n > 15:
+                  print(f"  - and {n - 15} more")
+          PY
+      - name: Refresh the page's data when the template moved
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY' > moved.txt
+          import json
+          plans = json.load(open("plan.json"))
+          try:
+              recorded = json.load(open("data/fleet.json")).get("template_commit")
+          except Exception:
+              recorded = None
+          now = plans[0]["template_commit"] if plans else None
+          print("yes" if now and now != recorded else "no")
+          PY
+          if [ "$(cat moved.txt)" = "yes" ]; then
+            gh workflow run collect.yml --repo "$GITHUB_REPOSITORY"
+            echo "The template moved since the page's data; asked the collect workflow to refresh it." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "The page's data is already at the template's current commit." >> "$GITHUB_STEP_SUMMARY"
+          fi

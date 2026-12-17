@@ -30,11 +30,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tiers  # noqa: E402
-import statefiles  # noqa: E402
+import statefiles
+import sync_apps  # noqa: E402
 import work  # noqa: E402
 MANIFEST = ROOT / "fleet.json"
 OUT = ROOT / "data" / "fleet.json"
 API = "https://api.github.com"
+SYNC_LIST_CAP = 80
 LIST_CAP = 400
 
 
@@ -845,6 +847,7 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
     issues_by_repo: dict[str, list[dict]] = {}
     seen_repos: set[str] = set()
     template_history: list[bool] = []
+    sync_template = None
     plugin_cfg = manifest.get("plugins")
     plugin_hashes = None
     week_cfg = {**work.DEFAULT_WEEK, **(manifest.get("week") or {})}
@@ -864,6 +867,8 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
             ok = isolated(errors, "template", "drift", lambda: (
                 template_history.append(history_clone(manifest["template"], "main", tdir)), True)[1])
             template_dir = tdir if ok else None
+            if template_dir and template_history and template_history[0]:
+                sync_template = isolated(errors, "template", "sync manifest", lambda: sync_apps.Template(tdir))
         for e in entries:
             a = {k: e[k] for k in ("id", "name", "kind", "repository", "branch", "platforms",
                                    "site", "pulse", "stores", "platforms_basis", "active", "local_dir") if k in e}
@@ -906,6 +911,10 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
                                          bool(kind == "app" and full and template_history and template_history[0]),
                                          plugin_cfg, plugin_hashes)
                 a["drift"] = isolated(errors, e["id"], "drift", do_drift)
+            a["sync"] = None
+            if drifts and clone and sync_template and sync_apps.syncable([e]):
+                a["sync"] = isolated(errors, e["id"], "template sync plan", lambda: sync_apps.plan_app(
+                    sync_template, clone, e["id"], manifest.get("accepted", []), cap=SYNC_LIST_CAP))
             a["next"] = None
             a["work"] = None
             if clone:
@@ -922,6 +931,7 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
     fleet = src_fleet(root, week_cfg["time_zone"])
     upkeep = work.upkeep(merged_by_repo)
     return {"collected_at": iso(t), "template": manifest["template"],
+            "template_commit": sync_template.commit if sync_template else None,
             "api_calls": gh.calls, "errors": errors, "apps": apps,
             "pull_requests": pulls, "weeks": week_list, "week_config": week_cfg,
             "upkeep": upkeep, "fleet": fleet,

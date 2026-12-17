@@ -20,7 +20,7 @@ SHARED_FOLDERS = (
     "docs/",
     ".github/workflows/",
 )
-SHARED_FILES = ("AGENTS.md", "CLAUDE.md", "GEMINI.md")
+SHARED_FILES = ("AGENTS.md", "CLAUDE.md", "GEMINI.md", ".template-version")
 
 # Even inside a shared folder, a path that mentions any of these is the
 # owner's: credentials, signing, store setup, settings, and the files that
@@ -48,9 +48,15 @@ def is_shared(path: str) -> bool:
     return p in SHARED_FILES or p.startswith(SHARED_FOLDERS)
 
 
+SYNC_BRANCH = "fleet/template-sync"
+
+
 def author_kind(login: str, user_type: str | None, body: str | None, branch: str | None = None) -> str:
-    """A workflow, an agent, or a person."""
+    """A workflow, an agent, or a person. The fleet's own sync branch, in the app's own
+    repository, counts as a workflow: the sync tool opens it from a person's sign-in."""
     name = (login or "").lower()
+    if (branch or "") == SYNC_BRANCH:
+        return "workflow"
     if (user_type or "").lower() == "bot" or name.endswith("[bot]") or name in BOT_NAMES:
         return "workflow"
     text = (body or "").lower()
@@ -129,7 +135,9 @@ def summarize(pr: dict, files: list[dict], truncated: bool, comments: list[dict]
               checks: str, is_template: bool, now_iso: str) -> dict:
     """One row for data/fleet.json from the raw pull request pieces."""
     user = pr.get("user") or {}
-    kind = author_kind(user.get("login", ""), user.get("type"), pr.get("body"), (pr.get("head") or {}).get("ref"))
+    head = pr.get("head") or {}
+    same_repo = ((head.get("repo") or {}).get("full_name") or "").lower() == (((pr.get("base") or {}).get("repo") or {}).get("full_name") or "x").lower()
+    kind = author_kind(user.get("login", ""), user.get("type"), pr.get("body"), None if head.get("ref") == SYNC_BRANCH and not same_repo else head.get("ref"))
     paths = [f["filename"] for f in files]
     tier, why = tier_for(paths, kind, is_template, truncated)
     lines = sum(f.get("additions", 0) + f.get("deletions", 0) for f in files)

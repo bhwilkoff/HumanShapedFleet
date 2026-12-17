@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { attention, staleness, THRESHOLDS, versionTag, commitCount, storeLinks, upstreamSummary, storesLine, pulseLines, takesPlugins } = require("../fleet.js");
+const { attention, staleness, THRESHOLDS, versionTag, commitCount, storeLinks, upstreamSummary, storesLine, pulseLines, takesPlugins, syncLine, acceptedReport } = require("../fleet.js");
 
 const now = new Date("2026-12-17T12:00:00Z");
 const daysAgo = (n) => new Date(now - n * 86400000).toISOString();
@@ -217,4 +217,33 @@ test("an unreadable Pulse is one medium item and never blanks the rest of the ca
   assert.deepStrictEqual(items.map((i) => [i.rule, i.severity]), [["pulse-unreadable", "medium"]]);
   assert.strictEqual(app.github.last_commit.date, daysAgo(1));
   assert.deepStrictEqual(attention({ apps: [withPulse({})] }, now).map((i) => i.rule), []);
+});
+
+const sync = (over = {}) => ({ stamp: null, template_commit: "abcdef123456", behind_count: 2, edited_count: 1, accepted_count: 0, current: false,
+  files: [{ path: "docs/a.md", status: "behind", reason: "r" }, { path: "docs/b.md", status: "new", reason: "r" }], edited: ["tools/x.py"], accepted: [], ...over });
+test("files behind the template are one watch item with a count", () => {
+  const items = attention({ apps: [base({ sync: sync() })] }, now);
+  assert.deepStrictEqual(items.map((i) => [i.rule, i.severity, i.scope]), [["files-behind", "watch", "fleet"]]);
+  assert.match(items[0].message, /^2 shared files are behind the template/);
+});
+test("a current app raises no sync item (negative control)", () => {
+  assert.deepStrictEqual(run(base({ sync: sync({ behind_count: 0, current: true, files: [], edited: [], edited_count: 0 }) })), []);
+  assert.deepStrictEqual(run(base({ sync: null })), []);
+});
+test("an accepted path is hidden, a new one beside it still shows, and an unused entry is no longer needed", () => {
+  const acc = [{ app: "a", rule: "files-behind", items: ["docs/a.md"], since: "2026-12-17", reason: "kept" }];
+  const items = attention({ apps: [base({ sync: sync() })], accepted: acc }, now);
+  assert.strictEqual(items.length, 1);
+  assert.strictEqual(items[0].items.length, 1);
+  assert.strictEqual(items[0].items[0].path, "docs/b.md");
+  assert.deepStrictEqual(acceptedReport({ apps: [base({ sync: sync() })], accepted: acc }, now).spent, []);
+  const gone = acceptedReport({ apps: [base({ sync: sync({ files: [], behind_count: 0 }) })], accepted: acc }, now);
+  assert.strictEqual(gone.spent.length, 1);
+});
+test("the sync line says current or behind, and when the app last synced", () => {
+  assert.strictEqual(syncLine(sync({ behind_count: 0, edited_count: 0 })), "Current. Never synced.");
+  assert.strictEqual(syncLine(sync({ behind_count: 1, edited_count: 0, stamp: { commit: "0123456789abcdef", date: "2026-12-17" } })),
+    "Behind by 1 file. Last sync: template 012345678, 2026-12-17.");
+  assert.match(syncLine(sync()), /Behind by 2 files\. Never synced\. 1 synced file is the app's own edits and left alone\./);
+  assert.strictEqual(syncLine(null), null);
 });

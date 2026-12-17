@@ -35,7 +35,7 @@ router (the Pulse lesson: they disagreed once and a tab looked dead).
 | Agent work | `#/work`, `#/work/2026-12-09` | Every session, pull request, loop tick, and scheduled run, one week at a time |
 | Apps | `#/apps`, `#/app/ear-drama` | One page per app: all its next items, owner items, Features to consider, five weeks of work, facts (version, release, workflows, stores, Pulse) |
 | Pull requests | `#/prs` | Today's full Pull requests section, unchanged |
-| Template | `#/template` | Drift, skills, plugins, upstream candidates, older layouts, accepted differences |
+| Template | `#/template` | Drift, shared files by app (Current or Behind by N files, with the list), skills, plugins, upstream candidates, older layouts, accepted differences |
 
 **Moves off the first screen:** the card per app (to Apps), drift and skills
 lines, Could go upstream, plugin lines (to Template), the full pull request list

@@ -4,7 +4,7 @@ The owner, December 17, 2026: "How can we make it so that Claude reviews the pul
 
 ## The three tiers
 
-**Automatic.** A pull request that a fleet workflow opened into an app, and that changes only shared files (the list below), merges itself once the app's checks pass. If a check fails, it stays open and the page shows it as stuck. Nobody reads it unless it fails.
+**Automatic.** A pull request that a fleet workflow opened into an app, or that the fleet's sync tool opened from the branch `fleet/template-sync` in the app's own repository (a branch of that name from a fork does not count), and that changes only shared files (the list below), merges itself once the app's checks pass. If a check fails, it stays open and the page shows it as stuck. Nobody reads it unless it fails.
 
 **Claude reviews.** A pull request that changes only shared files but is not automatic: any such pull request in the template, such as an update to an outside author's skill, and any shared-files pull request opened by an agent or a person. A Claude session reads the diff against the checklist below. A clean one is merged with a comment, and a doubtful one is held.
 
@@ -16,6 +16,7 @@ A file is shared when its path starts with one of these folders or is one of the
 
 - `.claude/skills/` and `.agents/skills/`: the skills.
 - `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md`: the agent instruction files.
+- `.template-version`: the stamp that records which template commit an app last took.
 - `tools/`: the shared tools.
 - `docs/`: the documents.
 - `.github/workflows/`: the workflow callers.
