@@ -194,6 +194,200 @@ def parse_version(text: str, path: str = "") -> dict:
     return {"version": m.group(1) if m else None, "build": b.group(1) if b else None, "file": path}
 
 
+# --------------------------------------------------------------------- Pulse
+
+PULSE_MAX_BYTES = 12_000_000
+PULSE_STALE_HOURS = 48
+NEW_REVIEW_DAYS = 14
+LOW_REVIEW_STARS = 3
+LOW_REVIEW_DAYS = 60
+
+
+def fetch_json(url: str, max_bytes: int = PULSE_MAX_BYTES):
+    """A public JSON file, no credentials, bounded in size."""
+    if not url.startswith("https://"):
+        raise RuntimeError("the address is not https")
+    req = urllib.request.Request(url, headers={"User-Agent": "hsFleet-collector", "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            raw = r.read(max_bytes + 1)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"it answered {e.code}") from None
+    except urllib.error.URLError as e:
+        raise RuntimeError(f"could not be reached: {e.reason}") from None
+    if len(raw) > max_bytes:
+        raise RuntimeError("it is larger than expected")
+    try:
+        return json.loads(raw)
+    except ValueError:
+        raise RuntimeError("it is not valid JSON") from None
+
+
+def _when(text) -> dt.datetime | None:
+    try:
+        t = dt.datetime.fromisoformat(str(text).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+
+
+def state_class(state: str) -> str:
+    """The same reading Pulse gives a store state: negation first, then live, in flight, stopped."""
+    u = (state or "").upper().replace("_", " ")
+    if re.search(r"\bNOT\b|NONE|NEVER", u):
+        return "idle"
+    if re.search(r"READY FOR SALE|COMPLETED|LIVE|APPROVED", u):
+        return "live"
+    if re.search(r"REVIEW|PENDING|SUBMITT|PROCESS|PREPARE|DRAFT|INPROGRESS|UPLOAD", u):
+        return "flight"
+    if re.search(r"REJECT|REMOVED|INVALID", u):
+        return "stop"
+    return "idle"
+
+
+def state_words(state: str) -> str:
+    return (state or "").replace("_", " ").lower()
+
+
+def _clip(text, n: int) -> str:
+    t = " ".join(str(text or "").split())
+    return t if len(t) <= n else t[: n - 3].rstrip() + "..."
+
+
+def _num(v):
+    return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+def summarize_pulse(raw, page_url: str | None, t: dt.datetime) -> dict:
+    """What the fleet takes from one app's published Pulse data: store states, rating,
+    new reviews, crash and vitals flags, and the items Pulse itself puts under Needs
+    attention (the decide and watch rules of its own table that a reader of this page
+    can act on). Reads only what that Pulse page already shows; no revenue, no author
+    names. Anything missing is left out, never filled in."""
+    if not isinstance(raw, dict):
+        raise RuntimeError("it is not an object")
+    gen = _when(raw.get("generatedAt"))
+    out: dict = {"url": page_url, "generated_at": iso(gen) if gen else None}
+    out["age_hours"] = round((t - gen).total_seconds() / 3600) if gen else None
+    out["stale"] = bool(gen is None or (t - gen) > dt.timedelta(hours=PULSE_STALE_HOURS))
+
+    stores = []
+    for s in raw.get("stores") or []:
+        if not isinstance(s, dict) or not s.get("store"):
+            continue
+        fl = s.get("inFlight") if isinstance(s.get("inFlight"), dict) else None
+        stores.append({
+            "store": str(s["store"]), "platform": str(s.get("platform") or ""),
+            "state": str(s.get("state") or ""), "class": state_class(str(s.get("state") or "")),
+            "version": s.get("version") if isinstance(s.get("version"), str) else None,
+            "live": s.get("live") if isinstance(s.get("live"), str) else None,
+            "in_flight": ({"version": fl.get("version"), "state": str(fl.get("state") or "")} if fl and fl.get("version") else None),
+            "since": s.get("since") if isinstance(s.get("since"), str) else None,
+        })
+    out["stores"] = stores
+
+    ratings = []
+    for r in raw.get("ratings") or []:
+        if isinstance(r, dict) and _num(r.get("average")) is not None:
+            ratings.append({"store": str(r.get("store") or ""), "average": round(r["average"], 2),
+                            "count": _num(r.get("count"))})
+    out["ratings"] = ratings
+
+    recent, low_open = [], []
+    for v in raw.get("reviews") or []:
+        if not isinstance(v, dict) or not _num(v.get("rating")):
+            continue
+        d = _when(v.get("date"))
+        if not d:
+            continue
+        age = (t - d).days
+        row = {"store": str(v.get("store") or ""), "rating": int(v["rating"]), "date": iso(d),
+               "text": _clip(v.get("body") or v.get("title"), 90),
+               "responded": bool(v.get("responded"))}
+        if age <= NEW_REVIEW_DAYS:
+            recent.append(row)
+        if row["rating"] <= LOW_REVIEW_STARS and not row["responded"] and age <= LOW_REVIEW_DAYS:
+            low_open.append(row)
+    recent.sort(key=lambda r: (r["rating"], r["date"]))
+    out["reviews"] = {"new": len(recent), "days": NEW_REVIEW_DAYS, "lowest": recent[0] if recent else None}
+
+    health = raw.get("health") if isinstance(raw.get("health"), dict) else {}
+    vit = health.get("playVitals") if isinstance(health.get("playVitals"), dict) else {}
+    crashes = [c for c in (health.get("playCrashes") or []) if isinstance(c, dict)]
+    prod = next((s for s in raw.get("stores") or [] if isinstance(s, dict)
+                 and s.get("store") == "Google Play" and s.get("platform") == "Production"), {})
+    live_vc = _num(health.get("playLiveBuild")) or _to_int(prod.get("build"))
+    flight_vc = _to_int((prod.get("inFlight") or {}).get("build")) if isinstance(prod.get("inFlight"), dict) else None
+
+    def crash_kind(c):
+        f = c.get("fixedIn")
+        if not isinstance(f, dict):
+            return "open"
+        vc = _to_int(f.get("versionCode"))
+        if not vc:
+            return "unknown"
+        if live_vc and live_vc >= vc:
+            return "shipped"
+        if flight_vc and flight_vc >= vc:
+            return "review"
+        return "repo"
+
+    live_crashes = [c for c in crashes if not c.get("stale") and crash_kind(c) in ("open", "unknown")]
+    out["vitals"] = {"crash_rate": _num(vit.get("crashRate")), "anr_rate": _num(vit.get("anrRate")),
+                     "live_clusters": len(live_crashes), "clusters": len(crashes)}
+
+    needs = []
+
+    def add(tier, text, kind):
+        needs.append({"tier": tier, "text": text, "rule": kind})
+
+    for c in live_crashes:
+        what = "crash" if c.get("type") == "CRASH" else "ANR"
+        loc = str(c.get("location") or "").split(".")[-1] or what
+        add("decide", f"Live {what}: {_clip(loc, 60)}, {int(_num(c.get('users')) or 0)} users.", "crash-live")
+    for c in crashes:
+        if not c.get("stale") and crash_kind(c) == "repo":
+            add("decide", f"A crash fix is in the repository but not released ({_clip((c.get('fixedIn') or {}).get('what') or '', 70)}).", "fix-unreleased")
+    for r in sorted(low_open, key=lambda r: r["date"], reverse=True):
+        add("decide", f"{r['rating']} stars on {r['store']}, not replied to: {_clip(r['text'], 70)}", "review-low")
+    for s in stores:
+        if s["class"] == "stop":
+            add("decide", f"{s['store']}, {s['platform']}: {state_words(s['state'])}.", "store-rejected")
+    roku = (health.get("rokuEngagement") or {}).get("headline", {}) if isinstance(health.get("rokuEngagement"), dict) else {}
+    rc = _num(roku.get("Channel Crashes as % of Total Devices Streaming")) if isinstance(roku, dict) else None
+    if rc is not None and rc > 2:
+        add("decide", f"Roku channel crashes are {rc:g}% of streaming devices, over Pulse's 2% line.", "roku-crash")
+    for s in stores:
+        if s["in_flight"]:
+            add("watch", f"{s['store']}, {s['platform']}: {s['in_flight']['version']} is {state_words(s['in_flight']['state'])}.", "inflight")
+    ps = health.get("playDaily") if isinstance(health.get("playDaily"), dict) else {}
+    rs = [q for q in (ps.get("ratings") or []) if isinstance(q, dict) and _num(q.get("total")) is not None]
+    if rs and rs[-1]["total"] < 4:
+        add("watch", f"The Google Play rating is {rs[-1]['total']:.2f}, under 4.", "play-rating")
+    out["needs"] = needs
+    return out
+
+
+def _to_int(v):
+    try:
+        return int(str(v)) if v not in (None, "") else None
+    except ValueError:
+        return None
+
+
+def src_pulse(entry: dict, t: dt.datetime, fetch=fetch_json) -> dict | None:
+    """The fleet's reading of one app's published Pulse data, or None when the app
+    publishes none. An unreadable or malformed file becomes {"unreadable": why} and
+    never raises, so the rest of the app's card is untouched."""
+    url = entry.get("pulse_data")
+    if not url:
+        return None
+    try:
+        return summarize_pulse(fetch(url), entry.get("pulse"), t)
+    except Exception as e:
+        return {"url": entry.get("pulse"), "unreadable": str(e)[:200]}
+
+
 # --------------------------------------------------------------------- drift
 
 def normalized(data: bytes) -> bytes:
@@ -324,6 +518,46 @@ def skill_direction(name: str, template: SkillGit | None, app: SkillGit | None) 
     return "changed_in_both", "each side changed it after they parted", dates
 
 
+def read_settings(app_root: Path) -> dict:
+    """What .claude/settings.json on the default branch says: absent, unreadable, or its content."""
+    f = app_root / ".claude/settings.json"
+    if not f.is_file():
+        return {"state": "missing", "data": {}}
+    try:
+        data = json.loads(f.read_text())
+    except ValueError:
+        return {"state": "unreadable", "data": {}}
+    return {"state": "ok", "data": data if isinstance(data, dict) else {}}
+
+
+def _registered(data: dict, key: str, repo: str) -> bool:
+    known = data.get("extraKnownMarketplaces")
+    if not isinstance(known, dict):
+        return False
+    for name, entry in known.items():
+        src = entry.get("source") if isinstance(entry, dict) else None
+        if name == key or (isinstance(src, dict) and src.get("repo") == repo):
+            return True
+    return False
+
+
+def plugin_setup(settings: dict, cfg: dict) -> dict:
+    """Whether an app takes its skills from the owner's plugins: the marketplace is
+    registered and some of the owner's plugins are enabled. Counts the plugins of the
+    owner's set that are on, and says whether the Apple skills' author is registered."""
+    data = settings.get("data") or {}
+    enabled_all = data.get("enabledPlugins") if isinstance(data.get("enabledPlugins"), dict) else {}
+    market = cfg["marketplace"]
+    owners = list(cfg["plugins"])
+    on = sorted(n for n in owners if enabled_all.get(f"{n}@{market}") is True)
+    registered = _registered(data, market, cfg["repo"])
+    apple = _registered(data, cfg["apple_marketplace"], cfg["apple_repo"])
+    apple_on = enabled_all.get(f"{cfg['apple_plugin']}@{cfg['apple_marketplace']}") is True
+    return {"state": settings.get("state", "missing"), "takes": bool(registered and on),
+            "registered": registered, "enabled": on, "not_enabled": [n for n in owners if n not in on],
+            "expected": len(owners), "apple_registered": apple, "apple_enabled": apple_on}
+
+
 def compare_maps(template: dict[str, str], app: dict[str, str]) -> dict:
     same = sorted(k for k in template if k in app and template[k] == app[k])
     differs = sorted(k for k in template if k in app and template[k] != app[k])
@@ -333,7 +567,8 @@ def compare_maps(template: dict[str, str], app: dict[str, str]) -> dict:
 
 
 def compare_trees(template_root: Path, app_root: Path, kind: str = "app",
-                  not_ours: set[str] | None = None, history: bool = False) -> dict:
+                  not_ours: set[str] | None = None, history: bool = False,
+                  plugin_cfg: dict | None = None, plugin_hashes: dict[str, str] | None = None) -> dict:
     skill_glob = ".claude/skills/*/SKILL.md" if kind == "app" else "plugins/*/skills/*/SKILL.md"
     t_all = skill_hashes(template_root, ".claude/skills/*/SKILL.md")
     a_sk = skill_hashes(app_root, skill_glob)
@@ -345,11 +580,22 @@ def compare_trees(template_root: Path, app_root: Path, kind: str = "app",
     gone = formerly_copied_names(template_root)
     skills["only_in_app"] = sorted(k for k in a_sk if k not in t_all and k not in not_ours and k not in gone)
     skills["not_ours"] = sorted(k for k in a_sk if k in not_ours and k not in t_all)
+    out = compare_maps(t_out, a_sk)
+    plugins = None
+    if kind == "app" and plugin_cfg:
+        plugins = plugin_setup(read_settings(app_root), plugin_cfg)
+    takes = bool(plugins and plugins["takes"])
+    if takes:
+        # The plugin supplies the skills: a skill the app does not carry is not missing.
+        skills["missing"] = []
+        out["missing"] = []
+        theirs = plugin_hashes if plugin_hashes is not None else t_sk
+        skills["shadows"] = sorted(k for k in a_sk if k in theirs and a_sk[k] != theirs[k])
     if kind == "app":
-        skills["upstream"] = upstream(template_root, app_root, skills, skill_glob, history)
+        up_in = {**skills, "differs": sorted(skills["differs"] + (out["differs"] if takes else []))}
+        skills["upstream"] = upstream(template_root, app_root, up_in, skill_glob, history)
     skills["template_total"] = len(t_sk)
     skills["app_total"] = len(a_sk)
-    out = compare_maps(t_out, a_sk)
     skills["outside"] = {"total": len(t_out), "same": out["same"],
                          "differs": out["differs"], "missing": out["missing"]}
 
@@ -370,7 +616,7 @@ def compare_trees(template_root: Path, app_root: Path, kind: str = "app",
     imports = claude_md and "@AGENTS.md" in claude.read_text(errors="replace")
     return {"skills": skills, "agents_md": agents, "claude_md": claude_md,
             "claude_imports_agents": bool(imports), "shared": shared,
-            "measure": measure(skills, kind)}
+            "plugins": plugins, "measure": measure(skills, kind, plugins)}
 
 
 def upstream(template_root: Path, app_root: Path, skills: dict, skill_glob: str, history: bool) -> dict:
@@ -390,7 +636,32 @@ def upstream(template_root: Path, app_root: Path, skills: dict, skill_glob: str,
     return {**rows, "only_in_app": only, "history": bool(history and tg and ag and tg.ok and ag.ok)}
 
 
-def measure(skills: dict, kind: str = "app") -> str:
+def plugin_measure(skills: dict, plugins: dict) -> str:
+    on = f"{len(plugins['enabled'])} of {plugins['expected']}"
+    apple = "the Apple skills' author is registered" if plugins["apple_registered"] else "the Apple skills' author is not registered"
+    out = skills["outside"]
+    same = skills["same"] + out["same"]
+    differ = len(skills["differs"]) + len(out["differs"])
+    only = len(skills["only_in_app"])
+    carried = skills["app_total"]
+    head = f"Takes its skills from the owner's plugins ({on} on; {apple})."
+    if not carried:
+        return head + " Carries no skill files."
+    bits = [f"{same} match{'es' if same == 1 else ''} the template"] if same else []
+    if differ:
+        bits.append(f"{differ} differ")
+    if only:
+        bits.append(f"{only} only here")
+    return f"{head} Carries {plural_s(carried, 'skill file', 'skill files')}: {', '.join(bits)}."
+
+
+def plural_s(n: int, one: str, many: str) -> str:
+    return f"{n} {one if n == 1 else many}"
+
+
+def measure(skills: dict, kind: str = "app", plugins: dict | None = None) -> str:
+    if kind == "app" and plugins and plugins["takes"]:
+        return plugin_measure(skills, plugins)
     total = skills["template_total"]
     cur = skills["same"]
     out = skills.get("outside") or {"total": 0}
@@ -457,7 +728,15 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
     pulls: list[dict] = []
     seen_repos: set[str] = set()
     template_history: list[bool] = []
+    plugin_cfg = manifest.get("plugins")
+    plugin_hashes = None
     try:
+        if plugin_cfg and with_drift:
+            def read_plugin_hashes():
+                d = work / "plugin-source"
+                shallow_clone(plugin_cfg["repo"], plugin_cfg.get("branch", "main"), d)
+                return skill_hashes(d, "plugins/*/skills/*/SKILL.md")
+            plugin_hashes = isolated(errors, "universal-app-skills", "plugin skill list", read_plugin_hashes)
         template_dir = None
         if with_drift:
             tdir = work / "template"
@@ -480,6 +759,7 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
             a["release"] = isolated(errors, e["id"], "release", lambda: src_release(gh, e))
             a["workflows"] = isolated(errors, e["id"], "workflows", lambda: src_workflows(gh, e))
             a["version"] = isolated(errors, e["id"], "version", lambda: src_version(gh, e))
+            a["pulse_data"] = src_pulse(e, t)
             a["drift"] = None
             if with_drift and e.get("drift", True) is not False and template_dir:
                 def do_drift(e=e):
@@ -488,7 +768,8 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
                     full = history_clone(e["repository"], e["branch"], d) if kind == "app" else \
                         (shallow_clone(e["repository"], e["branch"], d), False)[1]
                     return compare_trees(template_dir, d, kind, set(e.get("skills_not_ours", [])),
-                                         bool(full and template_history and template_history[0]))
+                                         bool(full and template_history and template_history[0]),
+                                         plugin_cfg, plugin_hashes)
                 a["drift"] = isolated(errors, e["id"], "drift", do_drift)
             apps.append(a)
     finally:

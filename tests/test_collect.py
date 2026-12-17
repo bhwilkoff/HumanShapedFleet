@@ -253,6 +253,199 @@ class Upstream(unittest.TestCase):
         self.assertEqual(self.up()["only_in_app"], [])
 
 
+PLUGIN_CFG = {"repo": "o/plugins", "branch": "main", "marketplace": "universal-app-skills",
+              "plugins": ["p1", "p2", "p3"], "apple_repo": "x/apple", "apple_marketplace": "apple-skills",
+              "apple_plugin": "all-ios"}
+
+
+def settings_for(enabled=("p1", "p2", "p3"), market=True, apple=True):
+    d = {}
+    if market:
+        d["extraKnownMarketplaces"] = {"universal-app-skills": {"source": {"source": "github", "repo": "o/plugins"}}}
+    if apple:
+        d.setdefault("extraKnownMarketplaces", {})["apple-skills"] = {"source": {"source": "github", "repo": "x/apple"}}
+    d["enabledPlugins"] = {f"{n}@universal-app-skills": True for n in enabled}
+    return json.dumps(d)
+
+
+class PluginApps(unittest.TestCase):
+    """An app that takes its skills from plugins is measured on what it still carries."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.t = Path(self.tmp.name) / "template"
+        self.a = Path(self.tmp.name) / "app"
+        for n in ("alpha", "beta", "gamma", "theirs"):
+            write(self.t, f".claude/skills/{n}/SKILL.md", f"skill {n}")
+        write(self.t, ".claude/skills/OUTSIDE-SKILLS.json",
+              json.dumps({"sources": {"s": {"skills": {"theirs": {}}}}}))
+        write(self.a, ".claude/settings.json", settings_for())
+        self.hashes = {n: collect.sha(self.t / f".claude/skills/{n}/SKILL.md") for n in ("alpha", "beta", "gamma")}
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_(self, **kw):
+        return collect.compare_trees(self.t, self.a, plugin_cfg=PLUGIN_CFG, plugin_hashes=self.hashes, **kw)
+
+    def test_a_removed_copy_is_not_missing(self):
+        r = self.run_()
+        self.assertTrue(r["plugins"]["takes"])
+        self.assertEqual(r["skills"]["missing"], [])
+        self.assertEqual(r["skills"]["outside"]["missing"], [])
+        self.assertNotIn("missing", r["measure"])
+        self.assertEqual(r["measure"], "Takes its skills from the owner's plugins (3 of 3 on; the Apple skills' author is registered). Carries no skill files.")
+
+    def test_only_carried_files_count(self):
+        write(self.a, ".claude/skills/alpha/SKILL.md", "skill alpha")
+        write(self.a, ".claude/skills/beta/SKILL.md", "beta changed")
+        write(self.a, ".claude/skills/mine/SKILL.md", "app only")
+        write(self.a, ".claude/skills/theirs/SKILL.md", "outside, older")
+        r = self.run_()
+        s = r["skills"]
+        self.assertEqual((s["same"], s["differs"], s["only_in_app"], s["outside"]["differs"]), (1, ["beta"], ["mine"], ["theirs"]))
+        self.assertEqual(r["measure"], "Takes its skills from the owner's plugins (3 of 3 on; the Apple skills' author is registered). Carries 4 skill files: 1 matches the template, 2 differ, 1 only here.")
+
+    def test_a_differing_copy_of_a_plugin_skill_shadows_it(self):
+        write(self.a, ".claude/skills/alpha/SKILL.md", "skill alpha")
+        write(self.a, ".claude/skills/beta/SKILL.md", "beta changed")
+        write(self.a, ".claude/skills/mine/SKILL.md", "app only")
+        s = self.run_()["skills"]
+        self.assertEqual(s["shadows"], ["beta"])
+
+    def test_negative_control_equal_copies_and_app_only_skills_shadow_nothing(self):
+        write(self.a, ".claude/skills/alpha/SKILL.md", "skill alpha")
+        write(self.a, ".claude/skills/mine/SKILL.md", "app only")
+        self.assertEqual(self.run_()["skills"]["shadows"], [])
+
+    def test_direction_is_given_for_carried_copies(self):
+        for root in (self.t, self.a):
+            commit_skill(root, "beta", "beta one", "2026-01-01")
+        commit_skill(self.a, "beta", "beta two, the app's lesson", "2026-03-01")
+        r = collect.compare_trees(self.t, self.a, history=True, plugin_cfg=PLUGIN_CFG, plugin_hashes=self.hashes)
+        up = r["skills"]["upstream"]
+        self.assertEqual([x["name"] for x in up["newer_in_app"]], ["beta"])
+
+    def test_partial_plugins_are_counted(self):
+        write(self.a, ".claude/settings.json", settings_for(enabled=("p1",)))
+        r = self.run_()
+        self.assertEqual((r["plugins"]["takes"], len(r["plugins"]["enabled"]), r["plugins"]["not_enabled"]), (True, 1, ["p2", "p3"]))
+        self.assertIn("1 of 3 on", r["measure"])
+
+    def test_apple_author_missing_is_said(self):
+        write(self.a, ".claude/settings.json", settings_for(apple=False))
+        r = self.run_()
+        self.assertFalse(r["plugins"]["apple_registered"])
+        self.assertIn("the Apple skills' author is not registered", r["measure"])
+
+    def test_negative_control_no_settings_keeps_the_old_measure(self):
+        (self.a / ".claude/settings.json").unlink()
+        write(self.a, ".claude/skills/alpha/SKILL.md", "skill alpha")
+        r = self.run_()
+        self.assertFalse(r["plugins"]["takes"])
+        self.assertEqual(r["plugins"]["state"], "missing")
+        self.assertEqual(r["skills"]["missing"], ["beta", "gamma"])
+        self.assertEqual(r["measure"], "1 of 3 of the owner's skills current, 0 differ, 2 missing; 0 of 1 outside skills current, 0 differ, 1 missing")
+        self.assertNotIn("shadows", r["skills"])
+
+    def test_negative_control_marketplace_without_enabled_plugins_does_not_count(self):
+        write(self.a, ".claude/settings.json", settings_for(enabled=()))
+        self.assertFalse(self.run_()["plugins"]["takes"])
+
+    def test_negative_control_enabled_plugins_without_the_marketplace_do_not_count(self):
+        write(self.a, ".claude/settings.json", settings_for(market=False))
+        self.assertFalse(self.run_()["plugins"]["takes"])
+
+    def test_malformed_settings_is_not_a_crash(self):
+        write(self.a, ".claude/settings.json", "{ not json")
+        r = self.run_()
+        self.assertEqual((r["plugins"]["takes"], r["plugins"]["state"]), (False, "unreadable"))
+
+    def test_without_a_plugin_config_nothing_changes(self):
+        r = collect.compare_trees(self.t, self.a)
+        self.assertIsNone(r["plugins"])
+        self.assertEqual(r["skills"]["missing"], ["alpha", "beta", "gamma"])
+
+
+FIXTURE_PULSE = json.loads((ROOT / "tests/fixtures/pulse.json").read_text())
+T0 = collect.dt.datetime(2026, 12, 17, 12, 0, tzinfo=collect.dt.timezone.utc)
+
+
+class PulseData(unittest.TestCase):
+    def summary(self, raw=None):
+        return collect.summarize_pulse(FIXTURE_PULSE if raw is None else raw, "https://x.test/pulse/", T0)
+
+    def test_store_states(self):
+        stores = {(s["store"], s["platform"]): s for s in self.summary()["stores"]}
+        self.assertEqual(stores[("App Store", "iPhone")]["class"], "live")
+        self.assertEqual(stores[("App Store", "Apple TV")]["in_flight"], {"version": "2.1", "state": "WAITING_FOR_REVIEW"})
+        self.assertEqual(stores[("Google Play", "Production")]["class"], "stop")
+        self.assertEqual(stores[("LG", "webOS")]["class"], "idle")
+
+    def test_rating_new_reviews_and_the_lowest(self):
+        p = self.summary()
+        self.assertEqual(p["ratings"], [{"store": "App Store", "average": 4.6, "count": 30}])
+        self.assertEqual(p["reviews"]["new"], 2)
+        self.assertEqual((p["reviews"]["lowest"]["rating"], p["reviews"]["lowest"]["text"]), (2, "It crashes when I open a list"))
+
+    def test_vitals_and_live_crash_clusters(self):
+        v = self.summary()["vitals"]
+        self.assertEqual((v["crash_rate"], v["anr_rate"], v["live_clusters"], v["clusters"]), (0.002, 0.001, 1, 3))
+
+    def test_pulses_own_decide_items(self):
+        needs = self.summary()["needs"]
+        rules = [(n["tier"], n["rule"]) for n in needs]
+        self.assertIn(("decide", "crash-live"), rules)
+        self.assertIn(("decide", "review-low"), rules)
+        self.assertIn(("decide", "store-rejected"), rules)
+        self.assertIn(("watch", "inflight"), rules)
+        self.assertEqual(sum(1 for r in rules if r[1] == "crash-live"), 1)
+
+    def test_nothing_private_is_carried(self):
+        text = json.dumps(self.summary())
+        for word in ("Private Person", "revenue", "12345", "secret person", "author"):
+            self.assertNotIn(word, text)
+
+    def test_stale_after_two_days(self):
+        old = {**FIXTURE_PULSE, "generatedAt": "2026-12-14T10:00:00+00:00"}
+        self.assertTrue(self.summary(old)["stale"])
+        self.assertFalse(self.summary()["stale"])
+        self.assertTrue(self.summary({**FIXTURE_PULSE, "generatedAt": None})["stale"])
+
+    def test_negative_control_a_quiet_app_raises_nothing(self):
+        quiet = {"generatedAt": "2026-12-17T10:00:00+00:00", "stores": [{"store": "App Store", "platform": "iPhone", "state": "READY_FOR_SALE", "version": "1.0"}]}
+        p = self.summary(quiet)
+        self.assertEqual(p["needs"], [])
+        self.assertEqual((p["ratings"], p["reviews"]["new"], p["reviews"]["lowest"]), ([], 0, None))
+
+    def test_a_released_fix_is_not_a_live_crash(self):
+        raw = {**FIXTURE_PULSE, "health": {"playLiveBuild": 80, "playCrashes": [{"type": "CRASH", "location": "x.Y", "users": 1, "stale": False, "fixedIn": {"versionCode": 79}}]}}
+        self.assertEqual(self.summary(raw)["vitals"]["live_clusters"], 0)
+
+    def test_an_app_without_a_published_pulse_reads_none(self):
+        self.assertIsNone(collect.src_pulse({"id": "a"}, T0))
+
+    def test_a_published_pulse_is_read_through_the_fetcher(self):
+        got = collect.src_pulse({"pulse_data": "https://x.test/p.json", "pulse": "https://x.test/pulse/"}, T0, lambda url: FIXTURE_PULSE)
+        self.assertEqual(got["url"], "https://x.test/pulse/")
+        self.assertGreater(len(got["stores"]), 0)
+
+    def test_negative_control_a_missing_or_malformed_pulse_never_raises(self):
+        def gone(url):
+            raise RuntimeError("it answered 404")
+        for fetch in (gone, lambda url: ["not", "an", "object"], lambda url: {"stores": "oops", "reviews": [1, None, {"rating": "x"}]}):
+            got = collect.src_pulse({"pulse_data": "https://x.test/p.json", "pulse": "https://x.test/pulse/"}, T0, fetch)
+            self.assertIsInstance(got, dict)
+        self.assertEqual(collect.src_pulse({"pulse_data": "https://x.test/p.json"}, T0, gone)["unreadable"], "it answered 404")
+        self.assertIn("unreadable", collect.src_pulse({"pulse_data": "https://x.test/p.json"}, T0, lambda u: [1]))
+
+    def test_only_https_addresses_are_fetched(self):
+        with self.assertRaises(RuntimeError):
+            collect.fetch_json("http://x.test/p.json")
+        with self.assertRaises(RuntimeError):
+            collect.fetch_json("file:///etc/passwd")
+
+
 class Version(unittest.TestCase):
     def test_parse(self):
         v = collect.parse_version("// c\nMARKETING_VERSION = 1.52.23\nCURRENT_PROJECT_VERSION = 2250\n")
@@ -283,7 +476,7 @@ class Manifest(unittest.TestCase):
             self.assertRegex(a["id"], r"^[a-z0-9-]+$")
             self.assertNotIn(a["id"], ids)
             ids.add(a["id"])
-            for url in (a.get("site"), a.get("pulse")):
+            for url in (a.get("site"), a.get("pulse"), a.get("pulse_data")):
                 if url:
                     self.assertTrue(url.startswith("https://"))
             self.assertIsInstance(a["platforms"], list)
@@ -293,6 +486,12 @@ class Manifest(unittest.TestCase):
         for a in self.m["apps"]:
             if a.get("skills_not_ours"):
                 self.assertTrue(a.get("skills_not_ours_basis"), f"{a['id']} must say why those skills are not the owner's")
+
+    def test_plugin_config(self):
+        c = self.m["plugins"]
+        self.assertEqual(len(c["plugins"]), 7)
+        for key in ("repo", "marketplace", "apple_repo", "apple_marketplace", "apple_plugin"):
+            self.assertTrue(c.get(key), key)
 
     def test_no_secrets_in_manifest(self):
         text = (ROOT / "fleet.json").read_text().lower()

@@ -1,0 +1,112 @@
+{
+ "generatedAt": "2026-12-17T10:00:00+00:00",
+ "stores": [
+  {
+   "store": "App Store",
+   "platform": "iPhone",
+   "state": "READY_FOR_SALE",
+   "version": "2.0",
+   "live": "2.0"
+  },
+  {
+   "store": "App Store",
+   "platform": "Apple TV",
+   "state": "WAITING_FOR_REVIEW",
+   "version": "2.1",
+   "live": "2.0",
+   "inFlight": {
+    "version": "2.1",
+    "state": "WAITING_FOR_REVIEW"
+   }
+  },
+  {
+   "store": "Google Play",
+   "platform": "Production",
+   "state": "REJECTED",
+   "version": "2.1",
+   "build": "80"
+  },
+  {
+   "store": "LG",
+   "platform": "webOS",
+   "state": "NOT SUBMITTED",
+   "version": null
+  }
+ ],
+ "ratings": [
+  {
+   "store": "App Store",
+   "average": 4.6,
+   "count": 30
+  }
+ ],
+ "reviews": [
+  {
+   "store": "App Store",
+   "rating": 2,
+   "title": "Broke",
+   "body": "It crashes when I open a list",
+   "author": "Private Person",
+   "date": "2026-12-15T09:00:00Z",
+   "responded": false
+  },
+  {
+   "store": "App Store",
+   "rating": 5,
+   "title": "Love",
+   "body": "Great",
+   "author": "X",
+   "date": "2026-12-16T09:00:00Z",
+   "responded": true
+  },
+  {
+   "store": "App Store",
+   "rating": 1,
+   "title": "Old",
+   "body": "Old complaint",
+   "author": "Y",
+   "date": "2026-01-01T09:00:00Z",
+   "responded": false
+  }
+ ],
+ "health": {
+  "playVitals": {
+   "crashRate": 0.002,
+   "anrRate": 0.001
+  },
+  "playLiveBuild": 80,
+  "playCrashes": [
+   {
+    "type": "CRASH",
+    "location": "a.b.Thing",
+    "users": 4,
+    "stale": false,
+    "fixedIn": null
+   },
+   {
+    "type": "CRASH",
+    "location": "a.b.Old",
+    "users": 9,
+    "stale": true,
+    "fixedIn": null
+   },
+   {
+    "type": "CRASH",
+    "location": "a.b.Fixed",
+    "users": 2,
+    "stale": false,
+    "fixedIn": {
+     "versionCode": 79
+    }
+   }
+  ]
+ },
+ "revenue": {
+  "month": 12345
+ },
+ "mentions": [
+  {
+   "author": "secret person"
+  }
+ ]
+}

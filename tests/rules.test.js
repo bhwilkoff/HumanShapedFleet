@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { attention, staleness, THRESHOLDS, versionTag, commitCount, storeLinks, upstreamSummary } = require("../fleet.js");
+const { attention, staleness, THRESHOLDS, versionTag, commitCount, storeLinks, upstreamSummary, storesLine, pulseLines, takesPlugins } = require("../fleet.js");
 
 const now = new Date("2026-12-17T12:00:00Z");
 const daysAgo = (n) => new Date(now - n * 86400000).toISOString();
@@ -127,4 +127,94 @@ test("only-here, changed-in-both, newer-in-template and unknown skills do not ra
   const quiet = up({ only_in_app: [{ name: "o" }], changed_in_both: [{ name: "c" }], newer_in_template: [{ name: "t" }], unknown: [{ name: "u" }] });
   assert.deepStrictEqual(run(quiet), []);
   assert.deepStrictEqual(upstreamSummary({ apps: [quiet] }), [{ app: "a", name: "A", newer: 0, both: 1, only: 1 }]);
+});
+
+/* ---- apps that take skills from plugins ---- */
+const plug = (over = {}, skills = {}) => base({
+  drift: {
+    agents_md: true, claude_md: true,
+    plugins: { takes: true, expected: 7, enabled: Array(7).fill("p"), not_enabled: [], apple_registered: true },
+    skills: { differs: [], missing: [], only_in_app: [], template_total: 100, outside: { total: 3, differs: [], missing: [] }, shadows: [], ...skills },
+    ...over,
+  },
+});
+test("a plugin app with removed copies is not 'skills far behind' (negative control for the old rule)", () => {
+  const many = Array(THRESHOLDS.skillsBehind + 5).fill("s");
+  assert.deepStrictEqual(run(plug({}, { missing: many })), []);
+  const old = base({ drift: { agents_md: true, claude_md: true, plugins: { takes: false }, skills: { differs: [], missing: many, template_total: 9 } } });
+  assert.deepStrictEqual(run(old), ["skills-behind"]);
+});
+test("outside skills missing never fire for a plugin app", () => {
+  const many = Array(THRESHOLDS.skillsBehind + 1).fill("s");
+  assert.deepStrictEqual(run(plug({}, { outside: { total: 9, differs: many, missing: many } })), []);
+});
+test("a copy that shadows the plugin is a quiet watch item naming the skill", () => {
+  const items = attention({ apps: [plug({}, { shadows: ["catalog-experience-design"] })] }, now);
+  assert.deepStrictEqual(items.map((i) => [i.rule, i.severity]), [["skill-shadows-plugin", "watch"]]);
+  assert.match(items[0].message, /catalog-experience-design/);
+  assert.deepStrictEqual(run(plug({}, { shadows: [] })), []);
+});
+test("some plugins off is a quiet watch item", () => {
+  const app = plug({ plugins: { takes: true, expected: 7, enabled: ["a", "b"], not_enabled: ["c"], apple_registered: true } });
+  assert.deepStrictEqual(run(app), ["plugins-partial"]);
+  assert.strictEqual(takesPlugins(app), true);
+  assert.strictEqual(takesPlugins(base()), false);
+});
+
+/* ---- store and product health ---- */
+const pulse = (over = {}) => ({
+  url: "https://x.test/pulse/", stale: false, age_hours: 5,
+  stores: [
+    { store: "App Store", platform: "iPhone", state: "READY_FOR_SALE", class: "live", version: "1.49.1", live: "1.49.1", in_flight: null },
+    { store: "App Store", platform: "Apple TV", state: "READY_FOR_REVIEW", class: "flight", version: "1.52.23", live: "1.49.1", in_flight: { version: "1.52.23", state: "READY_FOR_REVIEW" } },
+    { store: "Google Play", platform: "Production", state: "COMPLETED", class: "live", version: "1.52.23", live: "1.52.23", in_flight: null },
+    { store: "Web (PWA)", platform: "site", state: "LIVE", class: "live", version: "7698cdd", live: null, in_flight: null },
+  ],
+  ratings: [{ store: "App Store", average: 4.36, count: 11 }],
+  reviews: { new: 2, days: 14, lowest: { rating: 4, store: "Google Play", text: "Surprisingly good." } },
+  vitals: { crash_rate: 0.00129, anr_rate: 0.01647, live_clusters: 0, clusters: 3 },
+  needs: [],
+  ...over,
+});
+const withPulse = (p, over = {}) => base({ stores: { apple_app_id: "123456" }, pulse: "https://x.test/pulse/", pulse_data: p, ...over });
+
+test("the stores line says live and in review in plain words", () => {
+  assert.strictEqual(storesLine(pulse()), "App Store live 1.49.1, 1.52.23 ready for review; Google Play live 1.52.23; Web (PWA) live.");
+});
+test("the Pulse lines carry rating, new reviews with the lowest, and vitals", () => {
+  assert.deepStrictEqual(pulseLines(pulse()), [
+    "Rating 4.4 on App Store (11).",
+    "2 new reviews in 14 days; the lowest is 4 stars on Google Play: Surprisingly good.",
+    "Android crashes 0.13%, ANRs 1.65%; no live crash clusters.",
+  ]);
+  assert.match(pulseLines(pulse({ reviews: { new: 0, days: 14, lowest: null } }))[1], /^No new reviews/);
+});
+test("a healthy Pulse raises nothing (negative control)", () => {
+  assert.deepStrictEqual(run(withPulse(pulse())), []);
+});
+test("Pulse's decide items reach the fleet's list with the app's name; its watch items stay on the card", () => {
+  const p = pulse({ needs: [
+    { tier: "decide", rule: "review-low", text: "2 stars on App Store, not replied to: Broke" },
+    { tier: "watch", rule: "inflight", text: "App Store, Apple TV: 1.52.23 is ready for review." }] });
+  const items = attention({ apps: [withPulse(p)] }, now);
+  assert.deepStrictEqual(items.map((i) => [i.name, i.severity, i.rule]), [["A", "decide", "pulse-review-low"]]);
+  assert.match(items[0].message, /Broke/);
+});
+test("an app with store identifiers and no Pulse is a quiet watch item", () => {
+  const items = attention({ apps: [base({ stores: { apple_app_id: "123456" } })] }, now);
+  assert.deepStrictEqual(items.map((i) => [i.rule, i.severity, i.message]), [["no-pulse", "watch", "It has store identifiers and no Pulse yet."]]);
+  assert.deepStrictEqual(run(base()), []);
+  assert.deepStrictEqual(run(base({ kind: "template", stores: { apple_app_id: "123456" } })), []);
+});
+test("stale Pulse data says so, and fresh data does not", () => {
+  const items = attention({ apps: [withPulse(pulse({ stale: true, age_hours: 80 }))] }, now);
+  assert.deepStrictEqual(items.map((i) => i.rule), ["pulse-stale"]);
+  assert.match(items[0].message, /3 days old/);
+});
+test("an unreadable Pulse is one medium item and never blanks the rest of the card (negative control)", () => {
+  const app = withPulse({ url: "https://x.test/pulse/", unreadable: "it is not valid JSON" });
+  const items = attention({ apps: [app] }, now);
+  assert.deepStrictEqual(items.map((i) => [i.rule, i.severity]), [["pulse-unreadable", "medium"]]);
+  assert.strictEqual(app.github.last_commit.date, daysAgo(1));
+  assert.deepStrictEqual(attention({ apps: [withPulse({})] }, now).map((i) => i.rule), []);
 });

@@ -22,6 +22,56 @@ const storeLinks = (stores) => {
   return out;
 };
 
+const takesPlugins = (app) => !!(app.drift && app.drift.plugins && app.drift.plugins.takes);
+const hexish = (v) => /^[0-9a-f]{7,}$/.test(v || "") && /[a-f]/.test(v || "");
+const shown = (v) => (v && !hexish(v) ? v : null);
+const words = (s) => String(s || "").replace(/_/g, " ").toLowerCase();
+
+/* One plain line for a store's state, from the app's own published Pulse data. */
+function storesLine(p) {
+  const order = [], by = {};
+  for (const s of p.stores || []) {
+    if (!by[s.store]) { by[s.store] = { live: [], flight: [], stop: [] }; order.push(s.store); }
+    const b = by[s.store];
+    const live = s.class === "live" ? shown(s.version) : shown(s.live);
+    if (live && !b.live.includes(live)) b.live.push(live);
+    if (s.class === "live" && !shown(s.version) && !b.live.length) b.live.push("");
+    if (s.in_flight) b.flight.push(`${s.in_flight.version} ${words(s.in_flight.state)}`);
+    else if (s.class === "flight" && shown(s.version)) b.flight.push(`${s.version} ${words(s.state)}`);
+    if (s.class === "stop") b.stop.push(`${s.platform} ${words(s.state)}`);
+  }
+  const parts = [];
+  for (const name of order) {
+    const b = by[name], bits = [];
+    if (b.live.length) bits.push(`live ${b.live.filter(Boolean).join(", ")}`.trim());
+    bits.push(...b.flight, ...b.stop);
+    if (bits.length) parts.push(`${name} ${bits.join(", ")}`);
+  }
+  return parts.length ? parts.join("; ") + "." : "No store state in its Pulse.";
+}
+
+function pulseLines(p) {
+  const out = [];
+  const rs = (p.ratings || []).map((r) => `${r.average.toFixed(1)} on ${r.store}${r.count ? ` (${r.count})` : ""}`);
+  if (rs.length) out.push(`Rating ${rs.join(", ")}.`);
+  const rv = p.reviews;
+  if (rv) {
+    out.push(rv.new
+      ? `${plural(rv.new, "new review", "new reviews")} in ${rv.days} days; the lowest is ${plural(rv.lowest.rating, "star", "stars")} on ${rv.lowest.store}: ${rv.lowest.text}`
+      : `No new reviews in ${rv.days} days.`);
+  }
+  const v = p.vitals;
+  if (v && (v.crash_rate != null || v.anr_rate != null || v.live_clusters)) {
+    const bits = [];
+    if (v.crash_rate != null) bits.push(`crashes ${(v.crash_rate * 100).toFixed(2)}%`);
+    if (v.anr_rate != null) bits.push(`ANRs ${(v.anr_rate * 100).toFixed(2)}%`);
+    out.push(`Android ${bits.join(", ")}; ${v.live_clusters ? plural(v.live_clusters, "live crash cluster", "live crash clusters") : "no live crash clusters"}.`);
+  }
+  return out;
+}
+
+const pulseOk = (app) => !!(app.pulse_data && !app.pulse_data.unreadable);
+
 const RULES = [
   {
     id: "failing-workflow", severity: "high",
@@ -46,7 +96,7 @@ const RULES = [
     id: "skills-behind", severity: "medium",
     test(app, ctx) {
       const s = app.drift && app.drift.skills;
-      if (!s || app.kind === "plugin") return null;
+      if (!s || app.kind === "plugin" || takesPlugins(app)) return null;
       const n = s.differs.length + s.missing.length;
       return n > ctx.thresholds.skillsBehind
         ? `${plural(s.differs.length, "of the owner's skills differs", "of the owner's skills differ")} and ${s.missing.length} ${s.missing.length === 1 ? "is" : "are"} missing from the template's ${s.template_total}.`
@@ -57,11 +107,49 @@ const RULES = [
     id: "outside-skills-behind", severity: "watch",
     test(app, ctx) {
       const o = app.drift && app.drift.skills && app.drift.skills.outside;
-      if (!o || app.kind !== "app") return null;
+      if (!o || app.kind !== "app" || takesPlugins(app)) return null;
       const n = o.differs.length + o.missing.length;
       return n > ctx.thresholds.skillsBehind
         ? `${plural(o.differs.length, "outside skill differs", "outside skills differ")} and ${o.missing.length} ${o.missing.length === 1 ? "is" : "are"} missing from the template's ${o.total}.`
         : null;
+    },
+  },
+  {
+    id: "skill-shadows-plugin", severity: "watch",
+    test(app) {
+      const sh = app.drift && app.drift.skills && app.drift.skills.shadows;
+      if (!takesPlugins(app) || !sh || !sh.length) return null;
+      return `${plural(sh.length, "skill copy differs", "skill copies differ")} from the plugin's version and shadows it: ${sh.slice(0, 4).join(", ")}${sh.length > 4 ? ", and more" : ""}.`;
+    },
+  },
+  {
+    id: "plugins-partial", severity: "watch",
+    test(app) {
+      const p = app.drift && app.drift.plugins;
+      if (!p || !p.takes || p.enabled.length >= p.expected) return null;
+      return `Only ${p.enabled.length} of the ${p.expected} plugins are turned on; off: ${p.not_enabled.join(", ")}.`;
+    },
+  },
+  {
+    id: "no-pulse", severity: "watch",
+    test(app) {
+      if (app.kind !== "app" || !app.stores || app.pulse_data) return null;
+      return "It has store identifiers and no Pulse yet.";
+    },
+  },
+  {
+    id: "pulse-unreadable", severity: "medium",
+    test(app) {
+      const p = app.pulse_data;
+      return p && p.unreadable ? `Its Pulse data could not be read: ${p.unreadable}.` : null;
+    },
+  },
+  {
+    id: "pulse-stale", severity: "medium",
+    test(app) {
+      const p = app.pulse_data;
+      if (!p || p.unreadable || !p.stale) return null;
+      return p.age_hours == null ? "Its Pulse data has no reading time." : `Its Pulse data is ${plural(Math.floor(p.age_hours / 24), "day", "days")} old.`;
     },
   },
   {
@@ -115,6 +203,7 @@ function attention(data, now = new Date(), thresholds = THRESHOLDS) {
     }
   }
   out.push(...pullAttention(data));
+  out.push(...pulseAttention(data));
   out.push(...upstreamAttention(data));
   const order = { high: 0, decide: 1, medium: 2, low: 3, watch: 4 };
   return out.sort((a, b) => order[a.severity] - order[b.severity]);
@@ -150,6 +239,17 @@ function pullAttention(data) {
   return out;
 }
 
+function pulseAttention(data) {
+  const out = [];
+  for (const app of data.apps || []) {
+    if (!pulseOk(app)) continue;
+    for (const n of app.pulse_data.needs || []) {
+      if (n.tier === "decide") out.push({ app: app.id, name: app.name, rule: `pulse-${n.rule}`, severity: "decide", message: `${n.text} (from its Pulse)` });
+    }
+  }
+  return out;
+}
+
 function upstreamSummary(data) {
   const rows = [];
   for (const app of data.apps || []) {
@@ -175,7 +275,7 @@ function staleness(data, now = new Date(), thresholds = THRESHOLDS) {
   return { stale: d > thresholds.staleDays, days: Math.floor(d) };
 }
 
-if (typeof module !== "undefined") module.exports = { upstreamSummary, pullSummary, TIER_NAMES, RULES, THRESHOLDS, attention, staleness, versionLike, versionTag, commitCount, storeLinks, platformName };
+if (typeof module !== "undefined") module.exports = { storesLine, pulseLines, takesPlugins, upstreamSummary, pullSummary, TIER_NAMES, RULES, THRESHOLDS, attention, staleness, versionLike, versionTag, commitCount, storeLinks, platformName };
 
 /* ------------------------------------------------------------------ page */
 
@@ -230,7 +330,31 @@ if (typeof document !== "undefined") (function () {
       ? h("span", { class: "bad" }, `${w.failing.length} failing of ${w.total}`)
       : h("span", { class: "good" }, `None failing of ${w.total}`));
     if (app.drift) add("Skills", app.drift.measure);
+    const st = storesRow(app);
+    if (st) add("Stores", st);
     return rows;
+  }
+
+  function storesRow(app) {
+    const p = app.pulse_data;
+    if (p && !p.unreadable) {
+      return h("span", {}, storesLine(p), p.stale ? h("span", { class: "bad", text: ` Pulse data is ${p.age_hours == null ? "undated" : plural(Math.floor(p.age_hours / 24), "day", "days") + " old"}.` }) : null);
+    }
+    if (p && p.unreadable) return h("span", { class: "bad", text: `Pulse could not be read: ${p.unreadable}.` });
+    if (app.kind === "app" && app.stores) return "No Pulse yet.";
+    return null;
+  }
+
+  function fromPulse(app, limit) {
+    const p = app.pulse_data;
+    if (!p || p.unreadable) return null;
+    const to = app.pulse || p.url;
+    const rows = [...pulseLines(p), ...(p.needs || []).filter((n) => n.rule !== "inflight").map((n) => n.text)];
+    if (!rows.length) return null;
+    const shownRows = limit ? rows.slice(0, limit) : rows;
+    return h("div", { class: "frompulse" },
+      h("h4", {}, to ? link(to, "From Pulse") : "From Pulse"),
+      h("ul", {}, shownRows.map((r) => h("li", {}, r)), rows.length > shownRows.length ? h("li", {}, to ? link(to, `${rows.length - shownRows.length} more in Pulse`) : `${rows.length - shownRows.length} more`) : null));
   }
 
   function facts(app) {
@@ -252,6 +376,7 @@ if (typeof document !== "undefined") (function () {
       h("div", { class: "head" }, h("h3", {}, h("a", { href: `#/app/${app.id}` }, app.name)), h("span", { class: "tag", text: app.kind })),
       app.platforms && app.platforms.length ? h("p", { class: "tag", text: app.platforms.map(platformName).join(", ") }) : null,
       app.github ? facts(app) : h("p", { class: "bad", text: "Could not be read." }),
+      fromPulse(app, 5),
       links(app));
   }
 
@@ -337,6 +462,7 @@ if (typeof document !== "undefined") (function () {
       items.length ? h("div", {}, h("h2", { text: "Needs attention" }), attentionList(items)) : null,
       h("h2", { text: "Facts" }),
       app.github ? facts(app) : h("p", { class: "bad", text: "Could not be read." }),
+      fromPulse(app, 0),
       identifiers(app),
       app.workflows && app.workflows.failing.length ? h("div", {},
         h("h2", { text: "Failing workflows" }),
@@ -374,15 +500,17 @@ if (typeof document !== "undefined") (function () {
   function drift(app, d) {
     const s = d.skills, sh = d.shared;
     const plugin = app.kind === "plugin";
+    const takes = takesPlugins(app);
     const sharedLine = (label, x) => `${label}: ${x.same} of ${x.in_both} shared files match`;
     return h("div", {},
       h("p", { class: "measure", text: d.measure }),
       app.kind === "app" ? h("p", { class: d.agents_md ? "good" : "muted", text: instructionLine(d) }) : null,
       h("p", { class: "muted", text: [sharedLine("Tools", sh.tools), sharedLine("Docs", sh.docs), sharedLine("Workflows", sh.workflows)].join(". ") + "." }),
       listBlock("Owner's skills that differ", s.differs, "The text is not the same as the template's."),
-      listBlock(plugin ? "Owner's skills not packaged" : "Owner's skills missing here", s.missing),
+      takes ? null : listBlock(plugin ? "Owner's skills not packaged" : "Owner's skills missing here", s.missing),
+      takes ? listBlock("Copies that shadow the plugin", s.shadows || [], "The plugin also provides these, and this app's copy differs, so the copy is the one Claude reads here.") : null,
       s.outside && !plugin ? listBlock("Outside skills that differ", s.outside.differs, "Written by other people; the template keeps reviewed copies.") : null,
-      s.outside && !plugin ? listBlock("Outside skills missing here", s.outside.missing) : null,
+      s.outside && !plugin && !takes ? listBlock("Outside skills missing here", s.outside.missing) : null,
       s.upstream ? upstreamSection(s.upstream) : listBlock("Skills only here", s.only_in_app, "The template does not have these."),
       listBlock("Tools that differ", sh.tools.differs),
       listBlock("Docs that differ", sh.docs.differs),

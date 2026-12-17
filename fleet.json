@@ -1,5 +1,22 @@
 {
   "template": "bhwilkoff/UniversalAppTemplate",
+  "plugins": {
+    "repo": "bhwilkoff/universal-app-skills",
+    "branch": "main",
+    "marketplace": "universal-app-skills",
+    "plugins": [
+      "app-method",
+      "app-platforms",
+      "app-tv",
+      "app-data",
+      "app-shipping",
+      "app-learning",
+      "app-social"
+    ],
+    "apple_repo": "dpearson2699/swift-ios-skills",
+    "apple_marketplace": "swift-ios-skills",
+    "apple_plugin": "all-ios-skills"
+  },
   "apps": [
     {
       "id": "human-shaped",
@@ -38,7 +55,8 @@
         "play_package": "com.archivewatch.app"
       },
       "active": true,
-      "platforms_basis": "Checked December 17, 2026: the Xcode project builds iOS, tvOS, and macOS targets; android/ has a Gradle project; roku/ has a manifest and sources; cast/ has the receiver page; the web files sit at the root. PARITY.md has columns for tvOS, iOS, macOS, web, and Android."
+      "platforms_basis": "Checked December 17, 2026: the Xcode project builds iOS, tvOS, and macOS targets; android/ has a Gradle project; roku/ has a manifest and sources; cast/ has the receiver page; the web files sit at the root. PARITY.md has columns for tvOS, iOS, macOS, web, and Android.",
+      "pulse_data": "https://archivewatch.org/ops/pulse.json"
     },
     {
       "id": "ear-drama",
