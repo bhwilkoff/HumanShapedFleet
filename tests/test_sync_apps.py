@@ -367,6 +367,17 @@ class MergeReady(Base):
         self.assertTrue(ok)
         self.assertIn("no checks", why)
 
+    def test_no_check_after_ten_quiet_minutes_means_the_repository_runs_none_on_pull_requests(self):
+        import datetime as dt
+        now = dt.datetime(2026, 12, 17, 12, 0, tzinfo=dt.timezone.utc)
+        new = [{"committedDate": "2026-12-17T11:55:00Z"}]
+        old = [{"committedDate": "2026-12-17T11:30:00Z"}]
+        self.assertFalse(sync_apps.merge_verdict(pr(statusCheckRollup=[], commits=new), True, now)[0])
+        ok, why = sync_apps.merge_verdict(pr(statusCheckRollup=[], commits=old), True, now)
+        self.assertTrue(ok)
+        self.assertIn("runs none on pull requests", why)
+        self.assertFalse(sync_apps.merge_verdict(pr(statusCheckRollup=[], commits=[]), True, now)[0])
+
     def test_a_legacy_status_that_failed_or_is_pending_never_merges(self):
         self.assertFalse(self.verdict(statusCheckRollup=PASS + [{"__typename": "StatusContext", "state": "FAILURE"}])[0])
         self.assertFalse(self.verdict(statusCheckRollup=PASS + [{"__typename": "StatusContext", "state": "PENDING"}])[0])

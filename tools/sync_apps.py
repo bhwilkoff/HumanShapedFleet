@@ -385,7 +385,20 @@ def check_rollup(rollup: list[dict]) -> str:
     return tiers.checks_state(runs, statuses)
 
 
-def merge_verdict(pr: dict, repo_has_checks: bool) -> tuple[bool, str]:
+QUIET_MINUTES = 10
+
+
+def minutes_since(iso: str | None, now: dt.datetime | None = None) -> float | None:
+    if not iso:
+        return None
+    try:
+        t = dt.datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return ((now or dt.datetime.now(dt.timezone.utc)) - t).total_seconds() / 60
+
+
+def merge_verdict(pr: dict, repo_has_checks: bool, now: dt.datetime | None = None) -> tuple[bool, str]:
     """Whether a sync pull request may be merged now, and a plain reason either way.
     `pr` is one entry of `gh pr list --json ...`. Every doubt is a no."""
     if pr.get("isCrossRepository"):
@@ -407,9 +420,14 @@ def merge_verdict(pr: dict, repo_has_checks: bool) -> tuple[bool, str]:
     if state == "pending":
         return False, "a check is still running"
     if state == "none":
-        if repo_has_checks:
-            return False, "its checks have not started yet"
-        return True, "this repository has no checks, so there is nothing to wait for"
+        if not repo_has_checks:
+            return True, "this repository has no checks, so there is nothing to wait for"
+        commits = pr.get("commits") or []
+        age = minutes_since(commits[-1].get("committedDate") if commits else None, now)
+        if age is not None and age >= QUIET_MINUTES:
+            return True, (f"no check started in {QUIET_MINUTES} minutes, so this repository runs none on pull requests, "
+                          "and there is nothing to wait for")
+        return False, "its checks have not started yet"
     return True, "every check finished and passed"
 
 
@@ -420,7 +438,7 @@ def merge_ready(entries: list[dict], gh: str, out=print) -> int:
         repo = e["repository"]
         try:
             listed = run([gh, "pr", "list", "--repo", repo, "--head", BRANCH, "--state", "open", "--json",
-                          "number,url,isDraft,isCrossRepository,files,statusCheckRollup,comments"])
+                          "number,url,isDraft,isCrossRepository,files,statusCheckRollup,comments,commits"])
             prs = json.loads(listed.stdout or "[]")
             if not prs:
                 out(f"{e['name']}: no sync pull request is open")
