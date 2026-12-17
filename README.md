@@ -1,12 +1,35 @@
 # hsFleet
 
-One page for every Human Shaped app: when each last changed, whether its workflows pass, what is open, what version it is on, and how far its skills, tools, docs, and workflows have drifted from the template. A short Needs attention list sits at the top, made by a rules table in `fleet.js`.
+The owner, December 17, 2026: "I want the fleet to run by itself and allow me to understand a global view of how all of the apps are doing and what needs to be done on each one next." DESIGN.md is the design and the owner's decisions; this is how it is built.
 
-The page is static and public: `https://bhwilkoff.github.io/HumanShapedFleet/`. A scheduled workflow collects the facts twice a day (6:17 AM and 6:17 PM UTC) and publishes it.
+The page is static and public: `https://bhwilkoff.github.io/HumanShapedFleet/`. A scheduled workflow collects the facts twice a day (6:17 AM and 6:17 PM UTC) and publishes it. Five views, one `VIEWS` list in `fleet.js`:
+
+- **Now** (`#/`): Needs you, Next for each app in due order with its rule printed, five weekly bars, and Copy prompt; Agent work this week; Worth watching.
+- **Agent work** (`#/work`, `#/work/2026-12-09`): every session, pull request, loop tick, and scheduled run, one week at a time.
+- **Apps** (`#/apps`, `#/app/ear-drama`): one page per app with all its next items, unverified notes, Features to consider, five weeks of work, and facts.
+- **Pull requests** (`#/prs`) and **Template** (`#/template`): drift, upstream candidates, and Accepted on purpose.
+
+Every line on the page is quoted from an app's own file, taken from GitHub or Pulse, or counted. Fixed sentences are written once in `fleet.js`.
+
+## Needs you is verified
+
+An item appears under Needs you only when it is confirmed: a live fact (a held or owner-tier pull request, a fresh Pulse decide item) or a note in the app's own files carrying `Verified: YYYY-MM-DD` from the last 14 days. Every other waiting-on-the-owner line is counted as an unverified note on the app's page, and the first step of that app's copied prompt asks a session to check each one against reality and date what is still true. A failing workflow goes to Next, not Needs you, because the collector cannot tell whether it needs a person.
+
+## Notes the collector reads
+
+Per app, `state_files` in `fleet.json` (default `SCRATCHPAD.md`, `AUTONOMOUS_PROGRESS.md`) and `parity` (`{file, heading}`, default `PARITY.md`, or `null`). `tools/statefiles.py` finds sections by heading or bold bullet label through one alias table (next work, owner, questions, declined), skips closed items, reads table legends by their words, and quotes the first sentence. `tools/work.py` reads commits (`git log` with trailers), merged pull requests, and loop tick lines. Attribution: a bot author is automated; a merged pull request from a `fleet/` branch, or a commit with only shared files and no session link, is fleet upkeep; a Claude co-author with a `Claude-Session` link is a session; one without is "no session link"; a squash merge is credited to its pull request. Tokens are not in git, so bars show hours with an agent commit, a proxy.
+
+## Usage
+
+`data/usage.json` holds the owner's weekly readings, published from his Mac by `tools/local/usage_publish.py`. The header shows the latest reading that belongs to the current week (reset Wednesday 5:00 AM, America/Denver, from `fleet.json`'s `week`), with a small line of the week's readings, and "No reading yet this week" otherwise. There is no per-app token ledger.
+
+## Accepted on purpose
+
+`accepted` in `fleet.json` lists differences kept by choice: `app`, `rule`, `items`, `reason`, `since`. Matching items never show; a new item beside them still does; an entry that no longer matches anything is listed as no longer needed on the Template view.
 
 ## Add an app
 
-Add one entry to `fleet.json`: `id`, `name`, `kind` (app, template, or plugin), `repository`, `branch`, `platforms`, `platforms_basis` (a sentence saying how the platforms were found in the repository), and, when they exist, `site`, `pulse`, `version_file` (the file that holds MARKETING_VERSION), and `stores` (public identifiers only). Set `"drift": false` for an entry that is not made from the template. Leave a field out rather than guess it. Run the tests; the manifest test checks the shape.
+Add one entry to `fleet.json`: `id`, `local_dir` (the checkout's folder), `name`, `kind` (app, template, or plugin), `repository`, `branch`, `platforms`, `platforms_basis` (a sentence saying how the platforms were found in the repository), and, when they exist, `site`, `pulse`, `version_file` (the file that holds MARKETING_VERSION), and `stores` (public identifiers only). Set `"drift": false` for an entry that is not made from the template. Leave a field out rather than guess it. Run the tests; the manifest test checks the shape.
 
 ## Run it locally
 
@@ -14,7 +37,7 @@ Add one entry to `fleet.json`: `id`, `name`, `kind` (app, template, or plugin), 
 GITHUB_TOKEN=$(gh auth token) python3 tools/collect.py        # writes data/fleet.json
 python3 tools/collect.py --dry-run --only ear-drama           # print, write nothing
 python3 -m http.server 8000                                   # then open the page
-python3 -m unittest discover -s tests && node --test tests/rules.test.js
+python3 -m unittest discover -s tests && node --test tests/*.test.js
 ```
 
 The collector uses only the Python standard library and `git`. Each source is isolated: one that cannot be read is recorded under `errors` and shown on the page, and never blanks the rest. The workflow goes red only when nothing at all could be collected.

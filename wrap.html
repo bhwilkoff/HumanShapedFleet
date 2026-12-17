@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#888}iframe{border:0;display:block;background:#fff}</style></head><body>
+<iframe id="f" scrolling="no"></iframe><div id="h" style="position:absolute;left:0;top:0;opacity:0"></div>
+<script>
+const q=new URLSearchParams(location.search);const w=+q.get('w')||390;const f=document.getElementById('f');
+f.style.width=w+'px';f.style.height='400px';f.src='index.html'+(q.get('r')||'#/');
+function fit(){try{const d=f.contentDocument.documentElement;f.style.height=d.scrollHeight+'px';document.getElementById('h').textContent=d.scrollHeight;document.title='H'+d.scrollHeight;}catch(e){document.title='ERR '+e}}
+f.onload=()=>{setTimeout(fit,600);setTimeout(fit,1500)};
+</script></body></html>
