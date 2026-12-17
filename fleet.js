@@ -747,10 +747,9 @@ if (typeof document !== "undefined") (function () {
     const checked = `Checked pull requests, Pulse, and ${plural((data.apps || []).filter(isActiveApp).length, "app's notes", "apps' notes")}.`;
     const ul = h("div", { class: "rows needs" });
     for (const r of n.rows) {
-      ul.append(h("div", { class: "row" },
-        h("h3", { class: "who" }, link(`#/app/${r.app}`, r.name)),
-        h("div", { class: "what" }, quoteBlock(r.first, true),
-          sourceLine(r.first, r.more ? [" · ", link(`#/app/${r.app}`, `${r.more} more`)] : null))));
+      r.items.forEach((item, i) => ul.append(h("div", { class: "row" },
+        h("h3", { class: "who" }, i === 0 ? link(`#/app/${r.app}`, r.name) : ""),
+        h("div", { class: "what" }, quoteBlock(item, true), sourceLine(item)))));
     }
     return h("section", {},
       h("h2", { text: "Needs you" }),

@@ -246,3 +246,11 @@ class VerifiedNotes(unittest.TestCase):
     def test_an_open_note_that_merely_mentions_closed_stays_open(self):
         text = "## Waiting on you\n\n- Reopen the closed ticket with Apple.\n- The answered question is still not answered.\n"
         self.assertEqual(len(owner({"SCRATCHPAD.md": text})), 2)
+
+
+class VerifiedQuote(unittest.TestCase):
+    def test_the_verification_clause_is_not_part_of_the_quotation(self):
+        a = owner({"SCRATCHPAD.md": fx("verified-centmemo.md")})
+        q = fresh(a)[0]["text"]
+        self.assertEqual(q, "iPad UI Automation (Settings > Developer).")
+        self.assertNotIn("Verified", q)

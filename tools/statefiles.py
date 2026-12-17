@@ -480,9 +480,12 @@ def candidate(it: dict, path: str, sec: dict, repo: str, ref: str, kind: str) ->
 
 
 def owner_item(it: dict, path: str, sec: dict, repo: str, ref: str) -> dict:
-    c = candidate(it, path, sec, repo, ref, "owner")
+    full = it.get("full", it["text"])
+    m = VERIFIED_RE.search(it["text"])
+    shown = {**it, "text": it["text"][: m.start()].rstrip(" ,;:.-") + "." if m and m.start() > 0 else it["text"]}
+    c = candidate(shown, path, sec, repo, ref, "owner")
     c["who"] = "you"
-    c["verified"] = verified_date(it.get("full", it["text"]))
+    c["verified"] = verified_date(full)
     return c
 
 
