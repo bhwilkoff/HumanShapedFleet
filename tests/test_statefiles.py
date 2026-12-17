@@ -151,3 +151,98 @@ class Parity(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+TODAY = dt.date(2026, 12, 17)
+
+
+def owner(files):
+    return read(files)["owner_items"]
+
+
+def fresh(items, today=TODAY):
+    return [o for o in items if sf.is_fresh(o["verified"], today)]
+
+
+def heads(items):
+    return [o["text"].split(":")[0].split("(")[0].split(".")[0][:40] for o in items]
+
+
+class VerifiedNotes(unittest.TestCase):
+    """Fixtures are cut from the apps' own files as they stood on December 17, 2026, after
+    the verification pass. Each real true item is read as one note with its mark."""
+
+    def test_wrapped_items_are_one_note_and_the_mark_may_be_on_the_last_line(self):
+        items = owner({"BUILDER-LOOP.md": fx("verified-site-for-ben.md")})
+        self.assertEqual(len(items), 4)
+        self.assertEqual(len(fresh(items)), 3)
+        phones = [o for o in items if o["text"].startswith("Phones")][0]
+        self.assertEqual(phones["verified"], "2026-12-17")
+
+    def test_an_open_note_without_a_mark_stays_unverified(self):
+        items = owner({"BUILDER-LOOP.md": fx("verified-site-for-ben.md")})
+        slip = [o for o in items if o["text"].startswith("A Minerva slip")][0]
+        self.assertIsNone(slip["verified"])
+        self.assertNotIn(slip, fresh(items))
+
+    def test_a_heading_for_closed_items_ends_the_owner_section(self):
+        items = owner({"BUILDER-LOOP.md": fx("verified-site-for-ben.md")})
+        self.assertFalse([o for o in items if "must never be listed" in o["text"]])
+
+    def test_a_struck_title_is_closed_and_the_next_notes_stay_open(self):
+        items = owner({"LOOP-PLAN.md": fx("verified-site-plan.md")})
+        self.assertFalse([o for o in items if "Connecting students" in o["text"]])
+        self.assertEqual(len(items), 2)
+        self.assertEqual(len(fresh(items)), 2)
+
+    def test_marks_older_than_fourteen_days_do_not_verify(self):
+        items = owner({"LOOP-PLAN.md": fx("verified-site-plan.md")})
+        self.assertEqual(len(fresh(items, dt.date(2027, 1, 5))), 0)
+        self.assertEqual(len(fresh(items, dt.date(2026, 12, 31))), 2)
+
+    def test_ear_drama_item_inside_a_numbered_label_and_the_plan_bullet(self):
+        a = owner({"SCRATCHPAD.md": fx("verified-ear-drama.md")})
+        self.assertEqual(len(fresh(a)), 1)
+        self.assertIn("CarPlay entitlement", fresh(a)[0]["text"])
+        b = owner({"LOOP-PLAN.md": fx("verified-ear-drama-plan.md")})
+        self.assertEqual(len(fresh(b)), 1)
+        self.assertIn("NARA, NYPL, and DPLA", fresh(b)[0]["text"])
+        self.assertTrue([o for o in a if "Record a play" in o["text"] and not o["verified"]])
+
+    def test_centmemo_items_in_a_label_and_a_heading_section(self):
+        a = owner({"SCRATCHPAD.md": fx("verified-centmemo.md")})
+        self.assertEqual([o["text"][:19] for o in fresh(a)], ["iPad UI Automation"])
+        self.assertEqual(len(a) - len(fresh(a)), 1)
+        b = owner({"AUTONOMOUS_PROGRESS.md": fx("verified-centmemo-progress.md")})
+        self.assertEqual(len(fresh(b)), 1)
+        self.assertIn("Wallet data", fresh(b)[0]["text"])
+        self.assertEqual(len(b), 2)
+
+    def test_archive_watch_numbered_items_with_marks_on_their_last_line(self):
+        items = owner({"SCRATCHPAD.md": fx("verified-archive-watch.md")})
+        self.assertEqual(len(fresh(items)), 2)
+        self.assertEqual(len(items) - len(fresh(items)), 2)
+        self.assertTrue(any(o["text"].startswith("editors-picks") for o in fresh(items)))
+        self.assertTrue(any(o["text"].startswith("LG store") for o in fresh(items)))
+
+    def test_a_table_header_is_never_a_note_and_a_row_is_built_from_its_cells(self):
+        text = ("## Waiting on you\n\n| Waits on | Why | Where |\n|---|---|---|\n"
+                "| Apple's answer | the entitlement request | Verified: 2026-12-17, nothing later |\n"
+                "| A second thing | still open | notes |\n")
+        items = owner({"SCRATCHPAD.md": text})
+        self.assertEqual(len(items), 2)
+        self.assertFalse([o for o in items if o["text"].startswith("Waits on")])
+        self.assertEqual([o["verified"] for o in items], ["2026-12-17", None])
+
+    def test_notes_that_begin_closed_done_resolved_or_answered_are_closed(self):
+        forms = ["CLOSED: the store answered.", "**CLOSED** the store answered.",
+                 "**DONE 2026-12-01**: finished.", "RESOLVED, the key came.", "ANSWERED by the owner.",
+                 "~~Old title~~ (it was settled).", "**~~Old title~~** settled."]
+        text = "## Waiting on you\n\n" + "".join(f"{i}. {t}\n" for i, t in enumerate(forms, 1)) + "\n8. A real open note.\n"
+        text += "\n" + "".join(f"- {t}\n" for t in forms)
+        items = owner({"SCRATCHPAD.md": text})
+        self.assertEqual([o["text"] for o in items], ["A real open note."])
+
+    def test_an_open_note_that_merely_mentions_closed_stays_open(self):
+        text = "## Waiting on you\n\n- Reopen the closed ticket with Apple.\n- The answered question is still not answered.\n"
+        self.assertEqual(len(owner({"SCRATCHPAD.md": text})), 2)

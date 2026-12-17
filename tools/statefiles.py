@@ -108,6 +108,7 @@ def is_fresh(verified: str | None, today: dt.date, days: int = VERIFIED_DAYS) ->
 
 # ------------------------------------------------------------------ sections
 
+CLOSED_HEADING = re.compile(r"^(?:closed|checked|done|resolved|answered|finished)\b", re.I)
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 LABEL = re.compile(r"^(\s*)[-*+]\s+\*\*(.+?)\*\*(.*)$")
 FENCE = re.compile(r"^\s*(```|~~~)")
@@ -185,6 +186,9 @@ def parse_sections(text: str) -> list[dict]:
         body = []
         for j in range(idx + 1, end):
             n, line = lines[j]
+            hh, ll = HEADING.match(line), LABEL.match(line)
+            if (hh and CLOSED_HEADING.match(short_title(hh[2]))) or (ll and CLOSED_HEADING.match(short_title(ll[2]))):
+                break  # a heading named for closed or checked items ends the section
             if kind == "label" and line.strip():
                 m = re.match(r"^(\s*)[-*+]\s", line)
                 if m and len(m[1]) <= indent:
@@ -229,19 +233,24 @@ def find_sections(sections: list[dict], aliases: list[str], owner_words: list[st
 BULLET = re.compile(r"^(\s*)(?:[-*+]|\d+[.)]|\d+-NEW-[\d-]+\.)\s+(.*)$")
 TABLE_ROW = re.compile(r"^\s*\|(.+)\|\s*$")
 SEPARATOR = re.compile(r"^\s*\|?[\s:|-]+\|?\s*$")
-CLOSED_START = re.compile(r"^(?:\[[xX]\]|done\b|resolved\b|fixed\b|✅)", re.I)
+CLOSED_START = re.compile(r"^(?:\[[xX]\]|closed\b|done\b|resolved\b|answered\b|fixed\b|✅)", re.I)
+ITEM_NUMBER = re.compile(r"^(?:\d+(?:-[A-Za-z]+(?:-[\w-]+)*)?[.)]|\(\d+\))\s+")
 
 
 def is_closed_text(text: str) -> bool:
+    """A note is closed when it begins with CLOSED, DONE, RESOLVED, or ANSWERED (bold or
+    numbered or not), or when its title, the words it opens with, is struck through."""
     t = text.strip()
-    if CLOSED_START.match(strip_markdown(t) if not t.startswith("[") else t):
+    t = ITEM_NUMBER.sub("", t)
+    plain = strip_markdown(t) if not t.startswith("[") else t
+    if CLOSED_START.match(plain):
         return True
     if "[done]" in t.lower():
         return True
-    if re.match(r"^~~.*~~[\s.:;,]*$", t, re.S):
+    if re.match(r"^\**\s*~~.+?~~", t, re.S):
         return True
     s = strip_markdown(t.replace("**", ""))
-    return bool(re.match(r"^(done|resolved|fixed)\b", s, re.I))
+    return bool(re.match(r"^(closed|done|resolved|answered|fixed)\b", s, re.I))
 
 
 def cells(row: str) -> list[str]:
@@ -314,6 +323,10 @@ def mark_state(cell: str, legend: dict[str, str]) -> str:
     return "open"
 
 
+def i_next_is_separator(body: list, k: int) -> bool:
+    return k + 1 < len(body) and bool(SEPARATOR.match(body[k + 1][1])) and "-" in body[k + 1][1] and body[k + 1][1].strip().startswith("|")
+
+
 def section_items(section: dict, legend: dict[str, str] | None = None) -> list[dict]:
     """Top-level list items (or table rows, or paragraphs) of a section, each with its
     line, text, and whether it is closed. `state` is open, closed, under_way, or owner."""
@@ -325,18 +338,18 @@ def section_items(section: dict, legend: dict[str, str] | None = None) -> list[d
     else:
         items_inline = None
     bullets = [(n, ln, BULLET.match(ln)) for n, ln in body]
+    idx_of = {n: k for k, (n, _l) in enumerate(body)}
     indents = [len(m[1]) for _n, _l, m in bullets if m]
     top = min(indents) if indents else None
     cur = None
+    last = None
     for n, ln, m in bullets:
         tr = TABLE_ROW.match(ln)
         if tr and not SEPARATOR.match(ln):
+            if i_next_is_separator(body, idx_of[n]):
+                continue  # the header row of a table is never a note
             cs = cells(ln)
-            if cur is None or cur.get("table") is None:
-                pass
             if all(re.fullmatch(r"#|item|feature|state|tick|day|date|step|id|batch|name", c.strip(" *").lower()) for c in cs if c):
-                continue
-            if cs and re.fullmatch(r":?-{2,}:?", cs[0]):
                 continue
             state = mark_state(cs[-1], legend) if legend else ("closed" if is_closed_text(" ".join(cs)) else "open")
             if state == "open" and is_closed_text(cs[0] + " " + cs[-1]):
@@ -344,7 +357,7 @@ def section_items(section: dict, legend: dict[str, str] | None = None) -> list[d
             if re.fullmatch(r"~~.*~~", cs[1].strip() if len(cs) > 1 else ""):
                 state = "closed"
             text = " ".join(c for c in cs[:-1] if c) if len(cs) > 1 else cs[0]
-            items.append({"line": n, "text": text, "state": state, "table": True})
+            items.append({"line": n, "text": text, "full": " ".join(c for c in cs if c), "state": state, "table": True})
             cur = items[-1]
             continue
         if m and len(m[1]) == top:
@@ -354,8 +367,16 @@ def section_items(section: dict, legend: dict[str, str] | None = None) -> list[d
             cur = items[-1]
         elif cur is not None and cur.get("table") is None and ln.strip() and (not m or len(m[1]) > (top or 0)):
             cur["text"] += " " + ln.strip()
+        elif (last is not None and last.get("table") is None and ln.strip() and not m
+              and len(ln) - len(ln.lstrip()) > (top or 0)):
+            last["text"] += " " + ln.strip()
+            cur = last
         elif ln.strip() == "":
+            if cur is not None and cur.get("table") is None:
+                last = cur
             cur = None if not (cur and cur.get("table")) else cur
+        if cur is not None and cur.get("table") is None and m and len(m[1]) == top:
+            last = cur
     for it in items:
         if it["state"] == "open" and is_closed_text(it["text"]):
             it["state"] = "closed"
@@ -461,7 +482,7 @@ def candidate(it: dict, path: str, sec: dict, repo: str, ref: str, kind: str) ->
 def owner_item(it: dict, path: str, sec: dict, repo: str, ref: str) -> dict:
     c = candidate(it, path, sec, repo, ref, "owner")
     c["who"] = "you"
-    c["verified"] = verified_date(it["text"])
+    c["verified"] = verified_date(it.get("full", it["text"]))
     return c
 
 
