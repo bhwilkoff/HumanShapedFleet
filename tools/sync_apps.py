@@ -34,6 +34,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from functools import lru_cache
 from pathlib import Path
 
@@ -386,6 +387,7 @@ def check_rollup(rollup: list[dict]) -> str:
 
 
 QUIET_MINUTES = 10
+RACE_PAUSE = 4
 
 
 def minutes_since(iso: str | None, now: dt.datetime | None = None) -> float | None:
@@ -450,7 +452,14 @@ def merge_ready(entries: list[dict], gh: str, out=print) -> int:
                 if not ok:
                     out(f"{e['name']} #{pr['number']}: left open, {why}")
                     continue
-                run([gh, "pr", "merge", str(pr["number"]), "--repo", repo, "--squash", "--delete-branch"])
+                cmd = [gh, "pr", "merge", str(pr["number"]), "--repo", repo, "--squash", "--delete-branch"]
+                try:
+                    run(cmd)
+                except RuntimeError as err:
+                    if "Base branch was modified" not in str(err):
+                        raise
+                    time.sleep(RACE_PAUSE)  # someone pushed to the base a moment ago; once more is enough
+                    run(cmd)
                 out(f"{e['name']} #{pr['number']}: merged ({why}); branch deleted")
         except Exception as ex:  # one app never stops the rest
             code = 1

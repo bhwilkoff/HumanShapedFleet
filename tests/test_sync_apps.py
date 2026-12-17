@@ -421,6 +421,18 @@ class MergeReady(Base):
         self.assertNotIn("--auto", log)
         self.assertIn("merged", lines[0])
 
+    def test_a_moved_base_branch_is_tried_once_more_and_a_second_failure_is_reported(self):
+        sync_apps.RACE_PAUSE = 0
+        gh = self.dir / "gh"
+        gh.write_text(FAKE_MERGE_GH.replace('"pr merge") ;;', '"pr merge") if [ -f "$GH_LOG.once" ]; then exit 0; fi; touch "$GH_LOG.once"; echo "GraphQL: Base branch was modified. Review and try the merge again." >&2; exit 1 ;;'))
+        gh.chmod(gh.stat().st_mode | stat.S_IXUSR)
+        (self.dir / "prs.json").write_text(json.dumps([pr()]))
+        os.environ.update(GH_LOG=str(self.dir / "r.log"), GH_PRS=str(self.dir / "prs.json"), GH_WORKFLOWS="2")
+        lines = []
+        self.assertEqual(sync_apps.merge_ready([{"name": "App", "repository": "o/app"}], str(gh), out=lines.append), 0)
+        self.assertIn("merged", lines[0])
+        self.assertEqual((self.dir / "r.log").read_text().count("pr merge"), 2)
+
     def test_a_failing_one_is_left_open_and_no_merge_command_runs(self):
         bad = [{"__typename": "CheckRun", "status": "COMPLETED", "conclusion": "FAILURE"}]
         _, lines, log = self.run_merge([pr(statusCheckRollup=bad)])
