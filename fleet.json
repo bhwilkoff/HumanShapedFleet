@@ -1,0 +1,97 @@
+{
+  "template": "bhwilkoff/UniversalAppTemplate",
+  "apps": [
+    {
+      "id": "human-shaped",
+      "name": "Human Shaped",
+      "kind": "app",
+      "repository": "bhwilkoff/UniversalAppTemplate",
+      "branch": "site",
+      "platforms": ["web"],
+      "site": "https://humanshaped.org",
+      "drift": false,
+      "active": true
+    },
+    {
+      "id": "archive-watch",
+      "name": "Archive Watch",
+      "kind": "app",
+      "repository": "bhwilkoff/Archive-Watch",
+      "branch": "main",
+      "platforms": ["web", "ios", "tvos", "android", "roku"],
+      "site": "https://archivewatch.org",
+      "pulse": "https://archivewatch.org/pulse/",
+      "version_file": "AppVersion.xcconfig",
+      "stores": {"apple_app_id": "6776697407", "play_package": "com.archivewatch.app"},
+      "active": true
+    },
+    {
+      "id": "ear-drama",
+      "name": "Ear Drama",
+      "kind": "app",
+      "repository": "bhwilkoff/Ear-Drama",
+      "branch": "main",
+      "platforms": ["web", "ios", "tvos", "android", "roku", "windows"],
+      "site": "https://eardrama.org",
+      "version_file": "AppVersion.xcconfig",
+      "stores": {"apple_bundle_id": "app.eardrama", "play_package": "app.eardrama"},
+      "active": true
+    },
+    {
+      "id": "tidbits-trivia",
+      "name": "Tidbits Trivia",
+      "kind": "app",
+      "repository": "bhwilkoff/Tidbits-Trivia",
+      "branch": "main",
+      "platforms": ["web", "ios", "android", "windows"],
+      "site": "https://tidbitstrivia.com",
+      "version_file": "AppVersion.xcconfig",
+      "stores": {"apple_bundle_id": "com.learningischange.tidbitstrivia", "play_package": "com.tidbitstrivia.app"},
+      "active": true
+    },
+    {
+      "id": "bsky-dreams",
+      "name": "Bsky Dreams",
+      "kind": "app",
+      "repository": "bhwilkoff/Bsky-Dreams",
+      "branch": "main",
+      "platforms": ["web", "ios"],
+      "site": "https://bskydreams.com",
+      "version_file": "BskyDreams-iOS/Bsky Dreams/AppVersion.xcconfig",
+      "stores": {"apple_app_id": "6760909675"},
+      "active": true
+    },
+    {
+      "id": "centmemo",
+      "name": "CentMemo",
+      "kind": "app",
+      "repository": "bhwilkoff/CentMemo",
+      "branch": "main",
+      "platforms": ["web", "ios"],
+      "site": "https://centmemo.com",
+      "version_file": "AppVersion.xcconfig",
+      "stores": {"apple_bundle_id": "com.learningischange.centmemo"},
+      "active": true
+    },
+    {
+      "id": "template",
+      "name": "Universal App Template",
+      "kind": "template",
+      "repository": "bhwilkoff/UniversalAppTemplate",
+      "branch": "main",
+      "platforms": ["web", "ios", "macos", "tvos", "android", "windows"],
+      "drift": false,
+      "active": true
+    },
+    {
+      "id": "universal-app-skills",
+      "name": "Universal App Skills",
+      "kind": "plugin",
+      "repository": "bhwilkoff/universal-app-skills",
+      "branch": "main",
+      "platforms": [],
+      "drift": "plugin",
+      "active": true
+    }
+  ]
+}

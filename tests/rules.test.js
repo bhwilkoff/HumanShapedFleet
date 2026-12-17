@@ -1,0 +1,53 @@
+const test = require("node:test");
+const assert = require("node:assert");
+const { attention, staleness, THRESHOLDS } = require("../fleet.js");
+
+const now = new Date("2026-12-17T12:00:00Z");
+const daysAgo = (n) => new Date(now - n * 86400000).toISOString();
+const base = (over = {}) => ({
+  id: "a", name: "A", kind: "app", branch: "main", active: true,
+  github: { last_commit: { date: daysAgo(1) } },
+  workflows: { failing: [] },
+  release: { tag: "v1.0", date: daysAgo(5) },
+  drift: { agents_md: true, skills: { differs: [], missing: [], template_total: 100 } },
+  ...over,
+});
+const run = (app, errors = []) => attention({ apps: [app], errors }, now).map((i) => i.rule);
+
+test("a healthy app raises nothing (negative control)", () => {
+  assert.deepStrictEqual(run(base()), []);
+});
+test("a failing workflow is named", () => {
+  const app = base({ workflows: { failing: [{ name: "Build" }] } });
+  const items = attention({ apps: [app] }, now);
+  assert.strictEqual(items[0].rule, "failing-workflow");
+  assert.match(items[0].message, /Build/);
+  assert.strictEqual(items[0].severity, "high");
+});
+test("a quiet branch is flagged only for an active app", () => {
+  const quiet = { github: { last_commit: { date: daysAgo(45) } } };
+  assert.deepStrictEqual(run(base(quiet)), ["quiet-branch"]);
+  assert.deepStrictEqual(run(base({ ...quiet, active: false })), []);
+  assert.deepStrictEqual(run(base({ ...quiet, kind: "template" })), []);
+});
+test("skills behind need more than the threshold", () => {
+  const few = Array(THRESHOLDS.skillsBehind).fill("s");
+  assert.deepStrictEqual(run(base({ drift: { agents_md: true, skills: { differs: few, missing: [], template_total: 9 } } })), []);
+  const many = Array(THRESHOLDS.skillsBehind + 1).fill("s");
+  assert.deepStrictEqual(run(base({ drift: { agents_md: true, skills: { differs: [], missing: many, template_total: 9 } } })), ["skills-behind"]);
+});
+test("no AGENTS.md is flagged", () => {
+  assert.deepStrictEqual(run(base({ drift: { agents_md: false, skills: { differs: [], missing: [], template_total: 1 } } })), ["no-agents"]);
+});
+test("a release far behind the commits is flagged; a data tag is not", () => {
+  assert.deepStrictEqual(run(base({ release: { tag: "v1.0", date: daysAgo(200) } })), ["release-behind"]);
+  assert.deepStrictEqual(run(base({ release: { tag: "brand-assets", date: daysAgo(200) } })), []);
+});
+test("a source that could not be read is flagged", () => {
+  assert.deepStrictEqual(run(base(), [{ app: "a", source: "workflows", message: "x" }]), ["unreadable"]);
+});
+test("stale data is called stale after two days", () => {
+  assert.strictEqual(staleness({ collected_at: daysAgo(1) }, now).stale, false);
+  assert.strictEqual(staleness({ collected_at: daysAgo(3) }, now).stale, true);
+  assert.strictEqual(staleness({}, now).stale, true);
+});
