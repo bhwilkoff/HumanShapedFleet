@@ -1,7 +1,7 @@
 {
- "collected_at": "2026-12-17T20:34:03Z",
+ "collected_at": "2026-12-17T21:25:28Z",
  "template": "bhwilkoff/UniversalAppTemplate",
- "api_calls": 112,
+ "api_calls": 116,
  "errors": [],
  "apps": [
   {
@@ -25,11 +25,11 @@
      "subject": "Surveys: the leader chooses when answers show, as they come in or once three have answered",
      "url": "https://github.com/bhwilkoff/UniversalAppTemplate/commit/411708810d3a02d20c18e512503811de201b7d66"
     },
-    "commits_7d": 245,
+    "commits_7d": 237,
     "commits_7d_capped": false,
     "commits_30d": 500,
     "commits_30d_capped": true,
-    "open_prs": 0,
+    "open_prs": 1,
     "open_issues": 0
    },
    "release": {
@@ -43,6 +43,7 @@
     "failing": []
    },
    "version": null,
+   "pulse_data": null,
    "drift": null
   },
   {
@@ -72,12 +73,12 @@
    "github": {
     "private": false,
     "last_commit": {
-     "sha": "68da928",
-     "date": "2026-12-17T20:25:18Z",
-     "subject": "cast-images: refresh name->photo cache [skip ci]",
-     "url": "https://github.com/bhwilkoff/Archive-Watch/commit/68da928b598eb248fed152c40554857884bc10ca"
+     "sha": "d931dd3",
+     "date": "2026-12-17T21:23:41Z",
+     "subject": "Refresh web catalog index + detail shards [skip ci]",
+     "url": "https://github.com/bhwilkoff/Archive-Watch/commit/d931dd39d87abf8e451fddc35eb07cc64ba9e552"
     },
-    "commits_7d": 213,
+    "commits_7d": 215,
     "commits_7d_capped": false,
     "commits_30d": 500,
     "commits_30d_capped": true,
@@ -94,8 +95,8 @@
    "workflows": {
     "total": 54,
     "with_runs": 36,
-    "passing": 34,
-    "other": 1,
+    "passing": 35,
+    "other": 0,
     "failing": [
      {
       "name": "Social post",
@@ -110,100 +111,187 @@
     "build": "2250",
     "file": "AppVersion.xcconfig"
    },
+   "pulse_data": {
+    "url": "https://archivewatch.org/pulse/",
+    "generated_at": "2026-12-17T16:01:10Z",
+    "age_hours": 5,
+    "stale": false,
+    "stores": [
+     {
+      "store": "App Store",
+      "platform": "Apple TV",
+      "state": "READY_FOR_REVIEW",
+      "class": "flight",
+      "version": "1.52.23",
+      "live": "1.49.1",
+      "in_flight": {
+       "version": "1.52.23",
+       "state": "READY_FOR_REVIEW"
+      },
+      "since": null
+     },
+     {
+      "store": "App Store",
+      "platform": "iPhone & iPad",
+      "state": "READY_FOR_SALE",
+      "class": "live",
+      "version": "1.49.1",
+      "live": "1.49.1",
+      "in_flight": null,
+      "since": null
+     },
+     {
+      "store": "App Store",
+      "platform": "Mac",
+      "state": "READY_FOR_SALE",
+      "class": "live",
+      "version": "1.49.1",
+      "live": "1.49.1",
+      "in_flight": null,
+      "since": null
+     },
+     {
+      "store": "Google Play",
+      "platform": "Production",
+      "state": "COMPLETED",
+      "class": "live",
+      "version": "1.52.23",
+      "live": "1.52.23",
+      "in_flight": null,
+      "since": null
+     },
+     {
+      "store": "Google Play",
+      "platform": "Beta",
+      "state": "DRAFT",
+      "class": "flight",
+      "version": null,
+      "live": null,
+      "in_flight": null,
+      "since": null
+     },
+     {
+      "store": "Google Play",
+      "platform": "Internal",
+      "state": "COMPLETED",
+      "class": "live",
+      "version": "1.52.23",
+      "live": "1.52.23",
+      "in_flight": null,
+      "since": null
+     },
+     {
+      "store": "Amazon Appstore",
+      "platform": "Fire TV",
+      "state": "IN REVIEW",
+      "class": "flight",
+      "version": "1.42.6 (vc57)",
+      "live": "1.42.6 (vc57)",
+      "in_flight": {
+       "version": "vc75",
+       "state": "IN REVIEW"
+      },
+      "since": "2026-09-10"
+     },
+     {
+      "store": "Roku Channel Store",
+      "platform": "Roku",
+      "state": "LIVE",
+      "class": "live",
+      "version": "1.0.65",
+      "live": null,
+      "in_flight": null,
+      "since": "2026-09-15"
+     },
+     {
+      "store": "LG Content Store",
+      "platform": "webOS",
+      "state": "NOT SUBMITTED",
+      "class": "idle",
+      "version": null,
+      "live": null,
+      "in_flight": null,
+      "since": null
+     },
+     {
+      "store": "Samsung Apps TV",
+      "platform": "Tizen",
+      "state": "IN REVIEW",
+      "class": "flight",
+      "version": "1.45.10",
+      "live": null,
+      "in_flight": null,
+      "since": "2026-10-03"
+     },
+     {
+      "store": "Web (PWA)",
+      "platform": "archivewatch.org",
+      "state": "LIVE",
+      "class": "live",
+      "version": "7698cdd",
+      "live": null,
+      "in_flight": null,
+      "since": "2026-12-17T15:47:34Z"
+     }
+    ],
+    "ratings": [
+     {
+      "store": "App Store",
+      "average": 4.36,
+      "count": 11
+     },
+     {
+      "store": "Google Play",
+      "average": 4.11,
+      "count": null
+     }
+    ],
+    "reviews": {
+     "new": 2,
+     "days": 14,
+     "lowest": {
+      "store": "Google Play",
+      "rating": 4,
+      "date": "2026-12-08T11:45:32Z",
+      "text": "Surprisingly good. Definitely worth a look.",
+      "responded": true
+     }
+    },
+    "vitals": {
+     "crash_rate": 0.00129,
+     "anr_rate": 0.01647,
+     "live_clusters": 0,
+     "clusters": 20
+    },
+    "needs": [
+     {
+      "tier": "watch",
+      "text": "App Store, Apple TV: 1.52.23 is ready for review.",
+      "rule": "inflight"
+     },
+     {
+      "tier": "watch",
+      "text": "Amazon Appstore, Fire TV: vc75 is in review.",
+      "rule": "inflight"
+     }
+    ]
+   },
    "drift": {
     "skills": {
      "same": 0,
      "differs": [
       "androidtv-compose-focus",
-      "apple-app-store-cli-submission",
-      "macos-native-app-shell",
-      "review-demo-video",
-      "smarttv-web-app",
-      "web-catalog-data-layer"
+      "apple-app-store-cli-submission"
      ],
-     "missing": [
-      "3d-feature-debug-loop",
-      "3d-feature-sim-validation",
-      "android-production-gotchas",
-      "app-sunset-playbook",
-      "architectural-decision-log",
-      "artwork-presentation-design",
-      "autonomous-fleet-testing",
-      "autonomous-loop-cadence",
-      "binding-design-doc-discipline",
-      "camera-recognition-pipeline",
-      "canonical-entity-identity",
-      "catalog-experience-design",
-      "ci-fleet-engineering",
-      "claude-connector-mcp",
-      "cloud-appstore-submission",
-      "concurrent-agent-device-leases",
-      "connector-drafted-email-links",
-      "content-corpus-derivation",
-      "cross-platform-determinism",
-      "cross-platform-multiplayer",
-      "cross-platform-parity-discipline",
-      "device-observation-harness",
-      "evidence-gated-catalog-curation",
-      "feature-shipping-discipline",
-      "finance-app-foundations",
-      "github-and-google-learning-infrastructure",
-      "google-meet-addon",
-      "human-shaped-review",
-      "image-cdn-discipline",
-      "in-room-presenting",
-      "installed-app-oauth",
-      "internet-archive-source",
-      "ios-production-gotchas",
-      "ios-share-extension",
-      "learner-experience-design",
-      "learning-orientation-design",
-      "live-capture-and-broadcast",
-      "live-learning-sessions",
-      "macos-platform-patterns",
-      "make-it-look-like-itself",
-      "marketplace-adjacent-design",
-      "media-privacy-review",
-      "mobile-first-density-design",
-      "money-story-design",
-      "multiplatform-expansion-method",
-      "native-platform-first",
-      "per-ecosystem-sync-islands",
-      "play-cli-submission",
-      "product-pulse-dashboard",
-      "provenance-honest-market-data",
-      "realitykit-3d-card-rendering",
-      "resilient-media-streaming",
-      "roku-brightscript-app",
-      "secrets-without-bookkeeping",
-      "shared-canvas-editing",
-      "shared-data-plane-contract",
-      "shareplay-production-lessons",
-      "short-video-editing",
-      "smart-tv-platform-expansion",
-      "social-post-craft",
-      "social-video-teaser-craft",
-      "store-metrics-pipelines",
-      "store-submission-playbook",
-      "ten-foot-detail-design",
-      "third-party-ip-monetization",
-      "third-party-revocation-resilience",
-      "tvos-platform-patterns",
-      "two-agent-handoff",
-      "uniform-imagery-design",
-      "universal-feature-states",
-      "values-based-feed-ranking",
-      "web-content-extraction",
-      "web-platform-patterns",
-      "wikipedia-fact-extraction",
-      "windows-production-gotchas",
-      "zero-cost-hosted-backend",
-      "zoom-apps"
-     ],
+     "missing": [],
      "only_in_app": [
       "macos-creation-studio-engine"
      ],
      "not_ours": [],
+     "shadows": [
+      "androidtv-compose-focus",
+      "apple-app-store-cli-submission"
+     ],
      "upstream": {
       "newer_in_app": [
        {
@@ -213,32 +301,7 @@
         "app_date": "2026-11-22"
        }
       ],
-      "newer_in_template": [
-       {
-        "name": "macos-native-app-shell",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-08-24",
-        "app_date": "2026-06-29"
-       },
-       {
-        "name": "review-demo-video",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-12-03"
-       },
-       {
-        "name": "smarttv-web-app",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-10-22",
-        "app_date": "2026-08-04"
-       },
-       {
-        "name": "web-catalog-data-layer",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-08-24",
-        "app_date": "2026-06-10"
-       }
-      ],
+      "newer_in_template": [],
       "changed_in_both": [
        {
         "name": "androidtv-compose-focus",
@@ -258,16 +321,12 @@
       "history": true
      },
      "template_total": 83,
-     "app_total": 7,
+     "app_total": 3,
      "outside": {
       "total": 3,
       "same": 0,
       "differs": [],
-      "missing": [
-       "frontend-design",
-       "killer-ui",
-       "ui-ux-pro-max"
-      ]
+      "missing": []
      }
     },
     "agents_md": false,
@@ -386,7 +445,25 @@
       "app_total": 52
      }
     },
-    "measure": "0 of 83 of the owner's skills current, 6 differ, 77 missing; 0 of 3 outside skills current, 0 differ, 3 missing, 1 only here"
+    "plugins": {
+     "state": "ok",
+     "takes": true,
+     "registered": true,
+     "enabled": [
+      "app-data",
+      "app-learning",
+      "app-method",
+      "app-platforms",
+      "app-shipping",
+      "app-social",
+      "app-tv"
+     ],
+     "not_enabled": [],
+     "expected": 7,
+     "apple_registered": true,
+     "apple_enabled": true
+    },
+    "measure": "Takes its skills from the owner's plugins (7 of 7 on; the Apple skills' author is registered). Carries 3 skill files: 2 differ, 1 only here."
    }
   },
   {
@@ -417,12 +494,12 @@
    "github": {
     "private": false,
     "last_commit": {
-     "sha": "ba45112",
-     "date": "2026-12-04T02:19:59Z",
-     "subject": "Parity device pass, tick 10: Listen Together web host, Android guest",
-     "url": "https://github.com/bhwilkoff/Ear-Drama/commit/ba451123d4b4b256f8629c213736f0d4b91a102f"
+     "sha": "f7c5b4d",
+     "date": "2026-12-17T20:54:52Z",
+     "subject": "Take skills from plugins instead of copies (#2)",
+     "url": "https://github.com/bhwilkoff/Ear-Drama/commit/f7c5b4dca772dca955ec5eed90c69c007c29ae2a"
     },
-    "commits_7d": 0,
+    "commits_7d": 1,
     "commits_7d_capped": false,
     "commits_30d": 500,
     "commits_30d_capped": true,
@@ -448,223 +525,42 @@
     "build": "195",
     "file": "AppVersion.xcconfig"
    },
+   "pulse_data": null,
    "drift": {
     "skills": {
-     "same": 36,
+     "same": 0,
      "differs": [
-      "android-production-gotchas",
-      "autonomous-fleet-testing",
-      "autonomous-loop-cadence",
       "catalog-experience-design",
-      "ci-fleet-engineering",
       "cloud-appstore-submission",
-      "concurrent-agent-device-leases",
-      "content-corpus-derivation",
-      "cross-platform-multiplayer",
-      "cross-platform-parity-discipline",
-      "device-observation-harness",
-      "image-cdn-discipline",
-      "ios-production-gotchas",
-      "learner-experience-design",
-      "macos-platform-patterns",
-      "mobile-first-density-design",
-      "multiplatform-expansion-method",
-      "per-ecosystem-sync-islands",
-      "play-cli-submission",
-      "resilient-media-streaming",
-      "review-demo-video",
-      "social-video-teaser-craft",
       "store-metrics-pipelines",
       "store-submission-playbook",
-      "third-party-ip-monetization",
-      "third-party-revocation-resilience",
-      "uniform-imagery-design",
-      "web-platform-patterns",
-      "zero-cost-hosted-backend"
+      "uniform-imagery-design"
      ],
-     "missing": [
-      "app-sunset-playbook",
-      "claude-connector-mcp",
-      "connector-drafted-email-links",
-      "finance-app-foundations",
-      "github-and-google-learning-infrastructure",
-      "google-meet-addon",
-      "in-room-presenting",
-      "installed-app-oauth",
-      "live-learning-sessions",
-      "media-privacy-review",
-      "money-story-design",
-      "secrets-without-bookkeeping",
-      "shared-canvas-editing",
-      "shareplay-production-lessons",
-      "short-video-editing",
-      "social-post-craft",
-      "wikipedia-fact-extraction",
-      "zoom-apps"
-     ],
+     "missing": [],
      "only_in_app": [],
      "not_ours": [],
+     "shadows": [
+      "catalog-experience-design",
+      "cloud-appstore-submission",
+      "store-metrics-pipelines",
+      "store-submission-playbook",
+      "uniform-imagery-design"
+     ],
      "upstream": {
-      "newer_in_app": [
-       {
-        "name": "cloud-appstore-submission",
-        "basis": "the template's copy is an older version of the app's",
-        "template_date": "2026-09-30",
-        "app_date": "2026-11-22"
-       }
-      ],
-      "newer_in_template": [
-       {
-        "name": "android-production-gotchas",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-11-21",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "autonomous-fleet-testing",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "autonomous-loop-cadence",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "ci-fleet-engineering",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "concurrent-agent-device-leases",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "content-corpus-derivation",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-07",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "cross-platform-multiplayer",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "cross-platform-parity-discipline",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "device-observation-harness",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "image-cdn-discipline",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-11-21",
-        "app_date": "2026-10-28"
-       },
-       {
-        "name": "ios-production-gotchas",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-11-18",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "learner-experience-design",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-11-12",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "macos-platform-patterns",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-07",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "mobile-first-density-design",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "multiplatform-expansion-method",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "per-ecosystem-sync-islands",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-07",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "play-cli-submission",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-11-18",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "resilient-media-streaming",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-11-18",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "review-demo-video",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-12-03"
-       },
-       {
-        "name": "social-video-teaser-craft",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-01",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "third-party-ip-monetization",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-11-21",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "third-party-revocation-resilience",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-11-21",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "web-platform-patterns",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-01",
-        "app_date": "2026-10-22"
-       },
-       {
-        "name": "zero-cost-hosted-backend",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-10-22"
-       }
-      ],
+      "newer_in_app": [],
+      "newer_in_template": [],
       "changed_in_both": [
        {
         "name": "catalog-experience-design",
         "basis": "each side changed it after they parted",
         "template_date": "2026-11-18",
         "app_date": "2026-10-29"
+       },
+       {
+        "name": "cloud-appstore-submission",
+        "basis": "each side changed it after they parted",
+        "template_date": "2026-12-17",
+        "app_date": "2026-11-22"
        },
        {
         "name": "store-metrics-pipelines",
@@ -675,7 +571,7 @@
        {
         "name": "store-submission-playbook",
         "basis": "each side changed it after they parted",
-        "template_date": "2026-12-12",
+        "template_date": "2026-12-17",
         "app_date": "2026-11-22"
        },
        {
@@ -690,13 +586,11 @@
       "history": true
      },
      "template_total": 83,
-     "app_total": 155,
+     "app_total": 8,
      "outside": {
       "total": 3,
-      "same": 2,
-      "differs": [
-       "frontend-design"
-      ],
+      "same": 3,
+      "differs": [],
       "missing": []
      }
     },
@@ -724,6 +618,7 @@
        "tools/atv_run.py",
        "tools/atv_teardown.sh",
        "tools/audit_workflow_health.py",
+       "tools/cf.sh",
        "tools/ci_make_signing_p12.py",
        "tools/design_tokens.mjs",
        "tools/frame_blind.py",
@@ -731,7 +626,6 @@
        "tools/ios_run.py",
        "tools/mac_run.py",
        "tools/make_tv_banner.py",
-       "tools/no_secrets_allowlist.txt",
        "tools/play-publish.py",
        "tools/pulse_collect.py",
        "tools/qa_suite.py",
@@ -825,7 +719,25 @@
       "app_total": 24
      }
     },
-    "measure": "36 of 83 of the owner's skills current, 29 differ, 18 missing; 2 of 3 outside skills current, 1 differ, 0 missing"
+    "plugins": {
+     "state": "ok",
+     "takes": true,
+     "registered": true,
+     "enabled": [
+      "app-data",
+      "app-learning",
+      "app-method",
+      "app-platforms",
+      "app-shipping",
+      "app-social",
+      "app-tv"
+     ],
+     "not_enabled": [],
+     "expected": 7,
+     "apple_registered": true,
+     "apple_enabled": true
+    },
+    "measure": "Takes its skills from the owner's plugins (7 of 7 on; the Apple skills' author is registered). Carries 8 skill files: 3 match the template, 5 differ."
    }
   },
   {
@@ -853,14 +765,14 @@
    "github": {
     "private": false,
     "last_commit": {
-     "sha": "70f8350",
-     "date": "2026-12-17T17:06:29Z",
-     "subject": "Web: link the live App Store, Google Play and Microsoft Store listings",
-     "url": "https://github.com/bhwilkoff/Tidbits-Trivia/commit/70f83509ca15d43aa58baf574b6c6717c91086ff"
+     "sha": "68caba6",
+     "date": "2026-12-17T21:09:34Z",
+     "subject": "Take skills from plugins instead of copies (#1)",
+     "url": "https://github.com/bhwilkoff/Tidbits-Trivia/commit/68caba6da43b4dcf68f10da01d54c02a97f4d4dd"
     },
-    "commits_7d": 38,
+    "commits_7d": 39,
     "commits_7d_capped": false,
-    "commits_30d": 70,
+    "commits_30d": 71,
     "commits_30d_capped": false,
     "open_prs": 0,
     "open_issues": 0
@@ -884,62 +796,30 @@
     "build": "169",
     "file": "AppVersion.xcconfig"
    },
+   "pulse_data": null,
    "drift": {
     "skills": {
-     "same": 77,
+     "same": 0,
      "differs": [
       "autonomous-fleet-testing",
-      "cloud-appstore-submission",
-      "mobile-first-density-design",
-      "review-demo-video",
       "wikipedia-fact-extraction"
      ],
-     "missing": [
-      "in-room-presenting"
-     ],
+     "missing": [],
      "only_in_app": [],
-     "not_ours": [
-      "callkit-voip",
-      "cloudkit-sync",
-      "codable-patterns",
-      "eventkit-calendar",
-      "homekit-matter",
-      "live-activities",
-      "mapkit-location",
-      "musickit-audio",
-      "passkit-wallet",
-      "pencilkit-drawing",
-      "photos-camera-media",
-      "realitykit-ar"
+     "not_ours": [],
+     "shadows": [
+      "autonomous-fleet-testing",
+      "wikipedia-fact-extraction"
      ],
      "upstream": {
       "newer_in_app": [],
-      "newer_in_template": [
-       {
-        "name": "mobile-first-density-design",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-12-12"
-       },
-       {
-        "name": "review-demo-video",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-12-03"
-       }
-      ],
+      "newer_in_template": [],
       "changed_in_both": [
        {
         "name": "autonomous-fleet-testing",
         "basis": "each side changed it after they parted",
         "template_date": "2026-12-12",
         "app_date": "2026-09-03"
-       },
-       {
-        "name": "cloud-appstore-submission",
-        "basis": "each side changed it after they parted",
-        "template_date": "2026-09-30",
-        "app_date": "2026-07-03"
        },
        {
         "name": "wikipedia-fact-extraction",
@@ -953,13 +833,11 @@
       "history": true
      },
      "template_total": 83,
-     "app_total": 184,
+     "app_total": 5,
      "outside": {
       "total": 3,
-      "same": 2,
-      "differs": [
-       "frontend-design"
-      ],
+      "same": 3,
+      "differs": [],
       "missing": []
      }
     },
@@ -1041,7 +919,25 @@
       "app_total": 15
      }
     },
-    "measure": "77 of 83 of the owner's skills current, 5 differ, 1 missing; 2 of 3 outside skills current, 1 differ, 0 missing"
+    "plugins": {
+     "state": "ok",
+     "takes": true,
+     "registered": true,
+     "enabled": [
+      "app-data",
+      "app-learning",
+      "app-method",
+      "app-platforms",
+      "app-shipping",
+      "app-social",
+      "app-tv"
+     ],
+     "not_enabled": [],
+     "expected": 7,
+     "apple_registered": true,
+     "apple_enabled": true
+    },
+    "measure": "Takes its skills from the owner's plugins (7 of 7 on; the Apple skills' author is registered). Carries 5 skill files: 3 match the template, 2 differ."
    }
   },
   {
@@ -1064,14 +960,14 @@
    "github": {
     "private": false,
     "last_commit": {
-     "sha": "043f147",
-     "date": "2026-11-23T20:33:20Z",
-     "subject": "CI: only the repo owner can summon @claude",
-     "url": "https://github.com/bhwilkoff/Bsky-Dreams/commit/043f147bfacd0d500780856c0c580109888c1043"
+     "sha": "f799cd2",
+     "date": "2026-12-17T21:09:28Z",
+     "subject": "Take skills from plugins instead of copies (#128)",
+     "url": "https://github.com/bhwilkoff/Bsky-Dreams/commit/f799cd21377ff8d07482659c30ca90d6d26c3a4b"
     },
-    "commits_7d": 0,
+    "commits_7d": 1,
     "commits_7d_capped": false,
-    "commits_30d": 1,
+    "commits_30d": 2,
     "commits_30d_capped": false,
     "open_prs": 0,
     "open_issues": 0
@@ -1091,97 +987,15 @@
     "build": "58",
     "file": "BskyDreams-iOS/Bsky Dreams/AppVersion.xcconfig"
    },
+   "pulse_data": null,
    "drift": {
     "skills": {
      "same": 0,
      "differs": [],
-     "missing": [
-      "3d-feature-debug-loop",
-      "3d-feature-sim-validation",
-      "android-production-gotchas",
-      "androidtv-compose-focus",
-      "app-sunset-playbook",
-      "apple-app-store-cli-submission",
-      "architectural-decision-log",
-      "artwork-presentation-design",
-      "autonomous-fleet-testing",
-      "autonomous-loop-cadence",
-      "binding-design-doc-discipline",
-      "camera-recognition-pipeline",
-      "canonical-entity-identity",
-      "catalog-experience-design",
-      "ci-fleet-engineering",
-      "claude-connector-mcp",
-      "cloud-appstore-submission",
-      "concurrent-agent-device-leases",
-      "connector-drafted-email-links",
-      "content-corpus-derivation",
-      "cross-platform-determinism",
-      "cross-platform-multiplayer",
-      "cross-platform-parity-discipline",
-      "device-observation-harness",
-      "evidence-gated-catalog-curation",
-      "feature-shipping-discipline",
-      "finance-app-foundations",
-      "github-and-google-learning-infrastructure",
-      "google-meet-addon",
-      "human-shaped-review",
-      "image-cdn-discipline",
-      "in-room-presenting",
-      "installed-app-oauth",
-      "internet-archive-source",
-      "ios-production-gotchas",
-      "ios-share-extension",
-      "learner-experience-design",
-      "learning-orientation-design",
-      "live-capture-and-broadcast",
-      "live-learning-sessions",
-      "macos-native-app-shell",
-      "macos-platform-patterns",
-      "make-it-look-like-itself",
-      "marketplace-adjacent-design",
-      "media-privacy-review",
-      "mobile-first-density-design",
-      "money-story-design",
-      "multiplatform-expansion-method",
-      "native-platform-first",
-      "per-ecosystem-sync-islands",
-      "play-cli-submission",
-      "product-pulse-dashboard",
-      "provenance-honest-market-data",
-      "realitykit-3d-card-rendering",
-      "resilient-media-streaming",
-      "review-demo-video",
-      "roku-brightscript-app",
-      "secrets-without-bookkeeping",
-      "shared-canvas-editing",
-      "shared-data-plane-contract",
-      "shareplay-production-lessons",
-      "short-video-editing",
-      "smart-tv-platform-expansion",
-      "smarttv-web-app",
-      "social-post-craft",
-      "social-video-teaser-craft",
-      "store-metrics-pipelines",
-      "store-submission-playbook",
-      "ten-foot-detail-design",
-      "third-party-ip-monetization",
-      "third-party-revocation-resilience",
-      "tvos-platform-patterns",
-      "two-agent-handoff",
-      "uniform-imagery-design",
-      "universal-feature-states",
-      "values-based-feed-ranking",
-      "web-catalog-data-layer",
-      "web-content-extraction",
-      "web-platform-patterns",
-      "wikipedia-fact-extraction",
-      "windows-production-gotchas",
-      "zero-cost-hosted-backend",
-      "zoom-apps"
-     ],
+     "missing": [],
      "only_in_app": [],
      "not_ours": [],
+     "shadows": [],
      "upstream": {
       "newer_in_app": [],
       "newer_in_template": [],
@@ -1191,17 +1005,12 @@
       "history": true
      },
      "template_total": 83,
-     "app_total": 2,
+     "app_total": 1,
      "outside": {
       "total": 3,
-      "same": 0,
-      "differs": [
-       "killer-ui"
-      ],
-      "missing": [
-       "frontend-design",
-       "ui-ux-pro-max"
-      ]
+      "same": 1,
+      "differs": [],
+      "missing": []
      }
     },
     "agents_md": false,
@@ -1244,7 +1053,25 @@
       "app_total": 4
      }
     },
-    "measure": "0 of 83 of the owner's skills current, 0 differ, 83 missing; 0 of 3 outside skills current, 1 differ, 2 missing"
+    "plugins": {
+     "state": "ok",
+     "takes": true,
+     "registered": true,
+     "enabled": [
+      "app-data",
+      "app-learning",
+      "app-method",
+      "app-platforms",
+      "app-shipping",
+      "app-social",
+      "app-tv"
+     ],
+     "not_enabled": [],
+     "expected": 7,
+     "apple_registered": true,
+     "apple_enabled": true
+    },
+    "measure": "Takes its skills from the owner's plugins (7 of 7 on; the Apple skills' author is registered). Carries 1 skill file: 1 matches the template."
    }
   },
   {
@@ -1267,14 +1094,14 @@
    "github": {
     "private": false,
     "last_commit": {
-     "sha": "6d4b11b",
-     "date": "2026-12-10T20:31:46Z",
-     "subject": "Log: 1.0.45 on TestFlight; the color sets the whole look",
-     "url": "https://github.com/bhwilkoff/CentMemo/commit/6d4b11b786b41a226eafd146b012ef146a9f3cd0"
+     "sha": "13016e1",
+     "date": "2026-12-17T21:09:22Z",
+     "subject": "Take skills from plugins instead of copies (#1)",
+     "url": "https://github.com/bhwilkoff/CentMemo/commit/13016e16bf4e0982d39078b0972e938c6152c73f"
     },
-    "commits_7d": 0,
+    "commits_7d": 1,
     "commits_7d_capped": false,
-    "commits_30d": 201,
+    "commits_30d": 202,
     "commits_30d_capped": false,
     "open_prs": 0,
     "open_issues": 0
@@ -1294,234 +1121,28 @@
     "build": "46",
     "file": "AppVersion.xcconfig"
    },
+   "pulse_data": null,
    "drift": {
     "skills": {
-     "same": 43,
+     "same": 0,
      "differs": [
-      "android-production-gotchas",
-      "artwork-presentation-design",
-      "autonomous-fleet-testing",
-      "autonomous-loop-cadence",
-      "ci-fleet-engineering",
-      "claude-connector-mcp",
-      "cloud-appstore-submission",
-      "concurrent-agent-device-leases",
-      "content-corpus-derivation",
-      "cross-platform-multiplayer",
-      "cross-platform-parity-discipline",
-      "device-observation-harness",
-      "github-and-google-learning-infrastructure",
-      "google-meet-addon",
-      "image-cdn-discipline",
-      "live-learning-sessions",
-      "macos-platform-patterns",
-      "mobile-first-density-design",
-      "multiplatform-expansion-method",
-      "per-ecosystem-sync-islands",
-      "review-demo-video",
-      "secrets-without-bookkeeping",
-      "social-video-teaser-craft",
-      "store-metrics-pipelines",
-      "store-submission-playbook",
-      "third-party-ip-monetization",
-      "third-party-revocation-resilience",
-      "web-platform-patterns",
-      "zero-cost-hosted-backend"
+      "cloud-appstore-submission"
      ],
-     "missing": [
-      "app-sunset-playbook",
-      "connector-drafted-email-links",
-      "in-room-presenting",
-      "installed-app-oauth",
-      "media-privacy-review",
-      "shared-canvas-editing",
-      "shareplay-production-lessons",
-      "short-video-editing",
-      "social-post-craft",
-      "wikipedia-fact-extraction",
-      "zoom-apps"
-     ],
+     "missing": [],
      "only_in_app": [],
      "not_ours": [],
+     "shadows": [
+      "cloud-appstore-submission"
+     ],
      "upstream": {
-      "newer_in_app": [
-       {
-        "name": "claude-connector-mcp",
-        "basis": "the template's copy is an older version of the app's",
-        "template_date": "2026-11-21",
-        "app_date": "2026-11-22"
-       },
-       {
-        "name": "cloud-appstore-submission",
-        "basis": "the template's copy is an older version of the app's",
-        "template_date": "2026-09-30",
-        "app_date": "2026-11-22"
-       }
-      ],
-      "newer_in_template": [
-       {
-        "name": "android-production-gotchas",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-11-21",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "artwork-presentation-design",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-07",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "autonomous-fleet-testing",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "autonomous-loop-cadence",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "ci-fleet-engineering",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "concurrent-agent-device-leases",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "content-corpus-derivation",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-07",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "cross-platform-multiplayer",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "cross-platform-parity-discipline",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "device-observation-harness",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "github-and-google-learning-infrastructure",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-07",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "google-meet-addon",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "image-cdn-discipline",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-11-21",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "live-learning-sessions",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "macos-platform-patterns",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-07",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "mobile-first-density-design",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "multiplatform-expansion-method",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "per-ecosystem-sync-islands",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-07",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "review-demo-video",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-12",
-        "app_date": "2026-12-03"
-       },
-       {
-        "name": "social-video-teaser-craft",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-01",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "third-party-ip-monetization",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-11-21",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "third-party-revocation-resilience",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-11-21",
-        "app_date": "2026-11-21"
-       },
-       {
-        "name": "web-platform-patterns",
-        "basis": "the app's copy is an older version of the template's",
-        "template_date": "2026-12-01",
-        "app_date": "2026-11-21"
-       }
-      ],
+      "newer_in_app": [],
+      "newer_in_template": [],
       "changed_in_both": [
        {
-        "name": "secrets-without-bookkeeping",
+        "name": "cloud-appstore-submission",
         "basis": "each side changed it after they parted",
-        "template_date": "2026-12-12",
-        "app_date": "2026-11-30"
-       },
-       {
-        "name": "store-metrics-pipelines",
-        "basis": "each side changed it after they parted",
-        "template_date": "2026-11-22",
+        "template_date": "2026-12-17",
         "app_date": "2026-11-22"
-       },
-       {
-        "name": "store-submission-playbook",
-        "basis": "each side changed it after they parted",
-        "template_date": "2026-12-12",
-        "app_date": "2026-11-22"
-       },
-       {
-        "name": "zero-cost-hosted-backend",
-        "basis": "each side changed it after they parted",
-        "template_date": "2026-12-12",
-        "app_date": "2026-11-23"
        }
       ],
       "unknown": [],
@@ -1529,13 +1150,11 @@
       "history": true
      },
      "template_total": 83,
-     "app_total": 162,
+     "app_total": 4,
      "outside": {
       "total": 3,
-      "same": 2,
-      "differs": [
-       "frontend-design"
-      ],
+      "same": 3,
+      "differs": [],
       "missing": []
      }
     },
@@ -1628,7 +1247,25 @@
       "app_total": 9
      }
     },
-    "measure": "43 of 83 of the owner's skills current, 29 differ, 11 missing; 2 of 3 outside skills current, 1 differ, 0 missing"
+    "plugins": {
+     "state": "ok",
+     "takes": true,
+     "registered": true,
+     "enabled": [
+      "app-data",
+      "app-learning",
+      "app-method",
+      "app-platforms",
+      "app-shipping",
+      "app-social",
+      "app-tv"
+     ],
+     "not_enabled": [],
+     "expected": 7,
+     "apple_registered": true,
+     "apple_enabled": true
+    },
+    "measure": "Takes its skills from the owner's plugins (7 of 7 on; the Apple skills' author is registered). Carries 4 skill files: 3 match the template, 1 differ."
    }
   },
   {
@@ -1651,14 +1288,14 @@
    "github": {
     "private": false,
     "last_commit": {
-     "sha": "f601a5c",
-     "date": "2026-12-17T20:26:54Z",
-     "subject": "Fleet plan: auto-merge is allowed and the weekly reviewer exists",
-     "url": "https://github.com/bhwilkoff/UniversalAppTemplate/commit/f601a5c4a466875d1943d8ebd1f487eea837813b"
+     "sha": "d0e56e6",
+     "date": "2026-12-17T21:13:24Z",
+     "subject": "Upstream Archive Watch's remaining submission lessons into the template skill (#5)",
+     "url": "https://github.com/bhwilkoff/UniversalAppTemplate/commit/d0e56e630679bf3f8e9aba3eee8050d222b39029"
     },
-    "commits_7d": 30,
+    "commits_7d": 32,
     "commits_7d_capped": false,
-    "commits_30d": 80,
+    "commits_30d": 83,
     "commits_30d_capped": false,
     "open_prs": 1,
     "open_issues": 0
@@ -1674,6 +1311,7 @@
     "failing": []
    },
    "version": null,
+   "pulse_data": null,
    "drift": null
   },
   {
@@ -1712,10 +1350,16 @@
     "failing": []
    },
    "version": null,
+   "pulse_data": null,
    "drift": {
     "skills": {
-     "same": 83,
-     "differs": [],
+     "same": 79,
+     "differs": [
+      "claude-connector-mcp",
+      "cloud-appstore-submission",
+      "macos-platform-patterns",
+      "store-submission-playbook"
+     ],
      "missing": [],
      "only_in_app": [],
      "not_ours": [],
@@ -1761,9 +1405,31 @@
       "app_total": 1
      }
     },
-    "measure": "holds all 83 of the owner's skills, 83 matching the template and 0 differing; the 3 others in the template are outside authors' skills kept as reviewed copies"
+    "plugins": null,
+    "measure": "holds all 83 of the owner's skills, 79 matching the template and 4 differing; the 3 others in the template are outside authors' skills kept as reviewed copies"
    }
   }
  ],
- "pull_requests": []
+ "pull_requests": [
+  {
+   "number": 6,
+   "title": "Take skills from plugins instead of copies",
+   "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/6",
+   "created_at": "2026-12-17T21:24:50Z",
+   "author": "bhwilkoff",
+   "author_kind": "agent",
+   "draft": false,
+   "tier": "owner",
+   "tier_reason": "changes .claude/settings.json, which is not a shared file",
+   "files": 7,
+   "changed_lines": 601,
+   "checks": "none",
+   "held": false,
+   "held_reason": null,
+   "awaiting_claude": false,
+   "repository": "bhwilkoff/UniversalAppTemplate",
+   "app": "human-shaped",
+   "app_name": "Human Shaped"
+  }
+ ]
 }
