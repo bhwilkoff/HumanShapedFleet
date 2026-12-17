@@ -9,7 +9,8 @@ found, work done, state left.
 
 - [x] Phases 1 and 2: the page and the drift measure (live December 17).
 - [x] (a) Page fix-ups: older-layout wording, whitespace-only differences, store identifiers shown, platform lists checked, the page viewed at phone and desktop sizes.
-- [ ] (b1) Outside skills: a watch that opens a reviewed pull request in the template when an outside source changes; the page says the plugin holds all 83 of the owner's skills.
+- [x] (b1) Outside skills: a watch that opens a reviewed pull request in the template when an outside source changes; the page says the plugin holds all 83 of the owner's skills.
+- [ ] (b1b) Apple framework skills leave the template (decision 8): copies removed, the author's marketplace registered, the watch's pull request for that source closed; review the other sources' pull requests.
 - [ ] (b2) Upstream candidates: skills only in an app or newer there, listed on the page; generic ones upstreamed to the template.
 - [ ] (b3) Apps take the owner's skills from the plugin (Ear Drama first), keeping outside skills as reviewed copies.
 - [ ] (c) Store and product health on the page.
@@ -18,6 +19,9 @@ found, work done, state left.
 - [ ] (f) Rollouts as issues.
 - [ ] (g) Changelog, showcase, support pages, post drafts.
 - [ ] (h) Weekly digest.
+- [ ] (i) A next action for every app, from its scratchpad, parity gaps, store state, and open work (decision 9).
+- [ ] (j) Agent work per app per week: commits, pull requests, and loops (decision 9).
+- [ ] (k) The week's attention: which apps have had work and which are due, to spread each week's allowance (decision 9).
 
 ## Waiting on the owner
 
@@ -27,3 +31,4 @@ found, work done, state left.
 
 - **Tick 1, December 17, 2026, 1:10 PM.** Found: page live, data collected with no errors, 8 Needs attention items, plugin packages 83 of 173 template skills. Did: started this log and a builder on item (a). Left: (a) in progress.
 - **Tick 2, December 17, 2026, 1:45 PM.** Found: (a) built and live; I looked at the dark desktop screenshot: Needs attention, Worth watching, and cards with store links read well. The plugin's 90 'missing' skills are outside authors' skills left out on purpose. Asked the owner how outside skills should reach apps; answer recorded in the plan (decision 6). Did: split (b) into b1 to b3 and started a builder on b1. Left: b1 in progress.
+- **Tick 3, December 17, 2026, 2:25 PM.** Found: b1 built and its tests pass; first check: swift-ios-skills 12 commits ahead (82 skills changed, 14 new), ui-ux-pro-max 208 ahead and modified here, frontend-design 1 file, app-store-screenshots 94 ahead, killer-ui current. The watch could not open a pull request (a repository setting). Asked the owner two questions; answers are decisions 7 to 9 in the plan. Did: turned on the setting for the template at the owner's word, re-ran the watch, added items b1b, i, j, k. Left: b1b starting.
