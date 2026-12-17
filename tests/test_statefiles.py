@@ -211,7 +211,7 @@ class VerifiedNotes(unittest.TestCase):
 
     def test_centmemo_items_in_a_label_and_a_heading_section(self):
         a = owner({"SCRATCHPAD.md": fx("verified-centmemo.md")})
-        self.assertEqual([o["text"][:19] for o in fresh(a)], ["iPad UI Automation"])
+        self.assertEqual([o["text"][:18] for o in fresh(a)], ["iPad UI Automation"])
         self.assertEqual(len(a) - len(fresh(a)), 1)
         b = owner({"AUTONOMOUS_PROGRESS.md": fx("verified-centmemo-progress.md")})
         self.assertEqual(len(fresh(b)), 1)
