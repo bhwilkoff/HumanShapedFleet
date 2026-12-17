@@ -115,6 +115,7 @@ function attention(data, now = new Date(), thresholds = THRESHOLDS) {
     }
   }
   out.push(...pullAttention(data));
+  out.push(...upstreamAttention(data));
   const order = { high: 0, decide: 1, medium: 2, low: 3, watch: 4 };
   return out.sort((a, b) => order[a.severity] - order[b.severity]);
 }
@@ -149,13 +150,32 @@ function pullAttention(data) {
   return out;
 }
 
+function upstreamSummary(data) {
+  const rows = [];
+  for (const app of data.apps || []) {
+    const u = app.drift && app.drift.skills && app.drift.skills.upstream;
+    if (!u || app.kind !== "app") continue;
+    rows.push({ app: app.id, name: app.name, newer: (u.newer_in_app || []).length, both: (u.changed_in_both || []).length, only: (u.only_in_app || []).length });
+  }
+  return rows;
+}
+
+function upstreamAttention(data) {
+  const rows = upstreamSummary(data).filter((r) => r.newer > 0);
+  if (!rows.length) return [];
+  const total = rows.reduce((n, r) => n + r.newer, 0);
+  const where = rows.map((r) => `${r.name} ${r.newer}`).join(", ");
+  return [{ app: rows[0].app, name: "Fleet", rule: "skills-newer-in-app", severity: "medium",
+    message: `${plural(total, "skill is", "skills are")} newer in an app than in the template (${where}) and could go upstream.` }];
+}
+
 function staleness(data, now = new Date(), thresholds = THRESHOLDS) {
   if (!data.collected_at) return { stale: true, days: null };
   const d = (now - new Date(data.collected_at)) / DAY;
   return { stale: d > thresholds.staleDays, days: Math.floor(d) };
 }
 
-if (typeof module !== "undefined") module.exports = { pullSummary, TIER_NAMES, RULES, THRESHOLDS, attention, staleness, versionLike, versionTag, commitCount, storeLinks, platformName };
+if (typeof module !== "undefined") module.exports = { upstreamSummary, pullSummary, TIER_NAMES, RULES, THRESHOLDS, attention, staleness, versionLike, versionTag, commitCount, storeLinks, platformName };
 
 /* ------------------------------------------------------------------ page */
 
@@ -332,6 +352,25 @@ if (typeof document !== "undefined") (function () {
     return "Neither AGENTS.md nor CLAUDE.md is present.";
   }
 
+  function upstreamSection(u) {
+    const when = (r) => (r.app_date && r.template_date ? `, app ${r.app_date}, template ${r.template_date}` : "");
+    const rows = (title, list, note) => list.length ? h("details", { open: title === "Newer in the app" },
+      h("summary", { text: `${title} (${list.length})` }),
+      note ? h("p", { class: "muted", text: note }) : null,
+      h("ul", {}, list.map((r) => h("li", { text: `${r.name}${when(r)}` })))) : null;
+    const total = u.newer_in_app.length + u.changed_in_both.length + u.only_in_app.length;
+    return h("div", {},
+      h("h3", { text: "Could go upstream" }),
+      u.history ? null : h("p", { class: "muted", text: "The history of this repository or the template could not be read, so which side is newer is unknown." }),
+      total || u.unknown.length ? null : h("p", { class: "clear", text: "Nothing here is newer than the template, and nothing is only here." }),
+      rows("Newer in the app", u.newer_in_app, "Changed in the app after the template's copy."),
+      rows("Changed in both", u.changed_in_both, "Each side changed it; merge by hand, keeping both."),
+      u.only_in_app.length ? h("details", {}, h("summary", { text: `Only in the app (${u.only_in_app.length})` }),
+        h("ul", {}, u.only_in_app.map((r) => h("li", {}, h("strong", { text: r.name }), r.description ? ` ${r.description}` : "")))) : null,
+      rows("Newer in the template", u.newer_in_template, "The app's copy is behind; the sync brings it up to date."),
+      rows("Unknown", u.unknown, "Which side is newer could not be told."));
+  }
+
   function drift(app, d) {
     const s = d.skills, sh = d.shared;
     const plugin = app.kind === "plugin";
@@ -344,7 +383,7 @@ if (typeof document !== "undefined") (function () {
       listBlock(plugin ? "Owner's skills not packaged" : "Owner's skills missing here", s.missing),
       s.outside && !plugin ? listBlock("Outside skills that differ", s.outside.differs, "Written by other people; the template keeps reviewed copies.") : null,
       s.outside && !plugin ? listBlock("Outside skills missing here", s.outside.missing) : null,
-      listBlock("Skills only here", s.only_in_app, "The template does not have these."),
+      s.upstream ? upstreamSection(s.upstream) : listBlock("Skills only here", s.only_in_app, "The template does not have these."),
       listBlock("Tools that differ", sh.tools.differs),
       listBlock("Docs that differ", sh.docs.differs),
       listBlock("Workflows that differ", sh.workflows.differs));

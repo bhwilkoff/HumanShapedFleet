@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { attention, staleness, THRESHOLDS, versionTag, commitCount, storeLinks } = require("../fleet.js");
+const { attention, staleness, THRESHOLDS, versionTag, commitCount, storeLinks, upstreamSummary } = require("../fleet.js");
 
 const now = new Date("2026-12-17T12:00:00Z");
 const daysAgo = (n) => new Date(now - n * 86400000).toISOString();
@@ -113,4 +113,18 @@ test("counts by tier and the waiting list", () => {
   assert.strictEqual(s.awaiting.length, 1);
   assert.strictEqual(s.held.length, 1);
   assert.strictEqual(s.owner.length, 1);
+});
+
+const up = (o) => base({ drift: { agents_md: true, claude_md: true, skills: { differs: [], missing: [], template_total: 9, upstream: { newer_in_app: [], newer_in_template: [], changed_in_both: [], unknown: [], only_in_app: [], history: true, ...o } } } });
+test("a skill newer in an app raises one fleet-wide count", () => {
+  const items = attention({ apps: [up({ newer_in_app: [{ name: "x" }, { name: "y" }] }), { ...up({ newer_in_app: [{ name: "z" }] }), id: "b", name: "B" }] }, now);
+  const u = items.filter((i) => i.rule === "skills-newer-in-app");
+  assert.strictEqual(u.length, 1);
+  assert.match(u[0].message, /^3 skills are newer in an app/);
+  assert.match(u[0].message, /A 2, B 1/);
+});
+test("only-here, changed-in-both, newer-in-template and unknown skills do not raise it (negative control)", () => {
+  const quiet = up({ only_in_app: [{ name: "o" }], changed_in_both: [{ name: "c" }], newer_in_template: [{ name: "t" }], unknown: [{ name: "u" }] });
+  assert.deepStrictEqual(run(quiet), []);
+  assert.deepStrictEqual(upstreamSummary({ apps: [quiet] }), [{ app: "a", name: "A", newer: 0, both: 1, only: 1 }]);
 });

@@ -87,7 +87,22 @@
         "play_package": "com.tidbitstrivia.app"
       },
       "active": true,
-      "platforms_basis": "Checked December 17, 2026: the Xcode project supports iOS, tvOS, and macOS; android/ has a Gradle project; windows/ has Tidbits projects with four Windows workflows; the web files sit at the root. PARITY.md has Web, iOS, tvOS, and Android columns."
+      "platforms_basis": "Checked December 17, 2026: the Xcode project supports iOS, tvOS, and macOS; android/ has a Gradle project; windows/ has Tidbits projects with four Windows workflows; the web files sit at the root. PARITY.md has Web, iOS, tvOS, and Android columns.",
+      "skills_not_ours": [
+        "callkit-voip",
+        "cloudkit-sync",
+        "codable-patterns",
+        "eventkit-calendar",
+        "homekit-matter",
+        "live-activities",
+        "mapkit-location",
+        "musickit-audio",
+        "passkit-wallet",
+        "pencilkit-drawing",
+        "photos-camera-media",
+        "realitykit-ar"
+      ],
+      "skills_not_ours_basis": "Twelve Apple framework skills whose text and description style match the outside swift-ios-skills collection, kept under shorter names in the first commit of the app's skills folder; they are an outside author's work, not the owner's."
     },
     {
       "id": "bsky-dreams",

@@ -239,6 +239,91 @@ def outside_skill_names(template_root: Path) -> set[str]:
     return {n for src in sources.values() for n in src.get("skills", {})}
 
 
+def formerly_copied_names(template_root: Path) -> set[str]:
+    """Names of outside skills the template once copied and no longer does."""
+    f = template_root / ".claude/skills/OUTSIDE-SKILLS.json"
+    if not f.is_file():
+        return set()
+    try:
+        sources = json.loads(f.read_text()).get("sources", {})
+    except ValueError:
+        return set()
+    return {n for src in sources.values() for n in src.get("formerly_copied", [])}
+
+
+def skill_description(path: Path) -> str:
+    """The description line of a skill's front matter, unquoted and shortened."""
+    try:
+        text = path.read_text(errors="replace")
+    except OSError:
+        return ""
+    m = re.match(r"---\s*\n(.*?)\n---", text, re.S)
+    if not m:
+        return ""
+    d = re.search(r"^description:\s*(.*?)(?=^\S|\Z)", m.group(1), re.S | re.M)
+    if not d:
+        return ""
+    desc = " ".join(d.group(1).split()).strip("\"'")
+    return desc if len(desc) <= 280 else desc[:277].rstrip() + "..."
+
+
+class SkillGit:
+    """What a repository's own history says about one skill: when its last commit
+    touched it, and every version of its SKILL.md it has ever held. Unknown, never
+    guessed, when the clone has no full history."""
+
+    def __init__(self, root: Path):
+        self.root = root
+        self.ok = self._git("rev-parse", "--is-shallow-repository") == "false"
+
+    def _git(self, *args: str) -> str | None:
+        r = subprocess.run(["git", "-C", str(self.root), *args], capture_output=True, text=True, timeout=120)
+        return r.stdout.strip() if r.returncode == 0 else None
+
+    def date(self, name: str) -> dt.datetime | None:
+        if not self.ok:
+            return None
+        out = self._git("log", "-1", "--format=%cI", "--", f".claude/skills/{name}/")
+        try:
+            return dt.datetime.fromisoformat(out) if out else None
+        except ValueError:
+            return None
+
+    def current(self, name: str) -> str | None:
+        return self._git("rev-parse", f"HEAD:.claude/skills/{name}/SKILL.md") if self.ok else None
+
+    def versions(self, name: str) -> set[str]:
+        out = self._git("log", "--format=", "--raw", "--no-abbrev", "--",
+                        f".claude/skills/{name}/SKILL.md") if self.ok else None
+        return {line.split()[3] for line in (out or "").splitlines() if line.startswith(":")}
+
+
+DIRECTIONS = ("newer_in_app", "newer_in_template", "changed_in_both", "unknown")
+
+
+def skill_direction(name: str, template: SkillGit | None, app: SkillGit | None) -> tuple[str, str, dict]:
+    """Which side moved on, for one skill that differs. Content history decides first:
+    an app copy that equals an older template version is only stale, and a template
+    copy that equals an older app version means the app moved on. When neither
+    contains the other, the date of the last commit that touched it on each side
+    decides; a template that is later than an app that also changed is 'changed in both'."""
+    if not template or not app or not template.ok or not app.ok:
+        return "unknown", "history was not available for one side", {}
+    td, ad = template.date(name), app.date(name)
+    dates = {"template_date": td.date().isoformat() if td else None,
+             "app_date": ad.date().isoformat() if ad else None}
+    tc, ac = template.current(name), app.current(name)
+    if not (tc and ac and td and ad):
+        return "unknown", "a date or version could not be read", dates
+    if ac in template.versions(name):
+        return "newer_in_template", "the app's copy is an older version of the template's", dates
+    if tc in app.versions(name):
+        return "newer_in_app", "the template's copy is an older version of the app's", dates
+    if ad > td:
+        return "newer_in_app", "the app's last commit on it is later than the template's", dates
+    return "changed_in_both", "each side changed it after they parted", dates
+
+
 def compare_maps(template: dict[str, str], app: dict[str, str]) -> dict:
     same = sorted(k for k in template if k in app and template[k] == app[k])
     differs = sorted(k for k in template if k in app and template[k] != app[k])
@@ -247,7 +332,8 @@ def compare_maps(template: dict[str, str], app: dict[str, str]) -> dict:
     return {"same": len(same), "differs": differs, "missing": missing, "only_in_app": only}
 
 
-def compare_trees(template_root: Path, app_root: Path, kind: str = "app") -> dict:
+def compare_trees(template_root: Path, app_root: Path, kind: str = "app",
+                  not_ours: set[str] | None = None, history: bool = False) -> dict:
     skill_glob = ".claude/skills/*/SKILL.md" if kind == "app" else "plugins/*/skills/*/SKILL.md"
     t_all = skill_hashes(template_root, ".claude/skills/*/SKILL.md")
     a_sk = skill_hashes(app_root, skill_glob)
@@ -255,7 +341,12 @@ def compare_trees(template_root: Path, app_root: Path, kind: str = "app") -> dic
     t_sk = {k: v for k, v in t_all.items() if k not in outside_names}
     t_out = {k: v for k, v in t_all.items() if k in outside_names}
     skills = compare_maps(t_sk, a_sk)
-    skills["only_in_app"] = sorted(k for k in a_sk if k not in t_all)
+    not_ours = not_ours or set()
+    gone = formerly_copied_names(template_root)
+    skills["only_in_app"] = sorted(k for k in a_sk if k not in t_all and k not in not_ours and k not in gone)
+    skills["not_ours"] = sorted(k for k in a_sk if k in not_ours and k not in t_all)
+    if kind == "app":
+        skills["upstream"] = upstream(template_root, app_root, skills, skill_glob, history)
     skills["template_total"] = len(t_sk)
     skills["app_total"] = len(a_sk)
     out = compare_maps(t_out, a_sk)
@@ -280,6 +371,23 @@ def compare_trees(template_root: Path, app_root: Path, kind: str = "app") -> dic
     return {"skills": skills, "agents_md": agents, "claude_md": claude_md,
             "claude_imports_agents": bool(imports), "shared": shared,
             "measure": measure(skills, kind)}
+
+
+def upstream(template_root: Path, app_root: Path, skills: dict, skill_glob: str, history: bool) -> dict:
+    """Skills the template could gain from this app: those only here, with their
+    description line, and each differing skill sorted by which side is newer."""
+    tg = SkillGit(template_root) if history else None
+    ag = SkillGit(app_root) if history else None
+    rows: dict[str, list] = {d: [] for d in DIRECTIONS}
+    for name in skills["differs"]:
+        direction, basis, dates = skill_direction(name, tg, ag)
+        rows[direction].append({"name": name, "basis": basis, **dates})
+    only = []
+    for name in skills["only_in_app"]:
+        d = ag.date(name) if ag else None
+        only.append({"name": name, "description": skill_description(app_root / skill_glob.replace("*/SKILL.md", f"{name}/SKILL.md", 1)),
+                     "date": d.date().isoformat() if d else None})
+    return {**rows, "only_in_app": only, "history": bool(history and tg and ag and tg.ok and ag.ok)}
 
 
 def measure(skills: dict, kind: str = "app") -> str:
@@ -314,6 +422,22 @@ def shallow_clone(repo: str, branch: str, dest: Path) -> None:
         raise RuntimeError(f"could not clone {repo}@{branch}: {r.stderr.strip().splitlines()[-1] if r.stderr.strip() else r.returncode}")
 
 
+def history_clone(repo: str, branch: str, dest: Path) -> bool:
+    """A clone with every commit and tree but no old file contents, enough to ask which
+    commit last touched a skill and which versions it has held. Falls back to a shallow
+    clone, with no history, when the host refuses a partial one."""
+    r = subprocess.run(
+        ["git", "clone", "--quiet", "--filter=blob:none", "--branch", branch,
+         f"https://github.com/{repo}.git", str(dest)],
+        capture_output=True, text=True, timeout=600,
+        env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+    if r.returncode == 0:
+        return True
+    shutil.rmtree(dest, ignore_errors=True)
+    shallow_clone(repo, branch, dest)
+    return False
+
+
 # ---------------------------------------------------------------------- main
 
 def isolated(errors: list, app_id: str, source: str, fn):
@@ -332,12 +456,13 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
     apps = []
     pulls: list[dict] = []
     seen_repos: set[str] = set()
+    template_history: list[bool] = []
     try:
         template_dir = None
         if with_drift:
             tdir = work / "template"
-            ok = isolated(errors, "template", "drift", lambda: shallow_clone(
-                manifest["template"], "main", tdir) or True)
+            ok = isolated(errors, "template", "drift", lambda: (
+                template_history.append(history_clone(manifest["template"], "main", tdir)), True)[1])
             template_dir = tdir if ok else None
         for e in entries:
             a = {k: e[k] for k in ("id", "name", "kind", "repository", "branch", "platforms",
@@ -359,9 +484,11 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
             if with_drift and e.get("drift", True) is not False and template_dir:
                 def do_drift(e=e):
                     d = work / e["id"]
-                    shallow_clone(e["repository"], e["branch"], d)
                     kind = "plugin" if e.get("drift") == "plugin" else "app"
-                    return compare_trees(template_dir, d, kind)
+                    full = history_clone(e["repository"], e["branch"], d) if kind == "app" else \
+                        (shallow_clone(e["repository"], e["branch"], d), False)[1]
+                    return compare_trees(template_dir, d, kind, set(e.get("skills_not_ours", [])),
+                                         bool(full and template_history and template_history[0]))
                 a["drift"] = isolated(errors, e["id"], "drift", do_drift)
             apps.append(a)
     finally:

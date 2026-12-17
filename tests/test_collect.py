@@ -1,4 +1,6 @@
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -154,6 +156,103 @@ class OutsideSkills(unittest.TestCase):
         self.assertIn("holds 1 of the owner's 2 skills, 1 not packaged", m)
 
 
+def git(root: Path, *args: str, date: str | None = None):
+    env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.com",
+           "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.com"}
+    if date:
+        env["GIT_COMMITTER_DATE"] = env["GIT_AUTHOR_DATE"] = date + "T12:00:00+00:00"
+    subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True, env=env)
+
+
+def commit_skill(root: Path, name: str, text: str, date: str):
+    if not (root / ".git").exists():
+        root.mkdir(parents=True, exist_ok=True)
+        git(root, "init", "-q", "-b", "main")
+    write(root, f".claude/skills/{name}/SKILL.md", text)
+    git(root, "add", "-A")
+    git(root, "commit", "-q", "-m", f"{name} {date}", date=date)
+
+
+class Upstream(unittest.TestCase):
+    """Which side moved on, from each repository's own history."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.t = Path(self.tmp.name) / "template"
+        self.a = Path(self.tmp.name) / "app"
+        for n in ("stale", "ahead", "both", "same"):
+            commit_skill(self.t, n, f"{n} one", "2026-01-01")
+            commit_skill(self.a, n, f"{n} one", "2026-01-02")
+        commit_skill(self.t, "stale", "stale two", "2026-03-01")
+        commit_skill(self.a, "ahead", "ahead two with the app's lesson", "2026-03-01")
+        commit_skill(self.a, "both", "both, the app's edit", "2026-02-01")
+        commit_skill(self.t, "both", "both, the template's edit", "2026-03-01")
+        commit_skill(self.a, "mine", "---\nname: mine\ndescription: \"Use when a thing happens.\"\n---\nbody", "2026-04-01")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def up(self, **kw):
+        return collect.compare_trees(self.t, self.a, history=True, **kw)["skills"]["upstream"]
+
+    def names(self, rows):
+        return [r["name"] for r in rows]
+
+    def test_each_direction(self):
+        u = self.up()
+        self.assertTrue(u["history"])
+        self.assertEqual(self.names(u["newer_in_template"]), ["stale"])
+        self.assertEqual(self.names(u["newer_in_app"]), ["ahead"])
+        self.assertEqual(self.names(u["changed_in_both"]), ["both"])
+        self.assertEqual(u["unknown"], [])
+        self.assertEqual(u["newer_in_app"][0]["app_date"], "2026-03-01")
+        self.assertEqual(u["newer_in_app"][0]["template_date"], "2026-01-01")
+
+    def test_stale_copy_is_not_newer_even_when_its_commit_is_later(self):
+        commit_skill(self.t, "late", "late one", "2026-01-01")
+        commit_skill(self.t, "late", "late two", "2026-02-01")
+        commit_skill(self.a, "late", "late one", "2026-05-01")
+        u = self.up()
+        row = [r for r in u["newer_in_template"] if r["name"] == "late"][0]
+        self.assertEqual((row["app_date"], row["template_date"]), ("2026-05-01", "2026-02-01"))
+        self.assertNotIn("late", self.names(u["newer_in_app"]))
+
+    def test_only_in_app_carries_its_description(self):
+        u = self.up()
+        self.assertEqual(u["only_in_app"], [{"name": "mine", "description": "Use when a thing happens.", "date": "2026-04-01"}])
+
+    def test_not_ours_is_left_out(self):
+        self.assertEqual(self.up(not_ours={"mine"})["only_in_app"], [])
+
+    def test_without_history_everything_that_differs_is_unknown_and_says_so(self):
+        s = collect.compare_trees(self.t, self.a, history=False)["skills"]["upstream"]
+        self.assertFalse(s["history"])
+        self.assertEqual(sorted(self.names(s["unknown"])), ["ahead", "both", "stale"])
+        self.assertEqual(s["newer_in_app"], [])
+
+    def test_shallow_clone_is_unknown_not_guessed(self):
+        shallow = Path(self.tmp.name) / "shallow"
+        subprocess.run(["git", "clone", "-q", "--depth", "1", f"file://{self.a}", str(shallow)], check=True, capture_output=True)
+        s = collect.compare_trees(self.t, shallow, history=True)["skills"]["upstream"]
+        self.assertFalse(s["history"])
+        self.assertEqual(s["newer_in_app"], [])
+
+    def test_negative_control_identical_skills_raise_nothing(self):
+        t2, a2 = Path(self.tmp.name) / "t2", Path(self.tmp.name) / "a2"
+        for r in (t2, a2):
+            commit_skill(r, "x", "x", "2026-01-01")
+        u = collect.compare_trees(t2, a2, history=True)["skills"]["upstream"]
+        self.assertEqual([u[k] for k in ("newer_in_app", "newer_in_template", "changed_in_both", "unknown", "only_in_app")], [[]] * 5)
+
+    def test_plugin_has_no_upstream_section(self):
+        self.assertNotIn("upstream", collect.compare_trees(self.t, self.a, "plugin")["skills"])
+
+    def test_formerly_copied_outside_skills_are_not_only_here(self):
+        write(self.t, ".claude/skills/OUTSIDE-SKILLS.json",
+              json.dumps({"sources": {"s": {"formerly_copied": ["mine"]}}}))
+        self.assertEqual(self.up()["only_in_app"], [])
+
+
 class Version(unittest.TestCase):
     def test_parse(self):
         v = collect.parse_version("// c\nMARKETING_VERSION = 1.52.23\nCURRENT_PROJECT_VERSION = 2250\n")
@@ -191,6 +290,9 @@ class Manifest(unittest.TestCase):
             if a["platforms"]:
                 self.assertTrue(a.get("platforms_basis"), f"{a['id']} must say how its platforms were found")
         self.assertRegex(self.m["template"], r"^[\w.-]+/[\w.-]+$")
+        for a in self.m["apps"]:
+            if a.get("skills_not_ours"):
+                self.assertTrue(a.get("skills_not_ours_basis"), f"{a['id']} must say why those skills are not the owner's")
 
     def test_no_secrets_in_manifest(self):
         text = (ROOT / "fleet.json").read_text().lower()
