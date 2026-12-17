@@ -12,6 +12,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 import sync_apps  # noqa: E402
 import tiers  # noqa: E402
 
+os.environ.update(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+
 MANIFEST = {
     "version": 1,
     "shared": {"folders": [".claude/skills/", "tools/", "docs/", ".github/workflows/"],
