@@ -408,3 +408,10 @@ for quiet weeks.
      products, though a single post shows none of the apps well.
    - Not at all. The apps reach their people through stores, search, and
      communities only.
+
+## Decisions by the owner, December 17, 2026
+
+1. **Archive Watch's automated posting:** keep Bluesky and Mastodon; stop the automated Instagram, Threads, and YouTube posting. No other app gets a posting machine.
+2. **Who posts:** the owner, by hand, with a kit prepared for him (facts, links, screenshots, and a checklist of where that app's people are). Each app keeps his one line and his paragraph, dated and reused, never regenerated. Drafts, if any, sit in a folder marked as drafts.
+3. **Ear Drama:** tell listeners now, honestly about what is in it, without promising the sources that are off.
+4. **Product Hunt:** one app at a time, Ear Drama first in late January, and never before that app's support and privacy pages are fixed and a press page and short video exist.

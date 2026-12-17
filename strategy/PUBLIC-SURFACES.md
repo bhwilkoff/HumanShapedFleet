@@ -317,3 +317,10 @@ may notice that a page is wrong; it may not become the page.
      and TVs, where store notes are hard to find, can see what changed.
    - No, store "What's New" only. People who do not open a store never see what
      changed.
+
+## Decisions by the owner, December 17, 2026
+
+1. **Fix the gaps now, each on its own site, for the owner's review.** A session drafts each missing or outdated page on that app's own site, in that app's voice and design, from the app's real data practices, as a pull request the owner reads before it merges. Store answers (such as Play Data safety) are listed for the owner to change himself.
+2. **One support address per app on its own domain**, all forwarding to one inbox. The owner's personal address leaves the public pages. Forwarding is a DNS change on each domain and is the owner's to make or approve; a page does not name a new address until that address receives mail.
+3. **The maker page is learningischange.com/portfolio/apps/.** Each app links to it with one quiet line in About or credits, never a banner. Nothing about support or privacy moves there.
+4. **No What's new pages for now.**
