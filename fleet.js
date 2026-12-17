@@ -114,8 +114,39 @@ function attention(data, now = new Date(), thresholds = THRESHOLDS) {
       if (message) out.push({ app: app.id, name: app.name, rule: rule.id, severity: rule.severity, message });
     }
   }
+  out.push(...pullAttention(data));
   const order = { high: 0, decide: 1, medium: 2, low: 3, watch: 4 };
   return out.sort((a, b) => order[a.severity] - order[b.severity]);
+}
+
+const TIER_NAMES = { automatic: "Automatic", claude: "Claude reviews", owner: "Yours" };
+
+function pullSummary(data) {
+  const prs = data.pull_requests || [];
+  const byTier = { automatic: 0, claude: 0, owner: 0 };
+  for (const p of prs) if (p.tier in byTier) byTier[p.tier] += 1;
+  return {
+    total: prs.length,
+    byTier,
+    held: prs.filter((p) => p.held),
+    stuck: prs.filter((p) => p.tier === "automatic" && p.checks === "failing" && !p.held),
+    awaiting: prs.filter((p) => p.awaiting_claude),
+    owner: prs.filter((p) => p.tier === "owner" && !p.held),
+  };
+}
+
+function pullAttention(data) {
+  const s = pullSummary(data);
+  const out = [];
+  for (const p of s.held) {
+    out.push({ app: p.app, name: p.app_name, rule: "held-pr", severity: "decide",
+      message: `Held: ${p.repository} #${p.number}, ${p.title}. ${p.held_reason || "No reason given."}` });
+  }
+  for (const p of s.stuck) {
+    out.push({ app: p.app, name: p.app_name, rule: "automatic-pr-failing", severity: "medium",
+      message: `${p.repository} #${p.number} would merge itself but its checks are failing: ${p.title}.` });
+  }
+  return out;
 }
 
 function staleness(data, now = new Date(), thresholds = THRESHOLDS) {
@@ -124,7 +155,7 @@ function staleness(data, now = new Date(), thresholds = THRESHOLDS) {
   return { stale: d > thresholds.staleDays, days: Math.floor(d) };
 }
 
-if (typeof module !== "undefined") module.exports = { RULES, THRESHOLDS, attention, staleness, versionLike, versionTag, commitCount, storeLinks, platformName };
+if (typeof module !== "undefined") module.exports = { pullSummary, TIER_NAMES, RULES, THRESHOLDS, attention, staleness, versionLike, versionTag, commitCount, storeLinks, platformName };
 
 /* ------------------------------------------------------------------ page */
 
@@ -212,6 +243,27 @@ if (typeof document !== "undefined") (function () {
         h("span", { text: i.message }))));
   }
 
+  function prRow(p) {
+    const state = p.held ? "held" : p.awaiting_claude ? "waiting for Claude" : p.checks === "failing" ? "checks failing" : p.checks === "pending" ? "checks running" : "";
+    return h("li", {},
+      link(p.url, `${p.repository} #${p.number}`), ` ${p.title}, `,
+      `${ago(p.created_at).replace(" ago", "")} old, by ${p.author_kind === "person" ? p.author : p.author_kind}`,
+      state ? `, ${state}` : "");
+  }
+
+  function pullRequests() {
+    const s = pullSummary(data);
+    if (!s.total) return h("div", {}, h("h2", { text: "Pull requests" }), h("p", { class: "clear", text: "Nothing is waiting." }));
+    const group = (title, rows) => rows.length ? h("div", {}, h("h3", { text: `${title} (${rows.length})` }), h("ul", { class: "prs" }, rows.map(prRow))) : null;
+    return h("div", {},
+      h("h2", { text: "Pull requests" }),
+      h("p", { class: "muted", text: `${plural(s.total, "pull request", "pull requests")} open: ${s.byTier.automatic} automatic, ${s.byTier.claude} for Claude to review, ${s.byTier.owner} for you.` }),
+      group("Waiting for a Claude review", s.awaiting),
+      group("Held", s.held),
+      group("Automatic, stuck on a failing check", s.stuck),
+      group("Yours to decide", s.owner));
+  }
+
   function home() {
     const all = attention(data);
     const items = all.filter((i) => i.severity !== "watch");
@@ -222,6 +274,7 @@ if (typeof document !== "undefined") (function () {
       attentionList(items),
       watch.length ? h("h2", { text: "Worth watching" }) : null,
       attentionList(watch, ""),
+      pullRequests(),
       h("h2", { text: "Every app" }),
       data.apps.length ? h("div", { class: "grid" }, data.apps.map(card)) : empty());
   }

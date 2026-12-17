@@ -86,3 +86,31 @@ test("stale data is called stale after two days", () => {
   assert.strictEqual(staleness({ collected_at: daysAgo(3) }, now).stale, true);
   assert.strictEqual(staleness({}, now).stale, true);
 });
+
+const { pullSummary } = require("../fleet.js");
+const pr = (over = {}) => ({ app: "a", app_name: "A", repository: "o/a", number: 1, title: "T", tier: "owner", checks: "passing", held: false, held_reason: null, awaiting_claude: false, ...over });
+test("no pull requests: nothing is waiting and raises nothing (negative control)", () => {
+  const s = pullSummary({ apps: [] });
+  assert.strictEqual(s.total, 0);
+  assert.deepStrictEqual(attention({ apps: [base()], pull_requests: [] }, now), []);
+});
+test("a held pull request is a decide item carrying its reason", () => {
+  const items = attention({ apps: [base()], pull_requests: [pr({ held: true, held_reason: "It adds a script.", tier: "claude" })] }, now);
+  assert.deepStrictEqual(items.map((i) => [i.rule, i.severity]), [["held-pr", "decide"]]);
+  assert.match(items[0].message, /It adds a script\./);
+});
+test("an automatic pull request is flagged only when its checks fail", () => {
+  const rules = (checks) => attention({ apps: [base()], pull_requests: [pr({ tier: "automatic", checks })] }, now).map((i) => i.rule);
+  assert.deepStrictEqual(rules("failing"), ["automatic-pr-failing"]);
+  assert.deepStrictEqual(rules("passing"), []);
+  assert.deepStrictEqual(rules("pending"), []);
+  const owner = attention({ apps: [base()], pull_requests: [pr({ tier: "owner", checks: "failing" })] }, now);
+  assert.deepStrictEqual(owner, []);
+});
+test("counts by tier and the waiting list", () => {
+  const s = pullSummary({ pull_requests: [pr({ tier: "automatic" }), pr({ tier: "claude", awaiting_claude: true }), pr({ tier: "claude", held: true }), pr()] });
+  assert.deepStrictEqual(s.byTier, { automatic: 1, claude: 2, owner: 1 });
+  assert.strictEqual(s.awaiting.length, 1);
+  assert.strictEqual(s.held.length, 1);
+  assert.strictEqual(s.owner.length, 1);
+});

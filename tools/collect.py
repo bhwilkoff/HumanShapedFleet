@@ -28,6 +28,8 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import tiers  # noqa: E402
 MANIFEST = ROOT / "fleet.json"
 OUT = ROOT / "data" / "fleet.json"
 API = "https://api.github.com"
@@ -105,6 +107,24 @@ def src_github(gh: GitHub, entry: dict, t: dt.datetime) -> dict:
     prs = gh.get(f"/repos/{repo}/pulls", {"state": "open", "per_page": 100})
     out["open_prs"] = len(prs)
     out["open_issues"] = max(0, info.get("open_issues_count", 0) - len(prs))
+    return out
+
+
+def src_pulls(gh: GitHub, repo: str, is_template: bool, t: dt.datetime) -> list[dict]:
+    """Every open pull request in one repository, with its tier from the files it changes."""
+    rows = gh.get(f"/repos/{repo}/pulls", {"state": "open", "per_page": 100})
+    out = []
+    for pr in rows:
+        n = pr["number"]
+        files = gh.get(f"/repos/{repo}/pulls/{n}/files", {"per_page": 100})
+        truncated = len(files) >= 100
+        comments = gh.get(f"/repos/{repo}/issues/{n}/comments", {"per_page": 100})
+        sha = pr["head"]["sha"]
+        runs = gh.get(f"/repos/{repo}/commits/{sha}/check-runs", {"per_page": 100}).get("check_runs", [])
+        statuses = gh.get(f"/repos/{repo}/commits/{sha}/status").get("statuses", [])
+        row = tiers.summarize(pr, files, truncated, comments, tiers.checks_state(runs, statuses), is_template, iso(t))
+        row["repository"] = repo
+        out.append(row)
     return out
 
 
@@ -310,6 +330,8 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
     errors: list[dict] = []
     work = Path(tempfile.mkdtemp(prefix="hsfleet-"))
     apps = []
+    pulls: list[dict] = []
+    seen_repos: set[str] = set()
     try:
         template_dir = None
         if with_drift:
@@ -322,6 +344,14 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
                                    "site", "pulse", "stores", "platforms_basis", "active") if k in e}
             a["repository_url"] = f"https://github.com/{e['repository']}"
             a["github"] = isolated(errors, e["id"], "github", lambda: src_github(gh, e, t))
+            if e["repository"] not in seen_repos:
+                seen_repos.add(e["repository"])
+                got = isolated(errors, e["id"], "pull requests", lambda: src_pulls(
+                    gh, e["repository"], e["repository"] == manifest["template"], t))
+                for row in got or []:
+                    row["app"] = e["id"]
+                    row["app_name"] = e["name"]
+                    pulls.append(row)
             a["release"] = isolated(errors, e["id"], "release", lambda: src_release(gh, e))
             a["workflows"] = isolated(errors, e["id"], "workflows", lambda: src_workflows(gh, e))
             a["version"] = isolated(errors, e["id"], "version", lambda: src_version(gh, e))
@@ -337,7 +367,8 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
     finally:
         shutil.rmtree(work, ignore_errors=True)
     return {"collected_at": iso(t), "template": manifest["template"],
-            "api_calls": gh.calls, "errors": errors, "apps": apps}
+            "api_calls": gh.calls, "errors": errors, "apps": apps,
+            "pull_requests": pulls}
 
 
 def token() -> str | None:

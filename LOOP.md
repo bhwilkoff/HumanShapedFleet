@@ -11,7 +11,7 @@ found, work done, state left.
 - [x] (a) Page fix-ups: older-layout wording, whitespace-only differences, store identifiers shown, platform lists checked, the page viewed at phone and desktop sizes.
 - [x] (b1) Outside skills: a watch that opens a reviewed pull request in the template when an outside source changes; the page says the plugin holds all 83 of the owner's skills.
 - [x] (b1b) Apple framework skills leave the template (decision 8): copies removed, the author's marketplace registered, the watch's pull request for that source closed; review the other sources' pull requests.
-- [ ] (m) Merge policy (decisions 10 and 11): MERGE-POLICY.md with the three tiers and the review checklist; sync pull requests carry auto-merge; the weekly cloud reviewer, measured against the under-1-percent limit; held pull requests shown on the page.
+- [ ] (m) Merge policy (decisions 10 and 11). Built: MERGE-POLICY.md, tier computation, pull requests on the page, tools/review_queue.py, REVIEWER.md. Left: the scheduled cloud task (coordinator), sync pull requests carrying auto-merge (needs the owner's word on the setting), and measuring usage against the under-1-percent limit.
 - [ ] (b2) Upstream candidates: skills only in an app or newer there, listed on the page; generic ones upstreamed to the template.
 - [ ] (b3) Apps take the owner's skills from the plugin (Ear Drama first), keeping outside skills as reviewed copies.
 - [ ] (c) Store and product health on the page.

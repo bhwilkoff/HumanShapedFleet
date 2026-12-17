@@ -72,3 +72,5 @@ details p { margin: 0; padding: 0 12px 12px; }
   details ul { columns: 3; }
 }
 .card p { margin: 0; }
+.prs { margin: 0 0 16px; padding-left: 20px; }
+.prs li { margin: 4px 0; }
