@@ -176,8 +176,18 @@ def parse_version(text: str, path: str = "") -> dict:
 
 # --------------------------------------------------------------------- drift
 
+def normalized(data: bytes) -> bytes:
+    """Text compares by content: line endings and trailing whitespace do not count.
+    A file with a NUL byte is binary and compares exactly."""
+    if b"\0" in data:
+        return data
+    lines = data.replace(b"\r\n", b"\n").replace(b"\r", b"\n").split(b"\n")
+    text = b"\n".join(line.rstrip() for line in lines).rstrip(b"\n")
+    return text + b"\n" if text else b""
+
+
 def sha(p: Path) -> str:
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    return hashlib.sha256(normalized(p.read_bytes())).hexdigest()
 
 
 def tree_hashes(root: Path, patterns: list[str]) -> dict[str, str]:
@@ -225,7 +235,11 @@ def compare_trees(template_root: Path, app_root: Path, kind: str = "app") -> dic
                          "template_total": len(t), "app_total": len(a)}
 
     agents = (app_root / "AGENTS.md").is_file()
-    return {"skills": skills, "agents_md": agents, "shared": shared,
+    claude = app_root / "CLAUDE.md"
+    claude_md = claude.is_file()
+    imports = claude_md and "@AGENTS.md" in claude.read_text(errors="replace")
+    return {"skills": skills, "agents_md": agents, "claude_md": claude_md,
+            "claude_imports_agents": bool(imports), "shared": shared,
             "measure": measure(skills, kind)}
 
 
@@ -276,7 +290,7 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
             template_dir = tdir if ok else None
         for e in entries:
             a = {k: e[k] for k in ("id", "name", "kind", "repository", "branch", "platforms",
-                                   "site", "pulse", "stores", "active") if k in e}
+                                   "site", "pulse", "stores", "platforms_basis", "active") if k in e}
             a["repository_url"] = f"https://github.com/{e['repository']}"
             a["github"] = isolated(errors, e["id"], "github", lambda: src_github(gh, e, t))
             a["release"] = isolated(errors, e["id"], "release", lambda: src_release(gh, e))

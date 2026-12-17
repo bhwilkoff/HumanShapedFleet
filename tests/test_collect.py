@@ -67,6 +67,37 @@ class Drift(unittest.TestCase):
             self.assertEqual(part["differs_count"], 0)
         self.assertEqual(r["measure"], "3 of 3 skills current, 0 differ, 0 missing")
 
+    def test_whitespace_only_change_is_the_same(self):
+        for p in self.t.rglob("*"):
+            if p.is_file():
+                write(self.a, p.relative_to(self.t).as_posix(), p.read_text())
+        (self.a / "tools/x.py").write_bytes(b"x   \r\n\r\n")
+        (self.a / ".claude/skills/alpha/SKILL.md").write_bytes(b"skill alpha  \r\n")
+        r = collect.compare_trees(self.t, self.a)
+        self.assertEqual(r["skills"]["differs"], [])
+        self.assertEqual(r["shared"]["tools"]["differs"], [])
+
+    def test_a_real_change_still_differs_after_normalizing(self):
+        for p in self.t.rglob("*"):
+            if p.is_file():
+                write(self.a, p.relative_to(self.t).as_posix(), p.read_text())
+        (self.a / "tools/x.py").write_bytes(b"x   \r\n y\r\n")
+        (self.a / ".claude/skills/beta/SKILL.md").write_bytes(b"skill  beta\r\n")
+        r = collect.compare_trees(self.t, self.a)
+        self.assertEqual(r["shared"]["tools"]["differs"], ["tools/x.py"])
+        self.assertEqual(r["skills"]["differs"], ["beta"])
+
+    def test_instruction_files_are_recorded(self):
+        r = collect.compare_trees(self.t, self.a)
+        self.assertEqual((r["agents_md"], r["claude_md"], r["claude_imports_agents"]), (False, False, False))
+        write(self.a, "CLAUDE.md", "Project rules live here.")
+        r = collect.compare_trees(self.t, self.a)
+        self.assertEqual((r["agents_md"], r["claude_md"], r["claude_imports_agents"]), (False, True, False))
+        write(self.a, "CLAUDE.md", "@AGENTS.md\n")
+        write(self.a, "AGENTS.md", "rules")
+        r = collect.compare_trees(self.t, self.a)
+        self.assertEqual((r["agents_md"], r["claude_md"], r["claude_imports_agents"]), (True, True, True))
+
     def test_plugin_layout(self):
         write(self.a, "plugins/one/skills/alpha/SKILL.md", "skill alpha")
         write(self.a, "plugins/two/skills/beta/SKILL.md", "skill beta")
@@ -110,6 +141,8 @@ class Manifest(unittest.TestCase):
                 if url:
                     self.assertTrue(url.startswith("https://"))
             self.assertIsInstance(a["platforms"], list)
+            if a["platforms"]:
+                self.assertTrue(a.get("platforms_basis"), f"{a['id']} must say how its platforms were found")
         self.assertRegex(self.m["template"], r"^[\w.-]+/[\w.-]+$")
 
     def test_no_secrets_in_manifest(self):

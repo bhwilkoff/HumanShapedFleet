@@ -9,6 +9,18 @@ const DAY = 86400000;
 const days = (from, to) => Math.floor((to - new Date(from)) / DAY);
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const versionLike = (s) => /^v?\d+(\.\d+)*$/.test(s || "");
+const versionTag = (s) => /^v?\d+(\.\d+)+(-[a-z0-9]+)?$/i.test(s || "");
+const PLATFORM_NAMES = { web: "Web", ios: "iOS", macos: "macOS", tvos: "tvOS", watchos: "watchOS", android: "Android", windows: "Windows", roku: "Roku", cast: "Cast", webos: "webOS", tizen: "Tizen" };
+const platformName = (p) => PLATFORM_NAMES[p] || p;
+const COMMIT_CAP = 500;
+const commitCount = (n, capped, period) => (capped ? `more than ${COMMIT_CAP} ${period}` : `${n} ${period}`);
+const storeLinks = (stores) => {
+  const out = [];
+  if (!stores) return out;
+  if (/^\d{6,}$/.test(stores.apple_app_id || "")) out.push({ label: "App Store", href: `https://apps.apple.com/app/id${stores.apple_app_id}`, id: stores.apple_app_id });
+  if (/^[A-Za-z][\w]*(\.[A-Za-z][\w]*)+$/.test(stores.play_package || "")) out.push({ label: "Google Play", href: `https://play.google.com/store/apps/details?id=${stores.play_package}`, id: stores.play_package });
+  return out;
+};
 
 const RULES = [
   {
@@ -50,9 +62,18 @@ const RULES = [
     },
   },
   {
-    id: "no-agents", severity: "medium",
+    id: "older-layout", severity: "watch",
     test(app) {
-      return app.drift && app.drift.agents_md === false && app.kind === "app" ? "It has no AGENTS.md." : null;
+      const d = app.drift;
+      if (!d || app.kind !== "app" || d.agents_md !== false || d.claude_md === false) return null;
+      return "Uses the older CLAUDE.md layout.";
+    },
+  },
+  {
+    id: "no-instructions", severity: "decide",
+    test(app) {
+      const d = app.drift;
+      return d && app.kind === "app" && d.agents_md === false && d.claude_md === false ? "It has neither AGENTS.md nor CLAUDE.md." : null;
     },
   },
   {
@@ -82,7 +103,7 @@ function attention(data, now = new Date(), thresholds = THRESHOLDS) {
       if (message) out.push({ app: app.id, name: app.name, rule: rule.id, severity: rule.severity, message });
     }
   }
-  const order = { high: 0, medium: 1, low: 2 };
+  const order = { high: 0, decide: 1, medium: 2, low: 3, watch: 4 };
   return out.sort((a, b) => order[a.severity] - order[b.severity]);
 }
 
@@ -92,7 +113,7 @@ function staleness(data, now = new Date(), thresholds = THRESHOLDS) {
   return { stale: d > thresholds.staleDays, days: Math.floor(d) };
 }
 
-if (typeof module !== "undefined") module.exports = { RULES, THRESHOLDS, attention, staleness, versionLike };
+if (typeof module !== "undefined") module.exports = { RULES, THRESHOLDS, attention, staleness, versionLike, versionTag, commitCount, storeLinks, platformName };
 
 /* ------------------------------------------------------------------ page */
 
@@ -131,16 +152,17 @@ if (typeof document !== "undefined") (function () {
   function dateOnly(iso) {
     return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   }
-  const capped = (n, c) => (c ? `${n}+` : String(n));
 
   function factRows(app) {
     const g = app.github, w = app.workflows, rows = [];
     const add = (label, value) => value != null && rows.push([label, value]);
     if (app.version && app.version.version) add("Version", `${app.version.version}${app.version.build ? ` (build ${app.version.build})` : ""}`);
     if (g && g.last_commit) add("Last commit", h("span", {}, link(g.last_commit.url, ago(g.last_commit.date))));
-    if (g) add("Commits", `${capped(g.commits_7d, g.commits_7d_capped)} this week, ${capped(g.commits_30d, g.commits_30d_capped)} this month`);
+    if (g) add("Commits", `${commitCount(g.commits_7d, g.commits_7d_capped, "this week")}, ${commitCount(g.commits_30d, g.commits_30d_capped, "this month")}`);
     if (g) add("Open work", `${plural(g.open_prs, "pull request", "pull requests")}, ${plural(g.open_issues, "issue", "issues")}`);
-    if (app.release && !app.release.none) add("Latest release", h("span", {}, link(app.release.url, app.release.tag), ` on ${dateOnly(app.release.date)}`));
+    if (app.release && !app.release.none) add("Latest release", versionTag(app.release.tag)
+      ? h("span", {}, link(app.release.url, app.release.tag), ` on ${dateOnly(app.release.date)}`)
+      : h("span", {}, "No version release. ", link(app.release.url, `Newest is ${app.release.tag}`), ` on ${dateOnly(app.release.date)}`));
     if (app.release && app.release.none) add("Latest release", "None yet");
     if (w) add("Workflows", w.failing.length
       ? h("span", { class: "bad" }, `${w.failing.length} failing of ${w.total}`)
@@ -159,19 +181,20 @@ if (typeof document !== "undefined") (function () {
     return h("div", { class: "links" },
       link(app.repository_url, "Repository"),
       app.site && link(app.site, "Site"),
-      app.pulse && link(app.pulse, "Pulse"));
+      app.pulse && link(app.pulse, "Pulse"),
+      storeLinks(app.stores).map((x) => link(x.href, x.label)));
   }
 
   function card(app) {
     return h("article", { class: "card" },
       h("div", { class: "head" }, h("h3", {}, h("a", { href: `#/app/${app.id}` }, app.name)), h("span", { class: "tag", text: app.kind })),
-      app.platforms && app.platforms.length ? h("p", { class: "tag", text: app.platforms.join(", ") }) : null,
+      app.platforms && app.platforms.length ? h("p", { class: "tag", text: app.platforms.map(platformName).join(", ") }) : null,
       app.github ? facts(app) : h("p", { class: "bad", text: "Could not be read." }),
       links(app));
   }
 
-  function attentionList(items) {
-    if (!items.length) return h("p", { class: "clear", text: "Nothing needs attention." });
+  function attentionList(items, emptyText = "Nothing needs attention.") {
+    if (!items.length) return emptyText ? h("p", { class: "clear", text: emptyText }) : null;
     return h("ul", { class: "attention" }, items.map((i) =>
       h("li", { class: `sev-${i.severity}` },
         h("a", { class: "app", href: `#/app/${i.app}`, text: i.name }),
@@ -179,17 +202,34 @@ if (typeof document !== "undefined") (function () {
   }
 
   function home() {
-    const items = attention(data);
+    const all = attention(data);
+    const items = all.filter((i) => i.severity !== "watch");
+    const watch = all.filter((i) => i.severity === "watch");
     return h("div", {},
       h("h1", { text: "Fleet" }),
       h("h2", { text: "Needs attention" }),
       attentionList(items),
+      watch.length ? h("h2", { text: "Worth watching" }) : null,
+      attentionList(watch, ""),
       h("h2", { text: "Every app" }),
       data.apps.length ? h("div", { class: "grid" }, data.apps.map(card)) : empty());
   }
 
   function empty() {
     return h("p", { class: "muted", text: "No apps are listed yet. Add one to fleet.json." });
+  }
+
+  function identifiers(app) {
+    const s = app.stores, basis = app.platforms_basis;
+    if (!s && !basis) return null;
+    const links = storeLinks(s);
+    const dl = h("dl", { class: "facts" });
+    for (const x of links) dl.append(h("dt", { text: x.label }), h("dd", {}, link(x.href, x.id)));
+    if (s && s.apple_bundle_id) dl.append(h("dt", { text: "Bundle identifier" }), h("dd", { text: s.apple_bundle_id }));
+    return h("div", {},
+      links.length || (s && s.apple_bundle_id) ? h("h2", { text: "Stores" }) : null,
+      links.length || (s && s.apple_bundle_id) ? dl : null,
+      basis ? h("details", {}, h("summary", { text: "How the platforms were found" }), h("p", { text: basis })) : null);
   }
 
   function listBlock(title, names, note) {
@@ -208,11 +248,12 @@ if (typeof document !== "undefined") (function () {
     return h("div", { class: "detail" },
       h("p", { class: "crumb" }, link("#/", "All apps")),
       h("h1", { text: app.name }),
-      app.platforms && app.platforms.length ? h("p", { class: "muted", text: `${app.kind}: ${app.platforms.join(", ")}` }) : h("p", { class: "muted", text: app.kind }),
+      app.platforms && app.platforms.length ? h("p", { class: "muted", text: `${app.kind}: ${app.platforms.map(platformName).join(", ")}` }) : h("p", { class: "muted", text: app.kind }),
       links(app),
       items.length ? h("div", {}, h("h2", { text: "Needs attention" }), attentionList(items)) : null,
       h("h2", { text: "Facts" }),
       app.github ? facts(app) : h("p", { class: "bad", text: "Could not be read." }),
+      identifiers(app),
       app.workflows && app.workflows.failing.length ? h("div", {},
         h("h2", { text: "Failing workflows" }),
         h("ul", {}, app.workflows.failing.map((w) => h("li", {}, link(w.url, w.name), ` on ${dateOnly(w.date)}`)))) : null,
@@ -221,13 +262,19 @@ if (typeof document !== "undefined") (function () {
       errs.length ? h("div", {}, h("h2", { text: "Could not read" }), h("ul", {}, errs.map((e) => h("li", { text: `${e.source}: ${e.message}` })))) : null);
   }
 
+  function instructionLine(d) {
+    if (d.agents_md) return d.claude_imports_agents ? "AGENTS.md holds the instructions, and CLAUDE.md imports it." : "AGENTS.md holds the instructions.";
+    if (d.claude_md !== false) return "The instructions are in CLAUDE.md, which Claude Code reads. The template now keeps them in AGENTS.md so other tools read them too.";
+    return "Neither AGENTS.md nor CLAUDE.md is present.";
+  }
+
   function drift(app, d) {
     const s = d.skills, sh = d.shared;
     const plugin = app.kind === "plugin";
     const sharedLine = (label, x) => `${label}: ${x.same} of ${x.in_both} shared files match`;
     return h("div", {},
       h("p", { class: "measure", text: d.measure }),
-      app.kind === "app" ? h("p", { class: d.agents_md ? "good" : "bad", text: d.agents_md ? "AGENTS.md is present." : "AGENTS.md is missing." }) : null,
+      app.kind === "app" ? h("p", { class: d.agents_md ? "good" : "muted", text: instructionLine(d) }) : null,
       h("p", { class: "muted", text: [sharedLine("Tools", sh.tools), sharedLine("Docs", sh.docs), sharedLine("Workflows", sh.workflows)].join(". ") + "." }),
       listBlock("Skills that differ", s.differs, "The text is not the same as the template's."),
       listBlock(plugin ? "Template skills not packaged" : "Skills missing here", s.missing),

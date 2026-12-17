@@ -7,10 +7,13 @@
       "kind": "app",
       "repository": "bhwilkoff/UniversalAppTemplate",
       "branch": "site",
-      "platforms": ["web"],
+      "platforms": [
+        "web"
+      ],
       "site": "https://humanshaped.org",
       "drift": false,
-      "active": true
+      "active": true,
+      "platforms_basis": "The site branch of the template's repository is a static web site; no app project there."
     },
     {
       "id": "archive-watch",
@@ -18,12 +21,24 @@
       "kind": "app",
       "repository": "bhwilkoff/Archive-Watch",
       "branch": "main",
-      "platforms": ["web", "ios", "tvos", "android", "roku"],
+      "platforms": [
+        "web",
+        "ios",
+        "macos",
+        "tvos",
+        "android",
+        "roku",
+        "cast"
+      ],
       "site": "https://archivewatch.org",
       "pulse": "https://archivewatch.org/pulse/",
       "version_file": "AppVersion.xcconfig",
-      "stores": {"apple_app_id": "6776697407", "play_package": "com.archivewatch.app"},
-      "active": true
+      "stores": {
+        "apple_app_id": "6776697407",
+        "play_package": "com.archivewatch.app"
+      },
+      "active": true,
+      "platforms_basis": "Checked December 17, 2026: the Xcode project builds iOS, tvOS, and macOS targets; android/ has a Gradle project; roku/ has a manifest and sources; cast/ has the receiver page; the web files sit at the root. PARITY.md has columns for tvOS, iOS, macOS, web, and Android."
     },
     {
       "id": "ear-drama",
@@ -31,11 +46,25 @@
       "kind": "app",
       "repository": "bhwilkoff/Ear-Drama",
       "branch": "main",
-      "platforms": ["web", "ios", "tvos", "android", "roku", "windows"],
+      "platforms": [
+        "web",
+        "ios",
+        "macos",
+        "tvos",
+        "watchos",
+        "android",
+        "roku",
+        "webos",
+        "tizen"
+      ],
       "site": "https://eardrama.org",
       "version_file": "AppVersion.xcconfig",
-      "stores": {"apple_bundle_id": "app.eardrama", "play_package": "app.eardrama"},
-      "active": true
+      "stores": {
+        "apple_bundle_id": "app.eardrama",
+        "play_package": "app.eardrama"
+      },
+      "active": true,
+      "platforms_basis": "Checked December 17, 2026: the Xcode project supports iOS, tvOS, macOS, and watchOS; android/ has a Gradle project and workflows; roku/ has a manifest and sources; tv/webos and tv/tizen hold the packages. Windows was removed: windows/ still holds the template's unrenamed AppName projects and no workflow builds it."
     },
     {
       "id": "tidbits-trivia",
@@ -43,11 +72,22 @@
       "kind": "app",
       "repository": "bhwilkoff/Tidbits-Trivia",
       "branch": "main",
-      "platforms": ["web", "ios", "android", "windows"],
+      "platforms": [
+        "web",
+        "ios",
+        "macos",
+        "tvos",
+        "android",
+        "windows"
+      ],
       "site": "https://tidbitstrivia.com",
       "version_file": "AppVersion.xcconfig",
-      "stores": {"apple_bundle_id": "com.learningischange.tidbitstrivia", "play_package": "com.tidbitstrivia.app"},
-      "active": true
+      "stores": {
+        "apple_bundle_id": "com.learningischange.tidbitstrivia",
+        "play_package": "com.tidbitstrivia.app"
+      },
+      "active": true,
+      "platforms_basis": "Checked December 17, 2026: the Xcode project supports iOS, tvOS, and macOS; android/ has a Gradle project; windows/ has Tidbits projects with four Windows workflows; the web files sit at the root. PARITY.md has Web, iOS, tvOS, and Android columns."
     },
     {
       "id": "bsky-dreams",
@@ -55,11 +95,17 @@
       "kind": "app",
       "repository": "bhwilkoff/Bsky-Dreams",
       "branch": "main",
-      "platforms": ["web", "ios"],
+      "platforms": [
+        "web",
+        "ios"
+      ],
       "site": "https://bskydreams.com",
       "version_file": "BskyDreams-iOS/Bsky Dreams/AppVersion.xcconfig",
-      "stores": {"apple_app_id": "6760909675"},
-      "active": true
+      "stores": {
+        "apple_app_id": "6760909675"
+      },
+      "active": true,
+      "platforms_basis": "Checked December 17, 2026: one iOS-only Xcode project with a share extension, and web files at the root. No Android, tvOS, or other platform folders."
     },
     {
       "id": "centmemo",
@@ -67,11 +113,17 @@
       "kind": "app",
       "repository": "bhwilkoff/CentMemo",
       "branch": "main",
-      "platforms": ["web", "ios"],
+      "platforms": [
+        "web",
+        "ios"
+      ],
       "site": "https://centmemo.com",
       "version_file": "AppVersion.xcconfig",
-      "stores": {"apple_bundle_id": "com.learningischange.centmemo"},
-      "active": true
+      "stores": {
+        "apple_bundle_id": "com.learningischange.centmemo"
+      },
+      "active": true,
+      "platforms_basis": "Checked December 17, 2026: project.yml targets iOS now, with a macOS destination declared and not yet shipped (Decision 055); android/ is the template's unchanged scaffold and PARITY.md marks Android as not planned."
     },
     {
       "id": "template",
@@ -79,9 +131,17 @@
       "kind": "template",
       "repository": "bhwilkoff/UniversalAppTemplate",
       "branch": "main",
-      "platforms": ["web", "ios", "macos", "tvos", "android", "windows"],
+      "platforms": [
+        "web",
+        "ios",
+        "macos",
+        "tvos",
+        "android",
+        "windows"
+      ],
       "drift": false,
-      "active": true
+      "active": true,
+      "platforms_basis": "Checked December 17, 2026: apple/ holds iOS, macOS, and tvOS code, android/ and windows/ hold starters, and the web files sit at the root."
     },
     {
       "id": "universal-app-skills",
@@ -91,7 +151,8 @@
       "branch": "main",
       "platforms": [],
       "drift": "plugin",
-      "active": true
+      "active": true,
+      "platforms_basis": "A plugin that packages skills; it has no app platforms."
     }
   ]
 }
