@@ -1,8 +1,8 @@
 {
- "collected_at": "2026-12-17T23:51:09Z",
+ "collected_at": "2026-12-17T23:55:45Z",
  "template": "bhwilkoff/UniversalAppTemplate",
  "template_commit": "130d1a0e5f2285822320008cd00b1255fff6d738",
- "api_calls": 134,
+ "api_calls": 138,
  "errors": [],
  "apps": [
   {
@@ -27,7 +27,7 @@
      "subject": "Verify the owner's waiting notes: remove what is done, date what is still true (#7)",
      "url": "https://github.com/bhwilkoff/UniversalAppTemplate/commit/dd4a55b2be49202f82cddc6a77fdaa582119504c"
     },
-    "commits_7d": 217,
+    "commits_7d": 215,
     "commits_7d_capped": false,
     "commits_30d": 500,
     "commits_30d_capped": true,
@@ -84,7 +84,7 @@
       "who": "you",
       "text": "Safari in a Meet call is untested: Safari is signed in to Google as your Minerva account, which I keep out of testing, and Safari's \"Allow JavaScript from Apple Events\" (a security setting) is off...",
       "quoted": true,
-      "dated": "2026-12-17",
+      "dated": null,
       "source": {
        "label": "BUILDER-LOOP.md, For Ben",
        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/dd4a55b2be49202f82cddc6a77fdaa582119504c/BUILDER-LOOP.md#L27"
@@ -98,7 +98,7 @@
       "who": "you",
       "text": "Phones, needing a real one (P4): a person on a phone joins the call in the Meet app, then opens humanshaped.org/room in the browser and types the call's code (or scans the code on the stage's...",
       "quoted": true,
-      "dated": "2026-12-17",
+      "dated": null,
       "source": {
        "label": "BUILDER-LOOP.md, For Ben",
        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/dd4a55b2be49202f82cddc6a77fdaa582119504c/BUILDER-LOOP.md#L34"
@@ -126,7 +126,7 @@
       "who": "you",
       "text": "Credentials in a cohort on another subject.",
       "quoted": true,
-      "dated": "2026-12-17",
+      "dated": null,
       "source": {
        "label": "BUILDER-LOOP.md, For Ben",
        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/dd4a55b2be49202f82cddc6a77fdaa582119504c/BUILDER-LOOP.md#L46"
@@ -154,7 +154,7 @@
       "who": "you",
       "text": "The site's own declaration and harm answer, in Ben's words.",
       "quoted": true,
-      "dated": "2026-12-17",
+      "dated": null,
       "source": {
        "label": "LOOP-PLAN.md, Needs Ben",
        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/dd4a55b2be49202f82cddc6a77fdaa582119504c/LOOP-PLAN.md#L578"
@@ -168,7 +168,7 @@
       "who": "you",
       "text": "Confirm the licenses: CC BY 4.0 for the words and MIT for the code (LICENSE.md), chosen as the open default.",
       "quoted": true,
-      "dated": "2026-12-17",
+      "dated": null,
       "source": {
        "label": "LOOP-PLAN.md, Needs Ben",
        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/dd4a55b2be49202f82cddc6a77fdaa582119504c/LOOP-PLAN.md#L583"
@@ -534,9 +534,9 @@
    },
    "workflows": {
     "total": 54,
-    "with_runs": 35,
-    "passing": 32,
-    "other": 2,
+    "with_runs": 34,
+    "passing": 33,
+    "other": 0,
     "failing": [
      {
       "name": "Social post",
@@ -1046,7 +1046,7 @@
       "who": "you",
       "text": "editors-picks never appears on Home \u2014 5 eligible items against minPerShelf = 9; needs more picks in featured.json (editorial, not code).",
       "quoted": true,
-      "dated": "2026-12-17",
+      "dated": null,
       "source": {
        "label": "SCRATCHPAD.md, Open owner items",
        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/059fa7e2914eab75c69b07e384f2cf30cabb3610/SCRATCHPAD.md#L214"
@@ -2333,7 +2333,7 @@
       "who": "you",
       "text": "Free API keys for NARA, NYPL, and DPLA (V6), for more photos; any time, optional.",
       "quoted": true,
-      "dated": "2026-12-17",
+      "dated": null,
       "source": {
        "label": "LOOP-PLAN.md, Needs Ben",
        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/80c9d92c37e5a9f3cfad8f982e72c362e4d26e51/LOOP-PLAN.md#L512"
@@ -2827,7 +2827,7 @@
     "commits_7d_capped": false,
     "commits_30d": 73,
     "commits_30d_capped": false,
-    "open_prs": 1,
+    "open_prs": 2,
     "open_issues": 0
    },
    "issues": [],
@@ -4384,9 +4384,9 @@
      {
       "kind": "owner",
       "who": "you",
-      "text": "iPad UI Automation (Settings > Developer): Verified: 2026-12-17, the last attempt on 2026-11-26 still needed the iPad's passcode (\"Not seen: a real Apple Pencil (iPad needs its passcode for XCTest)\")...",
+      "text": "iPad UI Automation (Settings > Developer).",
       "quoted": true,
-      "dated": "2026-12-17",
+      "dated": null,
       "source": {
        "label": "SCRATCHPAD.md, Blocked on Ben",
        "url": "https://github.com/bhwilkoff/CentMemo/blob/2e6ff5ea77ea1a1908aa1e8bc482f6313cf64ba3/SCRATCHPAD.md#L36"
@@ -4414,7 +4414,7 @@
       "who": "you",
       "text": "Apple's answer on the connector and Wallet data (FinanceKit Addendum 3.2, Developer Support case 103023652799).",
       "quoted": true,
-      "dated": "2026-12-17",
+      "dated": null,
       "source": {
        "label": "AUTONOMOUS_PROGRESS.md, Blocked on Ben",
        "url": "https://github.com/bhwilkoff/CentMemo/blob/2e6ff5ea77ea1a1908aa1e8bc482f6313cf64ba3/AUTONOMOUS_PROGRESS.md#L226"
@@ -5855,6 +5855,26 @@
   }
  ],
  "pull_requests": [
+  {
+   "number": 5,
+   "title": "Privacy and support pages: say what the app does, one support address",
+   "url": "https://github.com/bhwilkoff/Tidbits-Trivia/pull/5",
+   "created_at": "2026-12-17T23:56:23Z",
+   "author": "bhwilkoff",
+   "author_kind": "person",
+   "draft": false,
+   "tier": "owner",
+   "tier_reason": "changes privacy.html and 3 more, which is not a shared file",
+   "files": 4,
+   "changed_lines": 247,
+   "checks": "pending",
+   "held": false,
+   "held_reason": null,
+   "awaiting_claude": false,
+   "repository": "bhwilkoff/Tidbits-Trivia",
+   "app": "tidbits-trivia",
+   "app_name": "Tidbits Trivia"
+  },
   {
    "number": 4,
    "title": "Template sync",
