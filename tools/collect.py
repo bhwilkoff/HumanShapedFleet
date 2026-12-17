@@ -30,6 +30,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tiers  # noqa: E402
+import statefiles  # noqa: E402
+import work  # noqa: E402
 MANIFEST = ROOT / "fleet.json"
 OUT = ROOT / "data" / "fleet.json"
 API = "https://api.github.com"
@@ -693,13 +695,13 @@ def shallow_clone(repo: str, branch: str, dest: Path) -> None:
         raise RuntimeError(f"could not clone {repo}@{branch}: {r.stderr.strip().splitlines()[-1] if r.stderr.strip() else r.returncode}")
 
 
-def history_clone(repo: str, branch: str, dest: Path) -> bool:
+def history_clone(repo: str, branch: str, dest: Path, checkout: bool = True) -> bool:
     """A clone with every commit and tree but no old file contents, enough to ask which
     commit last touched a skill and which versions it has held. Falls back to a shallow
     clone, with no history, when the host refuses a partial one."""
     r = subprocess.run(
-        ["git", "clone", "--quiet", "--filter=blob:none", "--branch", branch,
-         f"https://github.com/{repo}.git", str(dest)],
+        ["git", "clone", "--quiet", "--filter=blob:none", *([] if checkout else ["--no-checkout"]),
+         "--branch", branch, f"https://github.com/{repo}.git", str(dest)],
         capture_output=True, text=True, timeout=600,
         env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
     if r.returncode == 0:
@@ -707,6 +709,118 @@ def history_clone(repo: str, branch: str, dest: Path) -> bool:
     shutil.rmtree(dest, ignore_errors=True)
     shallow_clone(repo, branch, dest)
     return False
+
+
+
+# ---------------------------------------------------------- notes and work
+
+def git_show(clone: Path, path: str, ref: str = "HEAD") -> str | None:
+    """A file's text on the branch, or None when the branch does not have it."""
+    r = subprocess.run(["git", "-C", str(clone), "show", f"{ref}:{path}"], capture_output=True, timeout=120)
+    if r.returncode == 0:
+        return r.stdout.decode("utf-8", "replace")
+    err = r.stderr.decode("utf-8", "replace")
+    if "does not exist" in err or "exists on disk, but not in" in err or "bad revision" in err and ":" in err:
+        return None
+    raise RuntimeError(err.strip().splitlines()[-1] if err.strip() else "git show failed")
+
+
+def head_sha(clone: Path) -> str:
+    r = subprocess.run(["git", "-C", str(clone), "rev-parse", "HEAD"], capture_output=True, text=True, timeout=30)
+    if r.returncode != 0:
+        raise RuntimeError("could not read the branch's newest commit")
+    return r.stdout.strip()
+
+
+def src_notes(entry: dict, clone: Path, owner_words: list[str]) -> dict:
+    """Quotations and counts from the app's own state files, and its parity file."""
+    ref = head_sha(clone)
+    names = entry.get("state_files") or statefiles.DEFAULT_FILES
+    files, why = {}, {}
+    for name in names:
+        try:
+            files[name] = git_show(clone, name, ref)
+        except Exception as e:  # one unreadable file never hides the others
+            files[name], why[name] = None, str(e)[:160]
+    out = statefiles.read_app(files, entry["repository"], ref, owner_words, why)
+    out["ref"] = ref
+    par = entry.get("parity", {"file": "PARITY.md"})
+    out["parity"] = None
+    if par:
+        try:
+            text = git_show(clone, par["file"], ref)
+        except Exception as e:
+            out["parity"] = {"error": f"Could not read {par['file']}: {str(e)[:120]}"}
+        else:
+            if text is None:
+                out["parity"] = {"missing": par["file"]}
+            else:
+                rows = statefiles.parity_rows(text, par.get("heading"))
+                out["parity"] = {"file": par["file"], "under_way": rows["under_way"],
+                                 "planned": [{"text": f"{r['feature']}: planned on {', '.join(r['platforms'])}.",
+                                              "feature": r["feature"], "platforms": r["platforms"],
+                                              "source": {"label": f"{par['file']}", "url": statefiles.blob_url(entry["repository"], ref, par["file"], r["line"])}}
+                                             for r in rows["planned"]]}
+    return out
+
+
+def src_issues(gh: GitHub, entry: dict, t: dt.datetime) -> list[dict]:
+    """Open issues, oldest first, with no author names: only whether a person, a form, or a bot opened it."""
+    repo = entry["repository"]
+    rows = gh.get(f"/repos/{repo}/issues", {"state": "open", "sort": "created", "direction": "asc", "per_page": 30})
+    out = []
+    for i in rows:
+        if "pull_request" in i:
+            continue
+        kind = "bot" if (i.get("user") or {}).get("type") == "Bot" else \
+            "form" if re.search(r"^### ", i.get("body") or "", re.M) else "person"
+        out.append({"title": _clip(i.get("title"), 160), "url": i["html_url"], "number": i["number"],
+                    "created_at": i["created_at"], "opened_by": kind})
+    return out
+
+
+def src_merged(gh: GitHub, repo: str) -> list[dict]:
+    """Recently closed pull requests that were merged, the fields work.py reads."""
+    rows = gh.get(f"/repos/{repo}/pulls", {"state": "closed", "sort": "updated", "direction": "desc", "per_page": 100})
+    keep = ("number", "title", "merged_at", "merge_commit_sha", "html_url", "body")
+    return [{**{k: r.get(k) for k in keep}, "head": {"ref": (r.get("head") or {}).get("ref", "")},
+             "user": {"login": (r.get("user") or {}).get("login", ""), "type": (r.get("user") or {}).get("type")}}
+            for r in rows if r.get("merged_at")]
+
+
+def src_work(clone: Path, prs: list[dict], week_list: list[dict], tz: str, ticks: list[str], full: bool) -> dict:
+    commits = work.read_commits(clone)
+    return work.summarize(commits, prs, week_list, tz, ticks, full)
+
+
+LOG_LINE = re.compile(r"^((?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d{2}, \d{1,2}:\d{2} [AP]M) \| (.+)$")
+
+
+def fleet_runs(text: str, tz_name: str) -> tuple[list[dict], list[str]]:
+    """Scheduled runs from reviews/LOG.md lines; a line that does not parse is reported, never guessed."""
+    from zoneinfo import ZoneInfo
+    runs, bad = [], []
+    for line in text.splitlines():
+        if not line.strip() or not re.match(r"^[A-Z][a-z]+ \d", line):
+            continue
+        m = LOG_LINE.match(line.strip())
+        if not m:
+            bad.append(line.strip()[:120])
+            continue
+        when = dt.datetime.strptime(m[1], "%B %d, %Y, %I:%M %p").replace(tzinfo=ZoneInfo(tz_name))
+        runs.append({"when": iso(when.astimezone(dt.timezone.utc)), "task": "weekly reviewer", "outcome": m[2].strip()})
+    return runs, bad
+
+
+def src_fleet(root: Path, tz_name: str) -> dict:
+    out = {"ticks": [], "scheduled_runs": [], "unparsed": []}
+    loop = root / "LOOP.md"
+    if loop.is_file():
+        out["ticks"] = statefiles.tick_dates(loop.read_text())
+    log = root / "reviews" / "LOG.md"
+    if log.is_file():
+        out["scheduled_runs"], out["unparsed"] = fleet_runs(log.read_text(), tz_name)
+    return out
 
 
 # ---------------------------------------------------------------------- main
@@ -719,33 +833,40 @@ def isolated(errors: list, app_id: str, source: str, fn):
         return None
 
 
-def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift: bool = True) -> dict:
+def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift: bool = True,
+            root: Path = ROOT) -> dict:
     t = now()
     entries = [e for e in manifest["apps"] if not only or e["id"] in only]
     errors: list[dict] = []
-    work = Path(tempfile.mkdtemp(prefix="hsfleet-"))
+    tmp = Path(tempfile.mkdtemp(prefix="hsfleet-"))
     apps = []
     pulls: list[dict] = []
+    merged_by_repo: dict[str, list[dict]] = {}
+    issues_by_repo: dict[str, list[dict]] = {}
     seen_repos: set[str] = set()
     template_history: list[bool] = []
     plugin_cfg = manifest.get("plugins")
     plugin_hashes = None
+    week_cfg = {**work.DEFAULT_WEEK, **(manifest.get("week") or {})}
+    week_list = work.weeks(t, week_cfg)
+    owner_words = manifest.get("owner_words") or statefiles.DEFAULT_OWNER_WORDS
+    per_app_work: dict[str, dict] = {}
     try:
         if plugin_cfg and with_drift:
             def read_plugin_hashes():
-                d = work / "plugin-source"
+                d = tmp / "plugin-source"
                 shallow_clone(plugin_cfg["repo"], plugin_cfg.get("branch", "main"), d)
                 return skill_hashes(d, "plugins/*/skills/*/SKILL.md")
             plugin_hashes = isolated(errors, "universal-app-skills", "plugin skill list", read_plugin_hashes)
         template_dir = None
         if with_drift:
-            tdir = work / "template"
+            tdir = tmp / "template"
             ok = isolated(errors, "template", "drift", lambda: (
                 template_history.append(history_clone(manifest["template"], "main", tdir)), True)[1])
             template_dir = tdir if ok else None
         for e in entries:
             a = {k: e[k] for k in ("id", "name", "kind", "repository", "branch", "platforms",
-                                   "site", "pulse", "stores", "platforms_basis", "active") if k in e}
+                                   "site", "pulse", "stores", "platforms_basis", "active", "local_dir") if k in e}
             a["repository_url"] = f"https://github.com/{e['repository']}"
             a["github"] = isolated(errors, e["id"], "github", lambda: src_github(gh, e, t))
             if e["repository"] not in seen_repos:
@@ -756,27 +877,55 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
                     row["app"] = e["id"]
                     row["app_name"] = e["name"]
                     pulls.append(row)
+                merged_by_repo[e["repository"]] = isolated(errors, e["id"], "merged pull requests",
+                                                           lambda: src_merged(gh, e["repository"])) or []
+                issues_by_repo[e["repository"]] = isolated(errors, e["id"], "issues",
+                                                           lambda: src_issues(gh, e, t))
+            a["issues"] = issues_by_repo.get(e["repository"]) if e["branch"] == "main" else None
             a["release"] = isolated(errors, e["id"], "release", lambda: src_release(gh, e))
             a["workflows"] = isolated(errors, e["id"], "workflows", lambda: src_workflows(gh, e))
             a["version"] = isolated(errors, e["id"], "version", lambda: src_version(gh, e))
             a["pulse_data"] = src_pulse(e, t)
             a["drift"] = None
-            if with_drift and e.get("drift", True) is not False and template_dir:
-                def do_drift(e=e):
-                    d = work / e["id"]
+            drifts = with_drift and e.get("drift", True) is not False and template_dir
+            clone = None
+            full = False
+            if e["id"] == "template" and template_dir:
+                clone, full = template_dir, bool(template_history and template_history[0])
+            else:
+                def do_clone(e=e):
+                    d = tmp / e["id"]
+                    return d, history_clone(e["repository"], e["branch"], d, checkout=bool(drifts))
+                got = isolated(errors, e["id"], "clone", do_clone)
+                if got:
+                    clone, full = got
+            if drifts and clone:
+                def do_drift(e=e, clone=clone, full=full):
                     kind = "plugin" if e.get("drift") == "plugin" else "app"
-                    full = history_clone(e["repository"], e["branch"], d) if kind == "app" else \
-                        (shallow_clone(e["repository"], e["branch"], d), False)[1]
-                    return compare_trees(template_dir, d, kind, set(e.get("skills_not_ours", [])),
-                                         bool(full and template_history and template_history[0]),
+                    return compare_trees(template_dir, clone, kind, set(e.get("skills_not_ours", [])),
+                                         bool(kind == "app" and full and template_history and template_history[0]),
                                          plugin_cfg, plugin_hashes)
                 a["drift"] = isolated(errors, e["id"], "drift", do_drift)
+            a["next"] = None
+            a["work"] = None
+            if clone:
+                a["next"] = isolated(errors, e["id"], "notes", lambda: src_notes(e, clone, owner_words))
+                ticks = (a["next"] or {}).get("ticks", [])
+                a["work"] = isolated(errors, e["id"], "commits", lambda: src_work(
+                    clone, merged_by_repo.get(e["repository"], []), week_list, week_cfg["time_zone"], ticks, full))
+                if a["work"]:
+                    per_app_work[e["id"]] = a["work"]
             apps.append(a)
+        work.link_sessions(per_app_work)
     finally:
-        shutil.rmtree(work, ignore_errors=True)
+        shutil.rmtree(tmp, ignore_errors=True)
+    fleet = src_fleet(root, week_cfg["time_zone"])
+    upkeep = work.upkeep(merged_by_repo)
     return {"collected_at": iso(t), "template": manifest["template"],
             "api_calls": gh.calls, "errors": errors, "apps": apps,
-            "pull_requests": pulls}
+            "pull_requests": pulls, "weeks": week_list, "week_config": week_cfg,
+            "upkeep": upkeep, "fleet": fleet,
+            "accepted": manifest.get("accepted", []), "owner_words": owner_words}
 
 
 def token() -> str | None:

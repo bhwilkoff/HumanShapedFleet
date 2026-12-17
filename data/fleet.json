@@ -1,7 +1,7 @@
 {
- "collected_at": "2026-12-17T21:25:28Z",
+ "collected_at": "2026-12-17T22:48:22Z",
  "template": "bhwilkoff/UniversalAppTemplate",
- "api_calls": 116,
+ "api_calls": 126,
  "errors": [],
  "apps": [
   {
@@ -16,22 +16,24 @@
    "site": "https://humanshaped.org",
    "platforms_basis": "The site branch of the template's repository is a static web site; no app project there.",
    "active": true,
+   "local_dir": "humanshaped-site",
    "repository_url": "https://github.com/bhwilkoff/UniversalAppTemplate",
    "github": {
     "private": false,
     "last_commit": {
-     "sha": "4117088",
-     "date": "2026-12-17T17:35:22Z",
-     "subject": "Surveys: the leader chooses when answers show, as they come in or once three have answered",
-     "url": "https://github.com/bhwilkoff/UniversalAppTemplate/commit/411708810d3a02d20c18e512503811de201b7d66"
+     "sha": "76832af",
+     "date": "2026-12-17T21:29:08Z",
+     "subject": "Take skills from plugins instead of copies (#6)",
+     "url": "https://github.com/bhwilkoff/UniversalAppTemplate/commit/76832af14ee66114c31b637a4203648a2eb4a243"
     },
-    "commits_7d": 237,
+    "commits_7d": 226,
     "commits_7d_capped": false,
     "commits_30d": 500,
     "commits_30d_capped": true,
-    "open_prs": 1,
+    "open_prs": 0,
     "open_issues": 0
    },
+   "issues": null,
    "release": {
     "none": true
    },
@@ -44,7 +46,545 @@
    },
    "version": null,
    "pulse_data": null,
-   "drift": null
+   "drift": null,
+   "next": {
+    "candidates": [
+     {
+      "kind": "state",
+      "who": "agent",
+      "text": "C5. Test in Safari (Ben's browser), driving it from the terminal.",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "BUILDER-LOOP.md, Backlog",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/76832af14ee66114c31b637a4203648a2eb4a243/BUILDER-LOOP.md#L144"
+      },
+      "file": "BUILDER-LOOP.md",
+      "section": "Backlog"
+     },
+     {
+      "kind": "state",
+      "who": "agent",
+      "text": "P4. A real iPhone and Android phone in a call (needs Ben or someone with a phone).",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "BUILDER-LOOP.md, Backlog",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/76832af14ee66114c31b637a4203648a2eb4a243/BUILDER-LOOP.md#L155"
+      },
+      "file": "BUILDER-LOOP.md",
+      "section": "Backlog"
+     }
+    ],
+    "owner_items": [
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Decided while you were away (C3): answers to a workbook in a no-account room live only in the room.",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "BUILDER-LOOP.md, For Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/76832af14ee66114c31b637a4203648a2eb4a243/BUILDER-LOOP.md#L27"
+      },
+      "file": "BUILDER-LOOP.md",
+      "section": "For Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Safari in a Meet call is untested: Safari is signed in to Google as your Minerva account, which I keep out of testing, and Safari's \"Allow JavaScript from Apple Events\" (a security setting) is off...",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "BUILDER-LOOP.md, For Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/76832af14ee66114c31b637a4203648a2eb4a243/BUILDER-LOOP.md#L32"
+      },
+      "file": "BUILDER-LOOP.md",
+      "section": "For Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Phones, needing a real one (P4): a person on a phone joins the call in the Meet app, then opens humanshaped.org/room in the browser and types the call's code (or scans the code on the stage's...",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "BUILDER-LOOP.md, For Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/76832af14ee66114c31b637a4203648a2eb4a243/BUILDER-LOOP.md#L39"
+      },
+      "file": "BUILDER-LOOP.md",
+      "section": "For Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Thursday with Alexis: the demo is ready.",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "BUILDER-LOOP.md, For Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/76832af14ee66114c31b637a4203648a2eb4a243/BUILDER-LOOP.md#L46"
+      },
+      "file": "BUILDER-LOOP.md",
+      "section": "For Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "A Minerva slip to undo (my mistake): my first save of the demo went to your Minerva Drive, because I pressed the wrong account in Google's window.",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "BUILDER-LOOP.md, For Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/76832af14ee66114c31b637a4203648a2eb4a243/BUILDER-LOOP.md#L53"
+      },
+      "file": "BUILDER-LOOP.md",
+      "section": "For Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Credentials in a cohort on another subject.",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "BUILDER-LOOP.md, For Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/76832af14ee66114c31b637a4203648a2eb4a243/BUILDER-LOOP.md#L58"
+      },
+      "file": "BUILDER-LOOP.md",
+      "section": "For Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Decisions from the milestones, all with a default already built: 1. Cohort apps in public: the default is the student's own opt-in; DECISIONS.md says \"included automatically\" (M1, hub-privacy-notes)....",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/76832af14ee66114c31b637a4203648a2eb4a243/LOOP-PLAN.md#L539"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Connecting students' agents, once (the OAuth server answers; checked November 24, 2026.",
+      "quoted": true,
+      "dated": "2026-11-24",
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/76832af14ee66114c31b637a4203648a2eb4a243/LOOP-PLAN.md#L567"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Cohort conversation setup, once (done; cohorts have used it since October) (core item 2; the design and its sources are in research/notes/cohort-conversation-notes.md).",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/76832af14ee66114c31b637a4203648a2eb4a243/LOOP-PLAN.md#L578"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "A search token for the directory scan.",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/76832af14ee66114c31b637a4203648a2eb4a243/LOOP-PLAN.md#L604"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "The site's own declaration and harm answer, in Ben's words.",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/76832af14ee66114c31b637a4203648a2eb4a243/LOOP-PLAN.md#L610"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Confirm the licenses: CC BY 4.0 for the words and MIT for the code (LICENSE.md), chosen as the open default.",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/76832af14ee66114c31b637a4203648a2eb4a243/LOOP-PLAN.md#L614"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "A real test of the session recorder (sessions have been recorded and read since Week 2).",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/76832af14ee66114c31b637a4203648a2eb4a243/LOOP-PLAN.md#L616"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Authorize \"Human Shaped\" once on GitHub (done) (the secret is saved and the hand-off to GitHub is verified; the agent's browser cannot click Authorize for an account owner).",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/76832af14ee66114c31b637a4203648a2eb4a243/LOOP-PLAN.md#L618"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Turn on GitHub sign-in (done by Ben).",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/76832af14ee66114c31b637a4203648a2eb4a243/LOOP-PLAN.md#L622"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "The Google Admin and Cloud setup steps in tools/README.md.",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/76832af14ee66114c31b637a4203648a2eb4a243/LOOP-PLAN.md#L629"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     }
+    ],
+    "questions": [],
+    "declined": 0,
+    "found": [
+     {
+      "file": "BUILDER-LOOP.md",
+      "section": "Backlog",
+      "role": "next",
+      "line": 84,
+      "open": 2
+     },
+     {
+      "file": "LOOP-PLAN.md",
+      "section": "Next for the cloud session",
+      "role": "next",
+      "line": 1453,
+      "open": 2
+     },
+     {
+      "file": "BUILDER-LOOP.md",
+      "section": "For Ben",
+      "role": "owner",
+      "line": 25,
+      "open": 6
+     },
+     {
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "role": "owner",
+      "line": 537,
+      "open": 10
+     }
+    ],
+    "missing": [
+     "Open questions"
+    ],
+    "errors": [],
+    "read": [
+     "BUILDER-LOOP.md",
+     "LOOP-PLAN.md"
+    ],
+    "ticks": [],
+    "ref": "76832af14ee66114c31b637a4203648a2eb4a243",
+    "parity": null
+   },
+   "work": {
+    "last_agent_work": "2026-12-17T17:35:22Z",
+    "last_commit": "2026-12-17T21:29:08Z",
+    "weeks": [
+     {
+      "start": "2026-11-18T12:00:00Z",
+      "hours": 17,
+      "agent_commits": 52,
+      "other_commits": 0,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnNq2sUAXmYZ4YGZJH",
+        "name": "Stage: no flash on the way to a question, click a slide's words to edit; Built page rewritten",
+        "commits": 13,
+        "first": "2026-11-24T14:16:02Z",
+        "last": "2026-11-24T20:08:58Z",
+        "also_in": [
+         "template"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSApJrUdPDgDG8jg8ZnG",
+        "name": "Rooms: a copy of the site on this computer stops asking the live rooms after five refusals",
+        "commits": 1,
+        "first": "2026-11-24T18:16:47Z",
+        "last": "2026-11-24T18:16:47Z",
+        "also_in": [
+         "archive-watch",
+         "ear-drama"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAm2NSpMjk8q3kkcpM5",
+        "name": "Keep the add-on's rooms and screens inside the free plans",
+        "commits": 6,
+        "first": "2026-11-23T20:34:43Z",
+        "last": "2026-11-24T03:53:10Z",
+        "also_in": [
+         "archive-watch",
+         "bsky-dreams",
+         "centmemo",
+         "ear-drama",
+         "template",
+         "tidbits-trivia"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSApVvVP8UitX7Q7XngH",
+        "name": "BOBA Playbook retired: its card and page say so and link the post mortem",
+        "commits": 1,
+        "first": "2026-11-21T19:11:17Z",
+        "last": "2026-11-21T19:11:17Z",
+        "also_in": [
+         "template"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAkJJdd7wvkJUKaNoir",
+        "name": "Ear Drama on Human Shaped: its pictures, its place on /apps/, and its case study",
+        "commits": 31,
+        "first": "2026-11-18T15:31:55Z",
+        "last": "2026-11-19T00:03:54Z",
+        "also_in": [
+         "template"
+        ]
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-11-25T12:00:00Z",
+      "hours": 21,
+      "agent_commits": 150,
+      "other_commits": 0,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH",
+        "name": "Builder loop: the plan for a full course builder, the add-on without GitHub, and Ideas at Play",
+        "commits": 141,
+        "first": "2026-11-28T15:01:42Z",
+        "last": "2026-11-30T23:38:26Z",
+        "also_in": [
+         "archive-watch",
+         "centmemo",
+         "ear-drama",
+         "template",
+         "tidbits-trivia",
+         "universal-app-skills"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAmsMzZ92gHJvrSeog8",
+        "name": "A deck owns its pictures: private per-deck folders, pic: names, and deleted when unused",
+        "commits": 3,
+        "first": "2026-11-27T17:50:27Z",
+        "last": "2026-11-27T18:14:41Z",
+        "also_in": [
+         "template"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnNq2sUAXmYZ4YGZJH",
+        "name": "Slides that move: blocks stack up, cards land in a pile, or cards come forward, a point a step",
+        "commits": 6,
+        "first": "2026-11-26T21:32:04Z",
+        "last": "2026-11-27T03:13:16Z",
+        "also_in": [
+         "template"
+        ]
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-02T12:00:00Z",
+      "hours": 52,
+      "agent_commits": 322,
+      "other_commits": 1,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH",
+        "name": "Log: December 2 handoff, the state left for a fresh session",
+        "commits": 313,
+        "first": "2026-12-02T19:07:04Z",
+        "last": "2026-12-08T14:12:47Z",
+        "also_in": [
+         "archive-watch",
+         "centmemo",
+         "ear-drama",
+         "template",
+         "tidbits-trivia",
+         "universal-app-skills"
+        ]
+       }
+      ],
+      "no_session_link": [
+       {
+        "day": "2026-12-07",
+        "commits": 9
+       }
+      ],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-09T12:00:00Z",
+      "hours": 80,
+      "agent_commits": 466,
+      "other_commits": 6,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH",
+        "name": "Sessions loop 2 backlog: Ben's six Plan and Meet items, the breakout scope, the research, and the handoff",
+        "commits": 454,
+        "first": "2026-12-09T13:34:48Z",
+        "last": "2026-12-14T21:40:27Z",
+        "also_in": [
+         "archive-watch",
+         "centmemo",
+         "ear-drama",
+         "template",
+         "tidbits-trivia",
+         "universal-app-skills"
+        ]
+       }
+      ],
+      "no_session_link": [
+       {
+        "day": "2026-12-14",
+        "commits": 12
+       }
+      ],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-16T12:00:00Z",
+      "hours": 3,
+      "agent_commits": 5,
+      "other_commits": 0,
+      "automated_commits": 0,
+      "upkeep_commits": 1,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH",
+        "name": "Waiting for you: one \"Poll for a time\" row per cohort, and it can be set aside",
+        "commits": 5,
+        "first": "2026-12-16T17:39:41Z",
+        "last": "2026-12-17T17:35:22Z",
+        "also_in": [
+         "archive-watch",
+         "centmemo",
+         "ear-drama",
+         "template",
+         "tidbits-trivia",
+         "universal-app-skills"
+        ]
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 1,
+       "owner": 1,
+       "bot": 1
+      }
+     }
+    ],
+    "history": true,
+    "window_days": 35
+   }
   },
   {
    "id": "archive-watch",
@@ -69,22 +609,46 @@
    },
    "platforms_basis": "Checked December 17, 2026: the Xcode project builds iOS, tvOS, and macOS targets; android/ has a Gradle project; roku/ has a manifest and sources; cast/ has the receiver page; the web files sit at the root. PARITY.md has columns for tvOS, iOS, macOS, web, and Android.",
    "active": true,
+   "local_dir": "Archive-Watch",
    "repository_url": "https://github.com/bhwilkoff/Archive-Watch",
    "github": {
     "private": false,
     "last_commit": {
-     "sha": "d931dd3",
-     "date": "2026-12-17T21:23:41Z",
-     "subject": "Refresh web catalog index + detail shards [skip ci]",
-     "url": "https://github.com/bhwilkoff/Archive-Watch/commit/d931dd39d87abf8e451fddc35eb07cc64ba9e552"
+     "sha": "426d5d3",
+     "date": "2026-12-17T22:17:19Z",
+     "subject": "Roku: Cartoon Mode and the Wall match the other apps, and leaving a film no longer ends the channel on an old box",
+     "url": "https://github.com/bhwilkoff/Archive-Watch/commit/426d5d35599bffa3589d46db29e6ad738f044fa3"
     },
-    "commits_7d": 215,
+    "commits_7d": 214,
     "commits_7d_capped": false,
     "commits_30d": 500,
     "commits_30d_capped": true,
     "open_prs": 0,
     "open_issues": 3
    },
+   "issues": [
+    {
+     "title": "Film problem:",
+     "url": "https://github.com/bhwilkoff/Archive-Watch/issues/7",
+     "number": 7,
+     "created_at": "2026-10-04T19:48:19Z",
+     "opened_by": "form"
+    },
+    {
+     "title": "Film problem:",
+     "url": "https://github.com/bhwilkoff/Archive-Watch/issues/8",
+     "number": 8,
+     "created_at": "2026-10-20T19:53:07Z",
+     "opened_by": "form"
+    },
+    {
+     "title": "Removal case TD-X3SK08EX",
+     "url": "https://github.com/bhwilkoff/Archive-Watch/issues/9",
+     "number": 9,
+     "created_at": "2026-11-04T16:28:55Z",
+     "opened_by": "bot"
+    }
+   ],
    "release": {
     "name": "Brand assets \u2014 transparent icons and banners",
     "tag": "brand-assets",
@@ -114,7 +678,7 @@
    "pulse_data": {
     "url": "https://archivewatch.org/pulse/",
     "generated_at": "2026-12-17T16:01:10Z",
-    "age_hours": 5,
+    "age_hours": 7,
     "stale": false,
     "stores": [
      {
@@ -464,6 +1028,1074 @@
      "apple_enabled": true
     },
     "measure": "Takes its skills from the owner's plugins (7 of 7 on; the Apple skills' author is registered). Carries 3 skill files: 2 differ, 1 only here."
+   },
+   "next": {
+    "candidates": [],
+    "owner_items": [
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "1.46.0 IS IN REVIEW (iOS, macOS, tvOS) with the new header, search asset and screenshots.",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Open owner items",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/SCRATCHPAD.md#L60"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open owner items",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "SAMSUNG TV v1.47.7 IS SUBMITTED (TV Seller Office, app 3202610049114, Public Seller, US), 46 model groups 2022-2026 incl. four _LIC and the new 26TV_BASIC2; optional update, minor defects = Yes....",
+      "quoted": true,
+      "dated": "2026-12-10",
+      "source": {
+       "label": "SCRATCHPAD.md, Open owner items",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/SCRATCHPAD.md#L67"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open owner items",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "FROM THE ANDROID LOOP.",
+      "quoted": true,
+      "dated": "2026-10-06",
+      "source": {
+       "label": "SCRATCHPAD.md, Open owner items",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/SCRATCHPAD.md#L89"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open owner items",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "FIVE OWNER CALLS FROM THE tvOS LOOP (nothing blocked): (a) the sidebar's 13 entries ANSWERED: Cartoons, Party Play and the screensaver open from Surprise as on other platforms (v1.42.862, \u00a72.2a); (b)...",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Open owner items",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/SCRATCHPAD.md#L98"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open owner items",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "The iPhone 12 is free again (the Screen Time wall lifted; Tonight and the new Channels are seen on it).",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Open owner items",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/SCRATCHPAD.md#L114"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open owner items",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Roku 1.0.65 was scheduled to go live 2026-09-14 5:00 PM PT.",
+      "quoted": true,
+      "dated": "2026-09-14",
+      "source": {
+       "label": "SCRATCHPAD.md, Open owner items",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/SCRATCHPAD.md#L222"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open owner items",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Roku Search feed is registered and validates 100%, but publishing to end users \u2014 and clearing 53 phantom per-asset errors \u2014 is a Partner Success request (Decision 117).",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Open owner items",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/SCRATCHPAD.md#L225"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open owner items",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Content decisions reserved for the owner (Decision 027 reserves hides of this kind): the television rights audit (below); the 1,000\u20135,000-vote band of 1964\u201377 films (Hammer, Carry On, Gamera, gialli...",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Open owner items",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/SCRATCHPAD.md#L228"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open owner items",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "editors-picks never appears on Home \u2014 5 eligible items against minPerShelf = 9; needs more picks in featured.json (editorial, not code).",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Open owner items",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/SCRATCHPAD.md#L233"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open owner items",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "LG and Samsung store submissions (accounts + a device to test on).",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Open owner items",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/SCRATCHPAD.md#L236"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open owner items",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Roku 1.0.75 (deep-link fix + options panel, Decision 126): uploaded to the beta (published) and the store (App Behavior Analysis running; then Schedule publishing is the agent's press, its...",
+      "quoted": true,
+      "dated": "2026-09-18",
+      "source": {
+       "label": "SCRATCHPAD.md, Open owner items",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/SCRATCHPAD.md#L237"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open owner items",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Watch Together Studio \u2014 the PUBLIC half is blocked on the owner ON iOS; tvOS and macOS also need CODE.",
+      "quoted": true,
+      "dated": "2026-09-21",
+      "source": {
+       "label": "SCRATCHPAD.md, Open owner items",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/SCRATCHPAD.md#L342"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open owner items",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "CLOSED 2026-09-20 \u2014 the Pixel 8a is paired and the phone has RUN.",
+      "quoted": true,
+      "dated": "2026-09-20",
+      "source": {
+       "label": "SCRATCHPAD.md, Open owner items",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/SCRATCHPAD.md#L492"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open owner items",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "CLOSED 2026-09-20 by the owner's rule, same day it was raised.",
+      "quoted": true,
+      "dated": "2026-09-20",
+      "source": {
+       "label": "SCRATCHPAD.md, Open owner items",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/SCRATCHPAD.md#L531"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open owner items",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Fireplace TV is off limits for testing (owner 2026-09-17, mid-run: \"I'm actively watching on it now\").",
+      "quoted": true,
+      "dated": "2026-09-17",
+      "source": {
+       "label": "SCRATCHPAD.md, Open owner items",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/SCRATCHPAD.md#L719"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open owner items",
+      "verified": null
+     }
+    ],
+    "questions": [],
+    "declined": 0,
+    "found": [
+     {
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "Backlog",
+      "role": "next",
+      "line": 66,
+      "open": 0
+     },
+     {
+      "file": "SCRATCHPAD.md",
+      "section": "Open owner items",
+      "role": "owner",
+      "line": 58,
+      "open": 15
+     }
+    ],
+    "missing": [
+     "Open questions"
+    ],
+    "errors": [],
+    "read": [
+     "SCRATCHPAD.md",
+     "AUTONOMOUS_PROGRESS.md"
+    ],
+    "ticks": [
+     "2026-07-18",
+     "2026-07-18",
+     "2026-07-18",
+     "2026-07-18",
+     "2026-07-18",
+     "2026-07-18",
+     "2026-07-18",
+     "2026-07-18",
+     "2026-07-18",
+     "2026-07-18",
+     "2026-07-18",
+     "2026-07-18",
+     "2026-07-18",
+     "2026-07-18",
+     "2026-07-18",
+     "2026-07-19",
+     "2026-07-19",
+     "2026-07-19",
+     "2026-07-19",
+     "2026-07-19",
+     "2026-07-19",
+     "2026-07-19",
+     "2026-07-19",
+     "2026-07-19",
+     "2026-07-19",
+     "2026-07-19",
+     "2026-07-19",
+     "2026-07-19",
+     "2026-07-19",
+     "2026-07-19",
+     "2026-07-19",
+     "2026-07-19",
+     "2026-07-19"
+    ],
+    "ref": "426d5d35599bffa3589d46db29e6ad738f044fa3",
+    "parity": {
+     "file": "PARITY.md",
+     "under_way": 45,
+     "planned": [
+      {
+       "text": "A to Z files a title at its first word (past quotation marks, The, A, An; numbers last): planned on Web.",
+       "feature": "A to Z files a title at its first word (past quotation marks, The, A, An; numbers last)",
+       "platforms": [
+        "Web"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L89"
+       }
+      },
+      {
+       "text": "A series page leads with one Play that names its episode (Play / Resume / Next): planned on Web.",
+       "feature": "A series page leads with one Play that names its episode (Play / Resume / Next)",
+       "platforms": [
+        "Web"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L97"
+       }
+      },
+      {
+       "text": "A collection's card shows three of its films; ten titles or no card: planned on Web.",
+       "feature": "A collection's card shows three of its films; ten titles or no card",
+       "platforms": [
+        "Web"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L104"
+       }
+      },
+      {
+       "text": "A copy that fails is answered with another copy of the same film: planned on Web.",
+       "feature": "A copy that fails is answered with another copy of the same film",
+       "platforms": [
+        "Web"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L126"
+       }
+      },
+      {
+       "text": "Autoplay / continuous play: planned on macOS.",
+       "feature": "Autoplay / continuous play",
+       "platforms": [
+        "macOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L130"
+       }
+      },
+      {
+       "text": "Picture-in-Picture: planned on macOS.",
+       "feature": "Picture-in-Picture",
+       "platforms": [
+        "macOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L131"
+       }
+      },
+      {
+       "text": "Background play: planned on Android.",
+       "feature": "Background play",
+       "platforms": [
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L132"
+       }
+      },
+      {
+       "text": "macOS: planned on With Friends AND the Worldfilm synced across Archive Watch + a call everyone already uses, mixed into the broadcast.",
+       "feature": "macOS",
+       "platforms": [
+        "With Friends AND the Worldfilm synced across Archive Watch + a call everyone already uses, mixed into the broadcast"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L145"
+       }
+      },
+      {
+       "text": "iOS / iPadOS: planned on can HOST a room.",
+       "feature": "iOS / iPadOS",
+       "platforms": [
+        "can HOST a room"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L172"
+       }
+      },
+      {
+       "text": "Android phone: planned on can HOST a room.",
+       "feature": "Android phone",
+       "platforms": [
+        "can HOST a room"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L173"
+       }
+      },
+      {
+       "text": "Android: planned on \u2705 read anonymously over IRC since 2026-09-18 (no account needed), on every Apple platform.",
+       "feature": "Android",
+       "platforms": [
+        "\u2705 read anonymously over IRC since 2026-09-18 (no account needed), on every Apple platform"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L335"
+       }
+      },
+      {
+       "text": "iOS \u00b7 tvOS \u00b7 Android: planned on \u2705 OBS's canvas pattern in the STREAM preview \u2014 drag to move, corner to resize, edge to reshape (which IS the crop, since the tile is aspect-filled), scroll to zoom the source, \u2325-drag to pan it. No sliders; a readout and a Reset. Verified on the glass: tile dragged bottom-right \u2192 centre, reshaped to portrait, corner-resized, zoom > 1 confirmed by the Pan line appearing, and a negative control (scrolling OUTSIDE the box changes nothing).",
+       "feature": "iOS \u00b7 tvOS \u00b7 Android",
+       "platforms": [
+        "\u2705 OBS's canvas pattern in the STREAM preview \u2014 drag to move, corner to resize, edge to reshape (which IS the crop, since the tile is aspect-filled), scroll to zoom the source, \u2325-drag to pan it. No sliders; a readout and a Reset. Verified on the glass: tile dragged bottom-right \u2192 centre, reshaped to portrait, corner-resized, zoom > 1 confirmed by the Pan line appearing, and a negative control (scrolling OUTSIDE the box changes nothing)"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L348"
+       }
+      },
+      {
+       "text": "tvOS \u00b7 Android: planned on \u2705 four lines, each with a rank (Display / Heading / Body / Caption), in the Studio's Inputs column. Rendered by StudioOverlayRenderer at 1920x1080 and LOOKED AT (build/qa/studio-overlay/card-custom*.png) \u2014 empty lines dropped, one-line and four-line cards both optically centered, same wordmark and rule as the three fixed cards.",
+       "feature": "tvOS \u00b7 Android",
+       "platforms": [
+        "\u2705 four lines, each with a rank (Display / Heading / Body / Caption), in the Studio's Inputs column. Rendered by StudioOverlayRenderer at 1920x1080 and LOOKED AT (build/qa/studio-overlay/card-custom*.png) \u2014 empty lines dropped, one-line and four-line cards both optically centered, same wordmark and rule as the three fixed cards"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L360"
+       }
+      },
+      {
+       "text": "Watch Together \u2014 platform sign-in: planned on \u2705 join + start session + start the call (added 2026-09-01; the Mac could previously only JOIN, and joining opened nothing), \ud83d\udeab no Apple GroupActivities equivalent.",
+       "feature": "Watch Together \u2014 platform sign-in",
+       "platforms": [
+        "\u2705 join + start session + start the call (added 2026-09-01; the Mac could previously only JOIN, and joining opened nothing)",
+        "\ud83d\udeab no Apple GroupActivities equivalent"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L394"
+       }
+      },
+      {
+       "text": "Watch Together \u2014 your own stream key (Decision 136): planned on \u2705 join + start session; cannot start the CALL (GroupActivitySharingController does not exist on tvOS, checked in the 27.0 SDK) so it shows an alert instead.",
+       "feature": "Watch Together \u2014 your own stream key (Decision 136)",
+       "platforms": [
+        "\u2705 join + start session; cannot start the CALL (GroupActivitySharingController does not exist on tvOS, checked in the 27.0 SDK) so it shows an alert instead"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L395"
+       }
+      },
+      {
+       "text": "Watch Together \u2014 a link that cannot keep up lowers the bitrate first (\u00a76.4b): planned on \ud83d\udeab same.",
+       "feature": "Watch Together \u2014 a link that cannot keep up lowers the bitrate first (\u00a76.4b)",
+       "platforms": [
+        "\ud83d\udeab same"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L397"
+       }
+      },
+      {
+       "text": "Watch Together \u2014 the host's voice on their lips, the call at its own pitch (macOS-DESIGN \u00a7D42): planned on \ud83d\udeab same.",
+       "feature": "Watch Together \u2014 the host's voice on their lips, the call at its own pitch (macOS-DESIGN \u00a7D42)",
+       "platforms": [
+        "\ud83d\udeab same"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L398"
+       }
+      },
+      {
+       "text": "Watch Together \u2014 saved show setups (macOS-DESIGN \u00a7D41): planned on \u23f3 built 2026-09-30: Schedule\u2026 beside Go Live (YouTube signed in only), the Starting-soon card as thumbnail, Upcoming with Reschedule / Cancel, and Go Live offering a matching scheduled show. Proven against a local mock (\u00a78.73); not yet run against a real channel, \u23f3 not offered.",
+       "feature": "Watch Together \u2014 saved show setups (macOS-DESIGN \u00a7D41)",
+       "platforms": [
+        "\u23f3 built 2026-09-30: Schedule\u2026 beside Go Live (YouTube signed in only), the Starting-soon card as thumbnail, Upcoming with Reschedule / Cancel, and Go Live offering a matching scheduled show. Proven against a local mock (\u00a78.73); not yet run against a real channel",
+        "\u23f3 not offered"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L401"
+       }
+      },
+      {
+       "text": "Channel surfing (up / down): planned on Web.",
+       "feature": "Channel surfing (up / down)",
+       "platforms": [
+        "Web"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L439"
+       }
+      },
+      {
+       "text": "What is on, from a channel's player: planned on macOS, Web, Android.",
+       "feature": "What is on, from a channel's player",
+       "platforms": [
+        "macOS",
+        "Web",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L440"
+       }
+      },
+      {
+       "text": "Audio sync nudge (power user, 2026-11-21): planned on iOS, macOS.",
+       "feature": "Audio sync nudge (power user, 2026-11-21)",
+       "platforms": [
+        "iOS",
+        "macOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L444"
+       }
+      },
+      {
+       "text": "Commercial-break controls: planned on macOS.",
+       "feature": "Commercial-break controls",
+       "platforms": [
+        "macOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L446"
+       }
+      },
+      {
+       "text": "Lineup player verbs: sound toggle / open title / remember: planned on macOS, Web.",
+       "feature": "Lineup player verbs: sound toggle / open title / remember",
+       "platforms": [
+        "macOS",
+        "Web"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L449"
+       }
+      },
+      {
+       "text": "Cover-art screensaver: planned on iOS, macOS, Web, Android.",
+       "feature": "Cover-art screensaver",
+       "platforms": [
+        "iOS",
+        "macOS",
+        "Web",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L450"
+       }
+      },
+      {
+       "text": "VHS effect overlay: planned on iOS, macOS, Web, Android.",
+       "feature": "VHS effect overlay",
+       "platforms": [
+        "iOS",
+        "macOS",
+        "Web",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L451"
+       }
+      },
+      {
+       "text": "Remove a film from a playlist, where it is shown: planned on macOS.",
+       "feature": "Remove a film from a playlist, where it is shown",
+       "platforms": [
+        "macOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L461"
+       }
+      },
+      {
+       "text": "Rename a playlist: planned on tvOS.",
+       "feature": "Rename a playlist",
+       "platforms": [
+        "tvOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L462"
+       }
+      },
+      {
+       "text": "Sort a playlist's films and the list (My Order \u00b7 A\u2013Z \u00b7 Z\u2013A \u00b7 Newest \u00b7 Oldest), remembered: planned on tvOS, macOS.",
+       "feature": "Sort a playlist's films and the list (My Order \u00b7 A\u2013Z \u00b7 Z\u2013A \u00b7 Newest \u00b7 Oldest), remembered",
+       "platforms": [
+        "tvOS",
+        "macOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L463"
+       }
+      },
+      {
+       "text": "Download a film for offline viewing: planned on Android.",
+       "feature": "Download a film for offline viewing",
+       "platforms": [
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L475"
+       }
+      },
+      {
+       "text": "Downloads in Library (manage + remove): planned on Android.",
+       "feature": "Downloads in Library (manage + remove)",
+       "platforms": [
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L476"
+       }
+      },
+      {
+       "text": "Save a downloaded film outside the app: planned on Android.",
+       "feature": "Save a downloaded film outside the app",
+       "platforms": [
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L477"
+       }
+      },
+      {
+       "text": "Play a downloaded film with no network: planned on Android.",
+       "feature": "Play a downloaded film with no network",
+       "platforms": [
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L478"
+       }
+      },
+      {
+       "text": "Offline subtitles for a downloaded film: planned on Android.",
+       "feature": "Offline subtitles for a downloaded film",
+       "platforms": [
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L479"
+       }
+      },
+      {
+       "text": "Offline state banner: planned on macOS, Android.",
+       "feature": "Offline state banner",
+       "platforms": [
+        "macOS",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L480"
+       }
+      },
+      {
+       "text": "Downloads are device-local (never synced): planned on Android.",
+       "feature": "Downloads are device-local (never synced)",
+       "platforms": [
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L481"
+       }
+      },
+      {
+       "text": "Category visibility toggles: planned on macOS.",
+       "feature": "Category visibility toggles",
+       "platforms": [
+        "macOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L489"
+       }
+      },
+      {
+       "text": "Autoplay/playback options: planned on macOS.",
+       "feature": "Autoplay/playback options",
+       "platforms": [
+        "macOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L490"
+       }
+      },
+      {
+       "text": "Downloads storage + Remove All: planned on Android.",
+       "feature": "Downloads storage + Remove All",
+       "platforms": [
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L491"
+       }
+      },
+      {
+       "text": "Account deletion: planned on Web, Android.",
+       "feature": "Account deletion",
+       "platforms": [
+        "Web",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L495"
+       }
+      },
+      {
+       "text": "Spotlight / system search: planned on iOS, macOS, Android.",
+       "feature": "Spotlight / system search",
+       "platforms": [
+        "iOS",
+        "macOS",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L503"
+       }
+      },
+      {
+       "text": "Foldable phone (iPhone Duo): planned on Android.",
+       "feature": "Foldable phone (iPhone Duo)",
+       "platforms": [
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L505"
+       }
+      },
+      {
+       "text": "Roku: planned on Status.",
+       "feature": "Roku",
+       "platforms": [
+        "Status"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L524"
+       }
+      },
+      {
+       "text": "Platform home-screen integration: planned on Android TV.",
+       "feature": "Platform home-screen integration",
+       "platforms": [
+        "Android TV"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L544"
+       }
+      },
+      {
+       "text": "iOS \u00b7 tvOS \u00b7 Android: planned on State.",
+       "feature": "iOS \u00b7 tvOS \u00b7 Android",
+       "platforms": [
+        "State"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L617"
+       }
+      },
+      {
+       "text": "iOS \u00b7 tvOS \u00b7 Android: planned on State.",
+       "feature": "iOS \u00b7 tvOS \u00b7 Android",
+       "platforms": [
+        "State"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L638"
+       }
+      },
+      {
+       "text": "Android: planned on State.",
+       "feature": "Android",
+       "platforms": [
+        "State"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L658"
+       }
+      },
+      {
+       "text": "tvOS: planned on State.",
+       "feature": "tvOS",
+       "platforms": [
+        "State"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L719"
+       }
+      },
+      {
+       "text": "macOS: planned on State.",
+       "feature": "macOS",
+       "platforms": [
+        "State"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L835"
+       }
+      },
+      {
+       "text": "macOS: planned on State.",
+       "feature": "macOS",
+       "platforms": [
+        "State"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L836"
+       }
+      },
+      {
+       "text": "macOS: planned on State.",
+       "feature": "macOS",
+       "platforms": [
+        "State"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L837"
+       }
+      },
+      {
+       "text": "iOS: planned on State.",
+       "feature": "iOS",
+       "platforms": [
+        "State"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/426d5d35599bffa3589d46db29e6ad738f044fa3/PARITY.md#L842"
+       }
+      }
+     ]
+    }
+   },
+   "work": {
+    "last_agent_work": "2026-12-17T22:17:19Z",
+    "last_commit": "2026-12-17T22:17:19Z",
+    "weeks": [
+     {
+      "start": "2026-11-18T12:00:00Z",
+      "hours": 10,
+      "agent_commits": 44,
+      "other_commits": 0,
+      "automated_commits": 114,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnVxuJsR13XHybaBoy",
+        "name": "Worker: /titles answers in pages, 8 ms of CPU at most instead of 45",
+        "commits": 2,
+        "first": "2026-11-24T18:40:42Z",
+        "last": "2026-11-24T18:47:36Z",
+        "also_in": []
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSApJrUdPDgDG8jg8ZnG",
+        "name": "Worker: a channel link reads that channel's own schedule, not all 275 KB",
+        "commits": 2,
+        "first": "2026-11-24T18:16:45Z",
+        "last": "2026-11-24T18:19:58Z",
+        "also_in": [
+         "ear-drama",
+         "human-shaped"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAm2NSpMjk8q3kkcpM5",
+        "name": "Pulse Worker: accept a whole visit in one batched beacon, one D1 batch",
+        "commits": 16,
+        "first": "2026-11-23T20:34:22Z",
+        "last": "2026-11-23T21:30:29Z",
+        "also_in": [
+         "bsky-dreams",
+         "centmemo",
+         "ear-drama",
+         "human-shaped",
+         "template",
+         "tidbits-trivia"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSApWhcWjXXAuMFxN9wQ",
+        "name": "Remediate reads a listed synopsis; faststart no longer shadows its hosted map",
+        "commits": 16,
+        "first": "2026-11-19T15:04:42Z",
+        "last": "2026-11-23T21:23:06Z",
+        "also_in": []
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnb3WFVNSwon3vgNXo",
+        "name": "Secrets plan for Archive Watch: no stored key for the take-down check, nothing in cleartext (Decision 186)",
+        "commits": 8,
+        "first": "2026-11-22T15:57:12Z",
+        "last": "2026-11-22T17:20:05Z",
+        "also_in": [
+         "centmemo",
+         "ear-drama",
+         "template",
+         "tidbits-trivia"
+        ]
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-11-25T12:00:00Z",
+      "hours": 3,
+      "agent_commits": 4,
+      "other_commits": 0,
+      "automated_commits": 115,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH",
+        "name": "tools/cf.sh: deploy the Worker with the Keychain's Cloudflare token",
+        "commits": 2,
+        "first": "2026-11-30T20:09:16Z",
+        "last": "2026-11-30T20:10:54Z",
+        "also_in": [
+         "centmemo",
+         "ear-drama",
+         "human-shaped",
+         "template",
+         "tidbits-trivia",
+         "universal-app-skills"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnVxuJsR13XHybaBoy",
+        "name": "CI: Mac jobs run on Intel, catalog writers wait in line, apt installs retry (Decision 187)",
+        "commits": 1,
+        "first": "2026-11-25T21:51:34Z",
+        "last": "2026-11-25T21:51:34Z",
+        "also_in": []
+       }
+      ],
+      "no_session_link": [
+       {
+        "day": "2026-11-28",
+        "commits": 1
+       }
+      ],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-02T12:00:00Z",
+      "hours": 1,
+      "agent_commits": 1,
+      "other_commits": 0,
+      "automated_commits": 119,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH",
+        "name": "review-demo-video: the process for a reviewer's demo video",
+        "commits": 1,
+        "first": "2026-12-03T21:06:06Z",
+        "last": "2026-12-03T21:06:06Z",
+        "also_in": [
+         "centmemo",
+         "ear-drama",
+         "human-shaped",
+         "template",
+         "tidbits-trivia",
+         "universal-app-skills"
+        ]
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-09T12:00:00Z",
+      "hours": 5,
+      "agent_commits": 7,
+      "other_commits": 0,
+      "automated_commits": 123,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAmQXxMsLbgGe56jJfu",
+        "name": "Rights: a copyright claim reaches unmatched copies of the same film (Decision 189)",
+        "commits": 7,
+        "first": "2026-12-10T04:49:08Z",
+        "last": "2026-12-10T22:20:42Z",
+        "also_in": []
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-16T12:00:00Z",
+      "hours": 25,
+      "agent_commits": 79,
+      "other_commits": 0,
+      "automated_commits": 47,
+      "upkeep_commits": 1,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAkz81ZZsH8r84JVGtL",
+        "name": "Design audit: every app surface, the defects found, and the plan",
+        "commits": 79,
+        "first": "2026-12-16T15:38:33Z",
+        "last": "2026-12-17T22:17:19Z",
+        "also_in": []
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     }
+    ],
+    "history": true,
+    "window_days": 35
    }
   },
   {
@@ -490,6 +2122,7 @@
    },
    "platforms_basis": "Checked December 17, 2026: the Xcode project supports iOS, tvOS, macOS, and watchOS; android/ has a Gradle project and workflows; roku/ has a manifest and sources; tv/webos and tv/tizen hold the packages. Windows was removed: windows/ still holds the template's unrenamed AppName projects and no workflow builds it.",
    "active": true,
+   "local_dir": "Ear-Drama",
    "repository_url": "https://github.com/bhwilkoff/Ear-Drama",
    "github": {
     "private": false,
@@ -506,6 +2139,7 @@
     "open_prs": 0,
     "open_issues": 0
    },
+   "issues": [],
    "release": {
     "name": "Radio art v3",
     "tag": "radios-art-v3",
@@ -738,6 +2372,779 @@
      "apple_enabled": true
     },
     "measure": "Takes its skills from the owner's plugins (7 of 7 on; the Apple skills' author is registered). Carries 8 skill files: 3 match the template, 5 differ."
+   },
+   "next": {
+    "candidates": [
+     {
+      "kind": "state",
+      "who": "agent",
+      "text": "B6 Round 3 leftovers (class-room silence: no product bug, bench mic never spoke, fixed ad9aeabd; left: Duo Record indent and Apple class review on a device).",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "BACKLOG-LOOP.md, Batches",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/BACKLOG-LOOP.md#L64"
+      },
+      "file": "BACKLOG-LOOP.md",
+      "section": "Batches"
+     },
+     {
+      "kind": "state",
+      "who": "agent",
+      "text": "B13 Device follow-ups (Pixel door, TV foot done 2026-11-23; left: Duo indent, class review needs sign-in).",
+      "quoted": true,
+      "dated": "2026-11-23",
+      "source": {
+       "label": "BACKLOG-LOOP.md, Batches",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/BACKLOG-LOOP.md#L77"
+      },
+      "file": "BACKLOG-LOOP.md",
+      "section": "Batches"
+     }
+    ],
+    "owner_items": [
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Play the listening apps locally (1.0.13; built, not yet played): web ln -s catalog/out/web data && python3 -m http.server 8080; Mac, run EarDrama.xcodeproj; Android ./gradlew :app:installDebug with...",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Waiting on you",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/SCRATCHPAD.md#L22"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Waiting on you",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Setup steps still open (LOOP-PLAN Needs Ben): Apple's answer to the CarPlay entitlement request (sent 2026-11-14).",
+      "quoted": true,
+      "dated": "2026-11-14",
+      "source": {
+       "label": "SCRATCHPAD.md, Waiting on you",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/SCRATCHPAD.md#L28"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Waiting on you",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Record a play on a device (M7's play gate): a two-role scene on the iPhone and on the Pixel (Android since 1.0.24), with headphones.",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Waiting on you",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/SCRATCHPAD.md#L29"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Waiting on you",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Send the Generic Radio Workshop request (drafted in Gmail to Larry Groebe, 2026-11-24; docs/outreach/grw-request.md).",
+      "quoted": true,
+      "dated": "2026-11-24",
+      "source": {
+       "label": "SCRATCHPAD.md, Waiting on you",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/SCRATCHPAD.md#L33"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Waiting on you",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "B19: the Workshop's answer (request drafted to Larry Groebe, owner sends).",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "BACKLOG-LOOP.md, Waiting on the owner",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/BACKLOG-LOOP.md#L272"
+      },
+      "file": "BACKLOG-LOOP.md",
+      "section": "Waiting on the owner",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "What Unblocks",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/LOOP-PLAN.md#L512"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Pick a palette direction DONE 2026-10-23: On Air, Decision 064 (tick 60) M0 tokens and icon",
+      "quoted": true,
+      "dated": "2026-10-23",
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/LOOP-PLAN.md#L514"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Settings > Pages > Source: GitHub Actions DONE 2026-10-23 (c76c602; Site deploy runs on push, latest green run 40807437388) the web's data on Pages",
+      "quoted": true,
+      "dated": "2026-10-23",
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/LOOP-PLAN.md#L515"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Register a DMCA agent at copyright.gov ($6) DONE 2026-10-23: DMCA-1083942; DMCA_AGENT_REGISTERED true; the take-down page still wants the agent's details as registered unclaimed episodes on the...",
+      "quoted": true,
+      "dated": "2026-10-23",
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/LOOP-PLAN.md#L516"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Request the CarPlay audio entitlement (developer.apple.com/contact/carplay) DONE 2026-11-14: submitted (App Type Audio, addendum accepted by the owner); Apple replies by email the CarPlay stub, later...",
+      "quoted": true,
+      "dated": "2026-11-14",
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/LOOP-PLAN.md#L517"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Enable Sign in with Apple and Group Activities DONE 2026-10-24 (the Services ID row below; CODE_SIGN_ENTITLEMENTS is on in project.yml, signed cloud builds upload).",
+      "quoted": true,
+      "dated": "2026-10-24",
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/LOOP-PLAN.md#L518"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Create the App Store Connect record and the seven signing secrets DONE: cloud builds upload from 2026-10-24 (run 40132845448), latest 1.0.92 (run 40808331721) TestFlight",
+      "quoted": true,
+      "dated": "2026-10-24",
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/LOOP-PLAN.md#L519"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Create the Play Console app and the upload key DONE: the app by the owner 2026-10-24; the upload key and the five repo secrets by the owner 2026-10-28 (tools/setup_play_upload_key.sh) Play internal",
+      "quoted": true,
+      "dated": "2026-10-24",
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/LOOP-PLAN.md#L520"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Apple Services ID and Google OAuth clients Done 2026-10-24: Services ID app.eardrama.signin; Google clients for web, iOS/Mac, Android debug (app.eardrama.debug) and Android Play (app.eardrama, Play...",
+      "quoted": true,
+      "dated": "2026-10-24",
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/LOOP-PLAN.md#L521"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "A Cloudflare Worker and D1 for Ear Drama DONE 2026-10-23: 78e2a4d (D1, migrations 0001-0003) and 095cbb4 (eardrama-api.benwilkoff.workers.dev, in js/config.js) M5 to M8",
+      "quoted": true,
+      "dated": "2026-10-23",
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/LOOP-PLAN.md#L522"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "An Ear Drama archive.org account and its S3 keys DONE 2026-10-29: the owner set Worker secrets IA_S3_ACCESS_KEY and IA_S3_SECRET_KEY (listed by wrangler secret list); Publish opens when P14's...",
+      "quoted": true,
+      "dated": "2026-10-29",
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/LOOP-PLAN.md#L523"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "The take-down email address DONE 2026-10-29: ben@learningischange.com (owner) in js/site.js; the reply time is 48 hours (owner 2026-11-14) the take-down page",
+      "quoted": true,
+      "dated": "2026-10-29",
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/LOOP-PLAN.md#L524"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Approve the consent screen and store words M8, M10",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/LOOP-PLAN.md#L525"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Enable App Groups DONE 2026-10-28: the owner signed in; group.app.eardrama registered in the portal and assigned to app.eardrama and app.eardrama.TopShelf; entitlements on the Apple TV Top Shelf's...",
+      "quoted": true,
+      "dated": "2026-10-28",
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/LOOP-PLAN.md#L526"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Cut the cache Release with portrait sizes and face boxes DONE 2026-10-28 by the owner: catalog-2026-10-28, 5 assets digest-matched sized, face-cropped portraits",
+      "quoted": true,
+      "dated": "2026-10-28",
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/LOOP-PLAN.md#L527"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Free API keys for NARA, NYPL, and DPLA (V6) more photos",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/LOOP-PLAN.md#L528"
+      },
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "verified": null
+     }
+    ],
+    "questions": [
+     {
+      "kind": "question",
+      "who": "agent",
+      "text": "T4 gaps (2026-11-19), each with its path: (1) the TV shows its own pairing code (tvOS-DESIGN \u00a74.13) needs a Worker pairing route (a screen asks for a code, the leader binds it); today a TV is joined...",
+      "quoted": true,
+      "dated": "2026-11-19",
+      "source": {
+       "label": "SCRATCHPAD.md, Open questions",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/SCRATCHPAD.md#L67"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open questions"
+     }
+    ],
+    "declined": 14,
+    "found": [
+     {
+      "file": "BACKLOG-LOOP.md",
+      "section": "Batches",
+      "role": "next",
+      "line": 48,
+      "open": 2
+     },
+     {
+      "file": "BACKLOG-LOOP.md",
+      "section": "Round 2 batches",
+      "role": "next",
+      "line": 88,
+      "open": 9
+     },
+     {
+      "file": "BACKLOG-LOOP.md",
+      "section": "Round 3 batches",
+      "role": "next",
+      "line": 142,
+      "open": 5
+     },
+     {
+      "file": "BACKLOG-LOOP.md",
+      "section": "Round 4 batches",
+      "role": "next",
+      "line": 190,
+      "open": 8
+     },
+     {
+      "file": "BACKLOG-LOOP.md",
+      "section": "Round 5 batches",
+      "role": "next",
+      "line": 221,
+      "open": 1
+     },
+     {
+      "file": "BACKLOG-LOOP.md",
+      "section": "Round 6 batches",
+      "role": "next",
+      "line": 249,
+      "open": 4
+     },
+     {
+      "file": "SCRATCHPAD.md",
+      "section": "Waiting on you",
+      "role": "owner",
+      "line": 19,
+      "open": 4
+     },
+     {
+      "file": "BACKLOG-LOOP.md",
+      "section": "Waiting on the owner",
+      "role": "owner",
+      "line": 270,
+      "open": 1
+     },
+     {
+      "file": "LOOP-PLAN.md",
+      "section": "Needs Ben",
+      "role": "owner",
+      "line": 507,
+      "open": 16
+     },
+     {
+      "file": "SCRATCHPAD.md",
+      "section": "Open questions",
+      "role": "questions",
+      "line": 62,
+      "open": 1
+     },
+     {
+      "file": "SCRATCHPAD.md",
+      "section": "Out of scope",
+      "role": "declined",
+      "line": 71,
+      "open": 14
+     }
+    ],
+    "missing": [],
+    "errors": [],
+    "read": [
+     "SCRATCHPAD.md",
+     "BACKLOG-LOOP.md",
+     "LOOP-PLAN.md"
+    ],
+    "ticks": [],
+    "ref": "f7c5b4dca772dca955ec5eed90c69c007c29ae2a",
+    "parity": {
+     "file": "PARITY.md",
+     "under_way": 608,
+     "planned": [
+      {
+       "text": "Play tiles show the play's opening speeches in the window (index opening, contract \u00a74.1): planned on Web, iOS, macOS.",
+       "feature": "Play tiles show the play's opening speeches in the window (index opening, contract \u00a74.1)",
+       "platforms": [
+        "Web",
+        "iOS",
+        "macOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/PARITY.md#L144"
+       }
+      },
+      {
+       "text": "Script reader: a Read door on every castable play, pages by default (slide, two facing pages when wide), Scroll as a setting, contents by act and scene, search, text size and spacing, position kept as a line id (Decision 076 S1; PLAYS-DESIGN \u00a72.7): planned on tvOS.",
+       "feature": "Script reader: a Read door on every castable play, pages by default (slide, two facing pages when wide), Scroll as a setting, contents by act and scene, search, text size and spacing, position kept as a line id (Decision 076 S1; PLAYS-DESIGN \u00a72.7)",
+       "platforms": [
+        "tvOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/PARITY.md#L145"
+       }
+      },
+      {
+       "text": "Pencil ink anchored to lines (iPad and Apple Pencil; Decision 076): planned on Android.",
+       "feature": "Pencil ink anchored to lines (iPad and Apple Pencil; Decision 076)",
+       "platforms": [
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/PARITY.md#L158"
+       }
+      },
+      {
+       "text": "Commercials chaptered, never skipped (R8): planned on Web, iOS, macOS, tvOS, Android.",
+       "feature": "Commercials chaptered, never skipped (R8)",
+       "platforms": [
+        "Web",
+        "iOS",
+        "macOS",
+        "tvOS",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/PARITY.md#L193"
+       }
+      },
+      {
+       "text": "Now Playing beside what plays next at regular width (Decision 080; owner 2026-11-16, Q2 \"Two panes\"; iOS-DESIGN \u00a75.3, \u00a75.9): the player and the queue pane (the arc's next part, the person's queue reordered by drag in place, the lineup while listening live) side by side, stacked in portrait; a phone keeps the sheet: planned on Web.",
+       "feature": "Now Playing beside what plays next at regular width (Decision 080; owner 2026-11-16, Q2 \"Two panes\"; iOS-DESIGN \u00a75.3, \u00a75.9): the player and the queue pane (the arc's next part, the person's queue reordered by drag in place, the lineup while listening live) side by side, stacked in portrait; a phone keeps the sheet",
+       "platforms": [
+        "Web"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/PARITY.md#L199"
+       }
+      },
+      {
+       "text": "History list and Clear history (Library's History; remove one row, or clear all): planned on Android.",
+       "feature": "History list and Clear history (Library's History; remove one row, or clear all)",
+       "platforms": [
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/PARITY.md#L207"
+       }
+      },
+      {
+       "text": "Player keyboard shortcuts: planned on iOS, Android.",
+       "feature": "Player keyboard shortcuts",
+       "platforms": [
+        "iOS",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/PARITY.md#L208"
+       }
+      },
+      {
+       "text": "Multi-step anchored walkthroughs: planned on iOS.",
+       "feature": "Multi-step anchored walkthroughs",
+       "platforms": [
+        "iOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/PARITY.md#L276"
+       }
+      },
+      {
+       "text": "Sign in with Google: planned on tvOS.",
+       "feature": "Sign in with Google",
+       "platforms": [
+        "tvOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/PARITY.md#L305"
+       }
+      },
+      {
+       "text": "series.network (+ network_source): planned on Consumed by.",
+       "feature": "series.network (+ network_source)",
+       "platforms": [
+        "Consumed by"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/PARITY.md#L353"
+       }
+      },
+      {
+       "text": "Live Activities, widgets: planned on iOS.",
+       "feature": "Live Activities, widgets",
+       "platforms": [
+        "iOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/f7c5b4dca772dca955ec5eed90c69c007c29ae2a/PARITY.md#L377"
+       }
+      }
+     ]
+    }
+   },
+   "work": {
+    "last_agent_work": "2026-12-04T02:19:59Z",
+    "last_commit": "2026-12-17T20:54:52Z",
+    "weeks": [
+     {
+      "start": "2026-11-18T12:00:00Z",
+      "hours": 61,
+      "agent_commits": 278,
+      "other_commits": 66,
+      "automated_commits": 12,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSApJrUdPDgDG8jg8ZnG",
+        "name": "Worker: a read room survives refused storage, and the sweep erases a room whose alarm was lost",
+        "commits": 53,
+        "first": "2026-11-24T17:35:18Z",
+        "last": "2026-11-25T09:45:48Z",
+        "also_in": [
+         "archive-watch",
+         "human-shaped"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnb3WFVNSwon3vgNXo",
+        "name": "Round 3 research and loop: label art, Home recomposition, reading plays together",
+        "commits": 183,
+        "first": "2026-11-19T23:28:58Z",
+        "last": "2026-11-24T13:36:52Z",
+        "also_in": [
+         "archive-watch",
+         "centmemo",
+         "template",
+         "tidbits-trivia"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAm2NSpMjk8q3kkcpM5",
+        "name": "Worker: a read room's poll waits for a change, and a cursor move writes one row",
+        "commits": 6,
+        "first": "2026-11-23T20:50:31Z",
+        "last": "2026-11-23T21:01:08Z",
+        "also_in": [
+         "archive-watch",
+         "bsky-dreams",
+         "centmemo",
+         "human-shaped",
+         "template",
+         "tidbits-trivia"
+        ]
+       }
+      ],
+      "no_session_link": [
+       {
+        "day": "2026-11-25",
+        "commits": 5
+       },
+       {
+        "day": "2026-11-24",
+        "commits": 31
+       }
+      ],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-11-25T12:00:00Z",
+      "hours": 51,
+      "agent_commits": 211,
+      "other_commits": 59,
+      "automated_commits": 14,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnx6XiryXGn2Y3HKQX",
+        "name": "BACKLOG-LOOP: resumed after the reboot",
+        "commits": 129,
+        "first": "2026-11-27T17:29:31Z",
+        "last": "2026-12-01T17:38:54Z",
+        "also_in": []
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH",
+        "name": "Merge tools/cf.sh: deploys with the Keychain's Cloudflare token",
+        "commits": 3,
+        "first": "2026-11-30T20:08:38Z",
+        "last": "2026-11-30T20:10:50Z",
+        "also_in": [
+         "archive-watch",
+         "centmemo",
+         "human-shaped",
+         "template",
+         "tidbits-trivia",
+         "universal-app-skills"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSApJrUdPDgDG8jg8ZnG",
+        "name": "Home has no doors on any platform (Decision 089)",
+        "commits": 49,
+        "first": "2026-11-25T13:55:07Z",
+        "last": "2026-11-27T16:58:09Z",
+        "also_in": [
+         "archive-watch",
+         "human-shaped"
+        ]
+       }
+      ],
+      "no_session_link": [
+       {
+        "day": "2026-11-27",
+        "commits": 3
+       },
+       {
+        "day": "2026-11-26",
+        "commits": 26
+       },
+       {
+        "day": "2026-11-25",
+        "commits": 1
+       }
+      ],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-02T12:00:00Z",
+      "hours": 7,
+      "agent_commits": 22,
+      "other_commits": 0,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnx6XiryXGn2Y3HKQX",
+        "name": "Store: 5.2.3 rights evidence for App Review (iOS 1.2.9)",
+        "commits": 20,
+        "first": "2026-12-03T13:35:16Z",
+        "last": "2026-12-04T02:19:59Z",
+        "also_in": []
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH",
+        "name": "review-demo-video: the process for a reviewer's demo video",
+        "commits": 2,
+        "first": "2026-12-03T21:05:43Z",
+        "last": "2026-12-03T21:41:16Z",
+        "also_in": [
+         "archive-watch",
+         "centmemo",
+         "human-shaped",
+         "template",
+         "tidbits-trivia",
+         "universal-app-skills"
+        ]
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-09T12:00:00Z",
+      "hours": 0,
+      "agent_commits": 0,
+      "other_commits": 0,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-16T12:00:00Z",
+      "hours": 0,
+      "agent_commits": 0,
+      "other_commits": 0,
+      "automated_commits": 0,
+      "upkeep_commits": 1,
+      "ticks": 0,
+      "sessions": [],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     }
+    ],
+    "history": true,
+    "window_days": 35
    }
   },
   {
@@ -761,6 +3168,7 @@
    },
    "platforms_basis": "Checked December 17, 2026: the Xcode project supports iOS, tvOS, and macOS; android/ has a Gradle project; windows/ has Tidbits projects with four Windows workflows; the web files sit at the root. PARITY.md has Web, iOS, tvOS, and Android columns.",
    "active": true,
+   "local_dir": "Tidbits-Trivia",
    "repository_url": "https://github.com/bhwilkoff/Tidbits-Trivia",
    "github": {
     "private": false,
@@ -777,6 +3185,7 @@
     "open_prs": 0,
     "open_issues": 0
    },
+   "issues": [],
    "release": {
     "name": "v1.6.73-android",
     "tag": "v1.6.73-android",
@@ -938,6 +3347,484 @@
      "apple_enabled": true
     },
     "measure": "Takes its skills from the owner's plugins (7 of 7 on; the Apple skills' author is registered). Carries 5 skill files: 3 match the template, 2 differ."
+   },
+   "next": {
+    "candidates": [
+     {
+      "kind": "state",
+      "who": "agent",
+      "text": "macOS app \u2014 THE next major scope (Decision 042, pulled from the 5th-gen template 2026-07-03).",
+      "quoted": true,
+      "dated": "2026-07-03",
+      "source": {
+       "label": "SCRATCHPAD.md, Next up",
+       "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/SCRATCHPAD.md#L1498"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Next up"
+     },
+     {
+      "kind": "state",
+      "who": "agent",
+      "text": "Networked-night track (hottest): (1) iOS Wi-Fi Aware + BLE \u2014 the Apple transport-interface refactor is DONE (2026-07-01): NightHost/NightClient are off NWConnection, behind NightLink.swift...",
+      "quoted": true,
+      "dated": "2026-07-01",
+      "source": {
+       "label": "SCRATCHPAD.md, Next up",
+       "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/SCRATCHPAD.md#L1516"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Next up"
+     }
+    ],
+    "owner_items": [],
+    "questions": [],
+    "declined": 9,
+    "found": [
+     {
+      "file": "SCRATCHPAD.md",
+      "section": "Next up",
+      "role": "next",
+      "line": 1496,
+      "open": 2
+     },
+     {
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "Steps",
+      "role": "next",
+      "line": 8,
+      "open": 2
+     },
+     {
+      "file": "SCRATCHPAD.md",
+      "section": "Out of scope",
+      "role": "declined",
+      "line": 1546,
+      "open": 9
+     }
+    ],
+    "missing": [
+     "owner section",
+     "Open questions"
+    ],
+    "errors": [],
+    "read": [
+     "SCRATCHPAD.md",
+     "AUTONOMOUS_PROGRESS.md"
+    ],
+    "ticks": [],
+    "ref": "68caba6da43b4dcf68f10da01d54c02a97f4d4dd",
+    "parity": {
+     "file": "PARITY.md",
+     "under_way": 19,
+     "planned": [
+      {
+       "text": "Quick Play + saved presets (power-user): planned on 2026-07-03 (owner): setup preset cards now list the FULL round lineup (name + question count per round, no abbreviations, no horizontal rails \u2014 wrapped grids per Decision 036); solo/pass nights show a round interstitial (\"ROUND 1 OF 5 \u00b7 General Knowledge \u00b7 6 questions \u00b7 Start Round\") via a new engine roundIntro phase, so rounds are FELT not just banner-swapped. Networked nights stay host-paced (no interstitial). Verified: Android live (setup lineup + interstitial), iOS/tvOS/web build+boot.",
+       "feature": "Quick Play + saved presets (power-user)",
+       "platforms": [
+        "2026-07-03 (owner): setup preset cards now list the FULL round lineup (name + question count per round, no abbreviations, no horizontal rails \u2014 wrapped grids per Decision 036); solo/pass nights show a round interstitial (\"ROUND 1 OF 5 \u00b7 General Knowledge \u00b7 6 questions \u00b7 Start Round\") via a new engine roundIntro phase, so rounds are FELT not just banner-swapped. Networked nights stay host-paced (no interstitial). Verified: Android live (setup lineup + interstitial), iOS/tvOS/web build+boot"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/PARITY.md#L174"
+       }
+      },
+      {
+       "text": "Vandalism/NPOV gates 6/7 + human sampling 9: planned on Web, iOS, tvOS, Android.",
+       "feature": "Vandalism/NPOV gates 6/7 + human sampling 9",
+       "platforms": [
+        "Web",
+        "iOS",
+        "tvOS",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/PARITY.md#L231"
+       }
+      },
+      {
+       "text": "Leaderboards: planned on Web, Android.",
+       "feature": "Leaderboards",
+       "platforms": [
+        "Web",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/PARITY.md#L255"
+       }
+      },
+      {
+       "text": "Achievements: planned on Web, Android.",
+       "feature": "Achievements",
+       "platforms": [
+        "Web",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/PARITY.md#L256"
+       }
+      },
+      {
+       "text": "Challenges (friend score/achievement): planned on Web, Android.",
+       "feature": "Challenges (friend score/achievement)",
+       "platforms": [
+        "Web",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/PARITY.md#L257"
+       }
+      },
+      {
+       "text": "Local pass-and-play: planned on Web, tvOS.",
+       "feature": "Local pass-and-play",
+       "platforms": [
+        "Web",
+        "tvOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/PARITY.md#L258"
+       }
+      },
+      {
+       "text": "Async head-to-head / groups: planned on Web, iOS, tvOS, Android.",
+       "feature": "Async head-to-head / groups",
+       "platforms": [
+        "Web",
+        "iOS",
+        "tvOS",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/PARITY.md#L262"
+       }
+      },
+      {
+       "text": "Cross-platform online: planned on \u2705, \u2705, \ud83d\udea7, \ud83d\udea7.",
+       "feature": "Cross-platform online",
+       "platforms": [
+        "\u2705",
+        "\u2705",
+        "\ud83d\udea7",
+        "\ud83d\udea7"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/PARITY.md#L314"
+       }
+      },
+      {
+       "text": "Sign in with Google: planned on \u2705, \ud83d\udeab.",
+       "feature": "Sign in with Google",
+       "platforms": [
+        "\u2705",
+        "\ud83d\udeab"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/PARITY.md#L329"
+       }
+      },
+      {
+       "text": "Biometric gate for sensitive actions: planned on \u2705, \ud83d\udeab.",
+       "feature": "Biometric gate for sensitive actions",
+       "platforms": [
+        "\u2705",
+        "\ud83d\udeab"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/PARITY.md#L331"
+       }
+      },
+      {
+       "text": "Universal Links / App Links (HTTPS): planned on iOS.",
+       "feature": "Universal Links / App Links (HTTPS)",
+       "platforms": [
+        "iOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/PARITY.md#L344"
+       }
+      },
+      {
+       "text": "Push notifications: planned on iOS, Android.",
+       "feature": "Push notifications",
+       "platforms": [
+        "iOS",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/PARITY.md#L355"
+       }
+      },
+      {
+       "text": "Cross-platform dispatcher: planned on iOS, Android.",
+       "feature": "Cross-platform dispatcher",
+       "platforms": [
+        "iOS",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/PARITY.md#L356"
+       }
+      },
+      {
+       "text": "Notification permission request: planned on iOS, Android.",
+       "feature": "Notification permission request",
+       "platforms": [
+        "iOS",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/PARITY.md#L357"
+       }
+      },
+      {
+       "text": "Live Activities / Dynamic Island: planned on iOS.",
+       "feature": "Live Activities / Dynamic Island",
+       "platforms": [
+        "iOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/PARITY.md#L407"
+       }
+      },
+      {
+       "text": "WidgetKit home-screen widgets: planned on iOS.",
+       "feature": "WidgetKit home-screen widgets",
+       "platforms": [
+        "iOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/PARITY.md#L408"
+       }
+      },
+      {
+       "text": "Picture-in-Picture + background audio: planned on iOS.",
+       "feature": "Picture-in-Picture + background audio",
+       "platforms": [
+        "iOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/PARITY.md#L410"
+       }
+      },
+      {
+       "text": "Top Shelf extension: planned on tvOS.",
+       "feature": "Top Shelf extension",
+       "platforms": [
+        "tvOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/PARITY.md#L423"
+       }
+      },
+      {
+       "text": "Idle screensaver / ambient mode: planned on tvOS.",
+       "feature": "Idle screensaver / ambient mode",
+       "platforms": [
+        "tvOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/PARITY.md#L427"
+       }
+      },
+      {
+       "text": "Google Cast sender: planned on Android.",
+       "feature": "Google Cast sender",
+       "platforms": [
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/68caba6da43b4dcf68f10da01d54c02a97f4d4dd/PARITY.md#L440"
+       }
+      }
+     ]
+    }
+   },
+   "work": {
+    "last_agent_work": "2026-12-17T17:06:29Z",
+    "last_commit": "2026-12-17T21:09:34Z",
+    "weeks": [
+     {
+      "start": "2026-11-18T12:00:00Z",
+      "hours": 3,
+      "agent_commits": 3,
+      "other_commits": 8,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAm2NSpMjk8q3kkcpM5",
+        "name": "CI: Gradle cache, build concurrency, and bots that actually deploy",
+        "commits": 2,
+        "first": "2026-11-23T20:33:19Z",
+        "last": "2026-11-23T21:03:45Z",
+        "also_in": [
+         "archive-watch",
+         "bsky-dreams",
+         "centmemo",
+         "ear-drama",
+         "human-shaped",
+         "template"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnb3WFVNSwon3vgNXo",
+        "name": "Tidbits reads the shared ASC key and Play service account from the Keychain",
+        "commits": 1,
+        "first": "2026-11-22T17:26:31Z",
+        "last": "2026-11-22T17:26:31Z",
+        "also_in": [
+         "archive-watch",
+         "centmemo",
+         "ear-drama",
+         "template"
+        ]
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-11-25T12:00:00Z",
+      "hours": 1,
+      "agent_commits": 2,
+      "other_commits": 9,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH",
+        "name": "tools/cf.sh: deploy the Worker with the Keychain's Cloudflare token",
+        "commits": 2,
+        "first": "2026-11-30T20:09:18Z",
+        "last": "2026-11-30T20:10:57Z",
+        "also_in": [
+         "archive-watch",
+         "centmemo",
+         "ear-drama",
+         "human-shaped",
+         "template",
+         "universal-app-skills"
+        ]
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-02T12:00:00Z",
+      "hours": 1,
+      "agent_commits": 1,
+      "other_commits": 7,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH",
+        "name": "review-demo-video: the process for a reviewer's demo video",
+        "commits": 1,
+        "first": "2026-12-03T21:05:48Z",
+        "last": "2026-12-03T21:05:48Z",
+        "also_in": [
+         "archive-watch",
+         "centmemo",
+         "ear-drama",
+         "human-shaped",
+         "template",
+         "universal-app-skills"
+        ]
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-09T12:00:00Z",
+      "hours": 10,
+      "agent_commits": 23,
+      "other_commits": 7,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnsN25XW8ceWgfnUfm",
+        "name": "Clear the Xcode 27.1 compiler warnings on iOS, tvOS and macOS",
+        "commits": 23,
+        "first": "2026-12-12T18:56:20Z",
+        "last": "2026-12-13T03:56:50Z",
+        "also_in": []
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-16T12:00:00Z",
+      "hours": 6,
+      "agent_commits": 8,
+      "other_commits": 1,
+      "automated_commits": 0,
+      "upkeep_commits": 1,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnsN25XW8ceWgfnUfm",
+        "name": "Duo tested on the real device: open landscape, all screens, live nights",
+        "commits": 8,
+        "first": "2026-12-16T15:48:46Z",
+        "last": "2026-12-17T17:06:29Z",
+        "also_in": []
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     }
+    ],
+    "history": true,
+    "window_days": 35
    }
   },
   {
@@ -956,6 +3843,7 @@
    },
    "platforms_basis": "Checked December 17, 2026: one iOS-only Xcode project with a share extension, and web files at the root. No Android, tvOS, or other platform folders.",
    "active": true,
+   "local_dir": "Bsky-Dreams",
    "repository_url": "https://github.com/bhwilkoff/Bsky-Dreams",
    "github": {
     "private": false,
@@ -972,6 +3860,7 @@
     "open_prs": 0,
     "open_issues": 0
    },
+   "issues": [],
    "release": {
     "none": true
    },
@@ -1072,6 +3961,451 @@
      "apple_enabled": true
     },
     "measure": "Takes its skills from the owner's plugins (7 of 7 on; the Apple skills' author is registered). Carries 1 skill file: 1 matches the template."
+   },
+   "next": {
+    "candidates": [
+     {
+      "kind": "state",
+      "who": "agent",
+      "text": "M17: Text Shot Builder \u2014 Canvas-based editor: background, font, alignment \u2192 PNG attached to compose",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Next for Web",
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L100"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Next for Web"
+     },
+     {
+      "kind": "state",
+      "who": "agent",
+      "text": "M18: Post Collections + Export \u2014 Bookmark posts \u2192 named collections \u2192 export as image strip or JSON",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Next for Web",
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L101"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Next for Web"
+     },
+     {
+      "kind": "state",
+      "who": "agent",
+      "text": "M23: RSS/News Contextual Sidebar \u2014 CORS-friendly RSS feeds (BBC, Reuters, AP, NPR) \u2192 keyword-matched \"In the news\" panel in search",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Next for Web",
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L102"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Next for Web"
+     }
+    ],
+    "owner_items": [],
+    "questions": [
+     {
+      "kind": "question",
+      "who": "agent",
+      "text": "Blob limit 1 MB \u2014 resizeImageFile() handles it but loses GIF animation",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Open Questions",
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L181"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open Questions"
+     },
+     {
+      "kind": "question",
+      "who": "agent",
+      "text": "Notifications: no polling; stale until user navigates to view",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Open Questions",
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L182"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open Questions"
+     },
+     {
+      "kind": "question",
+      "who": "agent",
+      "text": "Klipy not yet on Bluesky animated-GIF allowlist (issue #9728) RESOLVED 2026-06-17: Klipy is now Bluesky's official GIF provider; GIFs render animated when the embed matches Bluesky's parser...",
+      "quoted": true,
+      "dated": "2026-06-17",
+      "source": {
+       "label": "SCRATCHPAD.md, Open Questions",
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L183"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open Questions"
+     },
+     {
+      "kind": "question",
+      "who": "agent",
+      "text": "Reader readURLs (@State) is separate from SwiftData SeenPost \u2014 needs reconciliation for persistent read-state display",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Open Questions",
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L186"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open Questions"
+     },
+     {
+      "kind": "question",
+      "who": "agent",
+      "text": "app.bsky-dreams.prefs sync not yet wired \u2014 iOS uses SwiftData CachedPreferences only",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Open Questions",
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L187"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open Questions"
+     },
+     {
+      "kind": "question",
+      "who": "agent",
+      "text": "Notifications badge undercount FIXED 2026-10-08: getUnreadCount + DM unread sum",
+      "quoted": true,
+      "dated": "2026-10-08",
+      "source": {
+       "label": "SCRATCHPAD.md, Open Questions",
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L188"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open Questions"
+     },
+     {
+      "kind": "question",
+      "who": "agent",
+      "text": "Block: unblock works from Profile (2026-10-08); still none from a post card",
+      "quoted": true,
+      "dated": "2026-10-08",
+      "source": {
+       "label": "SCRATCHPAD.md, Open Questions",
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L189"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open Questions"
+     },
+     {
+      "kind": "question",
+      "who": "agent",
+      "text": "AT Protocol OAuth: when it stabilizes, app-password auth should be revisited",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Open Questions",
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L192"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open Questions"
+     },
+     {
+      "kind": "question",
+      "who": "agent",
+      "text": "Firehose/WebSocket: real-time notifications and DMs are architecturally blocked without a server",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Open Questions",
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L193"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open Questions"
+     }
+    ],
+    "declined": 0,
+    "found": [
+     {
+      "file": "SCRATCHPAD.md",
+      "section": "Next for Web",
+      "role": "next",
+      "line": 98,
+      "open": 3
+     },
+     {
+      "file": "SCRATCHPAD.md",
+      "section": "Next for iOS",
+      "role": "next",
+      "line": 156,
+      "open": 6
+     },
+     {
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "Backlog",
+      "role": "next",
+      "line": 22,
+      "open": 2
+     },
+     {
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "Backlog",
+      "role": "next",
+      "line": 34,
+      "open": 1
+     },
+     {
+      "file": "SCRATCHPAD.md",
+      "section": "Open Questions",
+      "role": "questions",
+      "line": 178,
+      "open": 9
+     }
+    ],
+    "missing": [
+     "owner section"
+    ],
+    "errors": [],
+    "read": [
+     "SCRATCHPAD.md",
+     "AUTONOMOUS_PROGRESS.md"
+    ],
+    "ticks": [
+     "2026-10-08",
+     "2026-10-08",
+     "2026-10-08",
+     "2026-10-08",
+     "2026-10-08",
+     "2026-10-08",
+     "2026-10-08",
+     "2026-10-08",
+     "2026-10-08",
+     "2026-10-08",
+     "2026-10-08",
+     "2026-10-08",
+     "2026-10-08",
+     "2026-10-08",
+     "2026-10-08",
+     "2026-10-08",
+     "2026-10-08",
+     "2026-10-08",
+     "2026-10-08",
+     "2026-10-08"
+    ],
+    "ref": "f799cd21377ff8d07482659c30ca90d6d26c3a4b",
+    "parity": {
+     "file": "SCRATCHPAD.md",
+     "under_way": 0,
+     "planned": [
+      {
+       "text": "Profile interaction graph (frequent conversations): planned on iOS.",
+       "feature": "Profile interaction graph (frequent conversations)",
+       "platforms": [
+        "iOS"
+       ],
+       "source": {
+        "label": "SCRATCHPAD.md",
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L26"
+       }
+      },
+      {
+       "text": "Communities (Reddit-style topic spaces): planned on Web, iOS.",
+       "feature": "Communities (Reddit-style topic spaces)",
+       "platforms": [
+        "Web",
+        "iOS"
+       ],
+       "source": {
+        "label": "SCRATCHPAD.md",
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L36"
+       }
+      },
+      {
+       "text": "Stream: screen-saver redesign (scene per post, whole images, fitted type, explore beside + resume): planned on Web.",
+       "feature": "Stream: screen-saver redesign (scene per post, whole images, fitted type, explore beside + resume)",
+       "platforms": [
+        "Web"
+       ],
+       "source": {
+        "label": "SCRATCHPAD.md",
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L46"
+       }
+      },
+      {
+       "text": "Design Language 2: reading typeface (Editorial/Modern), color from content, glass controls: planned on Web.",
+       "feature": "Design Language 2: reading typeface (Editorial/Modern), color from content, glass controls",
+       "platforms": [
+        "Web"
+       ],
+       "source": {
+        "label": "SCRATCHPAD.md",
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L48"
+       }
+      },
+      {
+       "text": "Saved posts (app-wide) + Saved place: planned on Web.",
+       "feature": "Saved posts (app-wide) + Saved place",
+       "platforms": [
+        "Web"
+       ],
+       "source": {
+        "label": "SCRATCHPAD.md",
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L49"
+       }
+      },
+      {
+       "text": "Stream from anywhere (profile, author, search/#tag, Saved): planned on Web.",
+       "feature": "Stream from anywhere (profile, author, search/#tag, Saved)",
+       "platforms": [
+        "Web"
+       ],
+       "source": {
+        "label": "SCRATCHPAD.md",
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L50"
+       }
+      },
+      {
+       "text": "Text Shot Builder (M17): planned on Web, iOS.",
+       "feature": "Text Shot Builder (M17)",
+       "platforms": [
+        "Web",
+        "iOS"
+       ],
+       "source": {
+        "label": "SCRATCHPAD.md",
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L69"
+       }
+      },
+      {
+       "text": "Post Collections + Export (M18): planned on Web, iOS.",
+       "feature": "Post Collections + Export (M18)",
+       "platforms": [
+        "Web",
+        "iOS"
+       ],
+       "source": {
+        "label": "SCRATCHPAD.md",
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L70"
+       }
+      },
+      {
+       "text": "RSS/News Contextual Sidebar (M23): planned on Web, iOS.",
+       "feature": "RSS/News Contextual Sidebar (M23)",
+       "platforms": [
+        "Web",
+        "iOS"
+       ],
+       "source": {
+        "label": "SCRATCHPAD.md",
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f799cd21377ff8d07482659c30ca90d6d26c3a4b/SCRATCHPAD.md#L71"
+       }
+      }
+     ]
+    }
+   },
+   "work": {
+    "last_agent_work": "2026-11-23T20:33:20Z",
+    "last_commit": "2026-12-17T21:09:28Z",
+    "weeks": [
+     {
+      "start": "2026-11-18T12:00:00Z",
+      "hours": 1,
+      "agent_commits": 1,
+      "other_commits": 0,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAm2NSpMjk8q3kkcpM5",
+        "name": "CI: only the repo owner can summon @claude",
+        "commits": 1,
+        "first": "2026-11-23T20:33:20Z",
+        "last": "2026-11-23T20:33:20Z",
+        "also_in": [
+         "archive-watch",
+         "centmemo",
+         "ear-drama",
+         "human-shaped",
+         "template",
+         "tidbits-trivia"
+        ]
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-11-25T12:00:00Z",
+      "hours": 0,
+      "agent_commits": 0,
+      "other_commits": 0,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-02T12:00:00Z",
+      "hours": 0,
+      "agent_commits": 0,
+      "other_commits": 0,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-09T12:00:00Z",
+      "hours": 0,
+      "agent_commits": 0,
+      "other_commits": 0,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-16T12:00:00Z",
+      "hours": 0,
+      "agent_commits": 0,
+      "other_commits": 0,
+      "automated_commits": 0,
+      "upkeep_commits": 1,
+      "ticks": 0,
+      "sessions": [],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     }
+    ],
+    "history": true,
+    "window_days": 35
    }
   },
   {
@@ -1090,6 +4424,7 @@
    },
    "platforms_basis": "Checked December 17, 2026: project.yml targets iOS now, with a macOS destination declared and not yet shipped (Decision 055); android/ is the template's unchanged scaffold and PARITY.md marks Android as not planned.",
    "active": true,
+   "local_dir": "Duet-Connect",
    "repository_url": "https://github.com/bhwilkoff/CentMemo",
    "github": {
     "private": false,
@@ -1106,6 +4441,7 @@
     "open_prs": 0,
     "open_issues": 0
    },
+   "issues": [],
    "release": {
     "none": true
    },
@@ -1266,6 +4602,686 @@
      "apple_enabled": true
     },
     "measure": "Takes its skills from the owner's plugins (7 of 7 on; the Apple skills' author is registered). Carries 4 skill files: 3 match the template, 1 differ."
+   },
+   "next": {
+    "candidates": [
+     {
+      "kind": "state",
+      "who": "agent",
+      "text": "D15b SettingUITests/testFindOnTheMapNearHere on the iPhone 12: Find on the map \u2192 Current Location \u2192 a guess near the phone.",
+      "quoted": true,
+      "dated": "2026-11-24",
+      "source": {
+       "label": "AUTONOMOUS_PROGRESS.md, Resume here",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/AUTONOMOUS_PROGRESS.md#L80"
+      },
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "Resume here"
+     },
+     {
+      "kind": "state",
+      "who": "agent",
+      "text": "iOS photo copy upload (\"Keep a copy in CentMemo\"): the bench declines Photos access; needs a phone with access, and Ben's OK (writes to his account).",
+      "quoted": true,
+      "dated": "2026-11-24",
+      "source": {
+       "label": "AUTONOMOUS_PROGRESS.md, Resume here",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/AUTONOMOUS_PROGRESS.md#L84"
+      },
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "Resume here"
+     },
+     {
+      "kind": "state",
+      "who": "agent",
+      "text": "D15b update, 2026-11-24: on the iPhone 12 Find on the map shows and Current Location taps; iOS then asks for location (first use).",
+      "quoted": true,
+      "dated": "2026-11-24",
+      "source": {
+       "label": "AUTONOMOUS_PROGRESS.md, Resume here",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/AUTONOMOUS_PROGRESS.md#L87"
+      },
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "Resume here"
+     },
+     {
+      "kind": "state",
+      "who": "agent",
+      "text": "The iPhone 12 Screen Time limit blocks CentMemo from about 9:20pm to past midnight (and likely overnight Downtime).",
+      "quoted": true,
+      "dated": "2026-11-24",
+      "source": {
+       "label": "AUTONOMOUS_PROGRESS.md, Resume here",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/AUTONOMOUS_PROGRESS.md#L92"
+      },
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "Resume here"
+     }
+    ],
+    "owner_items": [
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "iPhone Apple sign-in (via TestFlight); the Duet live and",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Blocked on Ben",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/SCRATCHPAD.md#L34"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Blocked on Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "scheduled test; iPad UI Automation (Settings > Developer).",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Blocked on Ben",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/SCRATCHPAD.md#L35"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Blocked on Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "lift the iPhone 12's limit",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "AUTONOMOUS_PROGRESS.md, Waiting on Ben",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/AUTONOMOUS_PROGRESS.md#L1509"
+      },
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "Waiting on Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "or say whether to install a debug build on the Duo, or ship TestFlight 16",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "AUTONOMOUS_PROGRESS.md, Waiting on Ben",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/AUTONOMOUS_PROGRESS.md#L1510"
+      },
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "Waiting on Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Push the template upstream: branch upstream/centmemo-finance-connector in ~/Documents/GitHub/UniversalAppTemplate (commit 7718d588).",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "AUTONOMOUS_PROGRESS.md, Blocked on Ben",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/AUTONOMOUS_PROGRESS.md#L224"
+      },
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "Blocked on Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "Sign in with Apple on the iPhone: sign out of the test account in Settings, then sign in.",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "AUTONOMOUS_PROGRESS.md, Blocked on Ben",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/AUTONOMOUS_PROGRESS.md#L227"
+      },
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "Blocked on Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "The Claude Duet test: add the connector on claude.ai, then ask once live and once in a scheduled task.",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "AUTONOMOUS_PROGRESS.md, Blocked on Ben",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/AUTONOMOUS_PROGRESS.md#L229"
+      },
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "Blocked on Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "The FinanceKit entitlement: waiting on Apple.",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "AUTONOMOUS_PROGRESS.md, Blocked on Ben",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/AUTONOMOUS_PROGRESS.md#L231"
+      },
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "Blocked on Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "the reason and prompt words (\"First time here / What brought",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "AUTONOMOUS_PROGRESS.md, For Ben",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/AUTONOMOUS_PROGRESS.md#L1335"
+      },
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "For Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "you here?\", \"Biggest this month / What was it for?\", \"Your busiest day this month / What was the day about?\", \"A year ago you wrote\").",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "AUTONOMOUS_PROGRESS.md, For Ben",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/AUTONOMOUS_PROGRESS.md#L1336"
+      },
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "For Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "public links (three options in the brief; recommendation:",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "AUTONOMOUS_PROGRESS.md, For Ben",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/AUTONOMOUS_PROGRESS.md#L1967"
+      },
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "For Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "unlisted links to the person's own words only).",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "AUTONOMOUS_PROGRESS.md, For Ben",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/AUTONOMOUS_PROGRESS.md#L1968"
+      },
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "For Ben",
+      "verified": null
+     },
+     {
+      "kind": "owner",
+      "who": "you",
+      "text": "is this the page; may the place be typed; does a link carry a name.",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "AUTONOMOUS_PROGRESS.md, For Ben",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/AUTONOMOUS_PROGRESS.md#L2328"
+      },
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "For Ben",
+      "verified": null
+     }
+    ],
+    "questions": [],
+    "declined": 8,
+    "found": [
+     {
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "Resume here",
+      "role": "next",
+      "line": 72,
+      "open": 13
+     },
+     {
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "Next for Ben",
+      "role": "next",
+      "line": 2306,
+      "open": 2
+     },
+     {
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "Backlog",
+      "role": "next",
+      "line": 142,
+      "open": 8
+     },
+     {
+      "file": "SCRATCHPAD.md",
+      "section": "Blocked on Ben",
+      "role": "owner",
+      "line": 34,
+      "open": 2
+     },
+     {
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "Waiting on Ben",
+      "role": "owner",
+      "line": 1508,
+      "open": 2
+     },
+     {
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "Blocked on Ben",
+      "role": "owner",
+      "line": 223,
+      "open": 4
+     },
+     {
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "For Ben",
+      "role": "owner",
+      "line": 1335,
+      "open": 2
+     },
+     {
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "For Ben",
+      "role": "owner",
+      "line": 1967,
+      "open": 2
+     },
+     {
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "section": "For Ben",
+      "role": "owner",
+      "line": 2328,
+      "open": 1
+     },
+     {
+      "file": "SCRATCHPAD.md",
+      "section": "Out of scope",
+      "role": "declined",
+      "line": 52,
+      "open": 8
+     }
+    ],
+    "missing": [
+     "Open questions"
+    ],
+    "errors": [],
+    "read": [
+     "SCRATCHPAD.md",
+     "AUTONOMOUS_PROGRESS.md"
+    ],
+    "ticks": [
+     "2026-11-21",
+     "2026-11-21",
+     "2026-11-21",
+     "2026-11-21",
+     "2026-11-21",
+     "2026-11-21",
+     "2026-11-21",
+     "2026-11-21",
+     "2026-11-21",
+     "2026-11-21",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-22",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-11-24",
+     "2026-11-24",
+     "2026-11-24",
+     "2026-11-24",
+     "2026-11-24",
+     "2026-11-24",
+     "2026-11-24",
+     "2026-11-24",
+     "2026-11-24",
+     "2026-11-24",
+     "2026-11-24",
+     "2026-11-24",
+     "2026-11-24",
+     "2026-11-24",
+     "2026-11-24",
+     "2026-11-24",
+     "2026-11-24",
+     "2026-11-24",
+     "2026-11-24",
+     "2026-11-24",
+     "2026-11-25",
+     "2026-11-25",
+     "2026-11-25"
+    ],
+    "ref": "13016e16bf4e0982d39078b0972e938c6152c73f",
+    "parity": {
+     "file": "PARITY.md",
+     "under_way": 15,
+     "planned": [
+      {
+       "text": "Pictures on a memo's share card (W7, Decision 069): planned on Mac.",
+       "feature": "Pictures on a memo's share card (W7, Decision 069)",
+       "platforms": [
+        "Mac"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/PARITY.md#L115"
+       }
+      },
+      {
+       "text": "Pictures on a memo link (W7, Decision 069): planned on Mac.",
+       "feature": "Pictures on a memo link (W7, Decision 069)",
+       "platforms": [
+        "Mac"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/PARITY.md#L116"
+       }
+      },
+      {
+       "text": "Sign in with Apple (only method, Decision 058): planned on Mac.",
+       "feature": "Sign in with Apple (only method, Decision 058)",
+       "platforms": [
+        "Mac"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/PARITY.md#L170"
+       }
+      },
+      {
+       "text": "Universal links / deep links: planned on Status.",
+       "feature": "Universal links / deep links",
+       "platforms": [
+        "Status"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/PARITY.md#L176"
+       }
+      },
+      {
+       "text": "Notifications: planned on Status.",
+       "feature": "Notifications",
+       "platforms": [
+        "Status"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/13016e16bf4e0982d39078b0972e938c6152c73f/PARITY.md#L177"
+       }
+      }
+     ]
+    }
+   },
+   "work": {
+    "last_agent_work": "2026-12-10T20:31:46Z",
+    "last_commit": "2026-12-17T21:09:22Z",
+    "weeks": [
+     {
+      "start": "2026-11-18T12:00:00Z",
+      "hours": 58,
+      "agent_commits": 168,
+      "other_commits": 3,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 91,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAkVFwHKEJzhRAzsDw2",
+        "name": "F2: the Wallet background delivery extension ships, granted by Apple; TestFlight 1.0 (17)",
+        "commits": 40,
+        "first": "2026-11-24T16:48:10Z",
+        "last": "2026-11-25T11:34:21Z",
+        "also_in": []
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAoY9edTnfLXA9imfsn",
+        "name": "CentMemo: backend, read-only Claude connector, web app, and finance skills",
+        "commits": 123,
+        "first": "2026-11-21T18:13:20Z",
+        "last": "2026-11-24T13:38:07Z",
+        "also_in": [
+         "template"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAm2NSpMjk8q3kkcpM5",
+        "name": "CI: keep the Gradle cache and Android builds inside the free tier",
+        "commits": 1,
+        "first": "2026-11-23T20:33:19Z",
+        "last": "2026-11-23T20:33:19Z",
+        "also_in": [
+         "archive-watch",
+         "bsky-dreams",
+         "ear-drama",
+         "human-shaped",
+         "template",
+         "tidbits-trivia"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnb3WFVNSwon3vgNXo",
+        "name": "Secrets pattern from the template: scan + hook + CI, secrets.sh, Keychain-at-use-time for the ASC key",
+        "commits": 3,
+        "first": "2026-11-22T15:50:13Z",
+        "last": "2026-11-22T17:20:21Z",
+        "also_in": [
+         "archive-watch",
+         "ear-drama",
+         "template",
+         "tidbits-trivia"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnCddJNe24VUfk53ia",
+        "name": "Duet Connect: identity, the owner's words, and pathway research",
+        "commits": 1,
+        "first": "2026-11-21T15:56:10Z",
+        "last": "2026-11-21T15:56:10Z",
+        "also_in": []
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-11-25T12:00:00Z",
+      "hours": 11,
+      "agent_commits": 22,
+      "other_commits": 0,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 3,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH",
+        "name": "Merge tools/cf.sh: deploys with the Keychain's Cloudflare token",
+        "commits": 3,
+        "first": "2026-11-30T20:08:43Z",
+        "last": "2026-11-30T20:11:00Z",
+        "also_in": [
+         "archive-watch",
+         "ear-drama",
+         "human-shaped",
+         "template",
+         "tidbits-trivia",
+         "universal-app-skills"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAm7mQ4WtvkiYHtXyhj",
+        "name": "Link pages keep each photo's look: mounted on its mat, a drawing whole \u2014 v1.0.43 (44)",
+        "commits": 3,
+        "first": "2026-11-27T18:21:07Z",
+        "last": "2026-11-27T22:01:15Z",
+        "also_in": []
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAkVFwHKEJzhRAzsDw2",
+        "name": "Opening is instant: the last lists first, sealed on the device; suggestions 4.3 s to 56 ms \u2014 v1.0.33 (34)",
+        "commits": 16,
+        "first": "2026-11-25T14:03:38Z",
+        "last": "2026-11-26T22:59:44Z",
+        "also_in": []
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-02T12:00:00Z",
+      "hours": 1,
+      "agent_commits": 1,
+      "other_commits": 0,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH",
+        "name": "review-demo-video: the process for a reviewer's demo video",
+        "commits": 1,
+        "first": "2026-12-03T21:05:40Z",
+        "last": "2026-12-03T21:05:40Z",
+        "also_in": [
+         "archive-watch",
+         "ear-drama",
+         "human-shaped",
+         "template",
+         "tidbits-trivia",
+         "universal-app-skills"
+        ]
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-09T12:00:00Z",
+      "hours": 3,
+      "agent_commits": 7,
+      "other_commits": 0,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAkWQtnnZT6V7C5SUVX",
+        "name": "Wallet data: read only what is shown, delete it on request; spending by category \u2014 v1.0.44 (45)",
+        "commits": 7,
+        "first": "2026-12-09T18:42:08Z",
+        "last": "2026-12-10T20:31:46Z",
+        "also_in": []
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-16T12:00:00Z",
+      "hours": 0,
+      "agent_commits": 0,
+      "other_commits": 0,
+      "automated_commits": 0,
+      "upkeep_commits": 1,
+      "ticks": 0,
+      "sessions": [],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     }
+    ],
+    "history": true,
+    "window_days": 35
    }
   },
   {
@@ -1284,6 +5300,7 @@
    ],
    "platforms_basis": "Checked December 17, 2026: apple/ holds iOS, macOS, and tvOS code, android/ and windows/ hold starters, and the web files sit at the root.",
    "active": true,
+   "local_dir": "UniversalAppTemplate",
    "repository_url": "https://github.com/bhwilkoff/UniversalAppTemplate",
    "github": {
     "private": false,
@@ -1293,13 +5310,14 @@
      "subject": "Upstream Archive Watch's remaining submission lessons into the template skill (#5)",
      "url": "https://github.com/bhwilkoff/UniversalAppTemplate/commit/d0e56e630679bf3f8e9aba3eee8050d222b39029"
     },
-    "commits_7d": 32,
+    "commits_7d": 31,
     "commits_7d_capped": false,
     "commits_30d": 83,
     "commits_30d_capped": false,
-    "open_prs": 1,
+    "open_prs": 0,
     "open_issues": 0
    },
+   "issues": [],
    "release": {
     "none": true
    },
@@ -1312,7 +5330,729 @@
    },
    "version": null,
    "pulse_data": null,
-   "drift": null
+   "drift": null,
+   "next": {
+    "candidates": [
+     {
+      "kind": "state",
+      "who": "agent",
+      "text": "If the app is not live yet, finish docs/path/setup.md with the owner: put the web app's name on it, turn on GitHub Pages, and tell the owner its address so they can open it on any device.",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Next actions",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/SCRATCHPAD.md#L20"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Next actions"
+     },
+     {
+      "kind": "state",
+      "who": "agent",
+      "text": "Stage 00 (docs/path/00-why-we-build.md): the owner says why the app exists and who it is for.",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Next actions",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/SCRATCHPAD.md#L23"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Next actions"
+     },
+     {
+      "kind": "state",
+      "who": "agent",
+      "text": "Stage 01 (docs/path/01-first-prototype.md): one platform (the web, unless the owner's people are somewhere else), real data, live at its own address.",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Next actions",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/SCRATCHPAD.md#L27"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Next actions"
+     },
+     {
+      "kind": "state",
+      "who": "agent",
+      "text": "Leave other platforms for stages 02 and 03, and log the platform set in DECISIONS.md when the owner decides it.",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Next actions",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/SCRATCHPAD.md#L30"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Next actions"
+     }
+    ],
+    "owner_items": [],
+    "questions": [
+     {
+      "kind": "question",
+      "who": "agent",
+      "text": "none yet",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Open questions",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/SCRATCHPAD.md#L32"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open questions"
+     },
+     {
+      "kind": "question",
+      "who": "agent",
+      "text": "---",
+      "quoted": true,
+      "dated": null,
+      "source": {
+       "label": "SCRATCHPAD.md, Open questions",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/SCRATCHPAD.md#L124"
+      },
+      "file": "SCRATCHPAD.md",
+      "section": "Open questions"
+     }
+    ],
+    "declined": 1,
+    "found": [
+     {
+      "file": "SCRATCHPAD.md",
+      "section": "Next actions",
+      "role": "next",
+      "line": 19,
+      "open": 4
+     },
+     {
+      "file": "SCRATCHPAD.md",
+      "section": "Open questions",
+      "role": "questions",
+      "line": 32,
+      "open": 1
+     },
+     {
+      "file": "SCRATCHPAD.md",
+      "section": "Open questions",
+      "role": "questions",
+      "line": 119,
+      "open": 1
+     },
+     {
+      "file": "SCRATCHPAD.md",
+      "section": "Out of scope",
+      "role": "declined",
+      "line": 126,
+      "open": 1
+     }
+    ],
+    "missing": [
+     "owner section"
+    ],
+    "errors": [
+     {
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "message": "it is not in the repository"
+     }
+    ],
+    "read": [
+     "SCRATCHPAD.md"
+    ],
+    "ticks": [],
+    "ref": "d0e56e630679bf3f8e9aba3eee8050d222b39029",
+    "parity": {
+     "file": "PARITY.md",
+     "under_way": 0,
+     "planned": [
+      {
+       "text": "EmptyState (productive next action): planned on Web, iOS, macOS, tvOS, Android.",
+       "feature": "EmptyState (productive next action)",
+       "platforms": [
+        "Web",
+        "iOS",
+        "macOS",
+        "tvOS",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L166"
+       }
+      },
+      {
+       "text": "ErrorBanner / OfflinePill: planned on Web, iOS, macOS, tvOS, Android.",
+       "feature": "ErrorBanner / OfflinePill",
+       "platforms": [
+        "Web",
+        "iOS",
+        "macOS",
+        "tvOS",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L167"
+       }
+      },
+      {
+       "text": "HintBanner (one-shot tip): planned on Web, iOS, macOS, tvOS, Android.",
+       "feature": "HintBanner (one-shot tip)",
+       "platforms": [
+        "Web",
+        "iOS",
+        "macOS",
+        "tvOS",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L168"
+       }
+      },
+      {
+       "text": "Multi-step anchored walkthroughs: planned on iOS.",
+       "feature": "Multi-step anchored walkthroughs",
+       "platforms": [
+        "iOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L169"
+       }
+      },
+      {
+       "text": "Sign in with Google: planned on Web, iOS, macOS.",
+       "feature": "Sign in with Google",
+       "platforms": [
+        "Web",
+        "iOS",
+        "macOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L178"
+       }
+      },
+      {
+       "text": "Universal Links / App Links (HTTPS): planned on iOS, macOS, Android.",
+       "feature": "Universal Links / App Links (HTTPS)",
+       "platforms": [
+        "iOS",
+        "macOS",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L194"
+       }
+      },
+      {
+       "text": "Custom scheme: planned on iOS, macOS, tvOS, Android.",
+       "feature": "Custom scheme",
+       "platforms": [
+        "iOS",
+        "macOS",
+        "tvOS",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L195"
+       }
+      },
+      {
+       "text": "Push notifications: planned on iOS, macOS, Android.",
+       "feature": "Push notifications",
+       "platforms": [
+        "iOS",
+        "macOS",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L206"
+       }
+      },
+      {
+       "text": "Cross-platform dispatcher: planned on iOS, macOS, Android.",
+       "feature": "Cross-platform dispatcher",
+       "platforms": [
+        "iOS",
+        "macOS",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L207"
+       }
+      },
+      {
+       "text": "Notification permission request: planned on iOS, macOS, Android.",
+       "feature": "Notification permission request",
+       "platforms": [
+        "iOS",
+        "macOS",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L208"
+       }
+      },
+      {
+       "text": "In-app purchase: planned on iOS, macOS, tvOS, Android.",
+       "feature": "In-app purchase",
+       "platforms": [
+        "iOS",
+        "macOS",
+        "tvOS",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L216"
+       }
+      },
+      {
+       "text": "Web subscription: planned on Web.",
+       "feature": "Web subscription",
+       "platforms": [
+        "Web"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L217"
+       }
+      },
+      {
+       "text": "Cross-platform subscription state sync: planned on Web, iOS, macOS, tvOS, Android.",
+       "feature": "Cross-platform subscription state sync",
+       "platforms": [
+        "Web",
+        "iOS",
+        "macOS",
+        "tvOS",
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L218"
+       }
+      },
+      {
+       "text": "Live Activities / Dynamic Island: planned on iOS.",
+       "feature": "Live Activities / Dynamic Island",
+       "platforms": [
+        "iOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L313"
+       }
+      },
+      {
+       "text": "WidgetKit home-screen widgets: planned on iOS.",
+       "feature": "WidgetKit home-screen widgets",
+       "platforms": [
+        "iOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L314"
+       }
+      },
+      {
+       "text": "Picture-in-Picture + background audio: planned on iOS.",
+       "feature": "Picture-in-Picture + background audio",
+       "platforms": [
+        "iOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L316"
+       }
+      },
+      {
+       "text": "Multi-window / document scenes: planned on macOS.",
+       "feature": "Multi-window / document scenes",
+       "platforms": [
+        "macOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L329"
+       }
+      },
+      {
+       "text": "Top Shelf extension: planned on tvOS.",
+       "feature": "Top Shelf extension",
+       "platforms": [
+        "tvOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L343"
+       }
+      },
+      {
+       "text": "Siri \"Up Next\" via NSUserActivity: planned on tvOS.",
+       "feature": "Siri \"Up Next\" via NSUserActivity",
+       "platforms": [
+        "tvOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L344"
+       }
+      },
+      {
+       "text": "App Intents voice launches (\"surprise me\"): planned on tvOS.",
+       "feature": "App Intents voice launches (\"surprise me\")",
+       "platforms": [
+        "tvOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L345"
+       }
+      },
+      {
+       "text": "Idle screensaver / ambient mode: planned on tvOS.",
+       "feature": "Idle screensaver / ambient mode",
+       "platforms": [
+        "tvOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L347"
+       }
+      },
+      {
+       "text": "Layered parallax app icon (imagestack): planned on tvOS.",
+       "feature": "Layered parallax app icon (imagestack)",
+       "platforms": [
+        "tvOS"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L348"
+       }
+      },
+      {
+       "text": "Predictive back gesture: planned on Android.",
+       "feature": "Predictive back gesture",
+       "platforms": [
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L356"
+       }
+      },
+      {
+       "text": "Adaptive icon (foreground / background / monochrome): planned on Android.",
+       "feature": "Adaptive icon (foreground / background / monochrome)",
+       "platforms": [
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L357"
+       }
+      },
+      {
+       "text": "App Shortcuts (long-press app icon): planned on Android.",
+       "feature": "App Shortcuts (long-press app icon)",
+       "platforms": [
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L358"
+       }
+      },
+      {
+       "text": "Material You dynamic color (opt-in): planned on Android.",
+       "feature": "Material You dynamic color (opt-in)",
+       "platforms": [
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L359"
+       }
+      },
+      {
+       "text": "Google Cast sender: planned on Android.",
+       "feature": "Google Cast sender",
+       "platforms": [
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L360"
+       }
+      },
+      {
+       "text": "16 KB page size support: planned on Android.",
+       "feature": "16 KB page size support",
+       "platforms": [
+        "Android"
+       ],
+       "source": {
+        "label": "PARITY.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/d0e56e630679bf3f8e9aba3eee8050d222b39029/PARITY.md#L361"
+       }
+      }
+     ]
+    }
+   },
+   "work": {
+    "last_agent_work": "2026-12-17T21:13:24Z",
+    "last_commit": "2026-12-17T21:13:24Z",
+    "weeks": [
+     {
+      "start": "2026-11-18T12:00:00Z",
+      "hours": 11,
+      "agent_commits": 19,
+      "other_commits": 0,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnNq2sUAXmYZ4YGZJH",
+        "name": "Merge the CentMemo finance skills, and upstream the board from humanshaped.org",
+        "commits": 1,
+        "first": "2026-11-24T19:06:10Z",
+        "last": "2026-11-24T19:06:10Z",
+        "also_in": [
+         "human-shaped"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAm2NSpMjk8q3kkcpM5",
+        "name": "CI: keep the Gradle cache and Android builds inside the free tier",
+        "commits": 3,
+        "first": "2026-11-23T20:33:19Z",
+        "last": "2026-11-23T20:57:26Z",
+        "also_in": [
+         "archive-watch",
+         "bsky-dreams",
+         "centmemo",
+         "ear-drama",
+         "human-shaped",
+         "tidbits-trivia"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnb3WFVNSwon3vgNXo",
+        "name": "Upstream Ear Drama's secrets work: secrets-without-bookkeeping skill, scan hook + CI, secrets.sh, OIDC templates",
+        "commits": 2,
+        "first": "2026-11-22T15:46:50Z",
+        "last": "2026-11-22T17:28:01Z",
+        "also_in": [
+         "archive-watch",
+         "centmemo",
+         "ear-drama",
+         "tidbits-trivia"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAoY9edTnfLXA9imfsn",
+        "name": "Upstream from CentMemo: finance and Claude connector skills, color search, bench lessons",
+        "commits": 1,
+        "first": "2026-11-22T00:50:12Z",
+        "last": "2026-11-22T00:50:12Z",
+        "also_in": [
+         "centmemo"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSApVvVP8UitX7Q7XngH",
+        "name": "Permission before scale: the licensing conversation is the first milestone",
+        "commits": 5,
+        "first": "2026-11-21T19:10:29Z",
+        "last": "2026-11-21T19:17:55Z",
+        "also_in": [
+         "human-shaped"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAkJJdd7wvkJUKaNoir",
+        "name": "Upstream from Ear Drama: three design skills, its playback and store lessons, and its story",
+        "commits": 7,
+        "first": "2026-11-18T15:30:41Z",
+        "last": "2026-11-19T15:00:59Z",
+        "also_in": [
+         "human-shaped"
+        ]
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-11-25T12:00:00Z",
+      "hours": 9,
+      "agent_commits": 15,
+      "other_commits": 1,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH",
+        "name": "Merge the no-account add-on and room-relayed drawing lessons from humanshaped.org",
+        "commits": 12,
+        "first": "2026-11-28T19:58:28Z",
+        "last": "2026-12-01T18:46:02Z",
+        "also_in": [
+         "archive-watch",
+         "centmemo",
+         "ear-drama",
+         "human-shaped",
+         "tidbits-trivia",
+         "universal-app-skills"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAmsMzZ92gHJvrSeog8",
+        "name": "zero-cost-hosted-backend: a storage area with no remove rule can only grow, and storage deletes only what you may read",
+        "commits": 1,
+        "first": "2026-11-27T18:20:53Z",
+        "last": "2026-11-27T18:20:53Z",
+        "also_in": [
+         "human-shaped"
+        ]
+       },
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnNq2sUAXmYZ4YGZJH",
+        "name": "google-meet-addon: animated and 3D slides on the stage, from humanshaped.org",
+        "commits": 2,
+        "first": "2026-11-26T21:32:46Z",
+        "last": "2026-11-26T22:37:08Z",
+        "also_in": [
+         "human-shaped"
+        ]
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-02T12:00:00Z",
+      "hours": 5,
+      "agent_commits": 7,
+      "other_commits": 1,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH",
+        "name": "short-video-editing: a showcase reel from a recorded call (16:9), the owner's corrections",
+        "commits": 5,
+        "first": "2026-12-02T19:06:42Z",
+        "last": "2026-12-07T23:23:21Z",
+        "also_in": [
+         "archive-watch",
+         "centmemo",
+         "ear-drama",
+         "human-shaped",
+         "tidbits-trivia",
+         "universal-app-skills"
+        ]
+       }
+      ],
+      "no_session_link": [
+       {
+        "day": "2026-12-07",
+        "commits": 2
+       }
+      ],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-09T12:00:00Z",
+      "hours": 17,
+      "agent_commits": 26,
+      "other_commits": 0,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH",
+        "name": "Autonomous loops: the owner's computer is shared; sip, don't chug",
+        "commits": 26,
+        "first": "2026-12-09T16:30:37Z",
+        "last": "2026-12-14T00:45:28Z",
+        "also_in": [
+         "archive-watch",
+         "centmemo",
+         "ear-drama",
+         "human-shaped",
+         "tidbits-trivia",
+         "universal-app-skills"
+        ]
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-16T12:00:00Z",
+      "hours": 4,
+      "agent_commits": 13,
+      "other_commits": 0,
+      "automated_commits": 1,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH",
+        "name": "Fleet plan: one place for every app, with the owner's first four decisions",
+        "commits": 13,
+        "first": "2026-12-17T18:30:16Z",
+        "last": "2026-12-17T21:13:24Z",
+        "also_in": [
+         "archive-watch",
+         "centmemo",
+         "ear-drama",
+         "human-shaped",
+         "tidbits-trivia",
+         "universal-app-skills"
+        ]
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 1,
+       "owner": 1,
+       "bot": 1
+      }
+     }
+    ],
+    "history": true,
+    "window_days": 35
+   }
   },
   {
    "id": "universal-app-skills",
@@ -1323,6 +6063,7 @@
    "platforms": [],
    "platforms_basis": "A plugin that packages skills; it has no app platforms.",
    "active": true,
+   "local_dir": "universal-app-skills",
    "repository_url": "https://github.com/bhwilkoff/universal-app-skills",
    "github": {
     "private": false,
@@ -1339,6 +6080,7 @@
     "open_prs": 0,
     "open_issues": 0
    },
+   "issues": [],
    "release": {
     "none": true
    },
@@ -1407,29 +6149,301 @@
     },
     "plugins": null,
     "measure": "holds all 83 of the owner's skills, 79 matching the template and 4 differing; the 3 others in the template are outside authors' skills kept as reviewed copies"
+   },
+   "next": {
+    "candidates": [],
+    "owner_items": [],
+    "questions": [],
+    "declined": 0,
+    "found": [],
+    "missing": [
+     "next-work section",
+     "owner section",
+     "Open questions"
+    ],
+    "errors": [
+     {
+      "file": "SCRATCHPAD.md",
+      "message": "it is not in the repository"
+     },
+     {
+      "file": "AUTONOMOUS_PROGRESS.md",
+      "message": "it is not in the repository"
+     }
+    ],
+    "read": [],
+    "ticks": [],
+    "ref": "9243926437f5f51fd0500b104d7f50f02880dcee",
+    "parity": null
+   },
+   "work": {
+    "last_agent_work": "2026-12-13T03:46:15Z",
+    "last_commit": "2026-12-14T00:46:49Z",
+    "weeks": [
+     {
+      "start": "2026-11-18T12:00:00Z",
+      "hours": 0,
+      "agent_commits": 0,
+      "other_commits": 0,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-11-25T12:00:00Z",
+      "hours": 0,
+      "agent_commits": 0,
+      "other_commits": 0,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-02T12:00:00Z",
+      "hours": 2,
+      "agent_commits": 6,
+      "other_commits": 1,
+      "automated_commits": 2,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH",
+        "name": "Sync the plugins from the template every hour with a GitHub Action",
+        "commits": 6,
+        "first": "2026-12-07T22:54:59Z",
+        "last": "2026-12-07T23:23:32Z",
+        "also_in": [
+         "archive-watch",
+         "centmemo",
+         "ear-drama",
+         "human-shaped",
+         "template",
+         "tidbits-trivia"
+        ]
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-09T12:00:00Z",
+      "hours": 2,
+      "agent_commits": 2,
+      "other_commits": 0,
+      "automated_commits": 6,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [
+       {
+        "url": "https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH",
+        "name": "Package the new zoom-apps skill in app-learning",
+        "commits": 2,
+        "first": "2026-12-12T18:37:00Z",
+        "last": "2026-12-13T03:46:15Z",
+        "also_in": [
+         "archive-watch",
+         "centmemo",
+         "ear-drama",
+         "human-shaped",
+         "template",
+         "tidbits-trivia"
+        ]
+       }
+      ],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     },
+     {
+      "start": "2026-12-16T12:00:00Z",
+      "hours": 0,
+      "agent_commits": 0,
+      "other_commits": 0,
+      "automated_commits": 0,
+      "upkeep_commits": 0,
+      "ticks": 0,
+      "sessions": [],
+      "no_session_link": [],
+      "prs_merged": {
+       "agent": 0,
+       "owner": 0,
+       "bot": 0
+      }
+     }
+    ],
+    "history": true,
+    "window_days": 35
    }
   }
  ],
- "pull_requests": [
+ "pull_requests": [],
+ "weeks": [
   {
+   "start": "2026-11-18T12:00:00Z",
+   "end": "2026-11-25T12:00:00Z"
+  },
+  {
+   "start": "2026-11-25T12:00:00Z",
+   "end": "2026-12-02T12:00:00Z"
+  },
+  {
+   "start": "2026-12-02T12:00:00Z",
+   "end": "2026-12-09T12:00:00Z"
+  },
+  {
+   "start": "2026-12-09T12:00:00Z",
+   "end": "2026-12-16T12:00:00Z"
+  },
+  {
+   "start": "2026-12-16T12:00:00Z",
+   "end": "2026-12-23T12:00:00Z"
+  }
+ ],
+ "week_config": {
+  "reset_weekday": "wednesday",
+  "reset_time": "05:00",
+  "time_zone": "America/Denver"
+ },
+ "upkeep": [
+  {
+   "repository": "bhwilkoff/UniversalAppTemplate",
    "number": 6,
    "title": "Take skills from plugins instead of copies",
-   "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/6",
-   "created_at": "2026-12-17T21:24:50Z",
-   "author": "bhwilkoff",
-   "author_kind": "agent",
-   "draft": false,
-   "tier": "owner",
-   "tier_reason": "changes .claude/settings.json, which is not a shared file",
-   "files": 7,
-   "changed_lines": 601,
-   "checks": "none",
-   "held": false,
-   "held_reason": null,
-   "awaiting_claude": false,
-   "repository": "bhwilkoff/UniversalAppTemplate",
-   "app": "human-shaped",
-   "app_name": "Human Shaped"
+   "merged": "2026-12-17T21:29:09Z",
+   "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/6"
+  },
+  {
+   "repository": "bhwilkoff/Archive-Watch",
+   "number": 10,
+   "title": "Take skills from the owner's plugins; remove four stale copies",
+   "merged": "2026-12-17T21:13:32Z",
+   "url": "https://github.com/bhwilkoff/Archive-Watch/pull/10"
+  },
+  {
+   "repository": "bhwilkoff/Tidbits-Trivia",
+   "number": 1,
+   "title": "Take skills from plugins instead of copies",
+   "merged": "2026-12-17T21:09:34Z",
+   "url": "https://github.com/bhwilkoff/Tidbits-Trivia/pull/1"
+  },
+  {
+   "repository": "bhwilkoff/Bsky-Dreams",
+   "number": 128,
+   "title": "Take skills from plugins instead of copies",
+   "merged": "2026-12-17T21:09:28Z",
+   "url": "https://github.com/bhwilkoff/Bsky-Dreams/pull/128"
+  },
+  {
+   "repository": "bhwilkoff/CentMemo",
+   "number": 1,
+   "title": "Take skills from plugins instead of copies",
+   "merged": "2026-12-17T21:09:23Z",
+   "url": "https://github.com/bhwilkoff/CentMemo/pull/1"
+  },
+  {
+   "repository": "bhwilkoff/Ear-Drama",
+   "number": 2,
+   "title": "Take skills from plugins instead of copies",
+   "merged": "2026-12-17T20:54:53Z",
+   "url": "https://github.com/bhwilkoff/Ear-Drama/pull/2"
   }
+ ],
+ "fleet": {
+  "ticks": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17"
+  ],
+  "scheduled_runs": [
+   {
+    "when": "2026-12-17T20:28:00Z",
+    "task": "weekly reviewer",
+    "outcome": "queue empty (test run)"
+   }
+  ],
+  "unparsed": []
+ },
+ "accepted": [
+  {
+   "app": "ear-drama",
+   "rule": "skill-shadows-plugin",
+   "since": "2026-12-17",
+   "items": [
+    "catalog-experience-design",
+    "uniform-imagery-design",
+    "cloud-appstore-submission",
+    "store-metrics-pipelines",
+    "store-submission-playbook"
+   ],
+   "reason": "Kept for their own text when the copies left: Ear Drama's design paths, its recipe paths, and Keychain notes from 2026-11-22 that the template lacks (bhwilkoff/Ear-Drama#2)."
+  },
+  {
+   "app": "centmemo",
+   "rule": "skill-shadows-plugin",
+   "since": "2026-12-17",
+   "items": [
+    "cloud-appstore-submission"
+   ],
+   "reason": "Kept for the centmemo: Keychain item names and the shared archivewatch:ASC_* fallback, which the template lacks (bhwilkoff/CentMemo#1)."
+  },
+  {
+   "app": "tidbits-trivia",
+   "rule": "skill-shadows-plugin",
+   "since": "2026-12-17",
+   "items": [
+    "autonomous-fleet-testing",
+    "wikipedia-fact-extraction"
+   ],
+   "reason": "Kept for the app's older original text with its own device tools and the original Tidbits fact-extraction method, which the template skills lack (bhwilkoff/Tidbits-Trivia#1)."
+  },
+  {
+   "app": "archive-watch",
+   "rule": "skill-shadows-plugin",
+   "since": "2026-12-17",
+   "items": [
+    "apple-app-store-cli-submission",
+    "androidtv-compose-focus"
+   ],
+   "reason": "Kept for the app's own bundle id, certificate and key ids, workflow names, launch hooks, aw_* intent extras, and docs/TV-DESIGN.md paths, which the template versions lack (bhwilkoff/Archive-Watch#10)."
+  }
+ ],
+ "owner_words": [
+  "Ben",
+  "you",
+  "the owner"
  ]
 }

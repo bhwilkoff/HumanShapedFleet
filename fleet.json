@@ -30,7 +30,13 @@
       "site": "https://humanshaped.org",
       "drift": false,
       "active": true,
-      "platforms_basis": "The site branch of the template's repository is a static web site; no app project there."
+      "platforms_basis": "The site branch of the template's repository is a static web site; no app project there.",
+      "state_files": [
+        "BUILDER-LOOP.md",
+        "LOOP-PLAN.md"
+      ],
+      "parity": null,
+      "local_dir": "humanshaped-site"
     },
     {
       "id": "archive-watch",
@@ -56,7 +62,8 @@
       },
       "active": true,
       "platforms_basis": "Checked December 17, 2026: the Xcode project builds iOS, tvOS, and macOS targets; android/ has a Gradle project; roku/ has a manifest and sources; cast/ has the receiver page; the web files sit at the root. PARITY.md has columns for tvOS, iOS, macOS, web, and Android.",
-      "pulse_data": "https://archivewatch.org/ops/pulse.json"
+      "pulse_data": "https://archivewatch.org/ops/pulse.json",
+      "local_dir": "Archive-Watch"
     },
     {
       "id": "ear-drama",
@@ -82,7 +89,13 @@
         "play_package": "app.eardrama"
       },
       "active": true,
-      "platforms_basis": "Checked December 17, 2026: the Xcode project supports iOS, tvOS, macOS, and watchOS; android/ has a Gradle project and workflows; roku/ has a manifest and sources; tv/webos and tv/tizen hold the packages. Windows was removed: windows/ still holds the template's unrenamed AppName projects and no workflow builds it."
+      "platforms_basis": "Checked December 17, 2026: the Xcode project supports iOS, tvOS, macOS, and watchOS; android/ has a Gradle project and workflows; roku/ has a manifest and sources; tv/webos and tv/tizen hold the packages. Windows was removed: windows/ still holds the template's unrenamed AppName projects and no workflow builds it.",
+      "state_files": [
+        "SCRATCHPAD.md",
+        "BACKLOG-LOOP.md",
+        "LOOP-PLAN.md"
+      ],
+      "local_dir": "Ear-Drama"
     },
     {
       "id": "tidbits-trivia",
@@ -120,7 +133,8 @@
         "photos-camera-media",
         "realitykit-ar"
       ],
-      "skills_not_ours_basis": "Twelve Apple framework skills whose text and description style match the outside swift-ios-skills collection, kept under shorter names in the first commit of the app's skills folder; they are an outside author's work, not the owner's."
+      "skills_not_ours_basis": "Twelve Apple framework skills whose text and description style match the outside swift-ios-skills collection, kept under shorter names in the first commit of the app's skills folder; they are an outside author's work, not the owner's.",
+      "local_dir": "Tidbits-Trivia"
     },
     {
       "id": "bsky-dreams",
@@ -138,7 +152,12 @@
         "apple_app_id": "6760909675"
       },
       "active": true,
-      "platforms_basis": "Checked December 17, 2026: one iOS-only Xcode project with a share extension, and web files at the root. No Android, tvOS, or other platform folders."
+      "platforms_basis": "Checked December 17, 2026: one iOS-only Xcode project with a share extension, and web files at the root. No Android, tvOS, or other platform folders.",
+      "parity": {
+        "file": "SCRATCHPAD.md",
+        "heading": "Feature Parity Status"
+      },
+      "local_dir": "Bsky-Dreams"
     },
     {
       "id": "centmemo",
@@ -156,7 +175,8 @@
         "apple_bundle_id": "com.learningischange.centmemo"
       },
       "active": true,
-      "platforms_basis": "Checked December 17, 2026: project.yml targets iOS now, with a macOS destination declared and not yet shipped (Decision 055); android/ is the template's unchanged scaffold and PARITY.md marks Android as not planned."
+      "platforms_basis": "Checked December 17, 2026: project.yml targets iOS now, with a macOS destination declared and not yet shipped (Decision 055); android/ is the template's unchanged scaffold and PARITY.md marks Android as not planned.",
+      "local_dir": "Duet-Connect"
     },
     {
       "id": "template",
@@ -174,7 +194,8 @@
       ],
       "drift": false,
       "active": true,
-      "platforms_basis": "Checked December 17, 2026: apple/ holds iOS, macOS, and tvOS code, android/ and windows/ hold starters, and the web files sit at the root."
+      "platforms_basis": "Checked December 17, 2026: apple/ holds iOS, macOS, and tvOS code, android/ and windows/ hold starters, and the web files sit at the root.",
+      "local_dir": "UniversalAppTemplate"
     },
     {
       "id": "universal-app-skills",
@@ -185,7 +206,63 @@
       "platforms": [],
       "drift": "plugin",
       "active": true,
-      "platforms_basis": "A plugin that packages skills; it has no app platforms."
+      "platforms_basis": "A plugin that packages skills; it has no app platforms.",
+      "parity": null,
+      "local_dir": "universal-app-skills"
+    }
+  ],
+  "week": {
+    "reset_weekday": "wednesday",
+    "reset_time": "05:00",
+    "time_zone": "America/Denver"
+  },
+  "owner_words": [
+    "Ben",
+    "you",
+    "the owner"
+  ],
+  "accepted": [
+    {
+      "app": "ear-drama",
+      "rule": "skill-shadows-plugin",
+      "since": "2026-12-17",
+      "items": [
+        "catalog-experience-design",
+        "uniform-imagery-design",
+        "cloud-appstore-submission",
+        "store-metrics-pipelines",
+        "store-submission-playbook"
+      ],
+      "reason": "Kept for their own text when the copies left: Ear Drama's design paths, its recipe paths, and Keychain notes from 2026-11-22 that the template lacks (bhwilkoff/Ear-Drama#2)."
+    },
+    {
+      "app": "centmemo",
+      "rule": "skill-shadows-plugin",
+      "since": "2026-12-17",
+      "items": [
+        "cloud-appstore-submission"
+      ],
+      "reason": "Kept for the centmemo: Keychain item names and the shared archivewatch:ASC_* fallback, which the template lacks (bhwilkoff/CentMemo#1)."
+    },
+    {
+      "app": "tidbits-trivia",
+      "rule": "skill-shadows-plugin",
+      "since": "2026-12-17",
+      "items": [
+        "autonomous-fleet-testing",
+        "wikipedia-fact-extraction"
+      ],
+      "reason": "Kept for the app's older original text with its own device tools and the original Tidbits fact-extraction method, which the template skills lack (bhwilkoff/Tidbits-Trivia#1)."
+    },
+    {
+      "app": "archive-watch",
+      "rule": "skill-shadows-plugin",
+      "since": "2026-12-17",
+      "items": [
+        "apple-app-store-cli-submission",
+        "androidtv-compose-focus"
+      ],
+      "reason": "Kept for the app's own bundle id, certificate and key ids, workflow names, launch hooks, aw_* intent extras, and docs/TV-DESIGN.md paths, which the template versions lack (bhwilkoff/Archive-Watch#10)."
     }
   ]
 }
