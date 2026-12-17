@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-17T18:36:20Z",
+ "collected_at": "2026-12-17T18:43:15Z",
  "template": "bhwilkoff/UniversalAppTemplate",
  "api_calls": 104,
  "errors": [],
@@ -24,7 +24,7 @@
      "subject": "Surveys: the leader chooses when answers show, as they come in or once three have answered",
      "url": "https://github.com/bhwilkoff/UniversalAppTemplate/commit/411708810d3a02d20c18e512503811de201b7d66"
     },
-    "commits_7d": 262,
+    "commits_7d": 261,
     "commits_7d_capped": false,
     "commits_30d": 500,
     "commits_30d_capped": true,
@@ -68,12 +68,12 @@
    "github": {
     "private": false,
     "last_commit": {
-     "sha": "1fc56cb",
-     "date": "2026-12-17T18:28:13Z",
-     "subject": "Roku: a Public Domain Day page, and Surprise sorted into places and picks",
-     "url": "https://github.com/bhwilkoff/Archive-Watch/commit/1fc56cb0e4a2d8661689e023f29a99bf01286e01"
+     "sha": "0c1f721",
+     "date": "2026-12-17T18:39:19Z",
+     "subject": "The public index says every collection a title is in, not the first 120 titles of each",
+     "url": "https://github.com/bhwilkoff/Archive-Watch/commit/0c1f7213c42b87c15a6a49fafb4247f20f1ce94e"
     },
-    "commits_7d": 207,
+    "commits_7d": 208,
     "commits_7d_capped": false,
     "commits_30d": 500,
     "commits_30d_capped": true,
@@ -90,8 +90,8 @@
    "workflows": {
     "total": 54,
     "with_runs": 38,
-    "passing": 38,
-    "other": 0,
+    "passing": 37,
+    "other": 1,
     "failing": []
    },
    "version": {
@@ -1283,7 +1283,7 @@
      "subject": "Fleet plan: one place for every app, with the owner's first four decisions",
      "url": "https://github.com/bhwilkoff/UniversalAppTemplate/commit/80bc14ecd9392da7e0368c38c752888b85850de0"
     },
-    "commits_7d": 21,
+    "commits_7d": 20,
     "commits_7d_capped": false,
     "commits_30d": 70,
     "commits_30d_capped": false,
@@ -1465,7 +1465,7 @@
       "app_total": 1
      }
     },
-    "measure": "83 of 173 skills current, 0 differ, 90 missing"
+    "measure": "83 of 83 packaged skills match the template, 0 differ, 90 template skills not packaged"
    }
   }
  ]
