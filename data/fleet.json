@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-17T19:05:35Z",
+ "collected_at": "2026-12-17T19:10:21Z",
  "template": "bhwilkoff/UniversalAppTemplate",
  "api_calls": 104,
  "errors": [],
@@ -77,7 +77,7 @@
      "subject": "Refresh web catalog index + detail shards [skip ci]",
      "url": "https://github.com/bhwilkoff/Archive-Watch/commit/d72d1ee6e237cc94fee9b7ce55f7a9e50e56fc5a"
     },
-    "commits_7d": 209,
+    "commits_7d": 208,
     "commits_7d_capped": false,
     "commits_30d": 500,
     "commits_30d_capped": true,
