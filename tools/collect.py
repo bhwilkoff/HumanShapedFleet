@@ -30,7 +30,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tiers  # noqa: E402
+import promotion
+import rollouts
 import statefiles
+import surfaces
 import sync_apps  # noqa: E402
 import work  # noqa: E402
 MANIFEST = ROOT / "fleet.json"
@@ -827,6 +830,70 @@ def src_fleet(root: Path, tz_name: str) -> dict:
 
 # ---------------------------------------------------------------------- main
 
+def live_versions(pulse: dict | None, listing: dict | None) -> list[dict]:
+    """Versions people can get now, from Pulse's store rows and the App Store's public listing.
+
+    Test tracks (Internal, Beta) are not what people get. The listing supplies the date
+    for an App Store version Pulse already names, and its own row when Pulse is silent.
+    """
+    out = []
+    rows = (pulse or {}).get("stores", []) if pulse and not pulse.get("unreadable") else []
+    for s in rows:
+        v = s.get("live") if s.get("class") in ("live", "flight") else None
+        plat = s.get("platform") or s["store"]
+        if not v or plat in ("Internal", "Beta", "Alpha"):
+            continue
+        out.append({"store": s["store"], "platform": s["store"] if plat == "Production" else plat, "version": v, "date": s.get("since")})
+    if listing and listing.get("status") == "ok" and listing.get("version"):
+        apple = [r for r in out if r["store"] == "App Store"]
+        if apple:
+            for r in apple:
+                if r["version"] == listing["version"] and not r["date"]:
+                    r["date"] = listing.get("released")
+        else:
+            out.append({"store": "App Store", "platform": "App Store", "version": listing["version"], "date": listing.get("released")})
+    return out
+
+
+def src_surfaces(entry: dict, t: dt.datetime, fetcher=surfaces.fetch) -> dict | None:
+    """Public-page facts, and the App Store listing's support link and live version."""
+    public = entry.get("public")
+    if not public:
+        return None
+    out = surfaces.check_app(public, t.date(), fetcher)
+    listing = surfaces.apple_listing(entry.get("stores") or {}, fetcher)
+    if listing and listing.get("support_url"):
+        surfaces.support_points(listing, out["pages"])
+    out["store"] = listing
+    return out
+
+
+def src_promotion(clone: Path, live: list[dict]) -> dict | None:
+    text = git_show(clone, "PROMOTION.md", head_sha(clone))
+    if text is None:
+        return None
+    parsed = promotion.read(text)
+    parsed["unannounced"] = promotion.unannounced(parsed, live)
+    return parsed
+
+
+def src_rollouts(gh: GitHub, repo: str, apps: list[dict], t: dt.datetime) -> list[dict]:
+    rows = gh.get(f"/repos/{repo}/issues", {"labels": "rollout", "state": "all", "sort": "created", "direction": "desc", "per_page": 50})
+    keep = []
+    for r in rollouts.read(rows, apps):
+        if r["state"] == "closed" and r["closed_at"] and (t - dt.datetime.fromisoformat(r["closed_at"].replace("Z", "+00:00"))).days > 60:
+            continue
+        keep.append(r)
+    return keep
+
+
+def latest_digest(root: Path, repo: str) -> dict | None:
+    names = sorted(p.name for p in (root / "digests").glob("*.md")) if (root / "digests").is_dir() else []
+    if not names:
+        return None
+    return {"name": names[-1][:-3], "url": f"https://github.com/{repo}/blob/main/digests/{names[-1]}"}
+
+
 def isolated(errors: list, app_id: str, source: str, fn):
     try:
         return fn()
@@ -891,6 +958,12 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
             a["workflows"] = isolated(errors, e["id"], "workflows", lambda: src_workflows(gh, e))
             a["version"] = isolated(errors, e["id"], "version", lambda: src_version(gh, e))
             a["pulse_data"] = src_pulse(e, t)
+            a["merged"] = [{k: r.get(k) for k in ("number", "title", "merged_at")} | {"url": r.get("html_url")}
+                           for r in merged_by_repo.get(e["repository"], [])
+                           if r.get("merged_at") and (t - dt.datetime.fromisoformat(r["merged_at"].replace("Z", "+00:00"))).days <= 35
+                           ][:40] if e["branch"] == "main" else []
+            a["surfaces"] = isolated(errors, e["id"], "public pages", lambda: src_surfaces(e, t))
+            a["live_versions"] = live_versions(a["pulse_data"], (a["surfaces"] or {}).get("store"))
             a["drift"] = None
             drifts = with_drift and e.get("drift", True) is not False and template_dir
             clone = None
@@ -918,6 +991,9 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
                     add_new_files=(e.get("sync") or {}).get("add_new_files", True)))
             a["next"] = None
             a["work"] = None
+            a["promotion"] = None
+            if clone and e["branch"] == "main":
+                a["promotion"] = isolated(errors, e["id"], "PROMOTION.md", lambda: src_promotion(clone, a["live_versions"]))
             if clone:
                 a["next"] = isolated(errors, e["id"], "notes", lambda: src_notes(e, clone, owner_words))
                 ticks = (a["next"] or {}).get("ticks", [])
@@ -930,12 +1006,16 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     fleet = src_fleet(root, week_cfg["time_zone"])
+    fleet_repo = manifest.get("fleet_repository")
+    rollout_list = isolated(errors, "fleet", "rollouts", lambda: src_rollouts(
+        gh, fleet_repo, [{"id": x["id"], "name": x["name"]} for x in apps if x.get("kind") == "app"], t)) if fleet_repo else None
     upkeep = work.upkeep(merged_by_repo)
     return {"collected_at": iso(t), "template": manifest["template"],
             "template_commit": sync_template.commit if sync_template else None,
             "api_calls": gh.calls, "errors": errors, "apps": apps,
             "pull_requests": pulls, "weeks": week_list, "week_config": week_cfg,
-            "upkeep": upkeep, "fleet": fleet,
+            "upkeep": upkeep, "fleet": fleet, "rollouts": rollout_list or [], "fleet_repository": fleet_repo,
+            "digest": latest_digest(root, fleet_repo) if fleet_repo else None,
             "accepted": manifest.get("accepted", []), "owner_words": owner_words}
 
 

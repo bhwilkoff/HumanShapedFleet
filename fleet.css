@@ -111,3 +111,12 @@ details p { margin: 0; padding: 0 12px 12px; }
   .rows.apps .row, .rows.work .row { grid-template-columns: 170px minmax(0, 1fr) 150px; }
   .quote.clamp { -webkit-line-clamp: 3; }
 }
+
+.tablewrap { overflow-x: auto; margin: 8px 0; }
+table.surf { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.surf th, table.surf td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--border); vertical-align: top; font-weight: 400; }
+table.surf thead th { font-size: 13px; color: var(--muted); font-weight: 400; white-space: nowrap; }
+table.surf tbody th { font-weight: 600; white-space: nowrap; }
+table.surf td { overflow-wrap: anywhere; }
+table.rollouts .rtitle { white-space: normal; max-width: 220px; }
+.warn { color: var(--warning); font-weight: 600; }

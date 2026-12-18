@@ -237,7 +237,90 @@ const RULES = [
       return `Could not read ${ctx.errors.map((e) => e.source).join(", ")}.`;
     },
   },
+  {
+    id: "public-surfaces", scope: "product", severity: "watch",
+    test(app, ctx) {
+      const q = surfaceFacts(app, ctx.data, ctx.now).quiet;
+      if (!q.length) return null;
+      return q.length === 1 ? q[0] : `${q[0]} ${plural(q.length - 1, "more thing", "more things")} on its page.`;
+    },
+  },
+  {
+    id: "release-unannounced", scope: "product", severity: "watch",
+    test(app) {
+      const u = unannouncedRelease(app);
+      if (!u.length) return null;
+      const v = u[0];
+      return `${v.version} is live${v.platforms.length ? " on " + joinList(v.platforms.slice(0, 3)) : ""} and not yet announced.`;
+    },
+  },
 ];
+
+/* Public pages: what the collector read, sorted by whether a person could be stranded or a store could
+   reject (`strand`, which reaches Needs you) or not (`quiet`, one line in Worth watching). A page the
+   collector could not check is neither: the app's page says "could not check". The fleet writes no
+   policy sentence; each line says what a page returned and links nothing it does not host. */
+const KIND_WORDS = { support: "support page", privacy: "privacy page", terms: "terms page", takedown: "takedown page", refunds: "refunds page", delete_account: "account deletion page" };
+const kindWord = (k) => KIND_WORDS[k] || `${String(k).replace(/_/g, " ")} page`;
+const openPr = (data, ref) => !!ref && (data.pull_requests || []).some((p) => p.repository === ref.repository && p.number === ref.number);
+const YEAR_DAYS = 365;
+const joinList = (l) => (l.length < 3 ? l.join(" and ") : `${l.slice(0, -1).join(", ")}, and ${l[l.length - 1]}`);
+
+function surfaceFacts(app, data, now = new Date()) {
+  const s = app.surfaces;
+  const out = { strand: [], quiet: [] };
+  if (!s) return out;
+  const pending = (s.pull_requests || []).filter((r) => openPr(data, r));
+  const prWords = pending.length ? `pull request ${pending.map((r) => r.number).join(" and ")}` : null;
+  for (const pg of s.pages || []) {
+    if (pg.status === "not_found" && !openPr(data, pg.planned_in)) {
+      out.strand.push({ text: `The ${kindWord(pg.kind)} at ${pg.url.replace(/^https:\/\//, "")} returns 404.`, url: pg.url });
+    }
+  }
+  const st = s.store;
+  if (st && st.support_status === "not_found") {
+    out.strand.push({ text: `The App Store support link, ${st.support_url.replace(/^https:\/\//, "")}, returns 404.`, url: st.support_url });
+  }
+  for (const a of s.addresses || []) {
+    if (a.live && a.mx === false) out.strand.push({ text: `A live page shows ${a.address}, and ${a.domain} has no mail route.`, url: null });
+  }
+  const d = s.deletion;
+  if (d && d.required) {
+    const host = d.page && (s.pages || []).find((p) => p.kind === d.page);
+    if (!d.in_app && !d.page) out.strand.push({ text: "Account deletion has no route, in the app or on a page.", url: null });
+    else if (host && host.status === "ok" && d.names_deletion === false) out.strand.push({ text: `The ${kindWord(d.page)} does not mention deleting an account.`, url: host.url });
+    else if (d.in_app && !d.page) out.quiet.push("Account deletion is inside the app only; no page on the web says so.");
+  }
+  const support = s.support_address;
+  const planned = (s.addresses || []).find((a) => !a.live && a.address === support);
+  if (planned && planned.mx === false) {
+    out.quiet.push(prWords ? `${support}, named in ${prWords}, has no mail route yet.` : `${support} is the support address and has no mail route yet.`);
+  }
+  if (st && st.support_status === "ok" && st.points_at_support === false) {
+    out.quiet.push(`The App Store support link goes to ${st.support_path}, not the support page.`);
+  }
+  if (!pending.length) {
+    for (const pg of s.pages || []) {
+      if (pg.status === "ok" && pg.updated_on && days(pg.updated_on, now) > YEAR_DAYS) out.quiet.push(`The ${kindWord(pg.kind)} says it was updated ${pg.updated}.`);
+    }
+    const shown = new Set((s.addresses || []).filter((a) => a.live).map((a) => a.address));
+    if (support && shown.size && !shown.has(support)) out.quiet.push(`Its pages show ${plural(shown.size, "address", "addresses")}, and not ${support}.`);
+    else if (shown.size > 1) out.quiet.push(`Its pages show ${shown.size} different addresses.`);
+  }
+  return out;
+}
+
+/* Released and live in a store, with no row in PROMOTION.md's Announced table and no "not announced, on
+   purpose" line. Announcing is the owner's choice, so this is only ever quiet. */
+function unannouncedRelease(app) {
+  const p = app.promotion;
+  return p && p.unannounced && p.unannounced.length ? p.unannounced : [];
+}
+
+/* Rollouts: issues in the fleet repository, one box per app. */
+function rolloutsBehind(app, data) {
+  return (data.rollouts || []).filter((r) => r.state === "open" && r.items.some((i) => i.app === app.id && !i.done));
+}
 
 /* Differences kept on purpose (fleet.json "accepted"). An entry names an app and a rule, and,
    when it lists items, only those items are hidden: a new one beside them still shows. An
@@ -247,7 +330,7 @@ function evaluate(data, now, thresholds) {
   const accepted = data.accepted || [];
   for (const app of data.apps || []) {
     const errors = (data.errors || []).filter((e) => e.app === app.id);
-    const ctx = { now, errors, thresholds };
+    const ctx = { now, errors, thresholds, data };
     for (const rule of RULES) {
       let message = null, list = null;
       if (rule.items) {
@@ -478,6 +561,11 @@ function needsYou(data, now = new Date(), thresholds = THRESHOLDS) {
       }
     }
   }
+  for (const app of data.apps || []) {
+    for (const f of surfaceFacts(app, data, now).strand) {
+      add(app.id, { kind: "surface", text: f.text, quoted: false, source: { label: "Public pages", url: `#/app/${app.id}` }, live: true, rank: 1.5 });
+    }
+  }
   for (const p of data.pull_requests || []) {
     if (p.tier === "owner" && !p.held) add(p.app, { kind: "pr", text: p.title, quoted: true, dated: (p.created_at || "").slice(0, 10) || null, source: { label: `${p.repository} #${p.number}`, url: prUrl(p) }, live: true, rank: 2 });
   }
@@ -598,7 +686,7 @@ function featuresFor(app) {
   return { parity: par, questions: n.questions || [], reviews, issues, declined: n.declined || 0, underWay: (n.parity && n.parity.under_way) || 0 };
 }
 
-if (typeof module !== "undefined") module.exports = { currentWeek, usageThisWeek, candidates, nextFor, needsYou, dueOrder, dueScore, DUE, barScale, promptFor, featuresFor, acceptedReport, evaluate, fmtTime, fmtDay, fmtDayTime, shortDay, nothingKnown, storesLine, pulseLines, takesPlugins, syncLine, upstreamSummary, pullSummary, TIER_NAMES, RULES, THRESHOLDS, attention, staleness, versionLike, versionTag, commitCount, storeLinks, platformName };
+if (typeof module !== "undefined") module.exports = { surfaceFacts, unannouncedRelease, rolloutsBehind, currentWeek, usageThisWeek, candidates, nextFor, needsYou, dueOrder, dueScore, DUE, barScale, promptFor, featuresFor, acceptedReport, evaluate, fmtTime, fmtDay, fmtDayTime, shortDay, nothingKnown, storesLine, pulseLines, takesPlugins, syncLine, upstreamSummary, pullSummary, TIER_NAMES, RULES, THRESHOLDS, attention, staleness, versionLike, versionTag, commitCount, storeLinks, platformName };
 
 /* ------------------------------------------------------------------ page */
 
@@ -661,6 +749,7 @@ if (typeof document !== "undefined") (function () {
     if (w) parts.push(`This week, ${fmtWeekday(w.start, tz())} ${fmtDayTime(w.start, tz())} to ${fmtWeekday(w.end, tz())} ${fmtDayTime(w.end, tz())}`);
     if (data.collected_at) parts.push(`Collected ${localDate(data.collected_at, tz()) === todayLocal() ? "" : fmtDay(data.collected_at, tz()) + ", "}${fmtTime(data.collected_at, tz())}`);
     weekEl.textContent = parts.join(" · ");
+    if (data.digest) weekEl.append(" · ", link(data.digest.url, "This week's digest"));
   }
 
   function usageLine() {
@@ -827,7 +916,7 @@ if (typeof document !== "undefined") (function () {
 
   function watchRows() {
     const ev = evaluate(data, new Date(), THRESHOLDS);
-    const keep = ["quiet-branch", "pulse-stale", "pulse-unreadable", "release-behind", "unreadable", "old-next-line", "store-review-waiting"];
+    const keep = ["quiet-branch", "pulse-stale", "pulse-unreadable", "release-behind", "unreadable", "old-next-line", "store-review-waiting", "public-surfaces", "release-unannounced"];
     return ev.shown.filter((i) => i.scope === "product" && keep.includes(i.rule));
   }
 
@@ -969,8 +1058,11 @@ if (typeof document !== "undefined") (function () {
         featureList("Open issues", f.issues, (i) => h("li", {}, link(i.source.url, i.text), h("span", { class: "muted", text: ` · ${ago(i.created_at).replace(" ago", "")} old, opened by ${i.opened_by === "person" ? "a person" : i.opened_by === "form" ? "a form" : "a bot"}` }))),
         f.underWay ? h("p", { class: "muted small", text: `${plural(f.underWay, "cell is", "cells are")} built and not yet verified; they are counted, not listed.` }) : null,
         f.declined ? h("p", { class: "muted small", text: `${plural(f.declined, "idea", "ideas")} declined on purpose.` }) : null) : h("p", { class: "muted", text: "None found in its parity file, questions, reviews, or issues." }),
+      rolloutsBlock(app),
+      promotionBlock(app),
       h("h2", { text: "Five weeks of work" }),
       app.work ? workWeeks(app, scale) : h("p", { class: "bad", text: "Could not read commits." }),
+      surfacesBlock(app),
       h("h2", { text: "Facts" }),
       app.github ? facts(app) : h("p", { class: "bad", text: "Could not be read." }),
       fromPulse(app, 0),
@@ -1158,6 +1250,86 @@ if (typeof document !== "undefined") (function () {
 
   /* ----------------------------------------------------------------- Template */
 
+  /* ---------------------------------------------------- public pages, releases, rollouts */
+
+  const checkedWord = (st) => (st === "ok" ? "Resolves" : st === "not_found" ? "Returns 404" : "Could not check");
+  const stateClass = (st) => (st === "ok" ? "good" : st === "not_found" ? "bad" : "muted");
+  const mailWord = (mx) => (mx === true ? "Receives mail" : mx === false ? "No mail route" : "Could not check");
+
+  function surfacesBlock(app) {
+    const s = app.surfaces;
+    if (!s) return null;
+    const open = (s.pull_requests || []).filter((r) => (data.pull_requests || []).some((p) => p.repository === r.repository && p.number === r.number));
+    const rows = (s.pages || []).map((pg) => {
+      const planned = pg.planned_in && openPr(data, pg.planned_in);
+      const status = pg.status === "not_found" && planned ? h("span", { class: "muted" }, "Not yet; ", link(`https://github.com/${pg.planned_in.repository}/pull/${pg.planned_in.number}`, `pull request ${pg.planned_in.number}`))
+        : h("span", { class: stateClass(pg.status) }, checkedWord(pg.status));
+      const names = pg.names_support_address === true ? "Yes" : pg.names_support_address === false ? (pg.emails.length ? pg.emails.join(", ") : "No address") : "";
+      return h("tr", {}, h("th", { scope: "row" }, link(pg.url, pg.label)), h("td", {}, status),
+        h("td", { class: "muted", text: pg.updated || "" }), h("td", { class: "muted", text: names }));
+    });
+    const st = s.store;
+    const mail = (s.addresses || []);
+    return h("div", { class: "surfaces" },
+      h("h2", { text: "Public pages" }),
+      h("p", { class: "muted small", text: `Read ${shortDay(s.checked_on)} over HTTPS. The fleet hosts none of these pages and writes no policy.` }),
+      rows.length ? h("div", { class: "tablewrap" }, h("table", { class: "surf" },
+        h("thead", {}, h("tr", {}, ["Page", "Now", "Says it was updated", "Names the support address"].map((c) => h("th", { scope: "col", text: c })))),
+        h("tbody", {}, rows))) : null,
+      h("dl", { class: "facts" },
+        s.support_address ? h("dt", { text: "Support address" }) : null,
+        s.support_address ? h("dd", {}, `${s.support_address}. `, (() => { const a = mail.find((x) => x.address === s.support_address); return a ? h("span", { class: a.mx === false ? "bad" : a.mx ? "good" : "muted", text: mailWord(a.mx) + (a.live ? ", and shown on a live page." : ", and not yet on a live page.") }) : null; })(), s.support_address_note ? h("span", { class: "muted", text: ` ${s.support_address_note}` }) : null) : null,
+        mail.filter((a) => a.address !== s.support_address).length ? h("dt", { text: "Other addresses shown" }) : null,
+        mail.filter((a) => a.address !== s.support_address).length ? h("dd", {}, mail.filter((a) => a.address !== s.support_address).map((a) => h("div", {}, `${a.address}: `, h("span", { class: a.mx === false ? "bad" : "muted", text: mailWord(a.mx) }), ` on the ${a.kinds.map(kindWord).join(", ")}`))) : null,
+        st && st.status === "ok" ? h("dt", { text: "App Store" }) : null,
+        st && st.status === "ok" ? h("dd", {}, link(st.track_url, `Version ${st.version}`), st.released ? ` released ${shortDay(st.released)}. ` : ". ",
+          st.support_url ? h("span", {}, "Its support link is ", link(st.support_url, st.support_url.replace(/^https:\/\//, "")), ", which ",
+            h("span", { class: stateClass(st.support_status), text: checkedWord(st.support_status).toLowerCase() }), st.points_at_support === false ? " and is not the support page." : st.points_at_support ? " and is the support page." : ".") : "The listing page did not name a support link.") : null,
+        st && st.status === "could_not_check" ? h("dt", { text: "App Store" }) : null,
+        st && st.status === "could_not_check" ? h("dd", { class: "muted", text: `Could not check: ${st.error}.` }) : null,
+        st && st.status === "not_listed" ? h("dt", { text: "App Store" }) : null,
+        st && st.status === "not_listed" ? h("dd", { class: "muted", text: "Not listed yet." }) : null,
+        s.deletion ? h("dt", { text: "Account deletion" }) : null,
+        s.deletion ? h("dd", { text: !s.deletion.required ? (s.deletion.why || "Not needed.") : [s.deletion.in_app ? "In the app" : null, s.deletion.page ? `on the ${kindWord(s.deletion.page)}` : null].filter(Boolean).join(", ") || "No route found." }) : null,
+        open.length ? h("dt", { text: "Waiting on" }) : null,
+        open.length ? h("dd", {}, open.map((r, i) => [i ? ", " : "", link(`https://github.com/${r.repository}/pull/${r.number}`, `pull request ${r.number}`)])) : null));
+  }
+
+  function promotionBlock(app) {
+    const p = app.promotion;
+    if (!p) return null;
+    const u = p.unannounced || [];
+    if (!u.length && !p.owner_slots_open) return null;
+    const url = `${app.repository_url}/blob/${app.branch}/PROMOTION.md`;
+    return h("div", {},
+      h("h2", { text: "Announcing" }),
+      u.length ? h("div", {}, h("p", { class: "muted small" }, "Released, not yet announced. Announcing is your choice; ", link(url, "PROMOTION.md"), " takes a row, or a line that says it was not announced, on purpose."),
+        h("ul", { class: "plain" }, u.map((v) => h("li", { text: `${v.version}${v.date ? `, ${shortDay(v.date)}` : ""}, on ${joinList(v.platforms)}` })))) : null,
+      p.owner_slots_open ? h("p", { class: "muted small" }, `${plural(p.owner_slots_open, "line", "lines")} of yours not written yet, in `, link(url, "PROMOTION.md"), ".") : null);
+  }
+
+  function rolloutsBlock(app) {
+    const open = rolloutsBehind(app, data);
+    if (!open.length) return null;
+    return h("div", {},
+      h("h2", { text: "Rollouts" }),
+      h("p", { class: "muted small", text: `${plural(open.length, "rollout", "rollouts")} not yet here.` }),
+      h("ul", { class: "plain" }, open.map((r) => { const it = r.items.find((i) => i.app === app.id); return h("li", {}, link(r.url, r.title), " ", it.link ? link(it.link, "its pull request") : null); })));
+  }
+
+  function rolloutGrid() {
+    const list = data.rollouts || [];
+    const apps = (data.apps || []).filter((a) => a.kind === "app" && a.active !== false);
+    return h("div", {},
+      h("h2", { text: `Rollouts (${list.filter((r) => r.state === "open").length} open)` }),
+      list.length ? h("p", { class: "muted small" }, "A rollout is one change for every app. A box is done when that app's own pull request has merged. ", link(`https://github.com/${data.fleet_repository || "bhwilkoff/HumanShapedFleet"}/blob/main/ROLLOUTS.md`, "How rollouts work")) : h("p", { class: "muted", text: "No rollouts yet." }),
+      list.length ? h("div", { class: "tablewrap" }, h("table", { class: "surf rollouts" },
+        h("thead", {}, h("tr", {}, h("th", { scope: "col", text: "App" }), list.map((r) => h("th", { scope: "col" }, link(r.url, `#${r.number}`), h("div", { class: "small muted rtitle", text: `${r.title}${r.state === "closed" ? " (closed)" : ""}` }))))),
+        h("tbody", {}, apps.map((a) => h("tr", {}, h("th", { scope: "row" }, link(`#/app/${a.id}`, a.name)),
+          list.map((r) => { const it = r.items.find((i) => i.app === a.id);
+            return h("td", {}, it ? [h("span", { class: it.done ? "good" : "warn", text: it.done ? "Done" : "Open" }), it.link ? [" ", link(it.link, "link")] : null] : h("span", { class: "muted", text: "None" })); })))))) : null);
+  }
+
   function viewTemplate() {
     const ev = evaluate(data, new Date(), THRESHOLDS);
     const fleetItems = ev.shown.filter((i) => i.scope === "fleet");
@@ -1172,6 +1344,7 @@ if (typeof document !== "undefined") (function () {
         h("p", { class: "muted", text: `The files the template owns for apps (tools/template_sync.json), against the template's main${data.template_commit ? " at " + data.template_commit.slice(0, 9) : ""}.` }),
         h("div", { class: "rows apps" }, data.apps.filter((a) => a.sync).map((a) => h("div", { class: "row" },
           h("h3", { class: "who" }, link(`#/app/${a.id}`, a.name)), h("div", { class: "what" }, syncBlock(a.sync)))))) : null,
+      rolloutGrid(),
       h("h2", { text: "Skills and tools by app" }),
       h("div", { class: "rows apps" }, data.apps.filter((a) => a.drift).map((a) => h("div", { class: "row" },
         h("h3", { class: "who" }, link(`#/app/${a.id}`, a.name)), h("div", { class: "what" }, h("p", { class: "small", text: a.drift.measure }))))),

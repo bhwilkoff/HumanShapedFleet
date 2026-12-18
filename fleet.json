@@ -36,7 +36,35 @@
         "LOOP-PLAN.md"
       ],
       "parity": null,
-      "local_dir": "humanshaped-site"
+      "local_dir": "humanshaped-site",
+      "public": {
+        "support_address": "meet@humanshaped.org",
+        "support_address_note": "The one address its live pages show.",
+        "pages": [
+          {
+            "kind": "support",
+            "url": "https://humanshaped.org/support/"
+          },
+          {
+            "kind": "privacy",
+            "url": "https://humanshaped.org/privacy/"
+          },
+          {
+            "kind": "terms",
+            "url": "https://humanshaped.org/terms/"
+          },
+          {
+            "kind": "delete_account",
+            "label": "Account",
+            "url": "https://humanshaped.org/account/"
+          }
+        ],
+        "deletion": {
+          "required": true,
+          "in_app": false,
+          "page": "delete_account"
+        }
+      }
     },
     {
       "id": "archive-watch",
@@ -67,6 +95,39 @@
       "sync": {
         "add_new_files": false,
         "why": "It came before the template, and its own instructions do not point at the template's docs, so the template's files are updated where it already has them and none are added."
+      },
+      "public": {
+        "support_address": "support@archivewatch.org",
+        "support_address_note": "Named in pull request 15 (fleet/public-pages); its pages show the owner's own addresses until that merges.",
+        "pull_requests": [
+          {
+            "repository": "bhwilkoff/Archive-Watch",
+            "number": 15
+          }
+        ],
+        "pages": [
+          {
+            "kind": "support",
+            "url": "https://archivewatch.org/support.html"
+          },
+          {
+            "kind": "privacy",
+            "url": "https://archivewatch.org/privacy.html"
+          },
+          {
+            "kind": "terms",
+            "url": "https://archivewatch.org/terms.html"
+          },
+          {
+            "kind": "takedown",
+            "url": "https://archivewatch.org/takedown.html"
+          }
+        ],
+        "deletion": {
+          "required": true,
+          "in_app": true,
+          "page": null
+        }
       }
     },
     {
@@ -103,6 +164,44 @@
       "sync": {
         "add_new_files": true,
         "why": "It was made from the template and its own instructions point at the template's docs, so new template files are added."
+      },
+      "public": {
+        "support_address": "support@eardrama.org",
+        "support_address_note": "Named in pull request 6 (fleet/public-pages); it receives no mail until forwarding is set up at the domain's DNS host.",
+        "pull_requests": [
+          {
+            "repository": "bhwilkoff/Ear-Drama",
+            "number": 6
+          }
+        ],
+        "pages": [
+          {
+            "kind": "support",
+            "url": "https://eardrama.org/support/",
+            "planned_in": {
+              "repository": "bhwilkoff/Ear-Drama",
+              "number": 6
+            }
+          },
+          {
+            "kind": "privacy",
+            "url": "https://eardrama.org/privacy/"
+          },
+          {
+            "kind": "delete_account",
+            "label": "Account deletion",
+            "url": "https://eardrama.org/delete-account/"
+          },
+          {
+            "kind": "takedown",
+            "url": "https://eardrama.org/takedown/"
+          }
+        ],
+        "deletion": {
+          "required": true,
+          "in_app": true,
+          "page": "delete_account"
+        }
       }
     },
     {
@@ -146,6 +245,44 @@
       "sync": {
         "add_new_files": false,
         "why": "It came before the template, and its own instructions do not point at the template's docs, so the template's files are updated where it already has them and none are added."
+      },
+      "public": {
+        "support_address": "support@tidbitstrivia.com",
+        "support_address_note": "Named in pull request 5 (fleet/public-pages); the domain has no mail exchanger yet.",
+        "pull_requests": [
+          {
+            "repository": "bhwilkoff/Tidbits-Trivia",
+            "number": 5
+          }
+        ],
+        "pages": [
+          {
+            "kind": "support",
+            "url": "https://tidbitstrivia.com/support.html"
+          },
+          {
+            "kind": "privacy",
+            "url": "https://tidbitstrivia.com/privacy.html"
+          },
+          {
+            "kind": "terms",
+            "url": "https://tidbitstrivia.com/terms.html"
+          },
+          {
+            "kind": "refunds",
+            "url": "https://tidbitstrivia.com/refunds.html"
+          },
+          {
+            "kind": "delete_account",
+            "label": "Account deletion",
+            "url": "https://tidbitstrivia.com/support.html#delete-account"
+          }
+        ],
+        "deletion": {
+          "required": true,
+          "in_app": true,
+          "page": "delete_account"
+        }
       }
     },
     {
@@ -173,6 +310,36 @@
       "sync": {
         "add_new_files": false,
         "why": "It came before the template, and its own instructions do not point at the template's docs, so the template's files are updated where it already has them and none are added."
+      },
+      "public": {
+        "support_address": "support@bskydreams.com",
+        "support_address_note": "Named in pull request 131 (fleet/public-pages); the domain's mail is hosted at Google.",
+        "pull_requests": [
+          {
+            "repository": "bhwilkoff/Bsky-Dreams",
+            "number": 131
+          }
+        ],
+        "pages": [
+          {
+            "kind": "support",
+            "url": "https://bskydreams.com/support/",
+            "planned_in": {
+              "repository": "bhwilkoff/Bsky-Dreams",
+              "number": 131
+            }
+          },
+          {
+            "kind": "privacy",
+            "url": "https://bskydreams.com/privacy/"
+          }
+        ],
+        "deletion": {
+          "required": false,
+          "in_app": false,
+          "page": null,
+          "why": "There is no account of its own: people sign in to Bluesky itself from the device."
+        }
       }
     },
     {
@@ -196,6 +363,29 @@
       "sync": {
         "add_new_files": true,
         "why": "It was made from the template and its own instructions point at the template's docs, so new template files are added."
+      },
+      "public": {
+        "support_address": "hello@centmemo.com",
+        "support_address_note": "The address its live pages already show.",
+        "pages": [
+          {
+            "kind": "support",
+            "url": "https://centmemo.com/support/"
+          },
+          {
+            "kind": "privacy",
+            "url": "https://centmemo.com/privacy/"
+          },
+          {
+            "kind": "terms",
+            "url": "https://centmemo.com/terms/"
+          }
+        ],
+        "deletion": {
+          "required": true,
+          "in_app": true,
+          "page": "support"
+        }
       }
     },
     {
@@ -284,5 +474,6 @@
       ],
       "reason": "Kept for the app's own bundle id, certificate and key ids, workflow names, launch hooks, aw_* intent extras, and docs/TV-DESIGN.md paths, which the template versions lack (bhwilkoff/Archive-Watch#10)."
     }
-  ]
+  ],
+  "fleet_repository": "bhwilkoff/HumanShapedFleet"
 }
