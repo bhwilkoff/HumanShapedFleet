@@ -88,11 +88,11 @@ Ben: "We are trying to get everything synced up across all of our apps.
 Why wouldn't we change the app submissions and the other documentation
 to match our unified approach?"
 
-- **Repositories, merged:** Archive Watch 18, Ear Drama 8, and Bsky Dreams
-  133 (listing sources, submission guides, shipped config, in-app contact
-  links, and tool User-Agent contacts). Tidbits Trivia 7 is the same change,
-  waiting on a rerun of one Windows snapshot check that failed on an
-  unrelated test. CentMemo needed nothing.
+- **Repositories, merged:** Archive Watch 18, Ear Drama 8, Bsky Dreams
+  133, and Tidbits Trivia 7 (listing sources, submission guides, shipped
+  config, in-app contact links, and tool User-Agent contacts). Tidbits
+  Trivia's Windows snapshot check failed once on an unrelated test and
+  passed on a rerun. CentMemo needed nothing.
 - **Left as written:** records of what was already sent, lines naming
   which account owns a console, and other services' data.
 - **Google Play, changed and read back through the API:** the contact email
