@@ -157,7 +157,7 @@ test("a dead App Store support link strands; one that resolves but is not the su
   assert.match(strand(dead)[0], /^The App Store support link, x\.org\/credits\/, returns 404\.$/);
   const odd = withSurf(surf({ store: { status: "ok", support_url: "https://x.org/credits/", support_status: "ok", points_at_support: false, support_path: "/credits/" } }));
   assert.deepStrictEqual(strand(odd), []);
-  assert.deepStrictEqual(quiet(odd), ["The App Store support link goes to /credits/, not the support page."]);
+  assert.deepStrictEqual(quiet(odd), ["The App Store support link goes to x.org/credits/, not the support page."]);
 });
 test("an address on a live page with no mail route strands; the same address not yet live is quiet", () => {
   const live = withSurf(surf({ addresses: [{ address: "support@x.org", domain: "x.org", mx: false, kinds: ["privacy"], live: true }] }));

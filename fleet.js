@@ -289,7 +289,7 @@ function surfaceFacts(app, data, now = new Date()) {
     const host = d.page && (s.pages || []).find((p) => p.kind === d.page);
     if (!d.in_app && !d.page) out.strand.push({ text: "Account deletion has no route, in the app or on a page.", url: null });
     else if (host && host.status === "ok" && d.names_deletion === false) out.strand.push({ text: `The ${kindWord(d.page)} does not mention deleting an account.`, url: host.url });
-    else if (d.in_app && !d.page) out.quiet.push("Account deletion is inside the app only; no page on the web says so.");
+    else if (d.in_app && !d.page) out.quiet.push("Account deletion is only inside the app; there is no page for it on the web.");
   }
   const support = s.support_address;
   const planned = (s.addresses || []).find((a) => !a.live && a.address === support);
@@ -297,13 +297,14 @@ function surfaceFacts(app, data, now = new Date()) {
     out.quiet.push(prWords ? `${support}, named in ${prWords}, has no mail route yet.` : `${support} is the support address and has no mail route yet.`);
   }
   if (st && st.support_status === "ok" && st.points_at_support === false) {
-    out.quiet.push(`The App Store support link goes to ${st.support_path}, not the support page.`);
+    out.quiet.push(`The App Store support link goes to ${st.support_url.replace(/^https:\/\//, "")}, not the support page.`);
   }
   if (!pending.length) {
     for (const pg of s.pages || []) {
       if (pg.status === "ok" && pg.updated_on && days(pg.updated_on, now) > YEAR_DAYS) out.quiet.push(`The ${kindWord(pg.kind)} says it was updated ${pg.updated}.`);
     }
-    const shown = new Set((s.addresses || []).filter((a) => a.live).map((a) => a.address));
+    // A privacy page may name its own address on purpose, so only the other pages are compared.
+    const shown = new Set((s.addresses || []).filter((a) => a.live && a.kinds.some((k) => k !== "privacy")).map((a) => a.address));
     if (support && shown.size && !shown.has(support)) out.quiet.push(`Its pages show ${plural(shown.size, "address", "addresses")}, and not ${support}.`);
     else if (shown.size > 1) out.quiet.push(`Its pages show ${shown.size} different addresses.`);
   }
