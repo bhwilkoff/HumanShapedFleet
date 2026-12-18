@@ -81,3 +81,38 @@ move forward with this shift for support."
 - Never observed: a message arriving at any of the four addresses.
 - Still waiting on the owner: the store answers and records listed in
   tick 21, and the two maker-line pull requests.
+
+## After the loop: listings and documents match the one address (December 18, 2026, 9:40 AM)
+
+Ben: "We are trying to get everything synced up across all of our apps.
+Why wouldn't we change the app submissions and the other documentation
+to match our unified approach?"
+
+- **Repositories, merged:** Archive Watch 18, Ear Drama 8, and Bsky Dreams
+  133 (listing sources, submission guides, shipped config, in-app contact
+  links, and tool User-Agent contacts). Tidbits Trivia 7 is the same change,
+  waiting on a rerun of one Windows snapshot check that failed on an
+  unrelated test. CentMemo needed nothing.
+- **Left as written:** records of what was already sent, lines naming
+  which account owns a console, and other services' data.
+- **Google Play, changed and read back through the API:** the contact email
+  for Archive Watch and Tidbits Trivia; the contact email and website for
+  Ear Drama (both were empty).
+- **App Store Connect, nothing changed:** no app has an editable version,
+  and Archive Watch's Mac version is waiting for review. What rides each
+  next release: the App Review contact email (all four store apps), the
+  support URL (Ear Drama, Bsky Dreams), and the privacy policy URL
+  (Archive Watch, which redirects correctly today; Bsky Dreams, a missing
+  closing slash).
+- **Template:** the store playbook's shared pre-flight now carries the
+  one-contact-address rule (commit f31cfe092).
+- **Promotion notes:** the stale "not merged, no mail" status rows are
+  corrected in all four apps.
+- **Never observed:** a message arriving at any support address; the new
+  email on a public Play page; any changed client file running on a device.
+- **Waiting on the owner, by hand in a console:** Play's privacy policy URL
+  and public contact phone (Archive Watch, Tidbits Trivia, Ear Drama);
+  Partner Center contact fields (Tidbits Trivia); Samsung Seller Office
+  support and privacy lines (Archive Watch); the Google sign-in consent
+  screen's contact address (Archive Watch); the `VAPID_SUBJECT` repository
+  secret and the Lemon Squeezy store's support address (Tidbits Trivia).
