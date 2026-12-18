@@ -282,7 +282,7 @@ function surfaceFacts(app, data, now = new Date()) {
     out.strand.push({ text: `The App Store support link, ${st.support_url.replace(/^https:\/\//, "")}, returns 404.`, url: st.support_url });
   }
   for (const a of s.addresses || []) {
-    if (a.live && a.mx === false) out.strand.push({ text: `A live page shows ${a.address}, and ${a.domain} has no mail route.`, url: null });
+    if (a.live && a.mx === false && !a.personal) out.strand.push({ text: `A live page shows ${a.address}, and ${a.domain} has no mail route.`, url: null });
   }
   const d = s.deletion;
   if (d && d.required) {
@@ -304,8 +304,12 @@ function surfaceFacts(app, data, now = new Date()) {
       if (pg.status === "ok" && pg.updated_on && days(pg.updated_on, now) > YEAR_DAYS) out.quiet.push(`The ${kindWord(pg.kind)} says it was updated ${pg.updated}.`);
     }
     // A privacy page may name its own address on purpose, so only the other pages are compared.
-    const shown = new Set((s.addresses || []).filter((a) => a.live && a.kinds.some((k) => k !== "privacy")).map((a) => a.address));
-    if (support && shown.size && !shown.has(support)) out.quiet.push(`Its pages show ${plural(shown.size, "address", "addresses")}, and not ${support}.`);
+    const live = (s.addresses || []).filter((a) => a.live && a.kinds.some((k) => k !== "privacy"));
+    const shown = new Set(live.filter((a) => !a.personal).map((a) => a.address));
+    const personal = live.filter((a) => a.personal).reduce((n, a) => n + a.count, 0);
+    const kind = personal ? (personal === 1 ? "a personal address" : `${personal} personal addresses`) : null;
+    if (kind) out.quiet.push(support && !shown.has(support) ? `Its pages show ${kind}, and not ${support}.` : `Its pages show ${kind}.`);
+    else if (support && shown.size && !shown.has(support)) out.quiet.push(`Its pages show ${plural(shown.size, "address", "addresses")}, and not ${support}.`);
     else if (shown.size > 1) out.quiet.push(`Its pages show ${shown.size} different addresses.`);
   }
   return out;
@@ -1255,6 +1259,7 @@ if (typeof document !== "undefined") (function () {
 
   const checkedWord = (st) => (st === "ok" ? "Resolves" : st === "not_found" ? "Returns 404" : "Could not check");
   const stateClass = (st) => (st === "ok" ? "good" : st === "not_found" ? "bad" : "muted");
+  const personalWord = (a) => (a.personal === "other_domain" ? "A personal address on another domain" : "A personal address on this domain");
   const mailWord = (mx) => (mx === true ? "Receives mail" : mx === false ? "No mail route" : "Could not check");
 
   function surfacesBlock(app) {
@@ -1265,7 +1270,7 @@ if (typeof document !== "undefined") (function () {
       const planned = pg.planned_in && openPr(data, pg.planned_in);
       const status = pg.status === "not_found" && planned ? h("span", { class: "muted" }, "Not yet; ", link(`https://github.com/${pg.planned_in.repository}/pull/${pg.planned_in.number}`, `pull request ${pg.planned_in.number}`))
         : h("span", { class: stateClass(pg.status) }, checkedWord(pg.status));
-      const names = pg.names_support_address === true ? "Yes" : pg.names_support_address === false ? (pg.emails.length ? pg.emails.join(", ") : "No address") : "";
+      const names = pg.names_support_address === true ? "Yes" : pg.names_support_address === false ? ([...pg.emails, ...(pg.personal || []).map((k) => (k === "other_domain" ? "a personal address on another domain" : "a personal address on this domain"))].join(", ") || "No address") : "";
       return h("tr", {}, h("th", { scope: "row" }, link(pg.url, pg.label)), h("td", {}, status),
         h("td", { class: "muted", text: pg.updated || "" }), h("td", { class: "muted", text: names }));
     });
@@ -1280,8 +1285,8 @@ if (typeof document !== "undefined") (function () {
       h("dl", { class: "facts" },
         s.support_address ? h("dt", { text: "Support address" }) : null,
         s.support_address ? h("dd", {}, `${s.support_address}. `, (() => { const a = mail.find((x) => x.address === s.support_address); return a ? h("span", { class: a.mx === false ? "bad" : a.mx ? "good" : "muted", text: mailWord(a.mx) + (a.live ? ", and shown on a live page." : ", and not yet on a live page.") }) : null; })(), s.support_address_note ? h("span", { class: "muted", text: ` ${s.support_address_note}` }) : null) : null,
-        mail.filter((a) => a.address !== s.support_address).length ? h("dt", { text: "Other addresses shown" }) : null,
-        mail.filter((a) => a.address !== s.support_address).length ? h("dd", {}, mail.filter((a) => a.address !== s.support_address).map((a) => h("div", {}, `${a.address}: `, h("span", { class: a.mx === false ? "bad" : "muted", text: mailWord(a.mx) }), ` on the ${a.kinds.map(kindWord).join(", ")}`))) : null,
+        mail.filter((a) => a.personal || a.address !== s.support_address).length ? h("dt", { text: "Other addresses shown" }) : null,
+        mail.filter((a) => a.personal || a.address !== s.support_address).length ? h("dd", {}, mail.filter((a) => a.personal || a.address !== s.support_address).map((a) => h("div", {}, a.personal ? `${personalWord(a)}${a.count > 1 ? `, ${a.count} times` : ""}, on ${joinList(a.kinds.map((k) => `the ${kindWord(k)}`))}. ` : `${a.address}: `, h("span", { class: a.mx === false ? "bad" : "muted", text: mailWord(a.mx) + (a.personal ? "." : "") }), a.personal ? "" : ` on the ${a.kinds.map(kindWord).join(", ")}`))) : null,
         st && st.status === "ok" ? h("dt", { text: "App Store" }) : null,
         st && st.status === "ok" ? h("dd", {}, link(st.track_url, `Version ${st.version}`), st.released ? ` released ${shortDay(st.released)}. ` : ". ",
           st.support_url ? h("span", {}, "Its support link is ", link(st.support_url, st.support_url.replace(/^https:\/\//, "")), ", which ",

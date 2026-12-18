@@ -68,6 +68,7 @@
       ],
       "anchor_found": null,
       "error": null,
+      "personal": [],
       "names_support_address": true
      },
      {
@@ -85,6 +86,7 @@
       ],
       "anchor_found": null,
       "error": null,
+      "personal": [],
       "names_support_address": true
      },
      {
@@ -102,6 +104,7 @@
       ],
       "anchor_found": null,
       "error": null,
+      "personal": [],
       "names_support_address": true
      },
      {
@@ -117,6 +120,7 @@
       "emails": [],
       "anchor_found": null,
       "error": null,
+      "personal": [],
       "names_support_address": false
      }
     ],
@@ -873,11 +877,12 @@
       "planned_in": null,
       "updated": null,
       "updated_on": null,
-      "emails": [
-       "ben@learningischange.com"
-      ],
+      "emails": [],
       "anchor_found": null,
       "error": null,
+      "personal": [
+       "other_domain"
+      ],
       "names_support_address": false
      },
      {
@@ -890,11 +895,12 @@
       "planned_in": null,
       "updated": "October 1, 2026",
       "updated_on": "2026-10-01",
-      "emails": [
-       "ben@learningischange.com"
-      ],
+      "emails": [],
       "anchor_found": null,
       "error": null,
+      "personal": [
+       "other_domain"
+      ],
       "names_support_address": false
      },
      {
@@ -907,12 +913,13 @@
       "planned_in": null,
       "updated": "September 23, 2026",
       "updated_on": "2026-09-23",
-      "emails": [
-       "benwilkoff@gmail.com",
-       "ben@learningischange.com"
-      ],
+      "emails": [],
       "anchor_found": null,
       "error": null,
+      "personal": [
+       "other_domain",
+       "other_domain"
+      ],
       "names_support_address": false
      },
      {
@@ -925,34 +932,28 @@
       "planned_in": null,
       "updated": null,
       "updated_on": null,
-      "emails": [
-       "benwilkoff@gmail.com"
-      ],
+      "emails": [],
       "anchor_found": null,
       "error": null,
+      "personal": [
+       "other_domain"
+      ],
       "names_support_address": false
      }
     ],
     "addresses": [
      {
-      "address": "ben@learningischange.com",
-      "domain": "learningischange.com",
-      "mx": true,
+      "address": null,
+      "personal": "other_domain",
+      "count": 5,
       "kinds": [
        "support",
        "privacy",
-       "terms"
-      ],
-      "live": true
-     },
-     {
-      "address": "benwilkoff@gmail.com",
-      "domain": "gmail.com",
-      "mx": true,
-      "kinds": [
        "terms",
        "takedown"
       ],
+      "mx": true,
+      "domain": null,
       "live": true
      },
      {
@@ -2401,6 +2402,7 @@
       "emails": [],
       "anchor_found": null,
       "error": null,
+      "personal": [],
       "names_support_address": null
      },
      {
@@ -2413,11 +2415,12 @@
       "planned_in": null,
       "updated": "November 24, 2026",
       "updated_on": "2026-11-24",
-      "emails": [
-       "ben@learningischange.com"
-      ],
+      "emails": [],
       "anchor_found": null,
       "error": null,
+      "personal": [
+       "other_domain"
+      ],
       "names_support_address": false
      },
      {
@@ -2433,6 +2436,7 @@
       "emails": [],
       "anchor_found": null,
       "error": null,
+      "personal": [],
       "names_support_address": false
      },
      {
@@ -2445,31 +2449,26 @@
       "planned_in": null,
       "updated": null,
       "updated_on": null,
-      "emails": [
-       "benwilkoff@gmail.com"
-      ],
+      "emails": [],
       "anchor_found": null,
       "error": null,
+      "personal": [
+       "other_domain"
+      ],
       "names_support_address": false
      }
     ],
     "addresses": [
      {
-      "address": "ben@learningischange.com",
-      "domain": "learningischange.com",
-      "mx": true,
+      "address": null,
+      "personal": "other_domain",
+      "count": 2,
       "kinds": [
-       "privacy"
-      ],
-      "live": true
-     },
-     {
-      "address": "benwilkoff@gmail.com",
-      "domain": "gmail.com",
-      "mx": true,
-      "kinds": [
+       "privacy",
        "takedown"
       ],
+      "mx": true,
+      "domain": null,
       "live": true
      },
      {
@@ -3426,11 +3425,12 @@
       "planned_in": null,
       "updated": null,
       "updated_on": null,
-      "emails": [
-       "ben@learningischange.com"
-      ],
+      "emails": [],
       "anchor_found": null,
       "error": null,
+      "personal": [
+       "other_domain"
+      ],
       "names_support_address": false
      },
      {
@@ -3443,11 +3443,12 @@
       "planned_in": null,
       "updated": "July 23, 2026",
       "updated_on": "2026-07-23",
-      "emails": [
-       "ben@learningischange.com"
-      ],
+      "emails": [],
       "anchor_found": null,
       "error": null,
+      "personal": [
+       "other_domain"
+      ],
       "names_support_address": false
      },
      {
@@ -3460,11 +3461,12 @@
       "planned_in": null,
       "updated": "July 23, 2026",
       "updated_on": "2026-07-23",
-      "emails": [
-       "ben@learningischange.com"
-      ],
+      "emails": [],
       "anchor_found": null,
       "error": null,
+      "personal": [
+       "other_domain"
+      ],
       "names_support_address": false
      },
      {
@@ -3477,11 +3479,12 @@
       "planned_in": null,
       "updated": "August 4, 2026",
       "updated_on": "2026-08-04",
-      "emails": [
-       "ben@learningischange.com"
-      ],
+      "emails": [],
       "anchor_found": null,
       "error": null,
+      "personal": [
+       "other_domain"
+      ],
       "names_support_address": false
      },
      {
@@ -3494,26 +3497,28 @@
       "planned_in": null,
       "updated": null,
       "updated_on": null,
-      "emails": [
-       "ben@learningischange.com"
-      ],
+      "emails": [],
       "anchor_found": true,
       "error": null,
+      "personal": [
+       "other_domain"
+      ],
       "names_support_address": false
      }
     ],
     "addresses": [
      {
-      "address": "ben@learningischange.com",
-      "domain": "learningischange.com",
-      "mx": true,
+      "address": null,
+      "personal": "other_domain",
+      "count": 4,
       "kinds": [
        "support",
        "privacy",
        "terms",
-       "refunds",
-       "delete_account"
+       "refunds"
       ],
+      "mx": true,
+      "domain": null,
       "live": true
      },
      {
@@ -4355,6 +4360,7 @@
       "emails": [],
       "anchor_found": null,
       "error": null,
+      "personal": [],
       "names_support_address": null
      },
      {
@@ -4367,22 +4373,25 @@
       "planned_in": null,
       "updated": "March 2026",
       "updated_on": "2026-03-01",
-      "emails": [
-       "ben@bskydreams.com"
-      ],
+      "emails": [],
       "anchor_found": null,
       "error": null,
+      "personal": [
+       "this_domain"
+      ],
       "names_support_address": false
      }
     ],
     "addresses": [
      {
-      "address": "ben@bskydreams.com",
-      "domain": "bskydreams.com",
-      "mx": true,
+      "address": null,
+      "personal": "this_domain",
+      "count": 1,
       "kinds": [
        "privacy"
       ],
+      "mx": true,
+      "domain": null,
       "live": true
      },
      {
@@ -5066,6 +5075,7 @@
       ],
       "anchor_found": null,
       "error": null,
+      "personal": [],
       "names_support_address": true
      },
      {
@@ -5083,6 +5093,7 @@
       ],
       "anchor_found": null,
       "error": null,
+      "personal": [],
       "names_support_address": false
      },
      {
@@ -5100,6 +5111,7 @@
       ],
       "anchor_found": null,
       "error": null,
+      "personal": [],
       "names_support_address": true
      }
     ],

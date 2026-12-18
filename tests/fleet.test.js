@@ -128,20 +128,20 @@ test("the stale line counts hours", () => {
 
 /* ---------------------------------------------------------------- public pages, releases, rollouts */
 
-const page = (kind, over = {}) => ({ kind, label: kind, url: `https://x.org/${kind}`, status: "ok", http: 200, planned_in: null, updated: null, updated_on: null, emails: [], names_support_address: null, anchor_found: null, ...over });
-const surf = (over = {}) => ({ checked_on: "2026-12-17", support_address: "support@x.org", pages: [page("support"), page("privacy")], addresses: [], deletion: { required: false, in_app: false, page: null }, pull_requests: [], store: null, ...over });
+const page = (kind, over = {}) => ({ kind, label: kind, url: `https://example.org/${kind}`, status: "ok", http: 200, planned_in: null, updated: null, updated_on: null, emails: [], names_support_address: null, anchor_found: null, ...over });
+const surf = (over = {}) => ({ checked_on: "2026-12-17", support_address: "support@example.org", pages: [page("support"), page("privacy")], addresses: [], deletion: { required: false, in_app: false, page: null }, pull_requests: [], store: null, ...over });
 const withSurf = (s, over = {}) => app({ surfaces: s, ...over });
 const strand = (a, d) => f.surfaceFacts(a, d || data([a]), now).strand.map((x) => x.text);
 const quiet = (a, d) => f.surfaceFacts(a, d || data([a]), now).quiet;
 
 test("a listed page that returns 404 reaches Needs you", () => {
   const a = withSurf(surf({ pages: [page("support", { status: "not_found" }), page("privacy")] }));
-  assert.deepStrictEqual(strand(a), ["The support page at x.org/support returns 404."]);
+  assert.deepStrictEqual(strand(a), ["The support page at example.org/support returns 404."]);
   const n = f.needsYou(data([a]), now);
   assert.strictEqual(n.rows[0].items[0].kind, "surface");
 });
 test("could not check is never missing (negative control)", () => {
-  const a = withSurf(surf({ pages: [page("support", { status: "could_not_check" })], store: { status: "ok", support_url: "https://x.org/s", support_status: "could_not_check" } }));
+  const a = withSurf(surf({ pages: [page("support", { status: "could_not_check" })], store: { status: "ok", support_url: "https://example.org/s", support_status: "could_not_check" } }));
   assert.deepStrictEqual(strand(a), []);
   assert.deepStrictEqual(f.needsYou(data([a]), now).rows, []);
 });
@@ -153,19 +153,19 @@ test("a 404 on a page that an open pull request adds is quiet; once the pull req
   assert.strictEqual(strand(a, data([a])).length, 1);
 });
 test("a dead App Store support link strands; one that resolves but is not the support page is quiet", () => {
-  const dead = withSurf(surf({ store: { status: "ok", support_url: "https://x.org/credits/", support_status: "not_found", support_path: "/credits/" } }));
-  assert.match(strand(dead)[0], /^The App Store support link, x\.org\/credits\/, returns 404\.$/);
-  const odd = withSurf(surf({ store: { status: "ok", support_url: "https://x.org/credits/", support_status: "ok", points_at_support: false, support_path: "/credits/" } }));
+  const dead = withSurf(surf({ store: { status: "ok", support_url: "https://example.org/credits/", support_status: "not_found", support_path: "/credits/" } }));
+  assert.match(strand(dead)[0], /^The App Store support link, example\.org\/credits\/, returns 404\.$/);
+  const odd = withSurf(surf({ store: { status: "ok", support_url: "https://example.org/credits/", support_status: "ok", points_at_support: false, support_path: "/credits/" } }));
   assert.deepStrictEqual(strand(odd), []);
-  assert.deepStrictEqual(quiet(odd), ["The App Store support link goes to x.org/credits/, not the support page."]);
+  assert.deepStrictEqual(quiet(odd), ["The App Store support link goes to example.org/credits/, not the support page."]);
 });
 test("an address on a live page with no mail route strands; the same address not yet live is quiet", () => {
-  const live = withSurf(surf({ addresses: [{ address: "support@x.org", domain: "x.org", mx: false, kinds: ["privacy"], live: true }] }));
-  assert.match(strand(live)[0], /^A live page shows support@x\.org, and x\.org has no mail route\.$/);
-  const planned = withSurf(surf({ addresses: [{ address: "support@x.org", domain: "x.org", mx: false, kinds: [], live: false }] }));
+  const live = withSurf(surf({ addresses: [{ address: "support@example.org", domain: "example.org", mx: false, kinds: ["privacy"], live: true }] }));
+  assert.match(strand(live)[0], /^A live page shows support@example\.org, and example\.org has no mail route\.$/);
+  const planned = withSurf(surf({ addresses: [{ address: "support@example.org", domain: "example.org", mx: false, kinds: [], live: false }] }));
   assert.deepStrictEqual(strand(planned), []);
-  assert.deepStrictEqual(quiet(planned), ["support@x.org is the support address and has no mail route yet."]);
-  const unknown = withSurf(surf({ addresses: [{ address: "support@x.org", domain: "x.org", mx: null, kinds: ["privacy"], live: true }] }));
+  assert.deepStrictEqual(quiet(planned), ["support@example.org is the support address and has no mail route yet."]);
+  const unknown = withSurf(surf({ addresses: [{ address: "support@example.org", domain: "example.org", mx: null, kinds: ["privacy"], live: true }] }));
   assert.deepStrictEqual(strand(unknown), []);
 });
 test("deletion: no route strands, in the app only is quiet, not needed is silent", () => {
@@ -180,13 +180,18 @@ test("deletion: no route strands, in the app only is quiet, not needed is silent
 });
 test("old pages and disagreeing addresses are quiet lines, and one line per app", () => {
   const a = withSurf(surf({ pages: [page("privacy", { updated: "March 2025", updated_on: "2025-03-01" }), page("support")],
-    addresses: [{ address: "a@o.com", domain: "o.com", mx: true, kinds: ["support"], live: true }, { address: "b@o.com", domain: "o.com", mx: true, kinds: ["privacy"], live: true }] }));
+    addresses: [{ address: "a@example.com", domain: "example.com", mx: true, kinds: ["support"], live: true }, { address: "b@example.com", domain: "example.com", mx: true, kinds: ["privacy"], live: true }] }));
   assert.deepStrictEqual(strand(a), []);
   assert.strictEqual(quiet(a).length, 2);
   const rows = f.attention(data([a]), now).filter((i) => i.rule === "public-surfaces");
   assert.strictEqual(rows.length, 1);
   assert.match(rows[0].message, /^The privacy page says it was updated March 2025\. 1 more thing on its page\.$/);
   assert.strictEqual(f.needsYou(data([a]), now).rows.length, 0);
+});
+test("a personal address is a quiet line that never names it", () => {
+  const p = withSurf(surf({ addresses: [{ address: null, personal: "other_domain", domain: null, count: 1, mx: true, kinds: ["privacy", "support"], live: true }] }));
+  assert.deepStrictEqual(quiet(p), ["Its pages show a personal address, and not support@example.org."]);
+  assert.deepStrictEqual(strand(withSurf(surf({ addresses: [{ address: null, personal: "other_domain", domain: null, count: 1, mx: false, kinds: ["support"], live: true }] }))), []);
 });
 test("a page dated within the year is silent, and quiet lines wait while a pages pull request is open", () => {
   const fresh = withSurf(surf({ pages: [page("privacy", { updated: "March 2026", updated_on: "2026-03-01" })] }));

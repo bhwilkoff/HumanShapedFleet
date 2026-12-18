@@ -290,7 +290,7 @@ may notice that a page is wrong; it may not become the page.
      support@eardrama.org, all forwarding to one inbox you read. People see a
      name that matches the app they need help with, and your personal Gmail
      leaves the public pages.
-   - Keep each app's current address (several use ben@learningischange.com,
+   - Keep each app's current address (several use the owner's personal address,
      two pages use your personal Gmail). People see a name that does not match
      the app, and the addresses keep drifting.
    - One studio address on every app's pages. Simpler for you, and the first
