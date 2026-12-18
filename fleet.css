@@ -120,3 +120,6 @@ table.surf tbody th { font-weight: 600; white-space: nowrap; }
 table.surf td { overflow-wrap: anywhere; }
 table.rollouts .rtitle { white-space: normal; max-width: 220px; }
 .warn { color: var(--warning); font-weight: 600; }
+table.surf { min-width: 480px; }
+table.surf td:nth-child(2) { white-space: nowrap; }
+@media (max-width: 520px) { table.rollouts { min-width: 0; } }
