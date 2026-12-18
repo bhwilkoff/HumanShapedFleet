@@ -1270,7 +1270,7 @@ if (typeof document !== "undefined") (function () {
       const planned = pg.planned_in && openPr(data, pg.planned_in);
       const status = pg.status === "not_found" && planned ? h("span", { class: "muted" }, "Not yet; ", link(`https://github.com/${pg.planned_in.repository}/pull/${pg.planned_in.number}`, `pull request ${pg.planned_in.number}`))
         : h("span", { class: stateClass(pg.status) }, checkedWord(pg.status));
-      const names = pg.names_support_address === true ? "Yes" : pg.names_support_address === false ? ([...pg.emails, ...(pg.personal || []).map((k) => (k === "other_domain" ? "a personal address on another domain" : "a personal address on this domain"))].join(", ") || "No address") : "";
+      const names = pg.names_support_address === true ? "Yes" : pg.names_support_address === false ? ([...pg.emails, ...[...new Set(pg.personal || [])].map((k) => (k === "other_domain" ? "a personal address on another domain" : "a personal address on this domain"))].join(", ") || "No address") : "";
       return h("tr", {}, h("th", { scope: "row" }, link(pg.url, pg.label)), h("td", {}, status),
         h("td", { class: "muted", text: pg.updated || "" }), h("td", { class: "muted", text: names }));
     });
