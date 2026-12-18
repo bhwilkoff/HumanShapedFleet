@@ -17,6 +17,20 @@ BODY = """Text.
 
 
 class Tick(unittest.TestCase):
+    def test_a_failed_lookup_is_recorded_and_ticks_nothing(self):  # negative control
+        import ghrest
+        old = ghrest.api
+        def refuse(*a, **k):
+            raise ghrest.GhError("GET repos/o/r/pulls/6: HTTP 403")
+        ghrest.api = refuse
+        try:
+            t.FAILED.clear()
+            self.assertIsNone(t.merged_lookup("o/r", 6))
+            self.assertEqual(len(t.FAILED), 1)
+        finally:
+            ghrest.api = old
+            t.FAILED.clear()
+
     def test_only_merged_linked_boxes_are_ticked(self):
         seen = {("bhwilkoff/Ear-Drama", 6): True, ("bhwilkoff/Tidbits-Trivia", 5): False}
         body, ticked = t.plan(BODY, lambda r, n: seen.get((r, n)))

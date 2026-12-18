@@ -20,7 +20,8 @@ that is not any past version of the template's own file is the app's own work.
 Pushing to another repository needs the person's own `gh` sign-in. The scheduled
 workflow here cannot, and holds no credential that could: it only computes this
 plan (tools/collect.py imports `plan_app`) and publishes it in data/fleet.json.
-Standard library, git, and gh only.
+Standard library, git, and `gh api` only: every GitHub call is REST (tools/ghrest.py), because
+cloud sessions block GraphQL.
 """
 from __future__ import annotations
 
@@ -40,6 +41,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tiers  # noqa: E402
+import ghrest  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FLEET = ROOT / "fleet.json"
@@ -345,16 +347,16 @@ def apply_plan(template: Template, plan: dict, repo: str, branch: str, work: Pat
     if not gh:
         return result
     body = pr_body(TEMPLATE_REPO[0], plan, old)
-    found = run([gh, "pr", "list", "--repo", repo, "--head", BRANCH, "--state", "open", "--json", "number,url"], check=False)
-    prs = json.loads(found.stdout or "[]") if found.returncode == 0 else []
+    owner = repo.split("/")[0]
+    prs = ghrest.api(f"repos/{repo}/pulls?head={owner}:{BRANCH}&state=open&per_page=10", gh=gh) or []
     if prs:
-        number = str(prs[0]["number"])
-        run([gh, "pr", "edit", number, "--repo", repo, "--title", TITLE, "--body", body])
-        result.update(pr=prs[0]["number"], url=prs[0]["url"], pr_action="updated")
+        number = prs[0]["number"]
+        ghrest.api(f"repos/{repo}/pulls/{number}", gh=gh, method="PATCH", body={"title": TITLE, "body": body})
+        result.update(pr=number, url=prs[0]["html_url"], pr_action="updated")
     else:
-        made = run([gh, "pr", "create", "--repo", repo, "--base", branch, "--head", BRANCH, "--title", TITLE, "--body", body])
-        url = made.stdout.strip().splitlines()[-1]
-        result.update(url=url, pr=int(url.rsplit("/", 1)[-1]), pr_action="opened")
+        made = ghrest.api(f"repos/{repo}/pulls", gh=gh, method="POST",
+                          body={"title": TITLE, "head": BRANCH, "base": branch, "body": body})
+        result.update(url=made["html_url"], pr=made["number"], pr_action="opened")
     return result
 
 
@@ -371,7 +373,7 @@ def find_gh() -> str | None:
         return None
     if os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN"):
         return exe
-    r = subprocess.run([exe, "auth", "status"], capture_output=True, text=True)
+    r = subprocess.run([exe, "api", "rate_limit"], capture_output=True, text=True)
     return exe if r.returncode == 0 else None
 
 
@@ -433,37 +435,78 @@ def merge_verdict(pr: dict, repo_has_checks: bool, now: dt.datetime | None = Non
     return True, "every check finished and passed"
 
 
+def read_pull(repo: str, number: int, gh: str) -> dict:
+    """One pull request in the shape merge_verdict reads, from REST calls only."""
+    base = f"repos/{repo}/pulls/{number}"
+    pr = ghrest.api(base, gh=gh)
+    sha = pr["head"]["sha"]
+    files = ghrest.api(f"{base}/files?per_page=100", gh=gh) or []
+    comments = ghrest.api(f"repos/{repo}/issues/{number}/comments?per_page=100", gh=gh) or []
+    runs = (ghrest.api(f"repos/{repo}/commits/{sha}/check-runs?per_page=100", gh=gh) or {}).get("check_runs", [])
+    statuses = (ghrest.api(f"repos/{repo}/commits/{sha}/status", gh=gh) or {}).get("statuses", [])
+    commits = ghrest.api(f"{base}/commits?per_page=100", gh=gh) or []
+    head_repo = (pr["head"].get("repo") or {}).get("full_name")
+    return {
+        "number": number,
+        "url": pr["html_url"],
+        "isDraft": bool(pr.get("draft")),
+        "isCrossRepository": head_repo != (pr["base"].get("repo") or {}).get("full_name"),
+        "files": [{"path": f.get("filename", "")} for f in files],
+        "statusCheckRollup": [{"__typename": "CheckRun", "status": r.get("status"), "conclusion": r.get("conclusion")} for r in runs]
+                             + [{"__typename": "StatusContext", "state": s.get("state")} for s in statuses],
+        "comments": [{"authorAssociation": c.get("author_association"), "body": c.get("body")} for c in comments],
+        "commits": [{"committedDate": ((c.get("commit") or {}).get("committer") or {}).get("date")} for c in commits],
+        "head_ref": pr["head"]["ref"],
+    }
+
+
 def merge_ready(entries: list[dict], gh: str, out=print) -> int:
-    """Squash-merge and delete the branch of every open sync pull request that may merge now."""
+    """Squash-merge and delete the branch of every open sync pull request that may merge now.
+    Any failed read is reported as could not check and the pull request stays open."""
     code = 0
     for e in entries:
         repo = e["repository"]
+        owner = repo.split("/")[0]
         try:
-            listed = run([gh, "pr", "list", "--repo", repo, "--head", BRANCH, "--state", "open", "--json",
-                          "number,url,isDraft,isCrossRepository,files,statusCheckRollup,comments,commits"])
-            prs = json.loads(listed.stdout or "[]")
-            if not prs:
+            listed = ghrest.api(f"repos/{repo}/pulls?head={owner}:{BRANCH}&state=open&per_page=10", gh=gh) or []
+            if not listed:
                 out(f"{e['name']}: no sync pull request is open")
                 continue
-            wf = run([gh, "api", f"repos/{repo}/actions/workflows", "--jq", ".total_count"], check=False)
-            has_checks = wf.returncode != 0 or (wf.stdout.strip() or "0") != "0"
-            for pr in prs:
+            try:
+                wf = ghrest.api(f"repos/{repo}/actions/workflows?per_page=1", gh=gh) or {}
+                has_checks = int(wf.get("total_count", 1)) != 0
+            except ghrest.GhError:
+                has_checks = True
+            for item in listed:
+                n = item["number"]
+                pr = read_pull(repo, n, gh)
                 ok, why = merge_verdict(pr, has_checks)
                 if not ok:
-                    out(f"{e['name']} #{pr['number']}: left open, {why}")
+                    out(f"{e['name']} #{n}: left open, {why}")
                     continue
-                cmd = [gh, "pr", "merge", str(pr["number"]), "--repo", repo, "--squash", "--delete-branch"]
+                merged = False
+                for attempt in (1, 2):
+                    try:
+                        ghrest.api(f"repos/{repo}/pulls/{n}/merge", gh=gh, method="PUT", body={"merge_method": "squash"})
+                        merged = True
+                        break
+                    except ghrest.GhError as err:
+                        if attempt == 1 and "modified" in str(err):
+                            time.sleep(RACE_PAUSE)  # someone pushed to the base a moment ago; once more is enough
+                            continue
+                        out(f"{e['name']} #{n}: left open, the merge was refused: {err}")
+                        code = 1
+                        break
+                if not merged:
+                    continue
                 try:
-                    run(cmd)
-                except RuntimeError as err:
-                    if "Base branch was modified" not in str(err):
-                        raise
-                    time.sleep(RACE_PAUSE)  # someone pushed to the base a moment ago; once more is enough
-                    run(cmd)
-                out(f"{e['name']} #{pr['number']}: merged ({why}); branch deleted")
+                    ghrest.api(f"repos/{repo}/git/refs/heads/{pr['head_ref']}", gh=gh, method="DELETE")
+                    out(f"{e['name']} #{n}: merged ({why}); branch deleted")
+                except ghrest.GhError as err:
+                    out(f"{e['name']} #{n}: merged ({why}); the branch stays: {err}")
         except Exception as ex:  # one app never stops the rest
             code = 1
-            print(f"{e['name']}: could not merge: {ex}", file=sys.stderr)
+            out(f"{e['name']}: could not check: {ex}")
     return code
 
 

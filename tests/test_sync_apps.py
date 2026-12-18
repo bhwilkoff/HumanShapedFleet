@@ -161,13 +161,14 @@ class Plan(Base):
 
 FAKE_GH = """#!/bin/sh
 echo "$@" >> "$GH_LOG"
-case "$1 $2" in
-  "pr list") if [ -f "$GH_OPEN" ]; then echo '[{"number":5,"url":"https://github.com/o/app/pull/5"}]'; else echo '[]'; fi ;;
-  "pr create") touch "$GH_OPEN"; echo "https://github.com/o/app/pull/5" ;;
-  *) ;;
+case "$3 $4" in
+  "GET repos/o/app/pulls?head=o:fleet/template-sync&state=open&per_page=10")
+    if [ -f "$GH_OPEN" ]; then echo '[{"number":5,"html_url":"https://github.com/o/app/pull/5"}]'; else echo '[]'; fi ;;
+  "POST repos/o/app/pulls") cat >> "$GH_LOG"; touch "$GH_OPEN"; echo '{"number":5,"html_url":"https://github.com/o/app/pull/5"}' ;;
+  "PATCH repos/o/app/pulls/5") cat >> "$GH_LOG" ;;
+  *) echo "unexpected: $@" >&2; exit 1 ;;
 esac
 """
-
 
 class Apply(Base):
     def prepare(self):
@@ -242,8 +243,11 @@ class Apply(Base):
         res, _ = self.apply(gh=str(gh))
         self.assertEqual((res["pr_action"], res["pr"]), ("opened", 5))
         log = (self.dir / "gh.log").read_text()
-        self.assertIn("pr create --repo o/app --base main --head fleet/template-sync --title Template sync", log)
-        self.assertNotIn("pr merge", log)
+        self.assertIn("POST repos/o/app/pulls", log)
+        self.assertIn('"head": "fleet/template-sync"', log)
+        self.assertIn('"base": "main"', log)
+        self.assertNotIn("/merge", log)
+        self.assertNotIn("auto_merge", log)
         self.assertNotIn("--auto", log)
         write(self.t, "docs/a.md", "a v3\n")
         commit(self.t, "v3")
@@ -252,7 +256,8 @@ class Apply(Base):
         shutil.rmtree(self.dir / "work")
         res, _ = self.apply(gh=str(gh))
         self.assertEqual(res["pr_action"], "updated")
-        self.assertEqual((self.dir / "gh.log").read_text().count("pr create"), 1)
+        self.assertEqual((self.dir / "gh.log").read_text().count("POST repos/o/app/pulls"), 1)
+        self.assertIn("PATCH repos/o/app/pulls/5", (self.dir / "gh.log").read_text())
 
     def test_the_pull_request_body_lists_every_file_with_a_reason_and_the_range(self):
         plan = sync_apps.plan_app(self.template, self.app, "x")
@@ -320,15 +325,53 @@ class UpdatesOnly(Base):
         self.assertIn("docs/new/e.md", self.paths(plan))
 
 
-FAKE_MERGE_GH = """#!/bin/sh
-echo "$@" >> "$GH_LOG"
-case "$1 $2" in
-  "pr list") cat "$GH_PRS" ;;
-  "api repos/o/app/actions/workflows") echo "$GH_WORKFLOWS" ;;
-  "pr merge") ;;
-  *) ;;
-esac
+FAKE_REST_GH = """#!PYTHON
+import json, os, sys
+a = sys.argv[1:]
+method, path = a[2], a[3]
+log = open(os.environ["GH_LOG"], "a")
+log.write(method + " " + path + "\\n")
+routes = json.load(open(os.environ["GH_ROUTES"]))
+if method == "PUT" and path.endswith("/merge"):
+    log.write(sys.stdin.read() + "\\n")
+    mode = os.environ.get("GH_MERGE", "ok")
+    once = os.environ["GH_LOG"] + ".once"
+    if mode == "refuse":
+        sys.stderr.write("gh: Resource not accessible by integration (HTTP 403)\\n"); sys.exit(1)
+    if mode == "modified-once" and not os.path.exists(once):
+        open(once, "w").close()
+        sys.stderr.write("gh: Base branch was modified. Review and try the merge again. (HTTP 405)\\n"); sys.exit(1)
+    print(json.dumps({"merged": True})); sys.exit(0)
+if method == "DELETE":
+    sys.exit(0)
+key = path.split("?")[0]
+if key not in routes:
+    sys.stderr.write("gh: Not Found (HTTP 404)\\n"); sys.exit(1)
+print(json.dumps(routes[key]))
 """
+
+
+def rest_routes(prs, workflows=2):
+    """The REST answers that stand for the old gh-shaped fixtures."""
+    r = {"repos/o/app/pulls": [{"number": p["number"]} for p in prs],
+         "repos/o/app/actions/workflows": {"total_count": workflows}}
+    for p in prs:
+        n = p["number"]
+        base = f"repos/o/app/pulls/{n}"
+        fork = "x/fork" if p.get("isCrossRepository") else "o/app"
+        r[base] = {"html_url": p["url"], "draft": p.get("isDraft"), "base": {"repo": {"full_name": "o/app"}},
+                   "head": {"sha": "abc", "ref": "fleet/template-sync", "repo": {"full_name": fork}}}
+        r[base + "/files"] = [{"filename": f["path"]} for f in p["files"]]
+        r[f"repos/o/app/issues/{n}/comments"] = [{"author_association": c.get("authorAssociation"), "body": c.get("body")}
+                                                 for c in p["comments"]]
+        roll = p["statusCheckRollup"]
+        r[f"repos/o/app/commits/abc/check-runs"] = {"check_runs": [
+            {"status": c["status"].lower(), "conclusion": c["conclusion"].lower()} for c in roll if c["__typename"] == "CheckRun"]}
+        r[f"repos/o/app/commits/abc/status"] = {"statuses": [
+            {"state": c["state"].lower()} for c in roll if c["__typename"] == "StatusContext"]}
+        r[base + "/commits"] = [{"commit": {"committer": {"date": c.get("committedDate")}}} for c in p.get("commits", [])]
+    return r
+
 
 GOOD_FILES = [{"path": "docs/a.md"}, {"path": ".template-version"}, {"path": "tools/x.py"}]
 PASS = [{"__typename": "CheckRun", "status": "COMPLETED", "conclusion": "SUCCESS", "name": "build"}]
@@ -403,13 +446,14 @@ class MergeReady(Base):
         self.assertFalse(self.verdict(isDraft=True)[0])
         self.assertFalse(self.verdict(files=[{"path": f"docs/{i}.md"} for i in range(100)])[0])
 
-    def run_merge(self, prs, workflows="2"):
+    def run_merge(self, prs, workflows=2, mode="ok"):
         gh = self.dir / "gh"
-        gh.write_text(FAKE_MERGE_GH)
+        gh.write_text(FAKE_REST_GH.replace("PYTHON", sys.executable))
         gh.chmod(gh.stat().st_mode | stat.S_IXUSR)
-        (self.dir / "prs.json").write_text(json.dumps(prs))
-        os.environ.update(GH_LOG=str(self.dir / "m.log"), GH_PRS=str(self.dir / "prs.json"), GH_WORKFLOWS=workflows)
+        (self.dir / "routes.json").write_text(json.dumps(rest_routes(prs, workflows)))
+        os.environ.update(GH_LOG=str(self.dir / "m.log"), GH_ROUTES=str(self.dir / "routes.json"), GH_MERGE=mode)
         (self.dir / "m.log").write_text("")
+        (self.dir / "m.log.once").unlink(missing_ok=True)
         lines = []
         code = sync_apps.merge_ready([{"name": "App", "repository": "o/app"}], str(gh), out=lines.append)
         return code, lines, (self.dir / "m.log").read_text()
@@ -417,32 +461,46 @@ class MergeReady(Base):
     def test_a_ready_pull_request_is_squash_merged_and_its_branch_deleted(self):
         code, lines, log = self.run_merge([pr()])
         self.assertEqual(code, 0)
-        self.assertIn("pr merge 7 --repo o/app --squash --delete-branch", log)
-        self.assertNotIn("--auto", log)
+        self.assertIn("PUT repos/o/app/pulls/7/merge", log)
+        self.assertIn('"merge_method": "squash"', log)
+        self.assertIn("DELETE repos/o/app/git/refs/heads/fleet/template-sync", log)
+        self.assertNotIn("auto", log)
         self.assertIn("merged", lines[0])
 
-    def test_a_moved_base_branch_is_tried_once_more_and_a_second_failure_is_reported(self):
+    def test_a_moved_base_branch_is_tried_once_more(self):
         sync_apps.RACE_PAUSE = 0
-        gh = self.dir / "gh"
-        gh.write_text(FAKE_MERGE_GH.replace('"pr merge") ;;', '"pr merge") if [ -f "$GH_LOG.once" ]; then exit 0; fi; touch "$GH_LOG.once"; echo "GraphQL: Base branch was modified. Review and try the merge again." >&2; exit 1 ;;'))
-        gh.chmod(gh.stat().st_mode | stat.S_IXUSR)
-        (self.dir / "prs.json").write_text(json.dumps([pr()]))
-        os.environ.update(GH_LOG=str(self.dir / "r.log"), GH_PRS=str(self.dir / "prs.json"), GH_WORKFLOWS="2")
-        lines = []
-        self.assertEqual(sync_apps.merge_ready([{"name": "App", "repository": "o/app"}], str(gh), out=lines.append), 0)
+        code, lines, log = self.run_merge([pr()], mode="modified-once")
+        self.assertEqual(code, 0)
         self.assertIn("merged", lines[0])
-        self.assertEqual((self.dir / "r.log").read_text().count("pr merge"), 2)
+        self.assertEqual(log.count("PUT repos/o/app/pulls/7/merge"), 2)
+
+    def test_a_refused_merge_is_reported_plainly_and_the_pull_request_stays_open(self):
+        code, lines, log = self.run_merge([pr()], mode="refuse")
+        self.assertEqual(code, 1)
+        self.assertIn("left open, the merge was refused", lines[0])
+        self.assertNotIn("DELETE", log)
+
+    def test_a_failed_read_says_could_not_check_and_never_merges(self):  # negative control
+        gh = self.dir / "gh"
+        gh.write_text(FAKE_REST_GH.replace("PYTHON", sys.executable))
+        gh.chmod(gh.stat().st_mode | stat.S_IXUSR)
+        (self.dir / "routes.json").write_text("{}")
+        os.environ.update(GH_LOG=str(self.dir / "f.log"), GH_ROUTES=str(self.dir / "routes.json"), GH_MERGE="ok")
+        lines = []
+        self.assertEqual(sync_apps.merge_ready([{"name": "App", "repository": "o/app"}], str(gh), out=lines.append), 1)
+        self.assertIn("could not check", lines[0])
+        self.assertNotIn("PUT", (self.dir / "f.log").read_text())
 
     def test_a_failing_one_is_left_open_and_no_merge_command_runs(self):
         bad = [{"__typename": "CheckRun", "status": "COMPLETED", "conclusion": "FAILURE"}]
         _, lines, log = self.run_merge([pr(statusCheckRollup=bad)])
-        self.assertNotIn("pr merge", log)
+        self.assertNotIn("PUT", log)
         self.assertIn("left open", lines[0])
 
     def test_no_pull_request_open_says_so(self):
         _, lines, log = self.run_merge([])
         self.assertIn("no sync pull request is open", lines[0])
-        self.assertNotIn("pr merge", log)
+        self.assertNotIn("PUT", log)
 
     def test_without_gh_the_script_says_so_in_one_line_and_exits_zero(self):
         import io
