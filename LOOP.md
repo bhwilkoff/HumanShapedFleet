@@ -116,3 +116,23 @@ to match our unified approach?"
   support and privacy lines (Archive Watch); the Google sign-in consent
   screen's contact address (Archive Watch); the `VAPID_SUBJECT` repository
   secret and the Lemon Squeezy store's support address (Tidbits Trivia).
+
+## After the loop: Play Console, and the rest recorded (December 18, 2026, 10:20 AM)
+
+Ben: "I've opened up the play console for you to make changes there. I
+think the other changes aren't as important to make, but let's document
+them for future work."
+
+- Read in Play Console: the privacy policy URL already matched for
+  Archive Watch and Tidbits Trivia. Ear Drama's was empty; it is now saved
+  as https://eardrama.org/privacy/ and waits in Publishing overview, which
+  will not send anything for review until the app's dashboard setup steps
+  are complete.
+- Archive Watch and Tidbits Trivia both show "Changes in review", which is
+  the contact email change from earlier today.
+- Not changed: the public contact phone on Archive Watch and Tidbits Trivia.
+- Rollout 1 (one support address per app) is ticked and closed.
+- Rollout 2 holds everything left for future work, one box per app.
+- Found along the way: Play lists one policy issue for Tidbits Trivia
+  (Google Play Billing Library 8.0.0 or later; updates are rejected until
+  then). It is noted in rollout 2.
