@@ -63,3 +63,21 @@ found, work done, state left.
 - **Tick 21, December 17, 2026, 9:45 PM. The loop is finished.** Found: the weekly reviewer's first real cloud run (9:16 PM) ran the sync but failed at merge-ready and the rollout tick, because cloud sessions block GitHub's GraphQL endpoint and `gh pr` and `gh issue` use it; its log push was also refused. Did: every fleet tool now reads and writes through REST (tools/ghrest.py; tests/test_no_graphql.py forbids the GraphQL subcommands; a failed read says "could not check" and is never an empty queue); REVIEWER.md pushes with `git push origin HEAD:main`. Reran the reviewer once (9:34 PM, 90 seconds): sync, merge-ready, rollout tick, review queue, and the log push all worked in the cloud; reviews/LOG.md holds its line. Left: nothing queued.
   - **Never observed:** a real merge made from the cloud (no sync pull request was open during the rerun; merges from this Mac work); digest.yml on its Monday schedule; Copy prompt in the owner's own browser (pressed in headless Chrome only); the Worth watching "personal address" line on a live page.
   - **Waiting on the owner:** mail forwarding for the support address on archivewatch.org, eardrama.org, and tidbitstrivia.com (no MX; DNS at WordPress.com) and the address at bskydreams.com (Google mail); public-pages pull requests Archive Watch 15, Ear Drama 6, Tidbits Trivia 5, Bsky Dreams 131; maker-line pull requests CentMemo 6 and UniversalAppTemplate 9 (base site); the store answers those list; DMCA agent records for Ear Drama and Archive Watch; Ear Drama's takedown-retention statement to App Review; Bsky Dreams' web login storage and Klipy key; whether CentMemo's Connectors Directory submission was sent; whether Facebook posting should pause; his own words in each PROMOTION.md; the Ear Drama announcement; whether to rewrite this repository's history to remove old addresses (recommended: no).
+
+## After the loop: support addresses live (December 18, 2026, 7:45 AM)
+
+Ben: "Here are all of the emails I've set up, so you should be good to
+move forward with this shift for support."
+
+- Checked first: all four domains now answer with Google mail records.
+- Merged the public-pages pull requests: Ear Drama 6, Tidbits Trivia 5,
+  Bsky Dreams 131, and Archive Watch 15.
+- Archive Watch 15 conflicted in `support.html`, because main had its own
+  Support page rewrite from December 17. Main's page was kept as written;
+  only its contact address changed.
+- Verified by fetching the live pages: every support, privacy, terms,
+  takedown, refund, and delete-account page on the four sites shows the
+  app's own support address and no personal address.
+- Never observed: a message arriving at any of the four addresses.
+- Still waiting on the owner: the store answers and records listed in
+  tick 21, and the two maker-line pull requests.
