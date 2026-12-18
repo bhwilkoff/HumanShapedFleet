@@ -24,6 +24,116 @@ rules hold every part:
 3. **It informs; it never nags.** No streaks, no red for "not worked on", no
    "you should". It never claims to know the owner's remaining allowance.
 
+## 0. Redesign, December 18, 2026: supersedes rule 1 and section 1
+
+The owner, December 18, 2026, looking at the live page: "almost none of the
+information is designed for (or is understandable) by a human. Each page is
+just a list of things that have happened at some point for each of the
+repositories. Particularly the 'Needs You' section. What does any of this mean
+and what I am supposed to do with any of it. In no way does this view help to
+simplify or create consistency across all of my apps."
+
+**What went wrong.** Rule 1 ("Quoted or counted, never written") made the page
+quote agents' shorthand from loop logs ("Credentials in a cohort on another
+subject.") as if a fragment were an action. And the page was organized by
+repository and by event, so no screen ever set the apps side by side against
+one standard, which is the one thing the research said a fleet page is for.
+
+**Why:** a person can act only on a sentence that says what to do and why. A
+fleet becomes consistent only when every app is measured against the same
+short list and the gaps are visible in one look.
+
+**How to apply:** the three rules are now:
+
+1. **Facts are counted; hand-offs are written for a person.** A fact (a
+   version, a count, a state) comes from GitHub, a store, or Pulse. Anything
+   the owner is asked to do is a *hand-off*: written in plain words by the
+   agent handing it over, in the fixed shape below, linked to its source. The
+   page never shows a log fragment as an action. The rule against AI-written
+   copy protects the apps and anything that speaks as the owner; a hand-off
+   speaks *to* the owner, and has always been agent-written.
+2. **Every item links to its source.** Unchanged.
+3. **It informs; it never nags.** Unchanged.
+4. **Same standards, every app.** The first screen is one grid: a row per
+   app, a column per standard. A gap is a cell, not a paragraph.
+
+### The first screen ("Fleet", the default view)
+
+Top to bottom:
+
+1. **One summary line**: how many apps, how many cells are met, how many
+   hand-offs wait, when collected.
+2. **For you**: hand-off cards, at most five shown, the rest behind "All N".
+   Grouped by what the owner does, not by app: **Decide**, **Review**,
+   **Do by hand**, **Write**. Within a group, things that block other work
+   first, then the shortest. Each card: the title, one sentence of why, the
+   one step, a rough time, the app's name, and one link or button that goes
+   straight to the place the step happens. Optional items are in a quiet
+   list under the cards, never among them.
+3. **The grid**: rows are the apps (then the template and the skills
+   repository under a "Tooling" divider, with only the columns that apply).
+   Columns are the standards in the table below. Each cell is a mark and at
+   most three words. Choosing a cell opens one line under the row: what is
+   so, what is missing, who acts, and the link or Copy prompt. A footer row
+   counts how many apps meet each standard.
+4. **Next for each app**: one plain sentence per app (from its hand-off
+   file), with Copy prompt. No bars, no hours.
+
+Agent work, pull requests, and the template detail stay as their own views.
+"Worth watching" and the hours bars leave the first screen.
+
+### The standards (the grid's columns)
+
+| Column | Met when | Otherwise |
+|---|---|---|
+| In the stores | Every store the app is in serves the repository's version | "In review", "1.2.13 not shipped", "Rejected"; a web-only app shows a dash |
+| Checks | No workflow is failing | "1 failing" |
+| Health | Pulse reports ratings and crashes, and nothing is over its line | "Not measured" when the app has no Pulse; the reading that is over |
+| Template | Shared files are current | "Behind 3" |
+| Public pages | Support and privacy pages answer on the app's own site, deletion has a page where sign-in exists | the missing page |
+| One address | Site, listing, and review contact name the app's one support address | what still differs (from the open rollout) |
+| Announced | The latest release is announced or declined on purpose | "2 not announced" |
+| Your words | The owner's line, paragraph, and who-it-is-for are written | "2 to write" |
+
+Marks (never color alone): a filled dot for met; an open ring for work an
+agent can do; a solid square with "You" for work only the owner can do; a
+clock for waiting on someone else (a store review); a dash for does not
+apply; a question mark for not measured. One legend line under the grid.
+
+### The hand-off file (`handoffs/<app id>.json`)
+
+```
+{
+  "app": "ear-drama",
+  "checked_on": "2026-12-18",
+  "next": {"title": "...", "why": "...", "source": {"label": "...", "url": "..."}},
+  "for_you": [{
+    "id": "ear-drama-carplay",
+    "kind": "decide | review | do | write",
+    "title": "Verb first, at most twelve words, no file names or codes",
+    "why": "One sentence: what this changes for the people who use the app, or for you.",
+    "step": "The one thing you do, and where.",
+    "link": {"label": "Open the pull request", "url": "https://..."},
+    "minutes": 10,
+    "blocks": "What waits on this, or null",
+    "optional": false,
+    "waiting_on": null,
+    "source": {"label": "SCRATCHPAD.md, Waiting on you", "url": "https://..."},
+    "check": {"type": "pr_open | none", "repository": "...", "number": 6}
+  }],
+  "waiting_on_others": [{"title": "...", "who": "Apple", "since": "2026-11-14", "source": {...}}],
+  "retired": [{"was": "the old fragment", "reason": "why it no longer needs the owner", "on": "2026-12-18"}]
+}
+```
+
+The reader test for every title, why, and step: someone who has never opened
+the repository can tell what to do and why it matters. `tests/test_handoffs.py`
+holds the shape, the lengths, and a ban on file names, code names ("P4",
+"D15b"), and jargon in titles. The collector drops a hand-off whose check
+says it is done (a merged or closed pull request) and reports a file older
+than fourteen days as stale. An agent that leaves something for the owner
+adds a hand-off; the weekly reviewer rereads each file against the app.
+
 ## 1. What the owner sees first
 ### Views
 One hash-routed page, five views, one `VIEWS` list read by both the tabs and the
