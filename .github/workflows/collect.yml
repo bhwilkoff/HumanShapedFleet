@@ -51,6 +51,7 @@ jobs:
             git config user.email "actions@users.noreply.github.com"
             git add data/fleet.json
             git commit -m "Fleet data collected" -q
+            git pull --rebase -q
             git push -q
           fi
       - name: Summary
