@@ -1,8 +1,8 @@
 {
- "collected_at": "2026-12-21T17:04:50Z",
+ "collected_at": "2026-12-21T21:54:35Z",
  "template": "bhwilkoff/UniversalAppTemplate",
  "template_commit": "f31cfe092e0dd031d2c85cd5032a711e93933bb2",
- "api_calls": 136,
+ "api_calls": 135,
  "errors": [],
  "apps": [
   {
@@ -27,7 +27,7 @@
      "subject": "Promotion notes: the owner's words, the launch kit, and the limits (#8)",
      "url": "https://github.com/bhwilkoff/UniversalAppTemplate/commit/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e"
     },
-    "commits_7d": 44,
+    "commits_7d": 20,
     "commits_7d_capped": false,
     "commits_30d": 500,
     "commits_30d_capped": true,
@@ -562,7 +562,322 @@
     "history": true,
     "window_days": 35
    },
-   "promotion": null
+   "promotion": {
+    "found_announced_section": true,
+    "announced": [],
+    "declined": [],
+    "owner_slots_open": 3,
+    "unannounced": []
+   },
+   "handoff": {
+    "checked_on": "2026-12-18",
+    "stale": false,
+    "next": {
+     "title": "Check on the real iPhone the parts of Live presentation and the phone room page that no device has shown yet",
+     "why": "The last two work logs each end with a short list of things built and tested in a browser but never seen on a real phone (photos sent to the board, a person's own page with reactions and group notes, the \"How sure?\" answer, and the drawing toolbar on the room page), and an agent can now drive the owner's iPhone to see them.",
+     "source": {
+      "label": "research/inroom/README.md, the December 13 and 14 entries",
+      "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/research/inroom/README.md#L47"
+     }
+    },
+    "for_you": [
+     {
+      "id": "human-shaped-about-maker-line",
+      "kind": "review",
+      "title": "Read the new sentence about your other apps on the About page",
+      "why": "The sentence would appear under \"Who makes it\" on humanshaped.org and speaks about you, and an agent wrote it, so it should not go live until you have read it.",
+      "step": "Open the pull request, read the one added sentence, and either merge it as it is or change it to your own words first (the pencil icon on the file lets you edit it in place).",
+      "link": {
+       "label": "Open the pull request",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/9"
+      },
+      "minutes": 2,
+      "blocks": "The link from humanshaped.org to your page of apps.",
+      "source": {
+       "label": "Pull request 9, Human Shaped: one quiet maker line on About",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/9"
+      },
+      "series": "maker-line",
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "human-shaped-live-presentation-page",
+      "kind": "review",
+      "title": "Read the draft Live presentation page and say when to link it",
+      "why": "The page that introduces Live presentation to leaders has been live but hidden since December 13, linked from nowhere and kept out of search, until you have read its words.",
+      "step": "Open the page, read it as a leader deciding whether to try Live presentation, and tell an agent what to change, or that it can now be linked from the site.",
+      "link": {
+       "label": "Open the draft page on humanshaped.org",
+       "url": "https://humanshaped.org/live-presentation/"
+      },
+      "minutes": 10,
+      "blocks": "Linking the page from the menu, the home page, and the Sessions page, and letting search engines list it.",
+      "source": {
+       "label": "PAGES.md, Live presentation",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/PAGES.md#L185"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "human-shaped-credentials-other-subjects",
+      "kind": "decide",
+      "title": "Decide whether a course on another subject can give credentials",
+      "why": "A credential asks for an app's repository and live address, and a course on another subject has neither, so no learner in one can ever earn the credential.",
+      "step": "Tell an agent which.",
+      "link": {
+       "label": "Open the note on GitHub",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/BUILDER-LOOP.md#L46"
+      },
+      "minutes": 5,
+      "blocks": "Any change to how credentials appear in courses on other subjects.",
+      "source": {
+       "label": "BUILDER-LOOP.md, For Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/BUILDER-LOOP.md#L46"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": [
+       {
+        "label": "Hide credentials in courses on other subjects, for now",
+        "note": "Those courses have no repositories, and a credential records an app someone built",
+        "recommended": true
+       },
+       {
+        "label": "Let the leader of such a course name other evidence",
+        "note": null,
+        "recommended": false
+       }
+      ]
+     },
+     {
+      "id": "human-shaped-own-declaration",
+      "kind": "write",
+      "title": "Write the site's own human-shaped declaration and who it could harm",
+      "why": "The method asks every builder for both in their own words, and the site that teaches the method has neither, which a review of the site found in October.",
+      "step": "Write the declaration for humanshaped.org and your answer to \"whom could this harm?\", starting from the template's blank declaration, and hand both to an agent to place on the site.",
+      "link": {
+       "label": "Open the blank declaration in the template",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/main/docs/human-shaped/HUMAN-SHAPED-template.md"
+      },
+      "minutes": 60,
+      "blocks": "The site meeting its own principles about declaring itself and naming possible harm.",
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/LOOP-PLAN.md#L578"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "human-shaped-promotion-words",
+      "kind": "write",
+      "title": "Write your one line, paragraph, and who Human Shaped is for",
+      "why": "Every introduction, press page, and announcement of Human Shaped reuses these three pieces, and no agent may write them for you.",
+      "step": "Open the promotion notes, find the three places marked \"For the owner to write\", and write each one; your own earlier sentences from the vision are quoted beside them to start from.",
+      "link": {
+       "label": "Open the promotion notes on GitHub",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/PROMOTION.md#L15"
+      },
+      "minutes": 30,
+      "blocks": "A press page and any announcement of Human Shaped.",
+      "source": {
+       "label": "PROMOTION.md, Who it is for, One line, and Paragraph",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/PROMOTION.md#L15"
+      },
+      "series": "own-words",
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "human-shaped-licenses",
+      "kind": "decide",
+      "title": "Confirm the open licenses for the site's words and code",
+      "why": "The site has told visitors since October 2 that its words are Creative Commons Attribution 4.0 and its code is MIT, a default an agent chose and you have not yet confirmed.",
+      "step": "Tell an agent which.",
+      "link": {
+       "label": "Open the license page on GitHub",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/LICENSE.md"
+      },
+      "minutes": 2,
+      "blocks": null,
+      "source": {
+       "label": "LOOP-PLAN.md, Needs Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/LOOP-PLAN.md#L583"
+      },
+      "series": null,
+      "optional": true,
+      "waiting_on": null,
+      "choices": [
+       {
+        "label": "Keep both: Creative Commons Attribution 4.0 for words, MIT for code",
+        "note": "They match the promise that everything on the site is meant to be borrowed",
+        "recommended": true
+       },
+       {
+        "label": "Name different licenses",
+        "note": null,
+        "recommended": false
+       }
+      ]
+     },
+     {
+      "id": "human-shaped-minerva-drive-files",
+      "kind": "do",
+      "title": "Delete two stray files from your Minerva Google Drive",
+      "why": "On November 28 an agent saved an early copy of a demo session to your Minerva Drive by pressing the wrong account, and agents stay out of that account, so only you can remove it; nobody has looked to see whether it is still there.",
+      "step": "In Google Drive, signed in to your Minerva account, find the folder named \"Human Shaped sessions\" and the file \"Seeing Through Chance.json\" inside it, and delete the file, and the folder too if it holds nothing else.",
+      "link": {
+       "label": "Open Google Drive (choose your Minerva account)",
+       "url": "https://drive.google.com/drive/search?q=%22Human%20Shaped%20sessions%22"
+      },
+      "minutes": 2,
+      "blocks": null,
+      "source": {
+       "label": "BUILDER-LOOP.md, For Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/BUILDER-LOOP.md#L41"
+      },
+      "series": null,
+      "optional": true,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "human-shaped-phone-in-meet",
+      "kind": "do",
+      "title": "Join a Meet call from a phone and open the room page",
+      "why": "People on phones are sent to the room page because Meet's phone apps cannot show add-ons, and nobody has yet learned whether the call's sound keeps playing once they switch to the browser.",
+      "step": "Start a session in a Meet call on your computer, join the same call in the Meet app on a phone, then open humanshaped.org/room in the phone's browser and type the call's code. Tell an agent whether you could still hear the call and whether the drawing tools were usable by touch. An Android phone is worth trying too if one is at hand.",
+      "link": {
+       "label": "Open the room page",
+       "url": "https://humanshaped.org/room/"
+      },
+      "minutes": 10,
+      "blocks": null,
+      "source": {
+       "label": "BUILDER-LOOP.md, For Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/BUILDER-LOOP.md#L34"
+      },
+      "series": null,
+      "optional": true,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "human-shaped-safari-in-meet",
+      "kind": "do",
+      "title": "Run a session from Safari in a Meet call",
+      "why": "Safari is the browser you use, and it is the one browser where a session inside a Meet call has never been tried, because your Safari is signed in to the Minerva account that agents stay out of.",
+      "step": "The next time you are in a Meet call in Safari, open the Human Shaped panel, start any session, open the board, and draw with the mouse. Tell an agent about anything that does not work.",
+      "link": {
+       "label": "Start a new Meet call",
+       "url": "https://meet.new"
+      },
+      "minutes": 10,
+      "blocks": null,
+      "source": {
+       "label": "BUILDER-LOOP.md, For Ben",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/BUILDER-LOOP.md#L27"
+      },
+      "series": null,
+      "optional": true,
+      "waiting_on": null,
+      "choices": null
+     }
+    ],
+    "waiting_on_others": [
+     {
+      "title": "Zoom is reviewing the Human Shaped app for its marketplace, and nothing about the app changes until Zoom answers",
+      "who": "Zoom",
+      "since": "2026-12-16",
+      "source": {
+       "label": "research/zoom/submission-drafts/SUPERSEDED.md",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/research/zoom/submission-drafts/SUPERSEDED.md"
+      }
+     },
+     {
+      "title": "Google was reviewing the updated Meet add-on listing sent November 30; the repository does not record an answer, and the approved October listing stays live meanwhile",
+      "who": "Google",
+      "since": "2026-11-30",
+      "source": {
+       "label": "BUILDER-LOOP.md, the December 2 handoff",
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/BUILDER-LOOP.md#L789"
+      }
+     }
+    ],
+    "counts": {
+     "for_you": 5,
+     "optional": 4,
+     "waiting_on_others": 2,
+     "dropped": 0
+    }
+   },
+   "standards": {
+    "stores": {
+     "state": "na",
+     "label": "",
+     "detail": "Does not apply: Human Shaped is a website and is in no store.",
+     "link": null,
+     "who": null
+    },
+    "checks": {
+     "state": "met",
+     "label": "Passing",
+     "detail": "None of the 2 automated checks that ran here is failing.",
+     "link": "https://github.com/bhwilkoff/UniversalAppTemplate/actions",
+     "who": null
+    },
+    "health": {
+     "state": "unknown",
+     "label": "Not measured",
+     "detail": "This app has no Pulse page yet, so its ratings and crashes are not read.",
+     "link": null,
+     "who": null
+    },
+    "template": {
+     "state": "na",
+     "label": "",
+     "detail": "Does not apply: Human Shaped is kept inside the template's own repository and takes no shared files.",
+     "link": null,
+     "who": null
+    },
+    "pages": {
+     "state": "met",
+     "label": "4 pages",
+     "detail": "Its support, privacy, terms, and account deletion pages all answer on its own site.",
+     "link": "#/app/human-shaped",
+     "who": null
+    },
+    "address": {
+     "state": "met",
+     "label": "Same everywhere",
+     "detail": "Every page on its site names meet@humanshaped.org, and it has no store listing to differ.",
+     "link": "https://github.com/bhwilkoff/HumanShapedFleet/issues/2",
+     "who": null
+    },
+    "announced": {
+     "state": "na",
+     "label": "",
+     "detail": "Does not apply yet: no store serves a release of this app, so there is nothing to announce.",
+     "link": null,
+     "who": null
+    },
+    "words": {
+     "state": "you",
+     "label": "3 to write",
+     "detail": "3 of your three pieces are still blank: the one line, the paragraph, and who the app is for. Only you write these.",
+     "link": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/site/PROMOTION.md",
+     "who": "You"
+    }
+   }
   },
   {
    "id": "archive-watch",
@@ -592,12 +907,12 @@
    "github": {
     "private": false,
     "last_commit": {
-     "sha": "c5db66a",
-     "date": "2026-12-21T17:00:35Z",
+     "sha": "8a53837",
+     "date": "2026-12-21T20:20:41Z",
      "subject": "Refresh web catalog index + detail shards [skip ci]",
-     "url": "https://github.com/bhwilkoff/Archive-Watch/commit/c5db66aacb753ae33059e45b2fc4b0a6dbed7435"
+     "url": "https://github.com/bhwilkoff/Archive-Watch/commit/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018"
     },
-    "commits_7d": 251,
+    "commits_7d": 249,
     "commits_7d_capped": false,
     "commits_30d": 500,
     "commits_30d_capped": true,
@@ -648,8 +963,8 @@
    },
    "pulse_data": {
     "url": "https://archivewatch.org/pulse/",
-    "generated_at": "2026-12-20T23:37:50Z",
-    "age_hours": 17,
+    "generated_at": "2026-12-21T18:03:39Z",
+    "age_hours": 4,
     "stale": false,
     "stores": [
      {
@@ -757,10 +1072,10 @@
       "platform": "archivewatch.org",
       "state": "LIVE",
       "class": "live",
-      "version": "6deb11c",
+      "version": "c9080f7",
       "live": null,
       "in_flight": null,
-      "since": "2026-12-20T19:34:31Z"
+      "since": "2026-12-21T17:47:34Z"
      }
     ],
     "ratings": [
@@ -776,7 +1091,7 @@
      }
     ],
     "reviews": {
-     "new": 3,
+     "new": 4,
      "days": 14,
      "lowest": {
       "store": "Google Play",
@@ -787,8 +1102,8 @@
      }
     },
     "vitals": {
-     "crash_rate": 0.00115,
-     "anr_rate": 0.01465,
+     "crash_rate": 0.00111,
+     "anr_rate": 0.01444,
      "live_clusters": 0,
      "clusters": 20
     },
@@ -1259,7 +1574,7 @@
       "dated": "2026-12-17",
       "source": {
        "label": "SCRATCHPAD.md, Open owner items",
-       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/SCRATCHPAD.md#L60"
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/SCRATCHPAD.md#L60"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open owner items",
@@ -1273,7 +1588,7 @@
       "dated": "2026-12-17",
       "source": {
        "label": "SCRATCHPAD.md, Open owner items",
-       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/SCRATCHPAD.md#L67"
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/SCRATCHPAD.md#L67"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open owner items",
@@ -1287,7 +1602,7 @@
       "dated": "2026-12-17",
       "source": {
        "label": "SCRATCHPAD.md, Open owner items",
-       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/SCRATCHPAD.md#L89"
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/SCRATCHPAD.md#L89"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open owner items",
@@ -1301,7 +1616,7 @@
       "dated": "2026-12-17",
       "source": {
        "label": "SCRATCHPAD.md, Open owner items",
-       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/SCRATCHPAD.md#L98"
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/SCRATCHPAD.md#L98"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open owner items",
@@ -1315,7 +1630,7 @@
       "dated": null,
       "source": {
        "label": "SCRATCHPAD.md, Open owner items",
-       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/SCRATCHPAD.md#L206"
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/SCRATCHPAD.md#L206"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open owner items",
@@ -1329,7 +1644,7 @@
       "dated": "2026-09-25",
       "source": {
        "label": "SCRATCHPAD.md, Open owner items",
-       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/SCRATCHPAD.md#L209"
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/SCRATCHPAD.md#L209"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open owner items",
@@ -1343,7 +1658,7 @@
       "dated": null,
       "source": {
        "label": "SCRATCHPAD.md, Open owner items",
-       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/SCRATCHPAD.md#L214"
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/SCRATCHPAD.md#L214"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open owner items",
@@ -1357,7 +1672,7 @@
       "dated": "2026-10-28",
       "source": {
        "label": "SCRATCHPAD.md, Open owner items",
-       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/SCRATCHPAD.md#L217"
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/SCRATCHPAD.md#L217"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open owner items",
@@ -1371,7 +1686,7 @@
       "dated": "2026-09-21",
       "source": {
        "label": "SCRATCHPAD.md, Open owner items",
-       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/SCRATCHPAD.md#L318"
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/SCRATCHPAD.md#L318"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open owner items",
@@ -1439,7 +1754,7 @@
      "2026-07-19",
      "2026-07-19"
     ],
-    "ref": "c5db66aacb753ae33059e45b2fc4b0a6dbed7435",
+    "ref": "8a53837916cdbbb9b55f4ce3d93c3c34e3d48018",
     "parity": {
      "file": "PARITY.md",
      "under_way": 44,
@@ -1452,7 +1767,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L130"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L130"
        }
       },
       {
@@ -1463,7 +1778,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L131"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L131"
        }
       },
       {
@@ -1474,7 +1789,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L132"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L132"
        }
       },
       {
@@ -1485,7 +1800,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L145"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L145"
        }
       },
       {
@@ -1496,7 +1811,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L172"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L172"
        }
       },
       {
@@ -1507,7 +1822,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L173"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L173"
        }
       },
       {
@@ -1518,7 +1833,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L335"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L335"
        }
       },
       {
@@ -1529,7 +1844,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L348"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L348"
        }
       },
       {
@@ -1540,7 +1855,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L360"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L360"
        }
       },
       {
@@ -1552,7 +1867,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L394"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L394"
        }
       },
       {
@@ -1563,7 +1878,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L395"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L395"
        }
       },
       {
@@ -1574,7 +1889,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L397"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L397"
        }
       },
       {
@@ -1585,7 +1900,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L398"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L398"
        }
       },
       {
@@ -1597,7 +1912,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L401"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L401"
        }
       },
       {
@@ -1608,7 +1923,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L439"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L439"
        }
       },
       {
@@ -1621,7 +1936,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L440"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L440"
        }
       },
       {
@@ -1633,7 +1948,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L444"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L444"
        }
       },
       {
@@ -1644,7 +1959,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L446"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L446"
        }
       },
       {
@@ -1656,7 +1971,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L449"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L449"
        }
       },
       {
@@ -1670,7 +1985,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L450"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L450"
        }
       },
       {
@@ -1684,7 +1999,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L451"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L451"
        }
       },
       {
@@ -1695,7 +2010,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L461"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L461"
        }
       },
       {
@@ -1706,7 +2021,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L462"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L462"
        }
       },
       {
@@ -1718,7 +2033,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L463"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L463"
        }
       },
       {
@@ -1729,7 +2044,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L475"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L475"
        }
       },
       {
@@ -1740,7 +2055,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L476"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L476"
        }
       },
       {
@@ -1751,7 +2066,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L477"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L477"
        }
       },
       {
@@ -1762,7 +2077,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L478"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L478"
        }
       },
       {
@@ -1773,7 +2088,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L479"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L479"
        }
       },
       {
@@ -1785,7 +2100,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L480"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L480"
        }
       },
       {
@@ -1796,7 +2111,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L481"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L481"
        }
       },
       {
@@ -1807,7 +2122,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L489"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L489"
        }
       },
       {
@@ -1818,7 +2133,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L490"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L490"
        }
       },
       {
@@ -1829,7 +2144,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L491"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L491"
        }
       },
       {
@@ -1841,7 +2156,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L495"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L495"
        }
       },
       {
@@ -1854,7 +2169,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L503"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L503"
        }
       },
       {
@@ -1865,7 +2180,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L505"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L505"
        }
       },
       {
@@ -1876,7 +2191,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L524"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L524"
        }
       },
       {
@@ -1887,7 +2202,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L544"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L544"
        }
       },
       {
@@ -1898,7 +2213,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L617"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L617"
        }
       },
       {
@@ -1909,7 +2224,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L638"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L638"
        }
       },
       {
@@ -1920,7 +2235,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L658"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L658"
        }
       },
       {
@@ -1931,7 +2246,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L719"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L719"
        }
       },
       {
@@ -1942,7 +2257,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L835"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L835"
        }
       },
       {
@@ -1953,7 +2268,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L836"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L836"
        }
       },
       {
@@ -1964,7 +2279,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L837"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L837"
        }
       },
       {
@@ -1975,7 +2290,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/c5db66aacb753ae33059e45b2fc4b0a6dbed7435/PARITY.md#L842"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/8a53837916cdbbb9b55f4ce3d93c3c34e3d48018/PARITY.md#L842"
        }
       }
      ]
@@ -1983,7 +2298,7 @@
    },
    "work": {
     "last_agent_work": "2026-12-18T04:27:46Z",
-    "last_commit": "2026-12-21T17:00:35Z",
+    "last_commit": "2026-12-21T20:20:41Z",
     "weeks": [
      {
       "start": "2026-11-18T12:00:00Z",
@@ -2164,7 +2479,7 @@
       "hours": 29,
       "agent_commits": 100,
       "other_commits": 0,
-      "automated_commits": 108,
+      "automated_commits": 111,
       "upkeep_commits": 10,
       "ticks": 0,
       "sessions": [
@@ -2212,6 +2527,220 @@
       ]
      }
     ]
+   },
+   "handoff": {
+    "checked_on": "2026-12-18",
+    "stale": false,
+    "next": {
+     "title": "Repair the daily social post so a film title with quotation marks cannot break it",
+     "why": "The December 18 run posted \"The Edge of Night\" to Bluesky and then failed to save its record of the post, because the quotation marks in the title broke the save command, so the same film can be posted again and the check stays red; the December 17 failure was separate (Bluesky refused a post and a video clip never became fetchable) and should be read in the same pass.",
+     "source": {
+      "label": "The failed Social post run of December 18",
+      "url": "https://github.com/bhwilkoff/Archive-Watch/actions/runs/50205508587"
+     }
+    },
+    "for_you": [
+     {
+      "id": "archive-watch-roku-submit",
+      "kind": "do",
+      "title": "Tick Roku's three certifications and press Submit for the new version",
+      "why": "The Roku version with the December design work is uploaded and passed Roku's tests, but Roku will not take it until you confirm three statements that only the account holder may confirm.",
+      "step": "Sign in to the Roku developer dashboard, open Archive Watch, open the publishing schedule that is already filled in (January 5, 2027, 5:00 PM Pacific, with release notes typed), tick the three checkboxes, and press Submit. This was true at 9:10 PM on December 17; Roku offers no way to read it from outside, so if you have already pressed Submit, ignore this.",
+      "link": {
+       "label": "Open the Roku developer dashboard",
+       "url": "https://developer.roku.com/developer-channels/channels"
+      },
+      "minutes": 5,
+      "blocks": "Roku version 1.0.83 cannot publish; January 5, 2027 is the earliest date Roku allows because of its holiday freeze.",
+      "source": {
+       "label": "SCRATCHPAD.md, Session Log, December 17",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/main/SCRATCHPAD.md#session-log"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "archive-watch-your-words",
+      "kind": "write",
+      "title": "Write the one line and the paragraph that describe Archive Watch",
+      "why": "Every announcement, store page, and press note is meant to start from your own words, and the paragraph on file is out of date: it says about 32,000 titles and \"no account\", while the catalog is about 27,000 and optional sign-in for sync now exists.",
+      "step": "Open the promotion notes on GitHub. Under \"One line\", choose or write the single line that stands for the app everywhere (three lines you wrote earlier are quoted there). Under \"Paragraph\", write the paragraph as you would tell it today. Under \"Who it is for\", confirm the quoted sentence or rewrite it.",
+      "link": {
+       "label": "Open the promotion notes on GitHub",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/main/PROMOTION.md"
+      },
+      "minutes": 30,
+      "blocks": "Any announcement or refreshed store text that speaks in your voice.",
+      "source": {
+       "label": "PROMOTION.md, One line and Paragraph",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/main/PROMOTION.md#one-line"
+      },
+      "series": "own-words",
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "archive-watch-announce",
+      "kind": "decide",
+      "title": "Decide which of three recent releases to announce",
+      "why": "Nothing has ever been recorded as announced for this app, and each release should be either announced or left quiet on purpose so the record is honest.",
+      "step": "For each of these, say \"announce\" or \"not announced, on purpose\": version 1.52.23 on Apple TV, iPhone, iPad, and Google Play (December 17, the full design pass); version 1.49.1 on the Mac; and version 1.0.82 on Roku (December 12). Recommended: announce 1.52.23 once, in a post you write yourself, and leave the Mac and Roku versions quiet on purpose, since newer versions of both are already on the way. Your one post to r/classicfilms in September lifted Play listing clicks to 158 against 25 to 50 on a normal day, while 187 automated posts in a week drew 13 likes. Public Domain Day on January 1 is a natural moment for it. Tell an agent your answers and it will fill in the table.",
+      "link": {
+       "label": "Open the Announced table on GitHub",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/main/PROMOTION.md#announced"
+      },
+      "minutes": 10,
+      "blocks": null,
+      "source": {
+       "label": "PROMOTION.md, Announced",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/main/PROMOTION.md#announced"
+      },
+      "series": "announce",
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "archive-watch-editors-picks",
+      "kind": "decide",
+      "title": "Choose more films for the Editor's Picks row",
+      "why": "The Editor's Picks row has never appeared on anyone's Home screen, because it holds seven films and a row needs nine that qualify before it shows.",
+      "step": "Pick at least two more films you would stand behind, and four to be safe, since an earlier count found only five of the picks qualified. Add them in the curator on the website, or name them to an agent, which can add them for you. The picks are yours because the row is presented as hand-selected by the editor.",
+      "link": {
+       "label": "Open the curator",
+       "url": "https://archivewatch.org/curate/"
+      },
+      "minutes": 10,
+      "blocks": "The Editor's Picks row on Home, on every platform.",
+      "source": {
+       "label": "SCRATCHPAD.md, Open owner items",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/main/SCRATCHPAD.md#open-owner-items-nothing-else-is-blocked"
+      },
+      "series": null,
+      "optional": true,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "archive-watch-lg",
+      "kind": "decide",
+      "title": "Decide whether Archive Watch goes on LG televisions",
+      "why": "The LG version builds from the same code as the Samsung one, but it has sat unsubmitted since August because it needs an LG seller account in your name and an LG television to test on.",
+      "step": "Tell an agent which.",
+      "link": {
+       "label": "Open LG Seller Lounge",
+       "url": "https://seller.lgappstv.com/"
+      },
+      "minutes": 5,
+      "blocks": "The LG Content Store submission.",
+      "source": {
+       "label": "SCRATCHPAD.md, Open owner items",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/main/SCRATCHPAD.md#open-owner-items-nothing-else-is-blocked"
+      },
+      "series": null,
+      "optional": true,
+      "waiting_on": null,
+      "choices": [
+       {
+        "label": "Not now; mark LG as skipped on purpose",
+        "note": "Samsung has reviewed the same kind of app since October with no answer",
+        "recommended": true
+       },
+       {
+        "label": "Yes; open an LG seller account and name a test television",
+        "note": "An agent prepares the rest",
+        "recommended": false
+       }
+      ]
+     }
+    ],
+    "waiting_on_others": [
+     {
+      "title": "The Samsung television app is in Samsung's hand certification; first sent October 3, replaced with version 1.49.2 on December 10",
+      "who": "Samsung",
+      "since": "2026-10-03",
+      "source": {
+       "label": "SCRATCHPAD.md, Open owner items",
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/main/SCRATCHPAD.md#open-owner-items-nothing-else-is-blocked"
+      }
+     },
+     {
+      "title": "Google Play is reviewing the change of the listing's contact email to the app's support address",
+      "who": "Google",
+      "since": "2026-12-18",
+      "source": {
+       "label": "Fleet loop log, December 18, 10:20 AM",
+       "url": "https://github.com/bhwilkoff/HumanShapedFleet/blob/main/LOOP.md"
+      }
+     }
+    ],
+    "counts": {
+     "for_you": 3,
+     "optional": 2,
+     "waiting_on_others": 2,
+     "dropped": 0
+    }
+   },
+   "standards": {
+    "stores": {
+     "state": "waiting",
+     "label": "In review",
+     "detail": "1.45.10 for Tizen has been with Samsung since October 3. Google Play and the App Store serve 1.52.23. Fire TV and Roku number releases differently, so the page cannot compare them.",
+     "link": "https://archivewatch.org/pulse/",
+     "who": "Samsung"
+    },
+    "checks": {
+     "state": "met",
+     "label": "Passing",
+     "detail": "None of the 34 automated checks that ran here is failing.",
+     "link": "https://github.com/bhwilkoff/Archive-Watch/actions",
+     "who": null
+    },
+    "health": {
+     "state": "met",
+     "label": "4.1 stars",
+     "detail": "Rated 4.4 on the App Store and 4.1 on Google Play, and no crash or review is over its line.",
+     "link": "https://archivewatch.org/pulse/",
+     "who": null
+    },
+    "template": {
+     "state": "met",
+     "label": "Current",
+     "detail": "Every shared file it takes from the template is current. It last took them on December 17.",
+     "link": "#/template",
+     "who": null
+    },
+    "pages": {
+     "state": "agent",
+     "label": "No deletion page",
+     "detail": "People can delete their account inside the app, and no page on its site says how.",
+     "link": "#/app/archive-watch",
+     "who": "An agent"
+    },
+    "address": {
+     "state": "agent",
+     "label": "Next release",
+     "detail": "Its site names support@archivewatch.org. The store listing and the review contact change with its next release, which is when they can be edited.",
+     "link": "https://github.com/bhwilkoff/HumanShapedFleet/issues/2",
+     "who": "An agent"
+    },
+    "announced": {
+     "state": "you",
+     "label": "2 not announced",
+     "detail": "1.52.23 (Apple TV, iPhone & iPad, Mac, and Google Play) and 1.0.82 (Roku) are live and neither announced nor marked as not announced on purpose. Announcing is your choice.",
+     "link": "https://github.com/bhwilkoff/Archive-Watch/blob/main/PROMOTION.md",
+     "who": "You"
+    },
+    "words": {
+     "state": "you",
+     "label": "2 to write",
+     "detail": "2 of your three pieces are still blank: the one line, the paragraph, and who the app is for. Only you write these.",
+     "link": "https://github.com/bhwilkoff/Archive-Watch/blob/main/PROMOTION.md",
+     "who": "You"
+    }
    }
   },
   {
@@ -2243,12 +2772,12 @@
    "github": {
     "private": false,
     "last_commit": {
-     "sha": "134f56a",
-     "date": "2026-12-21T10:32:52Z",
-     "subject": "Loop queue: 1.3.2 is uploaded to TestFlight and Play internal, and what waits on the owner",
-     "url": "https://github.com/bhwilkoff/Ear-Drama/commit/134f56a128d888be89eb157cc75035e9f912aefc"
+     "sha": "23e71db",
+     "date": "2026-12-21T21:35:30Z",
+     "subject": "Android 1.3.3 (versionCode 37) [skip ci]",
+     "url": "https://github.com/bhwilkoff/Ear-Drama/commit/23e71db0723917add86bdf5dbb6244fb4699bc3f"
     },
-    "commits_7d": 329,
+    "commits_7d": 334,
     "commits_7d_capped": false,
     "commits_30d": 500,
     "commits_30d_capped": true,
@@ -2271,8 +2800,8 @@
     "failing": []
    },
    "version": {
-    "version": "1.3.2",
-    "build": "273",
+    "version": "1.3.3",
+    "build": "274",
     "file": "AppVersion.xcconfig"
    },
    "pulse_data": null,
@@ -2585,7 +3114,7 @@
       ],
       "differs_count": 51,
       "template_total": 158,
-      "app_total": 446
+      "app_total": 448
      },
      "docs": {
       "in_both": 149,
@@ -2722,7 +3251,7 @@
       "dated": null,
       "source": {
        "label": "BACKLOG-LOOP.md, Batches",
-       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/BACKLOG-LOOP.md#L64"
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/BACKLOG-LOOP.md#L64"
       },
       "file": "BACKLOG-LOOP.md",
       "section": "Batches"
@@ -2735,7 +3264,7 @@
       "dated": "2026-11-23",
       "source": {
        "label": "BACKLOG-LOOP.md, Batches",
-       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/BACKLOG-LOOP.md#L77"
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/BACKLOG-LOOP.md#L77"
       },
       "file": "BACKLOG-LOOP.md",
       "section": "Batches"
@@ -2750,7 +3279,7 @@
       "dated": "2026-11-14",
       "source": {
        "label": "SCRATCHPAD.md, Waiting on you",
-       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/SCRATCHPAD.md#L22"
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/SCRATCHPAD.md#L22"
       },
       "file": "SCRATCHPAD.md",
       "section": "Waiting on you",
@@ -2764,7 +3293,7 @@
       "dated": null,
       "source": {
        "label": "SCRATCHPAD.md, Waiting on you",
-       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/SCRATCHPAD.md#L23"
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/SCRATCHPAD.md#L23"
       },
       "file": "SCRATCHPAD.md",
       "section": "Waiting on you",
@@ -2778,7 +3307,7 @@
       "dated": null,
       "source": {
        "label": "BACKLOG-LOOP.md, Waiting on the owner",
-       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/BACKLOG-LOOP.md#L272"
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/BACKLOG-LOOP.md#L272"
       },
       "file": "BACKLOG-LOOP.md",
       "section": "Waiting on the owner",
@@ -2792,7 +3321,7 @@
       "dated": null,
       "source": {
        "label": "LOOP-PLAN.md, Needs Ben",
-       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/LOOP-PLAN.md#L512"
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/LOOP-PLAN.md#L512"
       },
       "file": "LOOP-PLAN.md",
       "section": "Needs Ben",
@@ -2808,7 +3337,7 @@
       "dated": "2026-11-19",
       "source": {
        "label": "SCRATCHPAD.md, Open questions",
-       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/SCRATCHPAD.md#L79"
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/SCRATCHPAD.md#L79"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open questions"
@@ -2902,10 +3431,10 @@
      "LOOP-PLAN.md"
     ],
     "ticks": [],
-    "ref": "134f56a128d888be89eb157cc75035e9f912aefc",
+    "ref": "23e71db0723917add86bdf5dbb6244fb4699bc3f",
     "parity": {
      "file": "PARITY.md",
-     "under_way": 665,
+     "under_way": 666,
      "planned": [
       {
        "text": "TV Back returns to the item left, a focus ring in the control's own shape, and a first launch that draws the hero's box at once (P10, H10 contract; December 2026 audit F6, F23): planned on tvOS.",
@@ -2915,7 +3444,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/PARITY.md#L134"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/PARITY.md#L134"
        }
       },
       {
@@ -2928,7 +3457,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/PARITY.md#L147"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/PARITY.md#L147"
        }
       },
       {
@@ -2939,7 +3468,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/PARITY.md#L148"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/PARITY.md#L148"
        }
       },
       {
@@ -2950,7 +3479,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/PARITY.md#L161"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/PARITY.md#L161"
        }
       },
       {
@@ -2965,7 +3494,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/PARITY.md#L196"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/PARITY.md#L196"
        }
       },
       {
@@ -2976,7 +3505,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/PARITY.md#L202"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/PARITY.md#L202"
        }
       },
       {
@@ -2987,7 +3516,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/PARITY.md#L210"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/PARITY.md#L210"
        }
       },
       {
@@ -2999,7 +3528,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/PARITY.md#L211"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/PARITY.md#L211"
        }
       },
       {
@@ -3010,7 +3539,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/PARITY.md#L230"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/PARITY.md#L230"
        }
       },
       {
@@ -3024,7 +3553,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/PARITY.md#L233"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/PARITY.md#L233"
        }
       },
       {
@@ -3035,7 +3564,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/PARITY.md#L234"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/PARITY.md#L234"
        }
       },
       {
@@ -3046,7 +3575,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/PARITY.md#L296"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/PARITY.md#L296"
        }
       },
       {
@@ -3057,7 +3586,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/PARITY.md#L325"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/PARITY.md#L325"
        }
       },
       {
@@ -3068,7 +3597,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/PARITY.md#L373"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/PARITY.md#L374"
        }
       },
       {
@@ -3079,15 +3608,15 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/134f56a128d888be89eb157cc75035e9f912aefc/PARITY.md#L397"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/PARITY.md#L398"
        }
       }
      ]
     }
    },
    "work": {
-    "last_agent_work": "2026-12-21T10:32:52Z",
-    "last_commit": "2026-12-21T10:32:52Z",
+    "last_agent_work": "2026-12-21T19:24:46Z",
+    "last_commit": "2026-12-21T21:35:30Z",
     "weeks": [
      {
       "start": "2026-11-18T12:00:00Z",
@@ -3276,19 +3805,19 @@
      },
      {
       "start": "2026-12-16T12:00:00Z",
-      "hours": 40,
-      "agent_commits": 291,
+      "hours": 42,
+      "agent_commits": 295,
       "other_commits": 21,
-      "automated_commits": 3,
+      "automated_commits": 4,
       "upkeep_commits": 14,
       "ticks": 0,
       "sessions": [
        {
         "url": "https://claude.ai/code/session_01FPuSAoFmuXMc9kCCVRPtHm",
         "name": "December audit: the working file, the readers' lists, and the recording research",
-        "commits": 291,
+        "commits": 295,
         "first": "2026-12-18T16:08:54Z",
-        "last": "2026-12-21T10:32:52Z",
+        "last": "2026-12-21T19:24:46Z",
         "also_in": []
        }
       ],
@@ -3317,6 +3846,559 @@
       ]
      }
     ]
+   },
+   "handoff": {
+    "checked_on": "2026-12-21",
+    "stale": false,
+    "next": {
+     "title": "Write the screen-recording tours Apple's reviewer needs for version 1.3: joining a reading, a class with seat cards, and a finished recording.",
+     "why": "Apple rejected an earlier version in November for a missing recording, the 1.3 paperwork says none exists for the new flows and the tours are not written, and writing them needs no decision from you.",
+     "source": {
+      "label": "Next store version, section 3, item 2, and section 6",
+      "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/store/NEXT-VERSION.md"
+     }
+    },
+    "for_you": [
+     {
+      "id": "ear-drama-submit-1-3",
+      "kind": "decide",
+      "title": "Say when version 1.3 goes to Apple and Google",
+      "why": "Version 1.3 is the large December release (making a play together, seat cards for classes, downloads, a new sign-in page); 1.3.2 was uploaded to TestFlight and Play's internal track on December 21, nothing is in review at either store, and the agents will not submit without your word.",
+      "step": "Tell an agent which.",
+      "link": {
+       "label": "Open where the 1.3 release stands",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/LOOP-QUEUE.md"
+      },
+      "minutes": 5,
+      "blocks": "Nothing reaches the App Store or Google Play until you say so; the people using the app stay on 1.2.9.",
+      "source": {
+       "label": "1.3 loop queue, where it stands, December 21, 2026",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/LOOP-QUEUE.md"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": "The store words, the privacy label, and the iPhone and iPad checks below are best done first.",
+      "choices": [
+       {
+        "label": "Submit after the fresh review on December 23 and the iPhone checks",
+        "note": "The tap flows on the iPhone, the Duo, and the iPad are still unseen, and a first-time-user review is scheduled for that morning",
+        "recommended": true
+       },
+       {
+        "label": "Submit to Apple now with what has been seen",
+        "note": null,
+        "recommended": false
+       },
+       {
+        "label": "Hold 1.3 until January",
+        "note": null,
+        "recommended": false
+       }
+      ]
+     },
+     {
+      "id": "ear-drama-store-words-1-3",
+      "kind": "review",
+      "title": "Read and approve the store words for version 1.3",
+      "why": "The What's New text, the review notes, and the Google Play listing for 1.3 are drafts until you approve them, and one sentence is known to be wrong: the Apple TV description promises downloads for the car or a flight, and Apple TV has no downloads.",
+      "step": "Read sections 1 and 2 of the 1.3 paperwork and the two What's New files, change anything that does not sound like you, and replace the Apple TV sentence about downloads with your own. Also say yes or no to one new support-page sentence: a class made on 1.3 needs its students on 1.3.",
+      "link": {
+       "label": "Open the 1.3 store paperwork",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/store/NEXT-VERSION.md"
+      },
+      "minutes": 30,
+      "blocks": "The 1.3 submission; a reviewer who compares the Apple TV text to the app would find a false claim.",
+      "source": {
+       "label": "Next store version, section 8, what only the owner can do",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/store/NEXT-VERSION.md"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "ear-drama-privacy-label-1-3",
+      "kind": "do",
+      "title": "Set Apple's privacy label to match version 1.3",
+      "why": "Version 1.3 sends more to the server than 1.2 did (names a teacher types, voice takes passing to a director or teacher, a teacher's note to a student), Apple rejects an app whose label and behavior disagree, and the label can only be set by hand in your account.",
+      "step": "In App Store Connect, open Ear Drama, then App Privacy, and enter the rows from section 4 of the 1.3 paperwork. One row is your call: whether a teacher's short note to a student counts as \"Emails or Text Messages\" (the paperwork suggests yes, to be safe); tell an agent which you chose, because the app's own privacy file must say the same.",
+      "link": {
+       "label": "Open App Store Connect",
+       "url": "https://appstoreconnect.apple.com/apps"
+      },
+      "minutes": 30,
+      "blocks": "The 1.3 submission to Apple.",
+      "source": {
+       "label": "Next store version, section 4, App Privacy label",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/store/NEXT-VERSION.md"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "ear-drama-unblock-test-devices",
+      "kind": "do",
+      "title": "Remove the Ear Drama time limit on the iPhone 12",
+      "why": "On December 21 the final check of 1.3 on the iPhone 12 was covered by a Screen Time message, \"You've reached your limit on Ear Drama\", and the Duo and the iPad refused automated taps because each wanted its passcode, so the recording and reading flows of 1.3 have not been seen on any iPhone or iPad build that will ship.",
+      "step": "On the iPhone 12, open Settings, Screen Time, App Limits, and delete the limit on Ear Drama. Then unlock the iPhone Duo and the iPad once each and enter the passcode when the device asks to enable UI Automation. Tell an agent when all three are ready.",
+      "link": {
+       "label": "Open the Apple device pass notes",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/DEVICE-PASS-APPLE.md"
+      },
+      "minutes": 5,
+      "blocks": "The last device pass of 1.3 on iPhone and iPad, and the screen recording Apple's reviewer needs.",
+      "source": {
+       "label": "Apple device pass, final pass of 1.3.0, December 21, 2026",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/DEVICE-PASS-APPLE.md"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "ear-drama-google-play-setup",
+      "kind": "do",
+      "title": "Finish Google Play's setup questions so Ear Drama can be reviewed",
+      "why": "Ear Drama has never been sent to Google for review; version 1.3.2 sits on the internal test track, the listing words, screenshots, and a draft of the data safety answers are ready, and the remaining steps are declarations and an account that only you can give.",
+      "step": "In Play Console, open Ear Drama and finish App content, using the first-release page as your script. Four things need you in particular: create a test Google account for Google's reviewers and enter it under App access; accept the terms and answer the content rating questions; enter the data safety answers from the draft, choosing whether voice recordings count as shared (they pass through the server to a director, a teacher, or a reading room); and confirm the audience is 13 and over. Then approve the listing words. Which steps are already ticked could not be read from outside the console.",
+      "link": {
+       "label": "Open Play Console",
+       "url": "https://play.google.com/console"
+      },
+      "minutes": 60,
+      "blocks": "The first Android release cannot be sent to Google for review.",
+      "source": {
+       "label": "Google Play, the first public release, the five that matter most",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/store/PLAY-FIRST-RELEASE.md"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "ear-drama-takedown-records-statement",
+      "kind": "decide",
+      "title": "Decide how to correct what Apple was told about takedown records",
+      "why": "On December 1, 2026 the reply to Apple's reviewer said \"we do not keep the requester's details\" and the evidence page said \"we keep none of the requester's details\", but the server keeps a requester's name, email, and notice details until three years after the case closes, which is also what the privacy and take-down pages tell the public. The review notes drafted for version 1.3 on December 19 and 20 mention the take-down page and say nothing about how long records are kept, so the old sentence still stands uncorrected.",
+      "step": "Tell an agent which.",
+      "link": {
+       "label": "Open the reply that was sent to Apple",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/store/APP-REVIEW-5.2.3-REPLY.md"
+      },
+      "minutes": 5,
+      "blocks": "The review notes for version 1.3 cannot be called final until this sentence is settled.",
+      "source": {
+       "label": "The reply to App Review of December 1, 2026, and the server's takedown code",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/worker/src/takedown.js"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": [
+       {
+        "label": "Tell Apple the true sentence in the next release's review notes",
+        "note": "The public pages and the server already agree with each other",
+        "recommended": true
+       },
+       {
+        "label": "Change the server to erase a requester's details when a case closes",
+        "note": "The privacy and take-down pages change to match",
+        "recommended": false
+       },
+       {
+        "label": "Leave the old reply as it stands",
+        "note": null,
+        "recommended": false
+       }
+      ]
+     },
+     {
+      "id": "ear-drama-apple-tv-launch-time",
+      "kind": "decide",
+      "title": "Decide how Apple TV should start, now that it takes 8.7 seconds",
+      "why": "On a release build on the real Apple TV, 8.7 seconds pass before the remote can move anything, against the design's own rule of 2 seconds; the cause is the sidebar the design also requires, so one of the two rules has to give.",
+      "step": "Tell an agent which.",
+      "link": {
+       "label": "Open what still stands before 1.3",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/FIX-LIST-1.3.0.md"
+      },
+      "minutes": 5,
+      "blocks": "The Apple TV launch fix cannot be built until the rule is chosen; Google TV and Fire TV follow the same rule.",
+      "source": {
+       "label": "1.3 fix list, pending owner decisions, item 11",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/FIX-LIST-1.3.0.md"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": [
+       {
+        "label": "Ship 1.3 as it is and fix the slow start next",
+        "note": "Relaxes the 2 second rule for this release only",
+        "recommended": false
+       },
+       {
+        "label": "Change the Apple TV layout so the remote works within 2 seconds",
+        "note": "Drops or reworks the sidebar; holds 1.3 on Apple TV until built and seen",
+        "recommended": false
+       },
+       {
+        "label": "Keep the sidebar and change the rule to a longer time",
+        "note": null,
+        "recommended": false
+       }
+      ]
+     },
+     {
+      "id": "ear-drama-school-approval",
+      "kind": "decide",
+      "title": "Decide whether school approval opens with version 1.3",
+      "why": "A class with students under 13 cannot take a student until the school's approval is recorded, and the 1.3 paperwork found that switch unset, so a teacher or an Apple reviewer who taps School approval reads \"Not open yet.\"; an older note from December 17 says it was set, and the live setting could not be read from here.",
+      "step": "Tell an agent which.",
+      "link": {
+       "label": "Open the 1.3 store paperwork, section 3",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/store/NEXT-VERSION.md"
+      },
+      "minutes": 5,
+      "blocks": "Whether under-13 classes work in 1.3, and one of the five review risks named in the paperwork.",
+      "source": {
+       "label": "Next store version, section 3, item 1",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/store/NEXT-VERSION.md"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": [
+       {
+        "label": "Open school approval now, using the policy words approved November 21",
+        "note": "An agent sets the policy version on the server and checks it",
+        "recommended": false
+       },
+       {
+        "label": "Ship 1.3 with \"Not open yet.\" and open it later",
+        "note": "Classes for 13 and over work either way",
+        "recommended": false
+       }
+      ]
+     },
+     {
+      "id": "ear-drama-small-calls-1-3",
+      "kind": "decide",
+      "title": "Confirm the defaults on six small questions holding version 1.3",
+      "why": "Six small choices are recorded as yours, and each has a default the agents have left in place: Delete Ear Drama shown in the system's red although red otherwise means recording; no Settings command in the Mac menu; no Apple Watch app; Android backups of app data stay off; Android 10 stays the oldest Android served, which leaves out older Fire devices; and no application to Google's Teacher Approved program, which is for children's apps.",
+      "step": "Tell an agent whether the defaults stand, or which to change.",
+      "link": {
+       "label": "Open the list of pending decisions",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/FIX-LIST-1.3.0.md"
+      },
+      "minutes": 10,
+      "blocks": "Six rows of the 1.3 fix list stay open until answered.",
+      "source": {
+       "label": "1.3 fix list, pending owner decisions, items 1 and 6 to 10",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/FIX-LIST-1.3.0.md"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": [
+       {
+        "label": "Keep all six defaults",
+        "note": "Each is the cautious choice already in the build",
+        "recommended": true
+       },
+       {
+        "label": "Keep the defaults but talk through one or two",
+        "note": null,
+        "recommended": false
+       }
+      ]
+     },
+     {
+      "id": "ear-drama-siri-once",
+      "kind": "do",
+      "title": "Ask Siri to resume Ear Drama once on your iPhone",
+      "why": "The What's New text for 1.3 says Ear Drama works with Siri and Spotlight, and no one has ever driven either, because an agent cannot speak to Siri.",
+      "step": "On an iPhone with the 1.3 TestFlight build, say \"Resume Ear Drama\" to Siri, then search for a show by name in Spotlight. Tell an agent what happened.",
+      "link": {
+       "label": "Open the 1.3 store paperwork",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/store/NEXT-VERSION.md"
+      },
+      "minutes": 2,
+      "blocks": "Two claims in the 1.3 What's New text stay unproven.",
+      "source": {
+       "label": "Next store version, section 8",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/store/NEXT-VERSION.md"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "ear-drama-listen-to-sounds",
+      "kind": "do",
+      "title": "Listen through the 120 sounds offered for plays",
+      "why": "The sound library added on December 20 has every license checked, but no person has heard the 120 sounds, so a mislabeled or unpleasant one would reach classrooms as it is.",
+      "step": "Open the sound library in the app's recording studio (or the pack on archive.org) and play each sound once; note any that is wrong, mislabeled, or not fit for a class.",
+      "link": {
+       "label": "Open the sound pack on archive.org",
+       "url": "https://archive.org/details/eardrama-sounds-1"
+      },
+      "minutes": 60,
+      "blocks": null,
+      "source": {
+       "label": "1.3 fix list, release mechanics",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/FIX-LIST-1.3.0.md"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "ear-drama-copyright-agent-email",
+      "kind": "do",
+      "title": "Update the copyright agent record to the Ear Drama support address",
+      "why": "The take-down page now tells rights holders to write to support@eardrama.org, and the agent record at the U.S. Copyright Office should name the same email so a notice sent from either place reaches you; the record was registered in October with a personal address, and what it shows today could not be read from outside your account.",
+      "step": "Sign in to the Copyright Office's designated agent directory, open registration DMCA-1083942, and change the agent's email to support@eardrama.org. If it already says that, there is nothing to do.",
+      "link": {
+       "label": "Open the Copyright Office agent directory",
+       "url": "https://dmca.copyright.gov/osp/"
+      },
+      "minutes": 10,
+      "blocks": null,
+      "source": {
+       "label": "Pull request 6, store fields for the owner, item 4",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/pull/6"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "ear-drama-support-address-test",
+      "kind": "do",
+      "title": "Send one test message to the Ear Drama support address",
+      "why": "Every public page, the take-down form, and the security contact point to support@eardrama.org, the 1.3 store listings will too, and no note since December 18 records a message arriving there.",
+      "step": "From any other account, send a short message to support@eardrama.org and confirm it lands in the inbox you set up on December 18.",
+      "link": {
+       "label": "Open the Ear Drama support page",
+       "url": "https://eardrama.org/support/"
+      },
+      "minutes": 2,
+      "blocks": "The announcement checklist lists this as the first thing to confirm before telling listeners.",
+      "source": {
+       "label": "Announcement kit, Before any of it",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/promotion/announce-1.2.9/KIT.md"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "ear-drama-own-words",
+      "kind": "write",
+      "title": "Write who Ear Drama is for, one line, and one paragraph",
+      "why": "These three pieces are the only description of Ear Drama that will be used in public, they must be your own words, and all three are still empty.",
+      "step": "In the promotion notes, fill the three sections marked \"For the owner to write\": who it is for, one line, and a paragraph. Two things you have already said about schools and about re-recording are quoted there to start from.",
+      "link": {
+       "label": "Open the promotion notes",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/PROMOTION.md"
+      },
+      "minutes": 30,
+      "blocks": "The 1.2.9 announcement, a press page, and the Product Hunt launch in late January all wait for these words.",
+      "source": {
+       "label": "Promotion notes, the first three sections",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/PROMOTION.md"
+      },
+      "series": "own-words",
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "ear-drama-announce-1-2-9",
+      "kind": "write",
+      "title": "Tell listeners that Ear Drama is on iPhone and Mac",
+      "why": "Ear Drama has been on the App Store for iPhone and Mac since December 7, 2026 and no one has been told; you decided on December 17 to tell listeners, in your own words, posted by you. Version 1.2.9 is still the one people can get today, and the much larger version 1.3 is built and waiting for your word to submit.",
+      "step": "Open the announcement kit, which holds the checked facts for 1.2.9, a list of things not to promise, and the places old-time radio listeners gather. Either post now about what is live, or wait and announce 1.3 when Apple approves it; if you wait, ask an agent to refresh the kit's facts for 1.3 first. Then write a post for each place you choose, post it yourself, and give the links to an agent to record.",
+      "link": {
+       "label": "Open the announcement kit",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/promotion/announce-1.2.9/KIT.md"
+      },
+      "minutes": 60,
+      "blocks": null,
+      "source": {
+       "label": "Announcement kit for 1.2.9",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/promotion/announce-1.2.9/KIT.md"
+      },
+      "series": "announce",
+      "optional": false,
+      "waiting_on": "Your one line and paragraph come first, and the test message to the support address.",
+      "choices": null
+     },
+     {
+      "id": "ear-drama-photo-archive-keys",
+      "kind": "do",
+      "title": "Sign up for free photo archive keys for more pictures",
+      "why": "Keys from the National Archives, the New York Public Library, and the Digital Public Library of America would let the catalog find more photographs of shows and performers; nothing is worse if you never do this.",
+      "step": "Request a free API key from each of the three (each is a short sign-up form in your name), then hand the keys to an agent to store in the Keychain. No key for any of the three is in use today.",
+      "link": {
+       "label": "Open the list of what waits on you",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/LOOP-PLAN.md#L512"
+      },
+      "minutes": 30,
+      "blocks": null,
+      "source": {
+       "label": "Loop plan, Needs Ben",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/LOOP-PLAN.md#L512"
+      },
+      "series": null,
+      "optional": true,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "ear-drama-trademark",
+      "kind": "decide",
+      "title": "Decide whether to look into a trademark for the Ear Drama name",
+      "why": "In October you chose neither a clearance search nor a filing for now, with the note to look again before a public store release, and the app has been public on the App Store since December 7.",
+      "step": "A legal and money choice that is yours alone; the notes hold no new evidence either way.",
+      "link": {
+       "label": "Open the list of ideas set aside",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/SCRATCHPAD.md"
+      },
+      "minutes": 10,
+      "blocks": null,
+      "source": {
+       "label": "Scratchpad, Out of scope, the trademark row (Decision 060)",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/SCRATCHPAD.md"
+      },
+      "series": null,
+      "optional": true,
+      "waiting_on": null,
+      "choices": [
+       {
+        "label": "Leave it as it is",
+        "note": null,
+        "recommended": false
+       },
+       {
+        "label": "Ask for a clearance search",
+        "note": null,
+        "recommended": false
+       },
+       {
+        "label": "File for the trademark",
+        "note": null,
+        "recommended": false
+       }
+      ]
+     },
+     {
+      "id": "ear-drama-human-shaped-answers",
+      "kind": "write",
+      "title": "Write your answers in Ear Drama's human-shaped statement",
+      "why": "The statement that humanshaped.org reads for Ear Drama has the evidence filled in by an agent, and every answer and every line in your words has been blank since October 23, so its status stays \"working toward\".",
+      "step": "Open the statement and, for each principle, choose meets, not yet, or does not apply, and add a sentence or two of your own. Start with the line at the top that says what the app is for and who it is for.",
+      "link": {
+       "label": "Open the human-shaped statement",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/HUMAN-SHAPED.md"
+      },
+      "minutes": 60,
+      "blocks": null,
+      "source": {
+       "label": "Design loop, Owner: only you, item 5",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/DESIGN-LOOP.md"
+      },
+      "series": null,
+      "optional": true,
+      "waiting_on": null,
+      "choices": null
+     }
+    ],
+    "waiting_on_others": [
+     {
+      "title": "Apple's answer to the request to put Ear Drama in CarPlay",
+      "who": "Apple",
+      "since": "2026-11-14",
+      "source": {
+       "label": "Scratchpad, Waiting on you, item 10",
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/SCRATCHPAD.md#L22"
+      }
+     }
+    ],
+    "counts": {
+     "for_you": 15,
+     "optional": 3,
+     "waiting_on_others": 1,
+     "dropped": 0
+    }
+   },
+   "standards": {
+    "stores": {
+     "state": "agent",
+     "label": "1.3.3 not shipped",
+     "detail": "The code is at 1.3.3, and the App Store serves 1.2.9. This app has no Pulse page, so the page cannot see whether a newer version is in review.",
+     "link": "https://apps.apple.com/us/app/ear-drama/id6826401568",
+     "who": "An agent"
+    },
+    "checks": {
+     "state": "met",
+     "label": "Passing",
+     "detail": "None of the 21 automated checks that ran here is failing.",
+     "link": "https://github.com/bhwilkoff/Ear-Drama/actions",
+     "who": null
+    },
+    "health": {
+     "state": "unknown",
+     "label": "Not measured",
+     "detail": "This app has no Pulse page yet, so its ratings and crashes are not read.",
+     "link": null,
+     "who": null
+    },
+    "template": {
+     "state": "met",
+     "label": "Current",
+     "detail": "Every shared file it takes from the template is current. It last took them on December 17.",
+     "link": "#/template",
+     "who": null
+    },
+    "pages": {
+     "state": "met",
+     "label": "4 pages",
+     "detail": "Its support, privacy, account deletion, and takedown pages all answer on its own site.",
+     "link": "#/app/ear-drama",
+     "who": null
+    },
+    "address": {
+     "state": "agent",
+     "label": "Next release",
+     "detail": "Its site names support@eardrama.org. The store listing and the review contact change with its next release, which is when they can be edited. The App Store's support link goes to eardrama.org/credits/, not its support page.",
+     "link": "https://github.com/bhwilkoff/HumanShapedFleet/issues/2",
+     "who": "An agent"
+    },
+    "announced": {
+     "state": "you",
+     "label": "1 not announced",
+     "detail": "1.2.9 (App Store) is live and neither announced nor marked as not announced on purpose. Announcing is your choice.",
+     "link": "https://github.com/bhwilkoff/Ear-Drama/blob/main/PROMOTION.md",
+     "who": "You"
+    },
+    "words": {
+     "state": "you",
+     "label": "3 to write",
+     "detail": "3 of your three pieces are still blank: the one line, the paragraph, and who the app is for. Only you write these.",
+     "link": "https://github.com/bhwilkoff/Ear-Drama/blob/main/PROMOTION.md",
+     "who": "You"
+    }
    }
   },
   {
@@ -3345,14 +4427,14 @@
    "github": {
     "private": false,
     "last_commit": {
-     "sha": "4085307",
-     "date": "2026-12-21T02:28:37Z",
+     "sha": "ee3d5f3",
+     "date": "2026-12-21T19:19:47Z",
      "subject": "dailyboard: refresh static JSON + the day's published questions",
-     "url": "https://github.com/bhwilkoff/Tidbits-Trivia/commit/40853070fdb17072d8d4367e903a95eaa131be22"
+     "url": "https://github.com/bhwilkoff/Tidbits-Trivia/commit/ee3d5f37248ab8117c7f659500dbeeb4ecf43494"
     },
-    "commits_7d": 24,
+    "commits_7d": 25,
     "commits_7d_capped": false,
-    "commits_30d": 79,
+    "commits_30d": 80,
     "commits_30d_capped": false,
     "open_prs": 0,
     "open_issues": 0
@@ -3765,7 +4847,7 @@
       "dated": "2026-07-03",
       "source": {
        "label": "SCRATCHPAD.md, Next up",
-       "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/SCRATCHPAD.md#L1498"
+       "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/SCRATCHPAD.md#L1498"
       },
       "file": "SCRATCHPAD.md",
       "section": "Next up"
@@ -3778,7 +4860,7 @@
       "dated": "2026-07-01",
       "source": {
        "label": "SCRATCHPAD.md, Next up",
-       "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/SCRATCHPAD.md#L1516"
+       "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/SCRATCHPAD.md#L1516"
       },
       "file": "SCRATCHPAD.md",
       "section": "Next up"
@@ -3820,7 +4902,7 @@
      "AUTONOMOUS_PROGRESS.md"
     ],
     "ticks": [],
-    "ref": "40853070fdb17072d8d4367e903a95eaa131be22",
+    "ref": "ee3d5f37248ab8117c7f659500dbeeb4ecf43494",
     "parity": {
      "file": "PARITY.md",
      "under_way": 19,
@@ -3833,7 +4915,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/PARITY.md#L174"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/PARITY.md#L174"
        }
       },
       {
@@ -3847,7 +4929,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/PARITY.md#L231"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/PARITY.md#L231"
        }
       },
       {
@@ -3859,7 +4941,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/PARITY.md#L255"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/PARITY.md#L255"
        }
       },
       {
@@ -3871,7 +4953,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/PARITY.md#L256"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/PARITY.md#L256"
        }
       },
       {
@@ -3883,7 +4965,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/PARITY.md#L257"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/PARITY.md#L257"
        }
       },
       {
@@ -3895,7 +4977,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/PARITY.md#L258"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/PARITY.md#L258"
        }
       },
       {
@@ -3909,7 +4991,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/PARITY.md#L262"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/PARITY.md#L262"
        }
       },
       {
@@ -3923,7 +5005,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/PARITY.md#L314"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/PARITY.md#L314"
        }
       },
       {
@@ -3935,7 +5017,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/PARITY.md#L329"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/PARITY.md#L329"
        }
       },
       {
@@ -3947,7 +5029,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/PARITY.md#L331"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/PARITY.md#L331"
        }
       },
       {
@@ -3958,7 +5040,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/PARITY.md#L344"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/PARITY.md#L344"
        }
       },
       {
@@ -3970,7 +5052,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/PARITY.md#L355"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/PARITY.md#L355"
        }
       },
       {
@@ -3982,7 +5064,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/PARITY.md#L356"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/PARITY.md#L356"
        }
       },
       {
@@ -3994,7 +5076,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/PARITY.md#L357"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/PARITY.md#L357"
        }
       },
       {
@@ -4005,7 +5087,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/PARITY.md#L407"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/PARITY.md#L407"
        }
       },
       {
@@ -4016,7 +5098,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/PARITY.md#L408"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/PARITY.md#L408"
        }
       },
       {
@@ -4027,7 +5109,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/PARITY.md#L410"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/PARITY.md#L410"
        }
       },
       {
@@ -4038,7 +5120,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/PARITY.md#L423"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/PARITY.md#L423"
        }
       },
       {
@@ -4049,7 +5131,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/PARITY.md#L427"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/PARITY.md#L427"
        }
       },
       {
@@ -4060,7 +5142,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/40853070fdb17072d8d4367e903a95eaa131be22/PARITY.md#L440"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/ee3d5f37248ab8117c7f659500dbeeb4ecf43494/PARITY.md#L440"
        }
       }
      ]
@@ -4068,7 +5150,7 @@
    },
    "work": {
     "last_agent_work": "2026-12-17T17:06:29Z",
-    "last_commit": "2026-12-21T02:28:37Z",
+    "last_commit": "2026-12-21T19:19:47Z",
     "weeks": [
      {
       "start": "2026-11-18T12:00:00Z",
@@ -4208,7 +5290,7 @@
       "start": "2026-12-16T12:00:00Z",
       "hours": 6,
       "agent_commits": 8,
-      "other_commits": 6,
+      "other_commits": 7,
       "automated_commits": 0,
       "upkeep_commits": 8,
       "ticks": 0,
@@ -4247,6 +5329,286 @@
       ]
      }
     ]
+   },
+   "handoff": {
+    "checked_on": "2026-12-18",
+    "stale": false,
+    "next": {
+     "title": "Find which Google Play release still carries the old billing library and replace it",
+     "why": "Google Play says it will reject every Android update until the app uses Billing Library 8 or later, yet the repository has used 8.3.0 since August 29 and the current build is in production, so an older build is probably still active on a testing or television track.",
+     "source": {
+      "label": "Fleet rollout 2, Tidbits Trivia line",
+      "url": "https://github.com/bhwilkoff/HumanShapedFleet/issues/2"
+     }
+    },
+    "for_you": [
+     {
+      "id": "tidbits-trivia-play-data-safety",
+      "kind": "do",
+      "title": "Correct the Data safety answers for Tidbits Trivia on Google Play",
+      "why": "The form is your legal declaration, and the repository's record of it says no data is collected while the Android app creates an anonymous account for every install, takes an email address at Google sign-in, stores a notification address, and publishes names and scores.",
+      "step": "In Play Console, open Tidbits Trivia, then App content, then Data safety, and change the answers: data is collected, it is encrypted in transit, and people can ask for deletion at https://tidbitstrivia.com/support.html#delete-account. Declare name (the display name), email address, user IDs, in-app actions (scores and answers in shared games), and device or other IDs (the notification address), all for app functionality and none for advertising. Mark sign-in with Google or Apple as the way accounts are created. The full suggested list is in pull request 5.",
+      "link": {
+       "label": "Open Google Play Console",
+       "url": "https://play.google.com/console"
+      },
+      "minutes": 30,
+      "blocks": "An honest Play listing; an agent should also update the stored copy of these answers afterward so a later tool run does not put the old ones back.",
+      "source": {
+       "label": "Pull request 5, Store answers for you to change",
+       "url": "https://github.com/bhwilkoff/Tidbits-Trivia/pull/5"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "tidbits-trivia-apple-privacy-label",
+      "kind": "do",
+      "title": "Check the App Store privacy label against what Tidbits Trivia collects",
+      "why": "The label already declares email, name, and user ID, but it may be missing the notification address, Game Center identifier, and the scores and quizzes people publish, and only you can change that declaration.",
+      "step": "In App Store Connect, open Tidbits Trivia, then App Privacy, and compare the label with the privacy page at tidbitstrivia.com/privacy.html. Consider adding Device ID (the notification address), Gameplay Content or Other User Content (Daily results, shared quizzes, answers in live games), and Purchases. The agent who wrote the list was not sure how Apple classes a notification address, so read Apple's definition before adding it.",
+      "link": {
+       "label": "Open App Store Connect",
+       "url": "https://appstoreconnect.apple.com/apps"
+      },
+      "minutes": 10,
+      "blocks": null,
+      "source": {
+       "label": "Pull request 5, Store answers for you to change",
+       "url": "https://github.com/bhwilkoff/Tidbits-Trivia/pull/5"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "tidbits-trivia-announce-1-10-0",
+      "kind": "decide",
+      "title": "Decide whether to announce version 1.10.0 of Tidbits Trivia",
+      "why": "Version 1.10.0 went live on Apple on December 17 with dark mode, larger text, and iPhone Duo layouts, and nobody has been told.",
+      "step": null,
+      "link": {
+       "label": "Open the promotion notes on GitHub",
+       "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/main/PROMOTION.md#announced"
+      },
+      "minutes": 5,
+      "blocks": null,
+      "source": {
+       "label": "PROMOTION.md, Announced",
+       "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/main/PROMOTION.md#announced"
+      },
+      "series": "announce",
+      "optional": false,
+      "waiting_on": null,
+      "choices": [
+       {
+        "label": "Post about it yourself",
+        "note": "Your one line comes first, because a post needs it",
+        "recommended": false
+       },
+       {
+        "label": "Not announced, on purpose",
+        "note": "An agent records it",
+        "recommended": false
+       }
+      ]
+     },
+     {
+      "id": "tidbits-trivia-owner-words",
+      "kind": "write",
+      "title": "Write your one line, paragraph, and who Tidbits Trivia is for",
+      "why": "Every announcement, store page, and press note is meant to start from your own words, and all three places are still empty.",
+      "step": "Open the promotion notes and fill in three sections: Who it is for, One line, and Paragraph. Lines already used elsewhere are quoted under each heading for you to keep, change, or reject.",
+      "link": {
+       "label": "Edit the promotion notes on GitHub",
+       "url": "https://github.com/bhwilkoff/Tidbits-Trivia/edit/main/PROMOTION.md"
+      },
+      "minutes": 30,
+      "blocks": "Any announcement of the app, including the one for 1.10.0.",
+      "source": {
+       "label": "PROMOTION.md, One line",
+       "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/main/PROMOTION.md#one-line"
+      },
+      "series": "own-words",
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "tidbits-trivia-record-retention",
+      "kind": "decide",
+      "title": "Decide how long old games and unused anonymous accounts are kept",
+      "why": "The privacy page says nothing about how long duel, live room, and anonymous account records stay, because the code never removes them and no rule was ever set.",
+      "step": "Tell an agent which.",
+      "link": {
+       "label": "Read the question in pull request 5",
+       "url": "https://github.com/bhwilkoff/Tidbits-Trivia/pull/5"
+      },
+      "minutes": 5,
+      "blocks": null,
+      "source": {
+       "label": "Pull request 5, Left for you to decide, item 2",
+       "url": "https://github.com/bhwilkoff/Tidbits-Trivia/pull/5"
+      },
+      "series": null,
+      "optional": true,
+      "waiting_on": null,
+      "choices": [
+       {
+        "label": "Keep records until the person deletes their account",
+        "note": "What happens today; needs one sentence on the privacy page",
+        "recommended": false
+       },
+       {
+        "label": "Remove finished games and untouched anonymous accounts after a year",
+        "note": "Needs a cleanup job",
+        "recommended": false
+       }
+      ]
+     },
+     {
+      "id": "tidbits-trivia-deletion-proof",
+      "kind": "decide",
+      "title": "Decide what proof to accept when someone emails to delete an account",
+      "why": "The support page promises to delete an account for anyone who emails a display name and device, and a person who never signed in cannot prove the account is theirs, so someone could ask to delete another player's records.",
+      "step": "Tell an agent which.",
+      "link": {
+       "label": "Open the support page",
+       "url": "https://tidbitstrivia.com/support.html#delete-account"
+      },
+      "minutes": 5,
+      "blocks": null,
+      "source": {
+       "label": "Pull request 5, Left for you to decide, item 3",
+       "url": "https://github.com/bhwilkoff/Tidbits-Trivia/pull/5"
+      },
+      "series": null,
+      "optional": true,
+      "waiting_on": null,
+      "choices": [
+       {
+        "label": "Delete by email only from the address the person signed in with",
+        "note": "Everyone else uses the Delete Account button in the app, the only proof the app can check",
+        "recommended": true
+       },
+       {
+        "label": "Keep accepting a display name and device",
+        "note": "Nobody can prove those are theirs",
+        "recommended": false
+       }
+      ]
+     },
+     {
+      "id": "tidbits-trivia-game-center-challenges",
+      "kind": "decide",
+      "title": "Decide whether Game Center challenges stay in Tidbits Trivia",
+      "why": "Version 1.10.0 shipped with Apple's older way of receiving a friend's challenge, which Apple has replaced, and you ruled on December 16 that the next version either adopts the new way or drops challenges.",
+      "step": "Tell an agent which.",
+      "link": {
+       "label": "Read the December 16 rulings",
+       "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/main/SCRATCHPAD.md#next-version-owner-rulings-2026-12-16"
+      },
+      "minutes": 5,
+      "blocks": "Removing the last compiler warning in the Apple build.",
+      "source": {
+       "label": "SCRATCHPAD.md, Next version (owner rulings, 2026-12-16)",
+       "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/main/SCRATCHPAD.md#next-version-owner-rulings-2026-12-16"
+      },
+      "series": null,
+      "optional": true,
+      "waiting_on": null,
+      "choices": [
+       {
+        "label": "Keep challenges, moved to Apple's new way",
+        "note": "An agent does the move; the definitions are set up in App Store Connect",
+        "recommended": false
+       },
+       {
+        "label": "Drop challenges; keep leaderboards and achievements",
+        "note": "Removes the old code and the last compiler warning",
+        "recommended": false
+       }
+      ]
+     }
+    ],
+    "waiting_on_others": [
+     {
+      "title": "Google is reviewing the new contact email on the Play listing",
+      "who": "Google",
+      "since": "2026-12-18",
+      "source": {
+       "label": "Fleet LOOP.md, After the loop: Play Console, and the rest recorded",
+       "url": "https://github.com/bhwilkoff/HumanShapedFleet/blob/main/LOOP.md"
+      }
+     }
+    ],
+    "counts": {
+     "for_you": 4,
+     "optional": 3,
+     "waiting_on_others": 1,
+     "dropped": 0
+    }
+   },
+   "standards": {
+    "stores": {
+     "state": "met",
+     "label": "1.10.0",
+     "detail": "Every store it is in serves 1.10.0, the same version as the code. This app has no Pulse page, so the page cannot see whether a newer version is in review.",
+     "link": "https://apps.apple.com/us/app/tidbits-trivia/id6782202277",
+     "who": null
+    },
+    "checks": {
+     "state": "met",
+     "label": "Passing",
+     "detail": "None of the 13 automated checks that ran here is failing.",
+     "link": "https://github.com/bhwilkoff/Tidbits-Trivia/actions",
+     "who": null
+    },
+    "health": {
+     "state": "unknown",
+     "label": "Not measured",
+     "detail": "This app has no Pulse page yet, so its ratings and crashes are not read.",
+     "link": null,
+     "who": null
+    },
+    "template": {
+     "state": "met",
+     "label": "Current",
+     "detail": "Every shared file it takes from the template is current. It last took them on December 17.",
+     "link": "#/template",
+     "who": null
+    },
+    "pages": {
+     "state": "met",
+     "label": "5 pages",
+     "detail": "Its support, privacy, terms, refunds, and account deletion pages all answer on its own site.",
+     "link": "#/app/tidbits-trivia",
+     "who": null
+    },
+    "address": {
+     "state": "agent",
+     "label": "Next release",
+     "detail": "Its site names support@tidbitstrivia.com. The store listing and the review contact change with its next release, which is when they can be edited.",
+     "link": "https://github.com/bhwilkoff/HumanShapedFleet/issues/2",
+     "who": "An agent"
+    },
+    "announced": {
+     "state": "you",
+     "label": "1 not announced",
+     "detail": "1.10.0 (App Store) is live and neither announced nor marked as not announced on purpose. Announcing is your choice.",
+     "link": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/main/PROMOTION.md",
+     "who": "You"
+    },
+    "words": {
+     "state": "you",
+     "label": "3 to write",
+     "detail": "3 of your three pieces are still blank: the one line, the paragraph, and who the app is for. Only you write these.",
+     "link": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/main/PROMOTION.md",
+     "who": "You"
+    }
    }
   },
   {
@@ -4993,6 +6355,175 @@
       ]
      }
     ]
+   },
+   "handoff": {
+    "checked_on": "2026-12-18",
+    "stale": false,
+    "next": {
+     "title": "Bring the code for version 1.51, which is live in the App Store, into the main line of the repository.",
+     "why": "The release that people downloaded on November 29 was built from a side branch that was never merged, so the main line still says 1.50 and the next release built from it would undo the media, reader, and posting fixes; the merge conflicts with the December 18 contact changes and will come to you as a pull request to read and merge.",
+     "source": {
+      "label": "The unmerged release branch, five commits ahead of main",
+      "url": "https://github.com/bhwilkoff/Bsky-Dreams/compare/main...claude/peaceful-heisenberg-ut9ubw"
+     }
+    },
+    "for_you": [
+     {
+      "id": "bsky-dreams-web-sign-in-storage",
+      "kind": "decide",
+      "title": "Decide how the web app keeps people signed in",
+      "why": "On the web, a person's Bluesky handle and App Password are saved unencrypted in the browser, so anyone who can open that browser, a browser extension, or a harmful script that ever got onto the page could read them and post, read, and message as that person until the App Password is revoked; the iPhone app keeps them in the Keychain and is not affected.",
+      "step": "Tell an agent which.",
+      "link": {
+       "label": "Open the decision that chose browser storage",
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f7751bde33ae7ec1ffb8deb4926a580647f1ea36/DECISIONS.md#L134"
+      },
+      "minutes": 5,
+      "blocks": "No agent will change how sign-in works on the web until you choose.",
+      "source": {
+       "label": "The web sign-in code, which saves the handle and App Password",
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f7751bde33ae7ec1ffb8deb4926a580647f1ea36/js/auth.js#L106-L113"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": [
+       {
+        "label": "Stop saving the App Password; keep only the session",
+        "note": "People sign in again now and then; removes the most valuable thing in the browser",
+        "recommended": true
+       },
+       {
+        "label": "Leave it as it is",
+        "note": "The privacy page already says so, and an App Password can be revoked at Bluesky",
+        "recommended": false
+       },
+       {
+        "label": "Move the web app to Bluesky's own sign-in page",
+        "note": "The app never sees a password; a larger change, for later",
+        "recommended": false
+       }
+      ]
+     },
+     {
+      "id": "bsky-dreams-announce-1-51",
+      "kind": "decide",
+      "title": "Announce version 1.51, or mark it not announced on purpose",
+      "why": "Version 1.51 has been in the App Store since November 29 with no record of anyone being told, and the promotion plan says you post by hand in your own words.",
+      "step": null,
+      "link": {
+       "label": "Open the promotion notes at Announced",
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f7751bde33ae7ec1ffb8deb4926a580647f1ea36/PROMOTION.md#L42"
+      },
+      "minutes": 5,
+      "blocks": null,
+      "source": {
+       "label": "Promotion notes, Announced",
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f7751bde33ae7ec1ffb8deb4926a580647f1ea36/PROMOTION.md#L42"
+      },
+      "series": "announce",
+      "optional": false,
+      "waiting_on": null,
+      "choices": [
+       {
+        "label": "Post once from your own Bluesky account",
+        "note": "Give an agent the link to record",
+        "recommended": false
+       },
+       {
+        "label": "Not announced, on purpose",
+        "note": "An agent records it",
+        "recommended": false
+       }
+      ]
+     },
+     {
+      "id": "bsky-dreams-your-words",
+      "kind": "write",
+      "title": "Write who Bsky Dreams is for, its one line, and its paragraph",
+      "why": "These three pieces are reused, dated and unchanged, wherever the app is described, and agents are not allowed to write them for you.",
+      "step": "Open the promotion notes, read the earlier sentences of yours quoted under each of the three headings, and keep, change, or replace each one. Edit the file on GitHub or say the words to an agent to record with the date.",
+      "link": {
+       "label": "Open the promotion notes",
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f7751bde33ae7ec1ffb8deb4926a580647f1ea36/PROMOTION.md#L5"
+      },
+      "minutes": 10,
+      "blocks": "A press page, directory listings, and any later announcement wait on these words.",
+      "source": {
+       "label": "Promotion notes, the three sections marked for the owner to write",
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f7751bde33ae7ec1ffb8deb4926a580647f1ea36/PROMOTION.md#L5"
+      },
+      "series": "own-words",
+      "optional": true,
+      "waiting_on": null,
+      "choices": null
+     }
+    ],
+    "waiting_on_others": [],
+    "counts": {
+     "for_you": 2,
+     "optional": 1,
+     "waiting_on_others": 0,
+     "dropped": 0
+    }
+   },
+   "standards": {
+    "stores": {
+     "state": "met",
+     "label": "1.51",
+     "detail": "The stores serve 1.51, which is newer than the 1.50 written in the code's version file.",
+     "link": "https://apps.apple.com/us/app/bsky-dreams/id6760909675",
+     "who": null
+    },
+    "checks": {
+     "state": "met",
+     "label": "Passing",
+     "detail": "None of the 2 automated checks that ran here is failing.",
+     "link": "https://github.com/bhwilkoff/Bsky-Dreams/actions",
+     "who": null
+    },
+    "health": {
+     "state": "unknown",
+     "label": "Not measured",
+     "detail": "This app has no Pulse page yet, so its ratings and crashes are not read.",
+     "link": null,
+     "who": null
+    },
+    "template": {
+     "state": "met",
+     "label": "Current",
+     "detail": "Every shared file it takes from the template is current. It last took them on December 17.",
+     "link": "#/template",
+     "who": null
+    },
+    "pages": {
+     "state": "met",
+     "label": "2 pages",
+     "detail": "Its support and privacy pages all answer on its own site. It has no accounts of its own, so it needs no deletion page.",
+     "link": "#/app/bsky-dreams",
+     "who": null
+    },
+    "address": {
+     "state": "agent",
+     "label": "Next release",
+     "detail": "Its site names support@bskydreams.com. The store listing and the review contact change with its next release, which is when they can be edited. The App Store's support link goes to github.com/bhwilkoff/Bsky-Dreams/issues, not its support page.",
+     "link": "https://github.com/bhwilkoff/HumanShapedFleet/issues/2",
+     "who": "An agent"
+    },
+    "announced": {
+     "state": "you",
+     "label": "1 not announced",
+     "detail": "1.51 (App Store) is live and neither announced nor marked as not announced on purpose. Announcing is your choice.",
+     "link": "https://github.com/bhwilkoff/Bsky-Dreams/blob/main/PROMOTION.md",
+     "who": "You"
+    },
+    "words": {
+     "state": "you",
+     "label": "3 to write",
+     "detail": "3 of your three pieces are still blank: the one line, the paragraph, and who the app is for. Only you write these.",
+     "link": "https://github.com/bhwilkoff/Bsky-Dreams/blob/main/PROMOTION.md",
+     "who": "You"
+    }
    }
   },
   {
@@ -5023,7 +6554,7 @@
     },
     "commits_7d": 6,
     "commits_7d_capped": false,
-    "commits_30d": 205,
+    "commits_30d": 189,
     "commits_30d_capped": false,
     "open_prs": 1,
     "open_issues": 0
@@ -5879,6 +7410,284 @@
     "declined": [],
     "owner_slots_open": 3,
     "unannounced": []
+   },
+   "handoff": {
+    "checked_on": "2026-12-18",
+    "stale": false,
+    "next": {
+     "title": "Make deleting an account also end the person's Sign in with Apple link, which Apple's review expects before version 1.0 can be submitted.",
+     "why": "The log found on November 24 that the app keeps nothing it could use to tell Apple the account is gone, said this needs a design before submission, and nothing since shows it was done.",
+     "source": {
+      "label": "Progress log, finding for the App Store submission, November 24, 2026",
+      "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/AUTONOMOUS_PROGRESS.md#L2235"
+     }
+    },
+    "for_you": [
+     {
+      "id": "centmemo-maker-line",
+      "kind": "review",
+      "title": "Read the one sentence about you on CentMemo's support page",
+      "why": "An agent wrote a sentence that speaks about you on a public page, and nothing that speaks for you goes live until you have put it in your own words or approved it.",
+      "step": "Open the pull request, read the one added sentence on the Support page, then either edit it into your own words and merge, merge it as it is, or close it.",
+      "link": {
+       "label": "Open the pull request",
+       "url": "https://github.com/bhwilkoff/CentMemo/pull/6"
+      },
+      "minutes": 2,
+      "blocks": null,
+      "source": {
+       "label": "Pull request 6, one quiet maker line",
+       "url": "https://github.com/bhwilkoff/CentMemo/pull/6"
+      },
+      "series": "maker-line",
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "centmemo-review-phone",
+      "kind": "do",
+      "title": "Give a phone number Apple's reviewer can call about CentMemo",
+      "why": "App Store Connect refuses to save the reviewer's notes without a contact phone number, so version 1.0 cannot be submitted until one is there.",
+      "step": "In App Store Connect, open CentMemo, version 1.0, App Review Information, and type a phone number with its country code. Or tell an agent the number in a session and it will set it; the number is kept only in App Store Connect, never in the public repository.",
+      "link": {
+       "label": "Open CentMemo in App Store Connect",
+       "url": "https://appstoreconnect.apple.com/apps/6837824241/distribution"
+      },
+      "minutes": 2,
+      "blocks": "The reviewer's notes cannot be saved and version 1.0 cannot be submitted.",
+      "source": {
+       "label": "App Review notes for CentMemo 1.0, first paragraph",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/docs/store/REVIEW-NOTES.md"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "centmemo-listing-words",
+      "kind": "write",
+      "title": "Put the App Store listing for CentMemo into your own words",
+      "why": "The subtitle, promotional text, and description were assembled by an agent from sentences of yours and are held as a draft, because no agent-written copy goes on the store page.",
+      "step": "Open the listing draft, edit the subtitle, promotional text, description, and keywords until they are yours, then tell an agent to publish the listing. The same words can serve as your one line and paragraph in the promotion notes.",
+      "link": {
+       "label": "Open the listing draft",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/docs/store/LISTING.md"
+      },
+      "minutes": 10,
+      "blocks": "Version 1.0 cannot be submitted without the listing text.",
+      "source": {
+       "label": "App Store listing draft",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/docs/store/LISTING.md"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "centmemo-privacy-answers",
+      "kind": "do",
+      "title": "Publish CentMemo's App Privacy answers in App Store Connect",
+      "why": "The answers about what data the app collects were saved on November 22 but not published, because publishing is your legal statement that they are accurate; this could not be re-read from the store today.",
+      "step": "In App Store Connect, open CentMemo, App Privacy, read the four answers (email address, other financial info, other user content, and user ID, each for app functionality only and not for tracking), and press Publish. Ask an agent first to re-check the answer about location, which the log flagged after the map search was added.",
+      "link": {
+       "label": "Open App Privacy for CentMemo",
+       "url": "https://appstoreconnect.apple.com/apps/6837824241/distribution/privacy"
+      },
+      "minutes": 5,
+      "blocks": "Version 1.0 cannot be submitted until the privacy answers are published.",
+      "source": {
+       "label": "Progress log, App Privacy labels answered, not published",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/AUTONOMOUS_PROGRESS.md#L903"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "centmemo-wallet-clip",
+      "kind": "do",
+      "title": "Record yourself signing in and connecting Apple Wallet on your iPhone",
+      "why": "The recording for Apple's reviewer was made on a test phone with no Apple Card, so only your phone can show Sign in with Apple and the Wallet connection really working.",
+      "step": "On your own iPhone, start the iOS screen recording, open CentMemo, sign in with Apple, tap Connect Apple Wallet in Settings, stop the recording, and hand the clip to an agent. Check that no balance or purchase you would not want Apple to see is on screen.",
+      "link": {
+       "label": "Open the note about what the recording still needs",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/AUTONOMOUS_PROGRESS.md#L806"
+      },
+      "minutes": 10,
+      "blocks": "The review recording for version 1.0 is incomplete without it.",
+      "source": {
+       "label": "Progress log, what the App Store submission still needs",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/AUTONOMOUS_PROGRESS.md#L806"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "centmemo-entitlement-correction",
+      "kind": "do",
+      "title": "Send Apple the correction about what CentMemo reads from Wallet",
+      "why": "The original request to Apple said the app reads balances and payment due dates and promised deletion within 30 days of access being turned off, which does not match what the app does, and a search of your mail on December 18 found no message sent in that conversation since November 23.",
+      "step": "In Gmail, open Drafts, find the reply in the FinanceKit conversation with Apple's Wallet Entitlements team that an agent drafted on December 9, read it, change anything that is not how you would say it, and send it.",
+      "link": {
+       "label": "Open Gmail drafts",
+       "url": "https://mail.google.com/mail/#drafts"
+      },
+      "minutes": 5,
+      "blocks": null,
+      "source": {
+       "label": "Wallet data compliance notes, Open, item 2",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/docs/store/FINANCEKIT-COMPLIANCE.md#L55"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "centmemo-security-program",
+      "kind": "review",
+      "title": "Approve the security plan that Apple's Wallet terms require",
+      "why": "Apple's terms for Wallet data require a written security program owned by a named person, and the one written on December 9 says at its top that you have not yet approved it.",
+      "step": "Read the security program, then tell an agent that it is approved or what to change, and say whether two-step sign-in is turned on for your Supabase, GitHub, Cloudflare, Apple, and domain accounts, which the plan promises and no agent can check.",
+      "link": {
+       "label": "Open the security program",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/docs/SECURITY-PROGRAM.md"
+      },
+      "minutes": 10,
+      "blocks": null,
+      "source": {
+       "label": "Security program, opening paragraph and the line on two-factor sign-in",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/docs/SECURITY-PROGRAM.md#L53"
+      },
+      "series": null,
+      "optional": false,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "centmemo-claude-test",
+      "kind": "do",
+      "title": "Ask Claude about your CentMemo memos, in a chat and on schedule",
+      "why": "You added the connector on November 22 and no note says it was ever used by a real person, and since December 9 only Sign in with Apple is accepted, so nobody has seen Claude renew its own access, least of all in a scheduled task where you are not there to sign in again.",
+      "step": "In Claude, ask one question that needs CentMemo, such as which purchases this month have no memo yet. Then set up one scheduled task that asks the same thing tomorrow. Tell an agent whether each one answered.",
+      "link": {
+       "label": "Open Claude",
+       "url": "https://claude.ai/"
+      },
+      "minutes": 10,
+      "blocks": null,
+      "source": {
+       "label": "Scratchpad, Blocked on Ben",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/SCRATCHPAD.md#L35"
+      },
+      "series": null,
+      "optional": true,
+      "waiting_on": null,
+      "choices": null
+     },
+     {
+      "id": "centmemo-directory-status",
+      "kind": "do",
+      "title": "Check whether the Claude directory submission for CentMemo was sent",
+      "why": "You and an agent filled the form on November 22 and the last note leaves the acknowledgments, the reviewer password, and the Submit button to you; nothing in the repository says it was submitted or that Anthropic replied, and only your Claude account can show which.",
+      "step": "Signed in to Claude, open the directory's manage page and look at the CentMemo entry. Tell an agent whether it shows a draft, a submission in review, or a listing. If it is still a draft, the promotion notes say the directory comes after the app is in the store, so it can wait.",
+      "link": {
+       "label": "Open the directory's manage page",
+       "url": "https://claude.ai/directory/manage"
+      },
+      "minutes": 2,
+      "blocks": null,
+      "source": {
+       "label": "Progress log, the directory form filled with the owner, November 22, 2026",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/AUTONOMOUS_PROGRESS.md#L943"
+      },
+      "series": null,
+      "optional": true,
+      "waiting_on": null,
+      "choices": null
+     }
+    ],
+    "waiting_on_others": [
+     {
+      "title": "Apple's answer on whether Wallet data may be included in the Claude connector. The first reply on December 9 did not answer the question, and your narrower follow-up went out on December 10.",
+      "who": "Apple Developer Support",
+      "since": "2026-12-10",
+      "source": {
+       "label": "The question sent to Apple Developer Support, and its status",
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/docs/store/DEVELOPER-SUPPORT-QUESTION.md"
+      }
+     }
+    ],
+    "counts": {
+     "for_you": 7,
+     "optional": 2,
+     "waiting_on_others": 1,
+     "dropped": 0
+    }
+   },
+   "standards": {
+    "stores": {
+     "state": "agent",
+     "label": "Not listed yet",
+     "detail": "The code is at 1.0.45, and no store lists this app yet. This app has no Pulse page, so the page cannot see whether a newer version is in review.",
+     "link": null,
+     "who": "An agent"
+    },
+    "checks": {
+     "state": "met",
+     "label": "Passing",
+     "detail": "None of the 5 automated checks that ran here is failing.",
+     "link": "https://github.com/bhwilkoff/CentMemo/actions",
+     "who": null
+    },
+    "health": {
+     "state": "unknown",
+     "label": "Not measured",
+     "detail": "This app has no Pulse page yet, so its ratings and crashes are not read.",
+     "link": null,
+     "who": null
+    },
+    "template": {
+     "state": "met",
+     "label": "Current",
+     "detail": "Every shared file it takes from the template is current. It last took them on December 17.",
+     "link": "#/template",
+     "who": null
+    },
+    "pages": {
+     "state": "met",
+     "label": "3 pages",
+     "detail": "Its support, privacy, and terms pages all answer on its own site.",
+     "link": "#/app/centmemo",
+     "who": null
+    },
+    "address": {
+     "state": "met",
+     "label": "Same everywhere",
+     "detail": "Its site, store listing, and review contact all name hello@centmemo.com.",
+     "link": "https://github.com/bhwilkoff/HumanShapedFleet/issues/2",
+     "who": null
+    },
+    "announced": {
+     "state": "na",
+     "label": "",
+     "detail": "Does not apply yet: no store serves a release of this app, so there is nothing to announce.",
+     "link": null,
+     "who": null
+    },
+    "words": {
+     "state": "you",
+     "label": "3 to write",
+     "detail": "3 of your three pieces are still blank: the one line, the paragraph, and who the app is for. Only you write these.",
+     "link": "https://github.com/bhwilkoff/CentMemo/blob/main/PROMOTION.md",
+     "who": "You"
+    }
    }
   },
   {
@@ -5909,7 +7718,7 @@
     },
     "commits_7d": 21,
     "commits_7d_capped": false,
-    "commits_30d": 83,
+    "commits_30d": 78,
     "commits_30d_capped": false,
     "open_prs": 1,
     "open_issues": 0
@@ -6691,7 +8500,66 @@
     "history": true,
     "window_days": 35
    },
-   "promotion": null
+   "promotion": null,
+   "handoff": null,
+   "standards": {
+    "stores": {
+     "state": "na",
+     "label": "",
+     "detail": "Does not apply: Universal App Template is not an app people install or visit.",
+     "link": null,
+     "who": null
+    },
+    "checks": {
+     "state": "met",
+     "label": "Passing",
+     "detail": "None of the 5 automated checks that ran here is failing.",
+     "link": "https://github.com/bhwilkoff/UniversalAppTemplate/actions",
+     "who": null
+    },
+    "health": {
+     "state": "na",
+     "label": "",
+     "detail": "Does not apply: Universal App Template is not an app people install or visit.",
+     "link": null,
+     "who": null
+    },
+    "template": {
+     "state": "na",
+     "label": "",
+     "detail": "Does not apply: this is the template itself.",
+     "link": null,
+     "who": null
+    },
+    "pages": {
+     "state": "na",
+     "label": "",
+     "detail": "Does not apply: Universal App Template is not an app people install or visit.",
+     "link": null,
+     "who": null
+    },
+    "address": {
+     "state": "na",
+     "label": "",
+     "detail": "Does not apply: Universal App Template is not an app people install or visit.",
+     "link": null,
+     "who": null
+    },
+    "announced": {
+     "state": "na",
+     "label": "",
+     "detail": "Does not apply: Universal App Template is not an app people install or visit.",
+     "link": null,
+     "who": null
+    },
+    "words": {
+     "state": "na",
+     "label": "",
+     "detail": "Does not apply: Universal App Template is not an app people install or visit.",
+     "link": null,
+     "who": null
+    }
+   }
   },
   {
    "id": "universal-app-skills",
@@ -6950,7 +8818,66 @@
     "history": true,
     "window_days": 35
    },
-   "promotion": null
+   "promotion": null,
+   "handoff": null,
+   "standards": {
+    "stores": {
+     "state": "na",
+     "label": "",
+     "detail": "Does not apply: Universal App Skills is not an app people install or visit.",
+     "link": null,
+     "who": null
+    },
+    "checks": {
+     "state": "met",
+     "label": "Passing",
+     "detail": "Its one automated check is passing.",
+     "link": "https://github.com/bhwilkoff/universal-app-skills/actions",
+     "who": null
+    },
+    "health": {
+     "state": "na",
+     "label": "",
+     "detail": "Does not apply: Universal App Skills is not an app people install or visit.",
+     "link": null,
+     "who": null
+    },
+    "template": {
+     "state": "met",
+     "label": "Current",
+     "detail": "All 84 of the owner's skills match the template.",
+     "link": "#/template",
+     "who": null
+    },
+    "pages": {
+     "state": "na",
+     "label": "",
+     "detail": "Does not apply: Universal App Skills is not an app people install or visit.",
+     "link": null,
+     "who": null
+    },
+    "address": {
+     "state": "na",
+     "label": "",
+     "detail": "Does not apply: Universal App Skills is not an app people install or visit.",
+     "link": null,
+     "who": null
+    },
+    "announced": {
+     "state": "na",
+     "label": "",
+     "detail": "Does not apply: Universal App Skills is not an app people install or visit.",
+     "link": null,
+     "who": null
+    },
+    "words": {
+     "state": "na",
+     "label": "",
+     "detail": "Does not apply: Universal App Skills is not an app people install or visit.",
+     "link": null,
+     "who": null
+    }
+   }
   }
  ],
  "pull_requests": [
@@ -7520,5 +9447,59 @@
   "Ben",
   "you",
   "the owner"
- ]
+ ],
+ "standard_columns": [
+  {
+   "key": "stores",
+   "name": "In the stores"
+  },
+  {
+   "key": "checks",
+   "name": "Checks"
+  },
+  {
+   "key": "health",
+   "name": "Health"
+  },
+  {
+   "key": "template",
+   "name": "Template"
+  },
+  {
+   "key": "pages",
+   "name": "Public pages"
+  },
+  {
+   "key": "address",
+   "name": "One address"
+  },
+  {
+   "key": "announced",
+   "name": "Announced"
+  },
+  {
+   "key": "words",
+   "name": "Your words"
+  }
+ ],
+ "handoff_series": {
+  "own-words": {
+   "kind": "write",
+   "title": "Write what each app is, and who it is for, yourself",
+   "why": "Every announcement, store page, and press note starts from these, and no agent may write them for you.",
+   "step": "For each app, open its promotion notes and write three things: who it is for, one line, and one paragraph. Your earlier sentences are quoted there to start from."
+  },
+  "announce": {
+   "kind": "decide",
+   "title": "Announce each new release, or leave it quiet on purpose",
+   "why": "Releases have gone out with nobody told, and each should be either announced by you or recorded as left quiet.",
+   "step": "For each app, post in your own words and give an agent the link, or say \"not announced, on purpose\"."
+  },
+  "maker-line": {
+   "kind": "review",
+   "title": "Read the one sentence about you that an agent wrote",
+   "why": "It would appear on a public page and speaks about you, so it waits until you have read it or put it in your own words.",
+   "step": "Open each pull request, read the one added sentence, then edit it, merge it, or close it."
+  }
+ }
 }
