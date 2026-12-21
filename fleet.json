@@ -98,7 +98,6 @@
       },
       "public": {
         "support_address": "support@archivewatch.org",
-        "support_address_note": "Named in pull request 15 (fleet/public-pages); its pages show the owner's own addresses until that merges.",
         "pull_requests": [
           {
             "repository": "bhwilkoff/Archive-Watch",
@@ -167,7 +166,6 @@
       },
       "public": {
         "support_address": "support@eardrama.org",
-        "support_address_note": "Named in pull request 6 (fleet/public-pages); it receives no mail until forwarding is set up at the domain's DNS host.",
         "pull_requests": [
           {
             "repository": "bhwilkoff/Ear-Drama",
@@ -248,7 +246,6 @@
       },
       "public": {
         "support_address": "support@tidbitstrivia.com",
-        "support_address_note": "Named in pull request 5 (fleet/public-pages); the domain has no mail exchanger yet.",
         "pull_requests": [
           {
             "repository": "bhwilkoff/Tidbits-Trivia",
@@ -313,7 +310,6 @@
       },
       "public": {
         "support_address": "support@bskydreams.com",
-        "support_address_note": "Named in pull request 131 (fleet/public-pages); the domain's mail is hosted at Google.",
         "pull_requests": [
           {
             "repository": "bhwilkoff/Bsky-Dreams",

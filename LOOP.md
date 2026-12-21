@@ -17,12 +17,12 @@ found, work done, state left.
 - [x] (c) Store and product health on the page (Archive Watch publishes Pulse; the other apps read No Pulse yet).
 - [x] (d) Template version stamp, sync channel (tools/template_sync.json in the template; tools/sync_apps.py here), and AGENTS.md in every app.
 - [x] (e) Reusable workflows: secrets-check, retry-infra-failures, and workflow-health live in the template and four apps call them; build and release workflows are later candidates (the template's docs/maintaining/REUSABLE-WORKFLOWS.md).
-- [ ] (f) Rollouts as issues.
-- [ ] (g) Changelog, showcase, support pages, post drafts.
-- [ ] (h) Weekly digest.
-- [ ] (i) A next action for every app, from its scratchpad, parity gaps, store state, and open work (decision 9).
-- [ ] (j) Agent work per app per week: commits, pull requests, and loops (decision 9).
-- [ ] (k) The week's attention: which apps have had work and which are due, to spread each week's allowance (decision 9).
+- [x] (f) Rollouts as issues.
+- [x] (g) Changelog, showcase, support pages, post drafts.
+- [x] (h) Weekly digest.
+- [x] (i) A next action for every app, from its scratchpad, parity gaps, store state, and open work (decision 9).
+- [x] (j) Agent work per app per week: commits, pull requests, and loops (decision 9).
+- [x] (k) The week's attention: which apps have had work and which are due, to spread each week's allowance (decision 9).
 
 ## Waiting on the owner
 

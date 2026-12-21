@@ -142,7 +142,10 @@ holds the shape, the lengths, and a ban on file names, code names ("P4",
 "D15b"), and jargon in titles. The collector drops a hand-off whose check
 says it is done (a merged or closed pull request) and reports a file older
 than fourteen days as stale. An agent that leaves something for the owner
-adds a hand-off; the weekly reviewer rereads each file against the app.
+adds a hand-off. `python3 tools/handoffs_due.py` lists the hand-offs whose source
+file has changed since it was quoted, so a session rereads only those.
+Whether the weekly reviewer does that rereading is the owner's decision,
+because it adds usage.
 
 ### As built, December 21, 2026
 

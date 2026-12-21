@@ -18,7 +18,7 @@
    "step": "Tell an agent which.",
    "link": {
     "label": "Open where the 1.3 release stands",
-    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/LOOP-QUEUE.md"
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/2bef255fa7b316c691b1ab90d35c64a8302455ec/docs/audit/2026-12/LOOP-QUEUE.md"
    },
    "minutes": 5,
    "blocks": "Nothing reaches the App Store or Google Play until you say so; the people using the app stay on 1.2.9.",
@@ -26,7 +26,7 @@
    "waiting_on": "The store words, the privacy label, and the iPhone and iPad checks below are best done first.",
    "source": {
     "label": "1.3 loop queue, where it stands, December 21, 2026",
-    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/LOOP-QUEUE.md"
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/2bef255fa7b316c691b1ab90d35c64a8302455ec/docs/audit/2026-12/LOOP-QUEUE.md"
    },
    "check": {
     "type": "none"
@@ -177,7 +177,7 @@
    "step": "Tell an agent which.",
    "link": {
     "label": "Open what still stands before 1.3",
-    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/FIX-LIST-1.3.0.md"
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/2bef255fa7b316c691b1ab90d35c64a8302455ec/docs/audit/2026-12/FIX-LIST-1.3.0.md"
    },
    "minutes": 5,
    "blocks": "The Apple TV launch fix cannot be built until the rule is chosen; Google TV and Fire TV follow the same rule.",
@@ -185,7 +185,7 @@
    "waiting_on": null,
    "source": {
     "label": "1.3 fix list, pending owner decisions, item 11",
-    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/FIX-LIST-1.3.0.md"
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/2bef255fa7b316c691b1ab90d35c64a8302455ec/docs/audit/2026-12/FIX-LIST-1.3.0.md"
    },
    "check": {
     "type": "none"
@@ -244,7 +244,7 @@
    "step": "Tell an agent whether the defaults stand, or which to change.",
    "link": {
     "label": "Open the list of pending decisions",
-    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/FIX-LIST-1.3.0.md"
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/2bef255fa7b316c691b1ab90d35c64a8302455ec/docs/audit/2026-12/FIX-LIST-1.3.0.md"
    },
    "minutes": 10,
    "blocks": "Six rows of the 1.3 fix list stay open until answered.",
@@ -252,7 +252,7 @@
    "waiting_on": null,
    "source": {
     "label": "1.3 fix list, pending owner decisions, items 1 and 6 to 10",
-    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/FIX-LIST-1.3.0.md"
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/2bef255fa7b316c691b1ab90d35c64a8302455ec/docs/audit/2026-12/FIX-LIST-1.3.0.md"
    },
    "check": {
     "type": "none"
@@ -306,7 +306,7 @@
    "waiting_on": null,
    "source": {
     "label": "1.3 fix list, release mechanics",
-    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/FIX-LIST-1.3.0.md"
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/2bef255fa7b316c691b1ab90d35c64a8302455ec/docs/audit/2026-12/FIX-LIST-1.3.0.md"
    },
    "check": {
     "type": "none"
