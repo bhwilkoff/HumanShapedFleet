@@ -1,0 +1,24 @@
+{
+  "app": "hill-app",
+  "checked_on": "2026-11-20",
+  "next": null,
+  "for_you": [
+    {
+      "id": "hill-app-own-words",
+      "kind": "write",
+      "series": "own-words",
+      "title": "Write your one line and paragraph for Hill App",
+      "why": "Nothing can be announced in your voice until these exist.",
+      "step": "Open the promotion notes and fill in the two blank places.",
+      "link": {"label": "Open Hill App's promotion notes", "url": "https://github.com/example/hill-app/blob/main/PROMOTION.md"},
+      "minutes": 60,
+      "blocks": null,
+      "optional": false,
+      "waiting_on": null,
+      "source": {"label": "Promotion notes", "url": "https://github.com/example/hill-app/blob/main/PROMOTION.md"},
+      "check": {"type": "none"}
+    }
+  ],
+  "waiting_on_others": [],
+  "retired": []
+}

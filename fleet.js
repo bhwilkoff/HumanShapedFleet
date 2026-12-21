@@ -691,7 +691,128 @@ function featuresFor(app) {
   return { parity: par, questions: n.questions || [], reviews, issues, declined: n.declined || 0, underWay: (n.parity && n.parity.under_way) || 0 };
 }
 
-if (typeof module !== "undefined") module.exports = { surfaceFacts, unannouncedRelease, rolloutsBehind, currentWeek, usageThisWeek, candidates, nextFor, needsYou, dueOrder, dueScore, DUE, barScale, promptFor, featuresFor, acceptedReport, evaluate, fmtTime, fmtDay, fmtDayTime, shortDay, nothingKnown, storesLine, pulseLines, takesPlugins, syncLine, upstreamSummary, pullSummary, TIER_NAMES, RULES, THRESHOLDS, attention, staleness, versionLike, versionTag, commitCount, storeLinks, platformName };
+/* ------------------------------------------------- the Fleet view (DESIGN.md section 0) */
+
+const STANDARDS = [
+  { key: "stores", name: "In the stores" },
+  { key: "checks", name: "Checks" },
+  { key: "health", name: "Health" },
+  { key: "template", name: "Template" },
+  { key: "pages", name: "Public pages" },
+  { key: "address", name: "One address" },
+  { key: "announced", name: "Announced" },
+  { key: "words", name: "Your words" },
+];
+const STATE_WORDS = { met: "Met", agent: "An agent can do it", you: "Only you can do it", waiting: "Waiting on someone else", na: "Does not apply", unknown: "Not measured" };
+const KIND_GROUPS = [{ kind: "decide", name: "Decide" }, { kind: "review", name: "Review" }, { kind: "do", name: "Do by hand" }, { kind: "write", name: "Write" }];
+const CARD_LIMIT = 5;
+const longDay = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
+
+function standardOf(app, key) {
+  return (app.standards && app.standards[key]) || { state: "unknown", label: "Not collected", detail: "This standard has not been collected yet. It fills in at the next collection.", link: null, who: null };
+}
+
+/* The grid's rows: the apps, then the template and the skills repository. */
+function gridRows(data) {
+  const all = (data.apps || []).filter((a) => a.active !== false);
+  return { apps: all.filter((a) => a.kind === "app"), tooling: all.filter((a) => a.kind !== "app") };
+}
+
+/* How many apps meet each standard, out of the apps it applies to. */
+function standardCounts(data) {
+  const out = {};
+  for (const { key } of STANDARDS) {
+    const cells = gridRows(data).apps.map((a) => standardOf(a, key)).filter((s) => s.state !== "na");
+    out[key] = { met: cells.filter((s) => s.state === "met").length, of: cells.length };
+  }
+  return out;
+}
+
+function timeWords(minutes) {
+  if (minutes < 60) return `about ${plural(minutes, "minute", "minutes")}`;
+  const hours = Math.round(minutes / 30) / 2;
+  return hours === 1 ? "about an hour" : `about ${hours} hours`;
+}
+
+/* Hand-offs as cards. Items that share a `series` become one card listing each app; its words come
+   from handoffs/_series.json, or from its first item. Order: what blocks other work, then the shortest. */
+function forYouCards(data) {
+  const series = data.handoff_series || {};
+  const cards = [], optional = [], waiting = [], dates = [];
+  const bySeries = {};
+  const kindRank = (k) => Math.max(0, KIND_GROUPS.findIndex((g) => g.kind === k));
+  let files = 0, staleFiles = 0;
+  (data.apps || []).forEach((app, order) => {
+    const hf = app.handoff;
+    if (!hf) return;
+    files += 1;
+    if (hf.stale) staleFiles += 1;
+    if (hf.checked_on) dates.push(hf.checked_on);
+    for (const w of hf.waiting_on_others || []) waiting.push({ ...w, app: app.id, name: app.name });
+    for (const item of hf.for_you || []) {
+      const row = { app: app.id, name: app.name, item, stale: !!hf.stale, checked_on: hf.checked_on, order };
+      const list = item.optional ? optional : cards;
+      const key = item.series ? `${item.optional ? "o" : "r"}:${item.series}` : null;
+      if (key && bySeries[key]) { bySeries[key].rows.push(row); continue; }
+      const card = { id: item.id, series: item.series || null, rows: [row] };
+      if (key) bySeries[key] = card;
+      list.push(card);
+    }
+  });
+  const finish = (c) => {
+    const first = c.rows[0].item;
+    const s = c.rows.length > 1 ? series[c.series] || {} : {};
+    const many = c.rows.length > 1;
+    return { ...c, many, kind: s.kind || first.kind, title: s.title || first.title, why: s.why || first.why,
+      step: many ? (s.step || (series[c.series] ? null : first.step)) : first.step,
+      choices: many ? null : first.choices || null,
+      minutes: c.rows.reduce((n, r) => n + (r.item.minutes || 0), 0),
+      blocks: c.rows.some((r) => r.item.blocks) };
+  };
+  const rank = (a, b) => (a.blocks ? 0 : 1) - (b.blocks ? 0 : 1) || a.minutes - b.minutes || kindRank(a.kind) - kindRank(b.kind) || a.rows[0].order - b.rows[0].order;
+  const done = cards.map(finish).sort(rank);
+  dates.sort();
+  waiting.sort((a, b) => String(a.since || "9").localeCompare(String(b.since || "9")));
+  return { cards: done, optional: optional.map(finish).sort(rank), waiting, files, staleFiles,
+    checked: dates.length ? { oldest: dates[0], newest: dates[dates.length - 1] } : null };
+}
+
+/* Cards under Decide, Review, Do by hand, and Write; only groups that hold something. */
+function groupCards(cards) {
+  return KIND_GROUPS.map((g) => ({ ...g, cards: cards.filter((c) => c.kind === g.kind) })).filter((g) => g.cards.length);
+}
+
+function fleetSummary(data) {
+  const rows = gridRows(data).apps;
+  const counts = standardCounts(data);
+  const fy = forYouCards(data);
+  return { apps: rows.length, met: Object.values(counts).reduce((n, c) => n + c.met, 0), of: Object.values(counts).reduce((n, c) => n + c.of, 0),
+    forYou: fy.cards.length, collected: data.collected_at || null };
+}
+
+const PROMPT_TAIL = ["Read AGENTS.md (or CLAUDE.md where there is none) and SCRATCHPAD.md first.",
+  "Check first that this is still true. Do this one item, verify it the way the", "app's docs say, and record it in SCRATCHPAD.md."];
+
+/* The prompt for an app's written next step: its title, why, and source, and nothing invented. */
+function handoffPrompt(app, data) {
+  const nx = app.handoff && app.handoff.next;
+  if (!nx) return null;
+  const fleet = (data && data.fleet_repository) || "bhwilkoff/HumanShapedFleet";
+  return [`Work on ${app.name} (${app.repository}, branch ${app.branch}).`,
+    "The fleet page lists this as next:", nx.title, `Why: ${nx.why}`,
+    `Source: ${nx.source.label}, ${nx.source.url}`, ...PROMPT_TAIL,
+    `If this leaves something only the owner can do, write it for a person in handoffs/${app.id}.json`,
+    `in ${fleet}, in the shape its DESIGN.md gives, and set a new next step there.`].join("\n");
+}
+
+/* The prompt for one cell of the grid that an agent can close. */
+function standardPrompt(app, column, std) {
+  const link = std.link ? (std.link.startsWith("#") ? `https://bhwilkoff.github.io/HumanShapedFleet/${std.link}` : std.link) : "";
+  return [`Work on ${app.name} (${app.repository}, branch ${app.branch}).`,
+    `The fleet page shows this under "${column}":`, std.detail, link, ...PROMPT_TAIL].filter((l) => l !== "").join("\n");
+}
+
+if (typeof module !== "undefined") module.exports = { STANDARDS, STATE_WORDS, KIND_GROUPS, CARD_LIMIT, standardOf, gridRows, standardCounts, timeWords, forYouCards, groupCards, fleetSummary, handoffPrompt, standardPrompt, surfaceFacts, unannouncedRelease, rolloutsBehind, currentWeek, usageThisWeek, candidates, nextFor, needsYou, dueOrder, dueScore, DUE, barScale, promptFor, featuresFor, acceptedReport, evaluate, fmtTime, fmtDay, fmtDayTime, shortDay, nothingKnown, storesLine, pulseLines, takesPlugins, syncLine, upstreamSummary, pullSummary, TIER_NAMES, RULES, THRESHOLDS, attention, staleness, versionLike, versionTag, commitCount, storeLinks, platformName };
 
 /* ------------------------------------------------------------------ page */
 
@@ -704,7 +825,7 @@ if (typeof document !== "undefined") (function () {
   let usage = { state: "none", doc: null };
 
   const VIEWS = [
-    { id: "now", label: "Now", path: "#/", test: (h) => h === "" || h === "#/" || h === "#" },
+    { id: "fleet", label: "Fleet", path: "#/", test: (h) => h === "" || h === "#/" || h === "#" || /^#\/for-you$/.test(h) },
     { id: "work", label: "Agent work", path: "#/work", test: (h) => /^#\/work(\/|$)/.test(h) },
     { id: "apps", label: "Apps", path: "#/apps", test: (h) => /^#\/apps?(\/|$)/.test(h) },
     { id: "prs", label: "Pull requests", path: "#/prs", test: (h) => /^#\/prs$/.test(h) },
@@ -748,11 +869,11 @@ if (typeof document !== "undefined") (function () {
 
   /* ----------------------------------------------------------- header and tabs */
 
-  function weekLine() {
+  function weekLine(withCollected = true) {
     const w = currentWeek(data);
     const parts = [];
     if (w) parts.push(`This week, ${fmtWeekday(w.start, tz())} ${fmtDayTime(w.start, tz())} to ${fmtWeekday(w.end, tz())} ${fmtDayTime(w.end, tz())}`);
-    if (data.collected_at) parts.push(`Collected ${localDate(data.collected_at, tz()) === todayLocal() ? "" : fmtDay(data.collected_at, tz()) + ", "}${fmtTime(data.collected_at, tz())}`);
+    if (data.collected_at && withCollected) parts.push(`Collected ${localDate(data.collected_at, tz()) === todayLocal() ? "" : fmtDay(data.collected_at, tz()) + ", "}${fmtTime(data.collected_at, tz())}`);
     weekEl.textContent = parts.join(" · ");
     if (data.digest) weekEl.append(" · ", link(data.digest.url, "This week's digest"));
   }
@@ -803,10 +924,37 @@ if (typeof document !== "undefined") (function () {
 
   const dialogHost = () => document.getElementById("promptdialog") || document.body.appendChild(h("dialog", { id: "promptdialog" }));
 
-  function copyButton(app, next, unverified) {
+  const copyButton = (app, next, unverified) => textCopyButton(() => promptFor(app, next, { unverified, today: todayLocal() }));
+
+  function quoteBlock(item, clamp) {
+    return h("p", { class: `quote${clamp ? " clamp" : ""}`, text: item.quoted ? `“${item.text}”` : item.text });
+  }
+
+  function sourceLine(item, extra) {
+    const bits = [srcLink(item.source)];
+    if (item.verified) bits.push(`verified ${shortDay(item.verified)}`);
+    else if (item.dated) bits.push(h("span", { class: days(item.dated, new Date()) > THRESHOLDS.oldNextDays ? "old" : null }, `dated ${shortDay(item.dated)}`));
+    return h("p", { class: "source muted" }, bits.flatMap((b, i) => (i ? [" · ", b] : [b])), extra || null);
+  }
+
+  /* -------------------------------------------------------------------- Fleet */
+
+  const MARKS = {
+    met: () => [svgEl("circle", { cx: 7, cy: 7, r: 4.5, fill: "currentColor" })],
+    agent: () => [svgEl("circle", { cx: 7, cy: 7, r: 4, fill: "none", stroke: "currentColor", "stroke-width": 1.6 })],
+    you: () => [svgEl("rect", { x: 2.5, y: 2.5, width: 9, height: 9, fill: "currentColor" })],
+    waiting: () => [svgEl("circle", { cx: 7, cy: 7, r: 5, fill: "none", stroke: "currentColor", "stroke-width": 1.3 }),
+      svgEl("polyline", { points: "7,4 7,7.2 9.3,8.4", fill: "none", stroke: "currentColor", "stroke-width": 1.3, "stroke-linecap": "round", "stroke-linejoin": "round" })],
+    na: () => [svgEl("line", { x1: 3.5, y1: 7, x2: 10.5, y2: 7, stroke: "currentColor", "stroke-width": 1.6, "stroke-linecap": "round" })],
+    unknown: () => [svgEl("path", { d: "M4.6 5.2a2.4 2.4 0 1 1 3.6 2.1c-.8.5-1.2.9-1.2 1.8", fill: "none", stroke: "currentColor", "stroke-width": 1.5, "stroke-linecap": "round" }),
+      svgEl("circle", { cx: 7, cy: 11.6, r: 0.95, fill: "currentColor" })],
+  };
+  const mark = (state) => svgEl("svg", { class: "mark", width: 14, height: 14, viewBox: "0 0 14 14", "aria-hidden": "true", focusable: "false" }, ...(MARKS[state] || MARKS.unknown)());
+
+  function textCopyButton(getText) {
     const btn = h("button", { type: "button", class: "copy" }, "Copy prompt");
     btn.addEventListener("click", async () => {
-      const text = promptFor(app, next, { unverified, today: todayLocal() });
+      const text = getText();
       try {
         await navigator.clipboard.writeText(text);
         btn.textContent = "Copied";
@@ -823,125 +971,227 @@ if (typeof document !== "undefined") (function () {
     return btn;
   }
 
-  function quoteBlock(item, clamp) {
-    return h("p", { class: `quote${clamp ? " clamp" : ""}`, text: item.quoted ? `“${item.text}”` : item.text });
+  /* The app's written next step when it has one; otherwise the older prompt built from its notes. */
+  function appCopyButton(app) {
+    if (app.handoff && app.handoff.next) return textCopyButton(() => handoffPrompt(app, data));
+    return copyButton(app, nextFor(app, data), needsYou(data).unverified[app.id]);
   }
 
-  function sourceLine(item, extra) {
-    const bits = [srcLink(item.source)];
-    if (item.verified) bits.push(`verified ${shortDay(item.verified)}`);
-    else if (item.dated) bits.push(h("span", { class: days(item.dated, new Date()) > THRESHOLDS.oldNextDays ? "old" : null }, `dated ${shortDay(item.dated)}`));
-    return h("p", { class: "source muted" }, bits.flatMap((b, i) => (i ? [" · ", b] : [b])), extra || null);
+  function linkWords(url) {
+    if (url.startsWith("#/app/")) return "See this app's page";
+    if (url.startsWith("#/template")) return "See the Template view";
+    if (/\/pull\/\d+/.test(url)) return "Open the pull request";
+    if (/\/issues\/\d+/.test(url)) return "Open the list of what is left";
+    if (/\/actions/.test(url)) return "Open the checks";
+    if (/PROMOTION\.md/.test(url)) return "Open the promotion notes";
+    if (/apps\.apple\.com/.test(url)) return "Open the App Store listing";
+    if (/\/pulse\/?$/.test(url)) return "Open Pulse";
+    return "Open the page";
   }
 
-  /* ---------------------------------------------------------------------- Now */
+  function whoWords(std) {
+    if (std.state === "agent") return "An agent can do this.";
+    if (std.state === "you") return "Only you can do this.";
+    if (std.state === "waiting") return `Waiting on ${std.who || "someone else"}.`;
+    return null;
+  }
 
-  function needsYouBlock() {
-    const n = needsYou(data);
-    const checked = `Checked pull requests, Pulse, and ${plural((data.apps || []).filter(isActiveApp).length, "app's notes", "apps' notes")}.`;
-    const ul = h("div", { class: "rows needs" });
-    for (const r of n.rows) {
-      r.items.forEach((item, i) => ul.append(h("div", { class: "row" },
-        h("h3", { class: "who" }, i === 0 ? link(`#/app/${r.app}`, r.name) : ""),
-        h("div", { class: "what" }, quoteBlock(item, true), sourceLine(item)))));
-    }
+  function standardDetail(app, col, std) {
+    const who = whoWords(std);
+    return h("div", { class: "gd" },
+      h("p", { class: "gdtext" }, h("strong", { text: `${col.name}. ` }), std.detail, who ? ` ${who}` : ""),
+      h("p", { class: "gdact" },
+        std.link ? link(std.link, linkWords(std.link), "go") : null,
+        std.state === "agent" ? textCopyButton(() => standardPrompt(app, col.name, std)) : null));
+  }
+
+  function cellButton(app, col, std) {
+    return h("button", { type: "button", class: `cell s-${std.state}`, "aria-expanded": "false", "data-app": app.id, "data-key": col.key },
+      mark(std.state),
+      h("span", { class: "vh", text: `${STATE_WORDS[std.state] || STATE_WORDS.unknown}${std.label ? ": " : ""}` }),
+      std.state === "you" ? h("span", { class: "celltext" }, h("strong", { text: "You" }), std.label ? ` · ${std.label}` : "") : h("span", { class: "celltext", text: std.label || "" }));
+  }
+
+  function grid() {
+    const rows = gridRows(data);
+    const counts = standardCounts(data);
+    const span = STANDARDS.length + 1;
+    const table = h("table", { class: "grid", role: "table" });
+    const close = () => {
+      table.querySelectorAll("tr.gdrow").forEach((r) => r.remove());
+      table.querySelectorAll('button.cell[aria-expanded="true"]').forEach((b) => b.setAttribute("aria-expanded", "false"));
+    };
+    const toggle = (btn, app, col, std) => {
+      const was = btn.getAttribute("aria-expanded") === "true";
+      close();
+      if (was) return;
+      btn.setAttribute("aria-expanded", "true");
+      const tr = h("tr", { class: "gdrow", role: "row" }, h("td", { colspan: span, role: "cell", id: "griddetail" }, standardDetail(app, col, std)));
+      btn.setAttribute("aria-controls", "griddetail");
+      btn.closest("tr").after(tr);
+    };
+    const row = (app) => {
+      const cells = STANDARDS.map((col) => ({ col, std: standardOf(app, col.key) }));
+      const applies = cells.filter((c) => c.std.state !== "na");
+      const met = applies.filter((c) => c.std.state === "met").length;
+      return h("tr", { role: "row" },
+        h("th", { scope: "row", role: "rowheader" }, link(`#/app/${app.id}`, app.name), h("span", { class: "metcount muted", text: `${met} of ${applies.length} met` })),
+        cells.map(({ col, std }) => {
+          const btn = cellButton(app, col, std);
+          btn.addEventListener("click", () => toggle(btn, app, col, std));
+          btn.addEventListener("keydown", (e) => { if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") close(); });
+          return h("td", { role: "cell", class: `c-${std.state}`, "data-col": col.name }, btn);
+        }));
+    };
+    table.append(
+      h("thead", { role: "rowgroup" }, h("tr", { role: "row" }, h("th", { scope: "col", role: "columnheader" }, h("span", { class: "vh", text: "App" })),
+        STANDARDS.map((c) => h("th", { scope: "col", role: "columnheader", text: c.name })))),
+      h("tbody", { role: "rowgroup" }, rows.apps.map(row)),
+      rows.tooling.length ? h("tbody", { role: "rowgroup", class: "tooling" },
+        h("tr", { role: "row", class: "divider" }, h("th", { colspan: span, scope: "colgroup", role: "columnheader", text: "Tooling" })),
+        rows.tooling.map(row)) : null,
+      h("tfoot", { role: "rowgroup" }, h("tr", { role: "row" }, h("th", { scope: "row", role: "rowheader", text: "Apps meeting it" }),
+        STANDARDS.map((c) => h("td", { role: "cell", "data-col": c.name, text: counts[c.key].of ? `${counts[c.key].met} of ${counts[c.key].of}` : "" })))));
+    return h("div", { class: "gridwrap" }, table,
+      h("p", { class: "legend muted" }, Object.keys(MARKS).map((s) => h("span", { class: `lg s-${s}` }, mark(s), s === "you" ? [h("strong", { text: "You" }), " Only you can do it"] : STATE_WORDS[s]))));
+  }
+
+  const blocksLine = (text) => `Holds up: ${text}`;
+
+  function choiceList(choices) {
+    return h("ul", { class: "choices" }, choices.map((c) => h("li", {}, c.label,
+      c.recommended ? h("span", { class: "rec", text: "Recommended" }) : null,
+      c.note ? h("span", { class: "note muted", text: c.note }) : null)));
+  }
+
+  function card(c) {
+    const first = c.rows[0];
+    const stale = c.rows.find((r) => r.stale);
+    const meta = c.many
+      ? [`${timeWords(c.minutes)} across ${plural(c.rows.length, "app", "apps")}`]
+      : [first.name, timeWords(c.minutes), first.item.blocks ? blocksLine(first.item.blocks) : null, first.item.waiting_on ? `Waits on: ${first.item.waiting_on}` : null];
+    if (stale) meta.push(`Last checked ${longDay(stale.checked_on)}`);
+    return h("article", { class: `card${c.many ? " many" : ""}`, id: `fy-${c.id}` },
+      h("div", { class: "cardtext" },
+        h("h4", { text: c.title }),
+        h("p", { class: "why", text: c.why }),
+        c.choices ? choiceList(c.choices) : null,
+        c.step ? h("p", { class: "step", text: c.step }) : null,
+        c.many ? h("ul", { class: "perapp" }, c.rows.map((r) => h("li", {},
+          h("span", { class: "pname", text: r.name }),
+          h("span", { class: "pwhat" }, link(r.item.link.url, r.item.link.label),
+            r.item.blocks ? h("span", { class: "muted small", text: ` ${blocksLine(r.item.blocks)}` }) : null)))) : null,
+        h("p", { class: "meta muted small", text: meta.filter(Boolean).join(" · ") })),
+      c.many ? null : h("p", { class: "cardact" }, link(first.item.link.url, first.item.link.label, "go")));
+  }
+
+  function cardGroups(cards) {
+    return h("div", { class: "groups" }, groupCards(cards).map((g) => h("section", { class: "group" },
+      h("h3", { class: "gname", text: g.name }), h("div", { class: "cards" }, g.cards.map(card)))));
+  }
+
+  function checkedWords(fy) {
+    if (!fy.checked) return "No app has written what waits for you yet.";
+    const one = fy.checked.oldest === fy.checked.newest;
+    return one ? `Checked ${longDay(fy.checked.oldest)}.` : `Checked between ${longDay(fy.checked.oldest)} and ${longDay(fy.checked.newest)}.`;
+  }
+
+  function quietItem(c) {
+    const r = c.rows[0];
+    return h("li", {}, c.many ? c.title : link(r.item.link.url, c.title), h("span", { class: "muted" }, ` · ${c.many ? c.rows.map((x) => x.name).join(", ") : r.name} · ${timeWords(c.minutes)}`));
+  }
+
+  function forYouBlock() {
+    const fy = forYouCards(data);
+    const top = fy.cards.slice(0, CARD_LIMIT);
+    const rest = [];
+    if (fy.cards.length > top.length) rest.push(link("#/for-you", `All ${fy.cards.length}`));
+    if (fy.waiting.length) rest.push(link("#/for-you", `${fy.waiting.length} waiting on others`));
+    return h("section", { class: "foryou" },
+      h("h2", { text: "For you" }),
+      fy.cards.length ? cardGroups(top) : h("div", {}, h("p", { class: "clear", text: fy.files ? "Nothing is waiting for you." : "Nothing is written for you yet." }), h("p", { class: "muted small", text: checkedWords(fy) })),
+      fy.optional.length ? h("div", { class: "optional" }, h("h3", { class: "gname", text: "Optional" }),
+        h("ul", { class: "quiet" }, fy.optional.slice(0, 3).map(quietItem), fy.optional.length > 3 ? h("li", {}, link("#/for-you", `${fy.optional.length - 3} more`)) : null)) : null,
+      rest.length ? h("p", { class: "more" }, rest.flatMap((x, i) => (i ? [" · ", x] : [x]))) : null);
+  }
+
+  function nextBlock() {
+    const rows = gridRows(data);
+    const list = [...rows.apps, ...rows.tooling.filter((a) => a.handoff && a.handoff.next)];
     return h("section", {},
-      h("h2", { text: "Needs you" }),
-      h("p", { class: "lede muted", text: "Only what an agent cannot do, and only what is confirmed." }),
-      n.rows.length ? ul : h("div", {}, h("p", { class: "clear", text: "Nothing is waiting for you." }), h("p", { class: "muted small", text: checked })),
-      n.unverifiedCount ? h("p", { class: "muted small" },
-        `${plural(n.unverifiedCount, "note says", "notes say")} something waits on you, in ${plural(n.unverifiedApps, "app", "apps")}, with no recent Verified date. Each app's page lists them.`) : null);
+      h("h2", { text: "Next for each app" }),
+      h("div", { class: "rows nexts" }, list.map((app) => {
+        const hf = app.handoff, nx = hf && hf.next;
+        return h("div", { class: "row" },
+          h("h3", { class: "who" }, link(`#/app/${app.id}`, app.name)),
+          h("div", { class: "what" }, nx
+            ? [h("p", { class: "ntitle", text: nx.title }), h("p", { class: "nwhy muted", text: nx.why }),
+              hf.stale ? h("p", { class: "muted small", text: `Last checked ${longDay(hf.checked_on)}.` }) : null]
+            : h("p", { class: "muted", text: "No next step written yet." })),
+          h("div", { class: "act" }, nx ? textCopyButton(() => handoffPrompt(app, data)) : null));
+      })));
   }
 
-  function nextRows() {
-    const order = dueOrder(data);
-    const scale = barScale(data);
-    const need = needsYou(data);
-    const out = h("div", { class: "rows next" });
-    for (const { app, due } of order) {
-      const nx = nextFor(app, data);
-      const item = nx.first || { text: nx.none.text, quoted: false, source: nx.none.source };
-      const row = h("div", { class: "row" },
-        h("div", { class: "who" },
-          h("h3", {}, link(`#/app/${app.id}`, app.name)),
-          h("span", { class: "muted small", text: due.none ? "no agent work in 5 weeks" : daysAgoWords(due.days) })),
-        h("div", { class: "what" }, quoteBlock(item, false), nx.first || item.source ? sourceLine(item, due.reasons.length ? [h("span", { class: "plus" }, ` · plus ${due.reasons.join(", ")}`)] : null) : null),
-        h("div", { class: "meter" }, bars(app, scale), h("span", { class: "muted small", text: hoursLabel(app) })),
-        h("div", { class: "act" }, copyButton(app, nx, need.unverified[app.id])));
-      out.append(row);
-    }
-    return out;
+  function summaryLine() {
+    const s = fleetSummary(data);
+    const when = s.collected ? `Collected ${localDate(s.collected, tz()) === todayLocal() ? "today" : fmtDay(s.collected, tz())} at ${fmtTime(s.collected, tz())}.` : "";
+    const wait = s.forYou === 0 ? "Nothing is waiting for you." : s.forYou === 1 ? "1 thing is waiting for you." : `${s.forYou} things are waiting for you.`;
+    return h("p", { class: "summary" }, `${plural(s.apps, "app", "apps")}. `, s.of ? `${s.met} of ${s.of} standards met. ` : "", `${wait} `, h("span", { class: "muted", text: when }));
   }
 
-  function sessionLine(app, s, week) {
-    return h("div", { class: "line" },
-      h("strong", { text: app.name }), " · ", link(s.url, s.name), " ",
-      h("span", { class: "muted" }, `${plural(s.commits, "commit", "commits")} · ${fmtDayTime(s.first, tz())} to ${fmtDayTime(s.last, tz())}`
-        + (s.also_in && s.also_in.length ? ` · also in ${s.also_in.map((id) => (data.apps.find((a) => a.id === id) || {}).name || id).join(", ")}` : "")));
+  function viewFleet() {
+    if (!data.apps.length) return h("p", { class: "muted", text: "No apps in fleet.json." });
+    return h("div", { class: "fleet" }, summaryLine(), forYouBlock(),
+      h("section", {}, h("h2", { text: "Every app, same standards" }), grid()),
+      nextBlock());
   }
 
-  function weekSessions(wi) {
-    const lines = [];
-    for (const app of data.apps) {
-      const wk = app.work && app.work.weeks[wi];
-      if (!wk) continue;
-      for (const s of wk.sessions) lines.push({ app, s, t: s.last });
-    }
-    return lines.sort((a, b) => (a.t < b.t ? 1 : -1));
+  function viewForYou() {
+    const fy = forYouCards(data);
+    return h("div", { class: "fleet" },
+      h("p", { class: "crumb" }, link("#/", "Fleet")),
+      h("h1", { text: "For you" }),
+      h("p", { class: "muted small", text: checkedWords(fy) }),
+      fy.cards.length ? cardGroups(fy.cards) : h("p", { class: "clear", text: fy.files ? "Nothing is waiting for you." : "Nothing is written for you yet." }),
+      fy.optional.length ? h("div", {}, h("h2", { text: "Optional" }), h("ul", { class: "quiet" }, fy.optional.map(quietItem))) : null,
+      h("h2", { text: "Waiting on others" }),
+      fy.waiting.length ? h("ul", { class: "quiet waits" }, fy.waiting.map((w) => h("li", {},
+        h("strong", { text: w.who }), ` · ${w.title}`,
+        h("span", { class: "muted" }, ` · ${w.name}${w.since ? `, since ${longDay(w.since)}` : ""}`)))) : h("p", { class: "muted", text: "Nothing is waiting on anyone else." }));
+  }
+
+  /* An app's own page: what waits for the owner there, and its row of the grid as a list. */
+  function appForYou(app) {
+    const hf = app.handoff;
+    if (!hf) return h("div", {}, h("h2", { text: "For you" }), h("p", { class: "muted", text: "Nothing is written for you here yet." }));
+    const one = (item) => ({ id: item.id, series: null, many: false, kind: item.kind, title: item.title, why: item.why, step: item.step, choices: item.choices || null,
+      minutes: item.minutes, rows: [{ app: app.id, name: item.optional ? "Optional" : null, item, stale: false }] });
+    const items = (hf.for_you || []).map(one);
+    return h("div", { class: "fleet" },
+      h("h2", { text: "For you" }),
+      h("p", { class: "muted small", text: `Checked ${longDay(hf.checked_on)}.` }),
+      items.length ? cardGroups(items) : h("p", { class: "clear", text: "Nothing is waiting for you." }),
+      (hf.waiting_on_others || []).length ? h("div", {}, h("h2", { text: "Waiting on others" }),
+        h("ul", { class: "quiet waits" }, hf.waiting_on_others.map((w) => h("li", {}, h("strong", { text: w.who }), ` · ${w.title}`,
+          w.since ? h("span", { class: "muted", text: ` · since ${longDay(w.since)}` }) : null)))) : null);
+  }
+
+  function appStandards(app) {
+    if (!app.standards) return null;
+    return h("div", {}, h("h2", { text: "Standards" }),
+      h("ul", { class: "stdlist" }, STANDARDS.map((col) => {
+        const std = standardOf(app, col.key);
+        const who = whoWords(std);
+        return h("li", { class: `s-${std.state}` }, mark(std.state),
+          h("span", { class: "vh", text: `${STATE_WORDS[std.state]}: ` }),
+          h("span", { class: "sname", text: col.name }),
+          h("span", { class: "stext" }, std.detail, who ? ` ${who} ` : " ", std.link && !std.link.startsWith(`#/app/${app.id}`) ? link(std.link, linkWords(std.link)) : null));
+      })));
   }
 
   function upkeepIn(wi) {
     const w = data.weeks[wi];
     return (data.upkeep || []).filter((u) => u.merged >= w.start && u.merged < w.end);
-  }
-
-  function upkeepLine(list) {
-    const repos = [...new Set(list.map((u) => u.repository.split("/")[1]))];
-    return h("div", { class: "line" }, h("strong", { text: "Fleet upkeep" }), " · ",
-      `${plural(list.length, "pull request", "pull requests")} in ${repos.join(", ")}: `,
-      list.slice(0, 3).map((u, i) => [i ? "; " : "", link(u.url, u.title)]), list.length > 3 ? `; and ${list.length - 3} more` : "", " ",
-      h("span", { class: "muted", text: "not counted as app work" }));
-  }
-
-  function workBlock() {
-    const wi = data.weeks.length - 1;
-    const sess = weekSessions(wi);
-    const up = upkeepIn(wi);
-    const nolink = data.apps.flatMap((app) => ((app.work && app.work.weeks[wi].no_session_link) || []).map((x) => ({ app, ...x })));
-    const body = h("div", { class: "lines" });
-    for (const x of sess.slice(0, 8)) body.append(sessionLine(x.app, x.s));
-    if (sess.length > 8) body.append(h("div", { class: "line muted" }, `${sess.length - 8} more sessions this week.`));
-    for (const x of nolink) body.append(h("div", { class: "line" }, h("strong", { text: x.app.name }), " · ", `${plural(x.commits, "commit", "commits")} by Claude with no session link, ${shortDay(x.day)}`));
-    if (up.length) body.append(upkeepLine(up));
-    return h("section", {},
-      h("h2", { text: "Agent work this week" }),
-      sess.length || nolink.length || up.length ? body : h("p", { class: "muted", text: "No agent work this week." }),
-      h("p", { class: "small" }, link("#/work", "Every session, pull request, and run")));
-  }
-
-  function watchRows() {
-    const ev = evaluate(data, new Date(), THRESHOLDS);
-    const keep = ["quiet-branch", "pulse-stale", "pulse-unreadable", "release-behind", "unreadable", "old-next-line", "store-review-waiting", "public-surfaces", "release-unannounced"];
-    return ev.shown.filter((i) => i.scope === "product" && keep.includes(i.rule));
-  }
-
-  function watchBlock() {
-    const rows = watchRows();
-    const ar = acceptedReport(data);
-    return h("section", {},
-      h("h2", { text: "Worth watching" }),
-      rows.length ? h("div", { class: "lines" }, rows.map((i) => h("div", { class: "line" }, h("strong", {}, link(`#/app/${i.app}`, i.name)), " ", h("span", { class: "muted", text: i.message })))) : h("p", { class: "muted", text: "Nothing to watch." }),
-      ar.entries.length ? h("p", { class: "small" }, link("#/template", `Accepted on purpose (${ar.entries.length})`)) : null);
-  }
-
-  function viewNow() {
-    if (!data.apps.length) return h("p", { class: "muted", text: "No apps in fleet.json." });
-    return h("div", {}, needsYouBlock(),
-      h("section", {}, h("h2", { text: "Next for each app" }),
-        h("p", { class: "lede muted", text: DUE.rule }),
-        h("p", { class: "muted small", text: "Bars are hours with an agent commit, five weeks, oldest first. A proxy: tokens are not in git." }),
-        nextRows()),
-      workBlock(), watchBlock());
   }
 
   /* --------------------------------------------------------------- Agent work */
@@ -1032,28 +1282,25 @@ if (typeof document !== "undefined") (function () {
     const app = data.apps.find((a) => a.id === id);
     if (!app) return h("div", {}, h("p", { class: "crumb" }, link("#/apps", "Apps")), h("h1", { text: "Not in the fleet" }), h("p", { class: "muted", text: "No app has that name." }));
     const nx = nextFor(app, data);
-    const need = needsYou(data);
-    const mine = need.rows.find((r) => r.app === id);
-    const unv = need.unverified[id] || [];
     const f = featuresFor(app);
     const errs = (data.errors || []).filter((e) => e.app === id);
     const d = app.drift;
     const scale = barScale(data);
     const items = attention(data).filter((i) => i.app === id && (i.scope === "product" || i.scope === "fact"));
     const nextRows = [nx.first, ...nx.others].filter(Boolean);
+    const written = app.handoff && app.handoff.next;
     return h("div", { class: "detail" },
       h("p", { class: "crumb" }, link("#/apps", "Apps")),
-      h("div", { class: "dhead" }, h("h1", { text: app.name }), copyButton(app, nx, unv)),
+      h("div", { class: "dhead" }, h("h1", { text: app.name }), appCopyButton(app)),
       h("p", { class: "muted", text: [app.platforms && app.platforms.length ? app.platforms.map(platformName).join(", ") : app.kind, app.local_dir ? `Local folder ~/Documents/GitHub/${app.local_dir}` : null].filter(Boolean).join(" · ") }),
       links(app),
       h("h2", { text: "Next" }),
-      nextRows.length ? h("div", { class: "lines" }, nextRows.map((c) => h("div", { class: "line block" }, quoteBlock(c, false), sourceLine(c)))) : h("p", { class: "muted", text: nx.none.text }),
-      h("h2", { text: "Needs you" }),
-      mine ? h("div", { class: "lines" }, mine.items.map((c) => h("div", { class: "line block" }, quoteBlock(c, false), sourceLine(c)))) : h("p", { class: "muted", text: "Nothing confirmed is waiting for you." }),
-      unv.length ? h("details", {}, h("summary", { text: `${plural(unv.length, "unverified note", "unverified notes")}` }),
-        h("p", { class: "muted small", text: "These lines say something waits on you. None has a Verified date from the last 14 days, so none is shown as waiting. The copied prompt starts by checking them." }),
-        h("ul", { class: "plain" }, unv.slice(0, 40).map((o) => h("li", {}, `“${o.text}” `, srcLink(o.source), o.dated ? h("span", { class: "muted", text: ` · dated ${shortDay(o.dated)}` }) : null)),
-          unv.length > 40 ? h("li", { class: "muted", text: `${unv.length - 40} more in the source.` }) : null)) : null,
+      written ? h("div", { class: "nexts" }, h("p", { class: "ntitle", text: written.title }), h("p", { class: "nwhy muted", text: written.why }),
+        h("p", { class: "source muted" }, srcLink(written.source))) : h("p", { class: "muted", text: "No next step written yet." }),
+      appStandards(app),
+      appForYou(app),
+      nextRows.length ? h("details", {}, h("summary", { text: `Also open in its notes (${nextRows.length})` }),
+        h("div", { class: "lines inset" }, nextRows.map((c) => h("div", { class: "line block" }, quoteBlock(c, false), sourceLine(c))))) : null,
       items.length ? h("div", {}, h("h2", { text: "Worth watching" }), attentionList(items, "")) : null,
       h("h2", { text: "Features to consider" }),
       appHasPlanned(f) || f.declined ? h("div", {},
@@ -1074,7 +1321,7 @@ if (typeof document !== "undefined") (function () {
       identifiers(app),
       app.workflows && app.workflows.failing.length ? h("div", {}, h("h2", { text: "Failing workflows" }),
         h("ul", {}, app.workflows.failing.map((w) => h("li", {}, link(w.url, w.name), ` on ${dateOnly(w.date)}`)))) : null,
-      d ? h("div", {}, h("h2", { text: "Skills and drift" }), drift(app, d)) : null,
+      d ? h("div", {}, h("h2", { text: "Skills and shared files" }), drift(app, d)) : null,
       app.next && app.next.found && app.next.found.length ? h("details", {}, h("summary", { text: "Notes read" }),
         h("ul", { class: "plain" }, app.next.found.map((x) => h("li", {}, `${x.file}, ${x.section}: ${x.role}, ${x.open} open`)))) : null,
       errs.length ? h("div", {}, h("h2", { text: "Could not read" }), h("ul", {}, errs.map((e) => h("li", { text: `${e.source}: ${e.message}` })))) : null);
@@ -1343,9 +1590,9 @@ if (typeof document !== "undefined") (function () {
     const up = upstreamSummary(data);
     return h("div", {},
       h("h1", { text: "Template" }),
-      h("p", { class: "muted", text: "How far each app has drifted from the template, and what is kept on purpose. This is the fleet loop's work, not yours." }),
-      h("h2", { text: "Drift" }),
-      fleetItems.length ? attentionList(fleetItems) : h("p", { class: "clear", text: "Nothing has drifted." }),
+      h("p", { class: "muted", text: "Where each app differs from the template, and what is kept on purpose. This is agent work, not yours." }),
+      h("h2", { text: "Differs from the template" }),
+      fleetItems.length ? attentionList(fleetItems) : h("p", { class: "clear", text: "Nothing differs." }),
       data.apps.some((a) => a.sync) ? h("div", {}, h("h2", { text: "Shared files by app" }),
         h("p", { class: "muted", text: `The files the template owns for apps (tools/template_sync.json), against the template's main${data.template_commit ? " at " + data.template_commit.slice(0, 9) : ""}.` }),
         h("div", { class: "rows apps" }, data.apps.filter((a) => a.sync).map((a) => h("div", { class: "row" },
@@ -1402,17 +1649,18 @@ if (typeof document !== "undefined") (function () {
     tabs(r.view);
     let title = "hsFleet", body;
     try {
-      weekLine();
+      weekLine(!(r.view === "fleet" && !r.app && location.hash !== "#/for-you"));
       usageLine();
       if (r.app) {
         body = detail(r.app);
         title = `${(data.apps.find((a) => a.id === r.app) || {}).name || "App"} - hsFleet`;
-      } else if (r.view === "now") body = viewNow();
+      } else if (r.view === "fleet" && /^#\/for-you$/.test(location.hash)) { body = viewForYou(); title = "For you - hsFleet"; }
+      else if (r.view === "fleet") body = viewFleet();
       else if (r.view === "work") { body = viewWork(r.arg); title = "Agent work - hsFleet"; }
       else if (r.view === "apps") { body = viewApps(); title = "Apps - hsFleet"; }
       else if (r.view === "prs") { body = viewPrs(); title = "Pull requests - hsFleet"; }
       else if (r.view === "template") { body = viewTemplate(); title = "Template - hsFleet"; }
-      else body = h("div", {}, h("h1", { text: "Not found" }), h("p", {}, "There is no page at that address. ", link("#/", "Go to Now")));
+      else body = h("div", {}, h("h1", { text: "Not found" }), h("p", {}, "There is no page at that address. ", link("#/", "Go to Fleet")));
       main.replaceChildren(banners(), body);
     } catch (e) {
       console.error(e);

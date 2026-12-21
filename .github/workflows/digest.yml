@@ -27,7 +27,7 @@ jobs:
       - name: Write the digest
         id: write
         run: |
-          python3 -m unittest tests.test_digest tests.test_no_personal_addresses
+          python3 -m unittest tests.test_digest tests.test_handoffs tests.test_standards tests.test_no_personal_addresses
           python3 tools/digest.py | tee out.txt
           echo "file=$(sed 's/^wrote //' out.txt)" >> "$GITHUB_OUTPUT"
       - name: Commit it

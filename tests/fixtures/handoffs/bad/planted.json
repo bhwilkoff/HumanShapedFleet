@@ -1,0 +1,22 @@
+{
+  "app": "planted",
+  "checked_on": "December 18",
+  "next": {"title": "see NOTES.md", "why": "", "source": {"label": "Notes", "url": "http://example.com/notes"}},
+  "for_you": [
+    {
+      "id": "planted-one",
+      "kind": "urgent",
+      "title": "fix `P4` in SCRATCHPAD.md",
+      "why": "It is broken.",
+      "step": "",
+      "link": {"label": "Open it", "url": "javascript:alert(1)"},
+      "minutes": 15,
+      "blocks": null,
+      "optional": false,
+      "waiting_on": null,
+      "source": {"label": "Notes", "url": "http://example.com/notes"},
+      "check": {"type": "merged"}
+    }
+  ],
+  "waiting_on_others": []
+}

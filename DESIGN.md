@@ -134,6 +134,33 @@ says it is done (a merged or closed pull request) and reports a file older
 than fourteen days as stale. An agent that leaves something for the owner
 adds a hand-off; the weekly reviewer rereads each file against the app.
 
+### As built, December 21, 2026
+
+- **Which five cards show.** Every hand-off is ranked across the whole fleet: what holds up other
+  work first, then the shortest. The first five are shown under their Decide, Review, Do by hand,
+  and Write headings; "All N" opens `#/for-you`. **Why:** taking the first five in heading order
+  showed only decisions and hid a two-minute job that unblocks a release.
+- **One job across apps is one card.** Items that share a `series` collapse into one card that
+  lists each app with its own link; its words come from `handoffs/_series.json`. Optional items
+  collapse apart from required ones. A `decide` item may list `choices`, shown as a read-only list.
+- **The grid on a phone** is one block per app listing only the cells that are not met, with
+  "3 of 8 met" beside the name, and the footer as a two-column list. **Why:** eight columns in a
+  sideways scroller never show a whole row at 390 pixels, and the question on a phone is what is
+  missing here. The side-by-side comparison is the desktop table.
+- **Two kinds of rule for a hand-off file.** Shape (`tools/handoffs.py: shape_problems`) is what
+  the collector enforces: a file that fails is skipped and named in `errors`. How titles are
+  written (`style_problems`) is held by `tests/test_handoffs.py`, which the collection workflow
+  runs first, so a title that breaks a rule stops the workflow before it collects. Fix the title.
+- **Standards are computed in `tools/standards.py`** from what the collector already holds, and
+  written to each app as `standards`; `handoff` sits beside it. The page computes neither.
+- **What is not measured, and says so:** health for an app with no Pulse; whether a newer version
+  is in review for an app with no Pulse; stores that number releases their own way (Roku, Fire
+  TV); your words and announcements for an app whose notes are not on a `main` branch.
+- **Left the first screen:** Needs you (quoted notes, held and Yours pull requests, Pulse items),
+  the hours bars and the due order, Agent work this week, and Worth watching. The app page shows
+  the app's hand-offs and its row of standards; its quoted next-work lines sit folded under
+  "Also open in its notes".
+
 ## 1. What the owner sees first
 ### Views
 One hash-routed page, five views, one `VIEWS` list read by both the tabs and the

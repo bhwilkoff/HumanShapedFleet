@@ -1,0 +1,62 @@
+{
+  "app": "river-app",
+  "checked_on": "2026-12-18",
+  "next": {
+    "title": "Make the search box find a place by its older name as well as its current one",
+    "why": "People type the name they grew up with, and today the search returns nothing for it.",
+    "source": {"label": "Notes, Next actions", "url": "https://github.com/example/river-app/blob/main/NOTES.md"}
+  },
+  "for_you": [
+    {
+      "id": "river-app-read-welcome",
+      "kind": "review",
+      "title": "Read the new welcome sentence before it goes live",
+      "why": "The sentence speaks about you, and an agent wrote it.",
+      "step": "Open the pull request, read the one added sentence, and merge it or change it.",
+      "link": {"label": "Open the pull request", "url": "https://github.com/example/river-app/pull/6"},
+      "minutes": 2,
+      "blocks": "The link from the home page to the welcome page.",
+      "optional": false,
+      "waiting_on": null,
+      "source": {"label": "Pull request 6", "url": "https://github.com/example/river-app/pull/6"},
+      "check": {"type": "pr_open", "repository": "example/river-app", "number": 6}
+    },
+    {
+      "id": "river-app-own-words",
+      "kind": "write",
+      "series": "own-words",
+      "title": "Write your one line and paragraph for River App",
+      "why": "Nothing can be announced in your voice until these exist.",
+      "step": "Open the promotion notes and fill in the two blank places.",
+      "link": {"label": "Open River App's promotion notes", "url": "https://github.com/example/river-app/blob/main/PROMOTION.md"},
+      "minutes": 30,
+      "blocks": "Any announcement of River App.",
+      "optional": false,
+      "waiting_on": null,
+      "source": {"label": "Promotion notes", "url": "https://github.com/example/river-app/blob/main/PROMOTION.md"},
+      "check": {"type": "none"}
+    },
+    {
+      "id": "river-app-tv",
+      "kind": "decide",
+      "title": "Decide whether River App goes on televisions",
+      "why": "The television version is built and waits only on this choice.",
+      "choices": [
+        {"label": "Leave it off televisions for now", "note": "nobody has asked for it", "recommended": true},
+        {"label": "Send it to the television store"}
+      ],
+      "link": {"label": "Open the store console", "url": "https://example.com/console"},
+      "minutes": 5,
+      "blocks": null,
+      "optional": true,
+      "waiting_on": "The welcome sentence comes first.",
+      "source": {"label": "Notes, Open questions", "url": "https://github.com/example/river-app/blob/main/NOTES.md"},
+      "check": {"type": "none"}
+    }
+  ],
+  "waiting_on_others": [
+    {"title": "The store is reviewing version 2.1", "who": "Apple", "since": "2026-12-10",
+     "source": {"label": "Store states", "url": "https://example.com/river-app/states"}}
+  ],
+  "retired": [{"was": "An old fragment.", "reason": "It was done in November.", "on": "2026-12-18"}]
+}

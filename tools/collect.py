@@ -30,8 +30,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tiers  # noqa: E402
+import handoffs
 import promotion
 import rollouts
+import standards
 import statefiles
 import surfaces
 import sync_apps  # noqa: E402
@@ -913,6 +915,7 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
     merged_by_repo: dict[str, list[dict]] = {}
     issues_by_repo: dict[str, list[dict]] = {}
     seen_repos: set[str] = set()
+    pulls_read: set[str] = set()
     template_history: list[bool] = []
     sync_template = None
     plugin_cfg = manifest.get("plugins")
@@ -945,6 +948,8 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
                 seen_repos.add(e["repository"])
                 got = isolated(errors, e["id"], "pull requests", lambda: src_pulls(
                     gh, e["repository"], e["repository"] == manifest["template"], t))
+                if got is not None:
+                    pulls_read.add(e["repository"])
                 for row in got or []:
                     row["app"] = e["id"]
                     row["app_name"] = e["name"]
@@ -1010,13 +1015,38 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
     rollout_list = isolated(errors, "fleet", "rollouts", lambda: src_rollouts(
         gh, fleet_repo, [{"id": x["id"], "name": x["name"]} for x in apps if x.get("kind") == "app"], t)) if fleet_repo else None
     upkeep = work.upkeep(merged_by_repo)
+    from zoneinfo import ZoneInfo
+    today = t.astimezone(ZoneInfo(week_cfg["time_zone"])).date()
+    asked: dict[tuple, bool | None] = {}
+
+    def pr_is_open(repo: str, number: int):
+        """From the open pull requests already read; one REST call for a repository not in the fleet.
+        None when it cannot be told, which never drops an item."""
+        if (repo, number) in asked:
+            return asked[(repo, number)]
+        if repo in pulls_read:
+            ans = any(p["repository"] == repo and p["number"] == number for p in pulls)
+        elif repo in seen_repos:
+            ans = None
+        else:
+            got = isolated(errors, "fleet", "hand-off check", lambda: gh.get(f"/repos/{repo}/pulls/{number}", allow_404=True))
+            ans = (got.get("state") == "open") if got else None
+        asked[(repo, number)] = ans
+        return ans
+
+    by_id = {e["id"]: e for e in entries}
+    for a in apps:
+        a["handoff"] = handoffs.load(root, a["id"], today, pr_is_open, errors)
+        a["standards"] = standards.compute(a, by_id.get(a["id"]), rollout_list or [], pulls)
     return {"collected_at": iso(t), "template": manifest["template"],
             "template_commit": sync_template.commit if sync_template else None,
             "api_calls": gh.calls, "errors": errors, "apps": apps,
             "pull_requests": pulls, "weeks": week_list, "week_config": week_cfg,
             "upkeep": upkeep, "fleet": fleet, "rollouts": rollout_list or [], "fleet_repository": fleet_repo,
             "digest": latest_digest(root, fleet_repo) if fleet_repo else None,
-            "accepted": manifest.get("accepted", []), "owner_words": owner_words}
+            "accepted": manifest.get("accepted", []), "owner_words": owner_words,
+            "standard_columns": [{"key": k, "name": n} for k, n in standards.COLUMNS],
+            "handoff_series": handoffs.load_series(root, errors)}
 
 
 def token() -> str | None:
