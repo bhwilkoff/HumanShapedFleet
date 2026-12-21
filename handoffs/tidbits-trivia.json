@@ -1,0 +1,343 @@
+{
+  "app": "tidbits-trivia",
+  "checked_on": "2026-12-18",
+  "next": {
+    "title": "Find which Google Play release still carries the old billing library and replace it",
+    "why": "Google Play says it will reject every Android update until the app uses Billing Library 8 or later, yet the repository has used 8.3.0 since August 29 and the current build is in production, so an older build is probably still active on a testing or television track.",
+    "source": {
+      "label": "Fleet rollout 2, Tidbits Trivia line",
+      "url": "https://github.com/bhwilkoff/HumanShapedFleet/issues/2"
+    }
+  },
+  "for_you": [
+    {
+      "id": "tidbits-trivia-play-data-safety",
+      "kind": "do",
+      "title": "Correct the Data safety answers for Tidbits Trivia on Google Play",
+      "why": "The form is your legal declaration, and the repository's record of it says no data is collected while the Android app creates an anonymous account for every install, takes an email address at Google sign-in, stores a notification address, and publishes names and scores.",
+      "step": "In Play Console, open Tidbits Trivia, then App content, then Data safety, and change the answers: data is collected, it is encrypted in transit, and people can ask for deletion at https://tidbitstrivia.com/support.html#delete-account. Declare name (the display name), email address, user IDs, in-app actions (scores and answers in shared games), and device or other IDs (the notification address), all for app functionality and none for advertising. Mark sign-in with Google or Apple as the way accounts are created. The full suggested list is in pull request 5.",
+      "link": {
+        "label": "Open Google Play Console",
+        "url": "https://play.google.com/console"
+      },
+      "minutes": 30,
+      "blocks": "An honest Play listing; an agent should also update the stored copy of these answers afterward so a later tool run does not put the old ones back.",
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "Pull request 5, Store answers for you to change",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/pull/5"
+      },
+      "check": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "tidbits-trivia-apple-privacy-label",
+      "kind": "do",
+      "title": "Check the App Store privacy label against what Tidbits Trivia collects",
+      "why": "The label already declares email, name, and user ID, but it may be missing the notification address, Game Center identifier, and the scores and quizzes people publish, and only you can change that declaration.",
+      "step": "In App Store Connect, open Tidbits Trivia, then App Privacy, and compare the label with the privacy page at tidbitstrivia.com/privacy.html. Consider adding Device ID (the notification address), Gameplay Content or Other User Content (Daily results, shared quizzes, answers in live games), and Purchases. The agent who wrote the list was not sure how Apple classes a notification address, so read Apple's definition before adding it.",
+      "link": {
+        "label": "Open App Store Connect",
+        "url": "https://appstoreconnect.apple.com/apps"
+      },
+      "minutes": 10,
+      "blocks": null,
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "Pull request 5, Store answers for you to change",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/pull/5"
+      },
+      "check": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "tidbits-trivia-announce-1-10-0",
+      "kind": "decide",
+      "title": "Decide whether to announce version 1.10.0 of Tidbits Trivia",
+      "why": "Version 1.10.0 went live on Apple on December 17 with dark mode, larger text, and iPhone Duo layouts, and nobody has been told.",
+      "link": {
+        "label": "Open the promotion notes on GitHub",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/main/PROMOTION.md#announced"
+      },
+      "minutes": 5,
+      "blocks": null,
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "PROMOTION.md, Announced",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/main/PROMOTION.md#announced"
+      },
+      "check": {
+        "type": "none"
+      },
+      "series": "announce",
+      "choices": [
+        {
+          "label": "Post about it yourself",
+          "note": "Your one line comes first, because a post needs it"
+        },
+        {
+          "label": "Not announced, on purpose",
+          "note": "An agent records it"
+        }
+      ]
+    },
+    {
+      "id": "tidbits-trivia-owner-words",
+      "kind": "write",
+      "title": "Write your one line, paragraph, and who Tidbits Trivia is for",
+      "why": "Every announcement, store page, and press note is meant to start from your own words, and all three places are still empty.",
+      "step": "Open the promotion notes and fill in three sections: Who it is for, One line, and Paragraph. Lines already used elsewhere are quoted under each heading for you to keep, change, or reject.",
+      "link": {
+        "label": "Edit the promotion notes on GitHub",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/edit/main/PROMOTION.md"
+      },
+      "minutes": 30,
+      "blocks": "Any announcement of the app, including the one for 1.10.0.",
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "PROMOTION.md, One line",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/main/PROMOTION.md#one-line"
+      },
+      "check": {
+        "type": "none"
+      },
+      "series": "own-words"
+    },
+    {
+      "id": "tidbits-trivia-record-retention",
+      "kind": "decide",
+      "title": "Decide how long old games and unused anonymous accounts are kept",
+      "why": "The privacy page says nothing about how long duel, live room, and anonymous account records stay, because the code never removes them and no rule was ever set.",
+      "step": "Tell an agent which.",
+      "link": {
+        "label": "Read the question in pull request 5",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/pull/5"
+      },
+      "minutes": 5,
+      "blocks": null,
+      "optional": true,
+      "waiting_on": null,
+      "source": {
+        "label": "Pull request 5, Left for you to decide, item 2",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/pull/5"
+      },
+      "check": {
+        "type": "none"
+      },
+      "choices": [
+        {
+          "label": "Keep records until the person deletes their account",
+          "note": "What happens today; needs one sentence on the privacy page"
+        },
+        {
+          "label": "Remove finished games and untouched anonymous accounts after a year",
+          "note": "Needs a cleanup job"
+        }
+      ]
+    },
+    {
+      "id": "tidbits-trivia-deletion-proof",
+      "kind": "decide",
+      "title": "Decide what proof to accept when someone emails to delete an account",
+      "why": "The support page promises to delete an account for anyone who emails a display name and device, and a person who never signed in cannot prove the account is theirs, so someone could ask to delete another player's records.",
+      "step": "Tell an agent which.",
+      "link": {
+        "label": "Open the support page",
+        "url": "https://tidbitstrivia.com/support.html#delete-account"
+      },
+      "minutes": 5,
+      "blocks": null,
+      "optional": true,
+      "waiting_on": null,
+      "source": {
+        "label": "Pull request 5, Left for you to decide, item 3",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/pull/5"
+      },
+      "check": {
+        "type": "none"
+      },
+      "choices": [
+        {
+          "label": "Delete by email only from the address the person signed in with",
+          "note": "Everyone else uses the Delete Account button in the app, the only proof the app can check",
+          "recommended": true
+        },
+        {
+          "label": "Keep accepting a display name and device",
+          "note": "Nobody can prove those are theirs"
+        }
+      ]
+    },
+    {
+      "id": "tidbits-trivia-game-center-challenges",
+      "kind": "decide",
+      "title": "Decide whether Game Center challenges stay in Tidbits Trivia",
+      "why": "Version 1.10.0 shipped with Apple's older way of receiving a friend's challenge, which Apple has replaced, and you ruled on December 16 that the next version either adopts the new way or drops challenges.",
+      "step": "Tell an agent which.",
+      "link": {
+        "label": "Read the December 16 rulings",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/main/SCRATCHPAD.md#next-version-owner-rulings-2026-12-16"
+      },
+      "minutes": 5,
+      "blocks": "Removing the last compiler warning in the Apple build.",
+      "optional": true,
+      "waiting_on": null,
+      "source": {
+        "label": "SCRATCHPAD.md, Next version (owner rulings, 2026-12-16)",
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/main/SCRATCHPAD.md#next-version-owner-rulings-2026-12-16"
+      },
+      "check": {
+        "type": "none"
+      },
+      "choices": [
+        {
+          "label": "Keep challenges, moved to Apple's new way",
+          "note": "An agent does the move; the definitions are set up in App Store Connect"
+        },
+        {
+          "label": "Drop challenges; keep leaderboards and achievements",
+          "note": "Removes the old code and the last compiler warning"
+        }
+      ]
+    }
+  ],
+  "waiting_on_others": [
+    {
+      "title": "Google is reviewing the new contact email on the Play listing",
+      "who": "Google",
+      "since": "2026-12-18",
+      "source": {
+        "label": "Fleet LOOP.md, After the loop: Play Console, and the rest recorded",
+        "url": "https://github.com/bhwilkoff/HumanShapedFleet/blob/main/LOOP.md"
+      }
+    }
+  ],
+  "retired": [
+    {
+      "was": "macOS app — THE next major scope (Decision 042, pulled from the 5th-gen template 2026-07-03).",
+      "reason": "Stale. The Mac app shipped long ago; later entries describe nights hosted on the Mac, and 1.10.0 is on every Apple platform.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Networked-night track (hottest): (1) iOS Wi-Fi Aware + BLE — the Apple transport-interface refactor is DONE (2026-07-01)...",
+      "reason": "An agent can do this, and the note dates from July; it is not the most urgent work while Play is refusing updates.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Cloud store build (needs the owner's yes: it uploads to App Store Connect); Duo test tonight; Submit to stores (after the owner's Duo test)",
+      "reason": "Done. The Duo was tested on December 16 and 1.10.0 is live on the App Store (Apple's lookup shows 1.10.0, released December 17) and in Play production (commit 3e762af3).",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Tidbits Trivia pull request 5 (public pages) open for the owner",
+      "reason": "Done. Merged December 18; the repository has no open pull requests.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Mail forwarding for support@tidbitstrivia.com (no MX records)",
+      "reason": "Done. The fleet data shows mail records for the domain, and the owner set the address up on December 18. No test message has been seen arriving.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "By hand: the Microsoft Partner Center support contact, website, and privacy policy URL; the VAPID_SUBJECT repository secret; the support address in the Lemon Squeezy store; the App Review contact email on the next App Store release; the public contact phone on Play",
+      "reason": "Recorded in fleet rollout 2 for future work, at the owner's word that these are not as important.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Play Console owner tasks (content rating / target audience / privacy URL)",
+      "reason": "Done. The app is in Play production, and the privacy policy address was read in Play Console on December 18 and matched.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Game Center ASC config (docs/GAME-CENTER-SETUP.md, owner)",
+      "reason": "Could not verify from the repository whether the leaderboards and achievements were set up in App Store Connect; the note is from July and many versions have passed review since. The one live question, challenges, is a hand-off above.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "The Play Android TV form-factor opt-in is Console-only ... so it is an OWNER step",
+      "reason": "Could not verify. The last record is a rejection of the television build on September 5 for its banner, with a fix committed after; the repository does not say whether television support is on in Play today. An agent should read the Play state before asking the owner anything.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Fire TV still needs its Amazon submission.",
+      "reason": "The note does not say what is needed from the owner, and no decision to publish on Amazon is recorded.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Lemon Squeezy store review — store is in test mode until they approve",
+      "reason": "Could not verify. The note is from August 6 and nothing later says whether Lemon Squeezy approved the store; an agent should check before this goes to the owner.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Apple's two SUBSCRIPTIONS (club.monthly, club.annual) are READY_TO_SUBMIT and were never submitted",
+      "reason": "Could not verify. The note is from August 4, and an agent can read the current state from App Store Connect.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "https://www.tidbitstrivia.com has no certificate.",
+      "reason": "Done. The www address answered over HTTPS with a redirect when checked today.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "An empty \"Draft tvOS Submission\" created by API user ... remove it in the App Store Connect UI",
+      "reason": "Could not verify, and it is harmless; tvOS versions have been submitted and released since August.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "the Mac host was not run (a LuLu firewall prompt on the new local build is the owner's to answer); Owner questions open: ... Mac checks now or later (LuLu allowed)?",
+      "reason": "Stale. 1.10.0 shipped without it, and the prompt appears only on the owner's Mac during an agent's test run; the agent running that test can raise it then.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Owner questions open: does the Relaxed timer apply to the Daily?",
+      "reason": "Done. Ruled December 16: the Daily stays on the fixed clock.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Duo poses not testable remotely (portrait, partial fold, tabletop, fold mid-game)",
+      "reason": "Done. Ruled December 16: ship and watch.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "the Pixel needs the owner to unlock it once",
+      "reason": "Stale. The note is from September 10, and Android was verified on a device again in December.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "The iPhone 12 hit an iOS Screen Time limit on Tidbits ... the owner needs to lift it on the QA phone",
+      "reason": "Stale. The iPhone 12 ran the app through the December test passes.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Always required: every networked change needs a 2-device hardware test (Ben).",
+      "reason": "Stale as an owner task. Agents now run live nights across the owner's devices themselves, as the December entries record.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Still open, and all of it needs the owner, not effort: Ranked Seasons + Friend Streaks (R-MON-4's free-vs-Club split), the store/financial setup rows, the Daily published-set contract change, tvOS Top Shelf ... and the layered tvOS icon (art).",
+      "reason": "The note does not say what is needed; it names topics, not a question or a step, and it dates from the summer.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Android left: Android TV support named on the support page once it is live (pull request 5, item 1)",
+      "reason": "An agent can do this once Play's television state is known.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "PARITY.md: 19 features under way and a list of planned features (Leaderboards on Web and Android, Async head-to-head, and others)",
+      "reason": "An agent can do this; these are planned features, not requests to the owner.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Play: docs/play-store-listing.md is out of date (placeholder privacy URL, Data safety says nothing collected)",
+      "reason": "An agent can do this once the owner has changed the Data safety answers; the stored answers file must change at the same time so a tool run does not restore the old declaration.",
+      "on": "2026-12-18"
+    }
+  ]
+}

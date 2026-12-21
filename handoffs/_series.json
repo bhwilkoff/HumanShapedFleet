@@ -1,0 +1,20 @@
+{
+  "own-words": {
+    "kind": "write",
+    "title": "Write what each app is, and who it is for, yourself",
+    "why": "Every announcement, store page, and press note starts from these, and no agent may write them for you.",
+    "step": "For each app, open its promotion notes and write three things: who it is for, one line, and one paragraph. Your earlier sentences are quoted there to start from."
+  },
+  "announce": {
+    "kind": "decide",
+    "title": "Announce each new release, or leave it quiet on purpose",
+    "why": "Releases have gone out with nobody told, and each should be either announced by you or recorded as left quiet.",
+    "step": "For each app, post in your own words and give an agent the link, or say \"not announced, on purpose\"."
+  },
+  "maker-line": {
+    "kind": "review",
+    "title": "Read the one sentence about you that an agent wrote",
+    "why": "It would appear on a public page and speaks about you, so it waits until you have read it or put it in your own words.",
+    "step": "Open each pull request, read the one added sentence, then edit it, merge it, or close it."
+  }
+}

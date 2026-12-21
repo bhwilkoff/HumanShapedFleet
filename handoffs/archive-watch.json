@@ -1,0 +1,244 @@
+{
+  "app": "archive-watch",
+  "checked_on": "2026-12-18",
+  "next": {
+    "title": "Repair the daily social post so a film title with quotation marks cannot break it",
+    "why": "The December 18 run posted \"The Edge of Night\" to Bluesky and then failed to save its record of the post, because the quotation marks in the title broke the save command, so the same film can be posted again and the check stays red; the December 17 failure was separate (Bluesky refused a post and a video clip never became fetchable) and should be read in the same pass.",
+    "source": {
+      "label": "The failed Social post run of December 18",
+      "url": "https://github.com/bhwilkoff/Archive-Watch/actions/runs/50205508587"
+    }
+  },
+  "for_you": [
+    {
+      "id": "archive-watch-roku-submit",
+      "kind": "do",
+      "title": "Tick Roku's three certifications and press Submit for the new version",
+      "why": "The Roku version with the December design work is uploaded and passed Roku's tests, but Roku will not take it until you confirm three statements that only the account holder may confirm.",
+      "step": "Sign in to the Roku developer dashboard, open Archive Watch, open the publishing schedule that is already filled in (January 5, 2027, 5:00 PM Pacific, with release notes typed), tick the three checkboxes, and press Submit. This was true at 9:10 PM on December 17; Roku offers no way to read it from outside, so if you have already pressed Submit, ignore this.",
+      "link": {
+        "label": "Open the Roku developer dashboard",
+        "url": "https://developer.roku.com/developer-channels/channels"
+      },
+      "minutes": 5,
+      "blocks": "Roku version 1.0.83 cannot publish; January 5, 2027 is the earliest date Roku allows because of its holiday freeze.",
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "SCRATCHPAD.md, Session Log, December 17",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/main/SCRATCHPAD.md#session-log"
+      },
+      "check": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "archive-watch-your-words",
+      "kind": "write",
+      "title": "Write the one line and the paragraph that describe Archive Watch",
+      "why": "Every announcement, store page, and press note is meant to start from your own words, and the paragraph on file is out of date: it says about 32,000 titles and \"no account\", while the catalog is about 27,000 and optional sign-in for sync now exists.",
+      "step": "Open the promotion notes on GitHub. Under \"One line\", choose or write the single line that stands for the app everywhere (three lines you wrote earlier are quoted there). Under \"Paragraph\", write the paragraph as you would tell it today. Under \"Who it is for\", confirm the quoted sentence or rewrite it.",
+      "link": {
+        "label": "Open the promotion notes on GitHub",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/main/PROMOTION.md"
+      },
+      "minutes": 30,
+      "blocks": "Any announcement or refreshed store text that speaks in your voice.",
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "PROMOTION.md, One line and Paragraph",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/main/PROMOTION.md#one-line"
+      },
+      "check": {
+        "type": "none"
+      },
+      "series": "own-words"
+    },
+    {
+      "id": "archive-watch-announce",
+      "kind": "decide",
+      "title": "Decide which of three recent releases to announce",
+      "why": "Nothing has ever been recorded as announced for this app, and each release should be either announced or left quiet on purpose so the record is honest.",
+      "step": "For each of these, say \"announce\" or \"not announced, on purpose\": version 1.52.23 on Apple TV, iPhone, iPad, and Google Play (December 17, the full design pass); version 1.49.1 on the Mac; and version 1.0.82 on Roku (December 12). Recommended: announce 1.52.23 once, in a post you write yourself, and leave the Mac and Roku versions quiet on purpose, since newer versions of both are already on the way. Your one post to r/classicfilms in September lifted Play listing clicks to 158 against 25 to 50 on a normal day, while 187 automated posts in a week drew 13 likes. Public Domain Day on January 1 is a natural moment for it. Tell an agent your answers and it will fill in the table.",
+      "link": {
+        "label": "Open the Announced table on GitHub",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/main/PROMOTION.md#announced"
+      },
+      "minutes": 10,
+      "blocks": null,
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "PROMOTION.md, Announced",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/main/PROMOTION.md#announced"
+      },
+      "check": {
+        "type": "none"
+      },
+      "series": "announce"
+    },
+    {
+      "id": "archive-watch-editors-picks",
+      "kind": "decide",
+      "title": "Choose more films for the Editor's Picks row",
+      "why": "The Editor's Picks row has never appeared on anyone's Home screen, because it holds seven films and a row needs nine that qualify before it shows.",
+      "step": "Pick at least two more films you would stand behind, and four to be safe, since an earlier count found only five of the picks qualified. Add them in the curator on the website, or name them to an agent, which can add them for you. The picks are yours because the row is presented as hand-selected by the editor.",
+      "link": {
+        "label": "Open the curator",
+        "url": "https://archivewatch.org/curate/"
+      },
+      "minutes": 10,
+      "blocks": "The Editor's Picks row on Home, on every platform.",
+      "optional": true,
+      "waiting_on": null,
+      "source": {
+        "label": "SCRATCHPAD.md, Open owner items",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/main/SCRATCHPAD.md#open-owner-items-nothing-else-is-blocked"
+      },
+      "check": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "archive-watch-lg",
+      "kind": "decide",
+      "title": "Decide whether Archive Watch goes on LG televisions",
+      "why": "The LG version builds from the same code as the Samsung one, but it has sat unsubmitted since August because it needs an LG seller account in your name and an LG television to test on.",
+      "step": "Tell an agent which.",
+      "link": {
+        "label": "Open LG Seller Lounge",
+        "url": "https://seller.lgappstv.com/"
+      },
+      "minutes": 5,
+      "blocks": "The LG Content Store submission.",
+      "optional": true,
+      "waiting_on": null,
+      "source": {
+        "label": "SCRATCHPAD.md, Open owner items",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/main/SCRATCHPAD.md#open-owner-items-nothing-else-is-blocked"
+      },
+      "check": {
+        "type": "none"
+      },
+      "choices": [
+        {
+          "label": "Not now; mark LG as skipped on purpose",
+          "note": "Samsung has reviewed the same kind of app since October with no answer",
+          "recommended": true
+        },
+        {
+          "label": "Yes; open an LG seller account and name a test television",
+          "note": "An agent prepares the rest"
+        }
+      ]
+    }
+  ],
+  "waiting_on_others": [
+    {
+      "title": "The Samsung television app is in Samsung's hand certification; first sent October 3, replaced with version 1.49.2 on December 10",
+      "who": "Samsung",
+      "since": "2026-10-03",
+      "source": {
+        "label": "SCRATCHPAD.md, Open owner items",
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/main/SCRATCHPAD.md#open-owner-items-nothing-else-is-blocked"
+      }
+    },
+    {
+      "title": "Google Play is reviewing the change of the listing's contact email to the app's support address",
+      "who": "Google",
+      "since": "2026-12-18",
+      "source": {
+        "label": "Fleet loop log, December 18, 10:20 AM",
+        "url": "https://github.com/bhwilkoff/HumanShapedFleet/blob/main/LOOP.md"
+      }
+    }
+  ],
+  "retired": [
+    {
+      "was": "Whether Facebook posting should pause.",
+      "reason": "Nothing to decide today. Facebook has never been connected: the repository holds no Facebook page credentials, and none of the 556 recorded posts went to Facebook. The posting tool skips it as \"not connected\". Decision 196 already says no network is added without the owner's word.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "A DMCA agent record was noted as missing.",
+      "reason": "Not true for this app. The removal requests page names a designated agent registered with the U.S. Copyright Office as DMCA-1083942, and the takedown runbook says the page matches the registration; the fleet log's missing record is Ear Drama's. Not checked against the Copyright Office's own directory, including whether Archive Watch is listed there as an alternate name.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Social post workflow failed on December 17 and 18.",
+      "reason": "An agent can do this; it is the app's next step. Cause of the December 18 failure found: quotation marks in a film title broke the command that saves the posting record.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "1.46.0 has shipped (checked 2026-12-17: iOS, macOS and Apple TV are live at 1.49.1, Pulse); the Duo screenshots are what remain.",
+      "reason": "The release is long since live (1.52.23 on iPhone, iPad, and Apple TV). The folding-phone screenshots are not required until April 2027 and wait first on GitHub's build machines getting Xcode 27.1; the note stays in the scratchpad for then.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "SAMSUNG TV, checked 2026-12-17: v1.47.7 was replaced by v1.49.2 on 2026-12-10; Samsung's certification and one pass with the PHYSICAL remote remain.",
+      "reason": "Waiting on Samsung, listed above. The pass with a physical remote needs a Samsung television and the note does not say one is available or what to check.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "FROM THE ANDROID LOOP. ... (b) waits for the owner's choice of Google Cloud project.",
+      "reason": "Part (a) is over: Google Play production is 1.52.23. Part (b), YouTube sign-in on Android, was not to start until Google's YouTube quota review closed, and the outcome of that review has not been recorded since September 29. An agent can find the outcome first; the plan already recommends a project.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "OAUTH APPROVED (2026-09-26); QUOTA SCREENCAST SENT, WAITING ON GOOGLE.",
+      "reason": "Stale. Google's window closed around October 6 and no outcome is written down. An agent can read the reply and record it.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "The iPhone 12 is free again ... tap the restore button of a picture-in-picture window once; the Film Noir collection holds The Grapes of Wrath and Sabrina (keep or override: yours); the Roku one-clock guide needs the next store package.",
+      "reason": "The phone part is done. The one-tap check and the Film Noir question date from September and were not rechecked on December 17; no release depends on either. Whether the Roku guide went out in a later Roku version was not checked; that is for an agent to confirm.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Roku Search feed is registered and validates 100%, but publishing to end users — and clearing 53 phantom per-asset errors — is a Partner Success request (Decision 117).",
+      "reason": "Not rechecked since September, and several Roku versions have shipped since. An agent can read the feed's current state in the dashboard and prepare the request before anything is asked of the owner.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Content decisions reserved for the owner: the 1,000–5,000-vote band of 1964–77 films; the 313 visible safe_pd_age items whose archive id contradicts their pre-1930 year.",
+      "reason": "Counts are from September and the rights audit has changed many times since (uploader-only licenses, renewals, wrong matches). An agent should recount and bring an actual list of films before this is a decision anyone can make.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "editors-picks never appears on Home — 5 eligible items against minPerShelf = 9; needs more picks in featured.json (editorial, not code).",
+      "reason": "Rewritten as the hand-off \"Choose more films for the Editor's Picks row\".",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "LG store submission (a Seller Lounge account + a device to test on); Samsung is submitted.",
+      "reason": "Rewritten as the hand-off \"Decide whether Archive Watch goes on LG televisions\".",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Watch Together Studio — the PUBLIC half is blocked on the owner ON iOS; tvOS and macOS also need CODE.",
+      "reason": "Stale. The note itself records both sign-in registrations done, the iPhone and Apple TV broadcasting to YouTube in September, and the Mac signing in; the Go Live screen on Apple TV was walked on a device on December 17.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "THREE SMALL OWNER CALLS FROM 2026-09-23: a read scope for the social YouTube token, Twitch tags, a default Twitch category.",
+      "reason": "The YouTube reading matters less now that automated YouTube posting is paused, and the note says nothing is blocked on the other two. The note does not say what is needed.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Documentary category needs an owner call (1,113 items carry the genre, 9 carry the type).",
+      "reason": "From July, in a loop that is marked complete; the catalog's types have been reworked since. An agent should restate it with today's numbers if it still matters.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Store contact changes left from December 18 (App Review contact email, privacy policy address, Samsung Seller Office lines, the Google sign-in screen's contact address).",
+      "reason": "Recorded for future work in fleet rollout 2 on the owner's instruction; not a hand-off.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "A Public Domain Day draft waits for the owner's words.",
+      "reason": "The reminder wording was chosen on December 16 (the A wording) and the Public Domain Day page is live on every app and the website. A post about it is part of the announcement decision above.",
+      "on": "2026-12-18"
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "app": "centmemo",
+  "checked_on": "2026-12-18",
+  "next": {
+    "title": "Make deleting an account also end the person's Sign in with Apple link, which Apple's review expects before version 1.0 can be submitted.",
+    "why": "The log found on November 24 that the app keeps nothing it could use to tell Apple the account is gone, said this needs a design before submission, and nothing since shows it was done.",
+    "source": {
+      "label": "Progress log, finding for the App Store submission, November 24, 2026",
+      "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/AUTONOMOUS_PROGRESS.md#L2235"
+    }
+  },
+  "for_you": [
+    {
+      "id": "centmemo-maker-line",
+      "kind": "review",
+      "title": "Read the one sentence about you on CentMemo's support page",
+      "why": "An agent wrote a sentence that speaks about you on a public page, and nothing that speaks for you goes live until you have put it in your own words or approved it.",
+      "step": "Open the pull request, read the one added sentence on the Support page, then either edit it into your own words and merge, merge it as it is, or close it.",
+      "link": {
+        "label": "Open the pull request",
+        "url": "https://github.com/bhwilkoff/CentMemo/pull/6"
+      },
+      "minutes": 2,
+      "blocks": null,
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "Pull request 6, one quiet maker line",
+        "url": "https://github.com/bhwilkoff/CentMemo/pull/6"
+      },
+      "check": {
+        "type": "pr_open",
+        "repository": "bhwilkoff/CentMemo",
+        "number": 6
+      },
+      "series": "maker-line"
+    },
+    {
+      "id": "centmemo-review-phone",
+      "kind": "do",
+      "title": "Give a phone number Apple's reviewer can call about CentMemo",
+      "why": "App Store Connect refuses to save the reviewer's notes without a contact phone number, so version 1.0 cannot be submitted until one is there.",
+      "step": "In App Store Connect, open CentMemo, version 1.0, App Review Information, and type a phone number with its country code. Or tell an agent the number in a session and it will set it; the number is kept only in App Store Connect, never in the public repository.",
+      "link": {
+        "label": "Open CentMemo in App Store Connect",
+        "url": "https://appstoreconnect.apple.com/apps/6837824241/distribution"
+      },
+      "minutes": 2,
+      "blocks": "The reviewer's notes cannot be saved and version 1.0 cannot be submitted.",
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "App Review notes for CentMemo 1.0, first paragraph",
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/docs/store/REVIEW-NOTES.md"
+      },
+      "check": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "centmemo-listing-words",
+      "kind": "write",
+      "title": "Put the App Store listing for CentMemo into your own words",
+      "why": "The subtitle, promotional text, and description were assembled by an agent from sentences of yours and are held as a draft, because no agent-written copy goes on the store page.",
+      "step": "Open the listing draft, edit the subtitle, promotional text, description, and keywords until they are yours, then tell an agent to publish the listing. The same words can serve as your one line and paragraph in the promotion notes.",
+      "link": {
+        "label": "Open the listing draft",
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/docs/store/LISTING.md"
+      },
+      "minutes": 10,
+      "blocks": "Version 1.0 cannot be submitted without the listing text.",
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "App Store listing draft",
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/docs/store/LISTING.md"
+      },
+      "check": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "centmemo-privacy-answers",
+      "kind": "do",
+      "title": "Publish CentMemo's App Privacy answers in App Store Connect",
+      "why": "The answers about what data the app collects were saved on November 22 but not published, because publishing is your legal statement that they are accurate; this could not be re-read from the store today.",
+      "step": "In App Store Connect, open CentMemo, App Privacy, read the four answers (email address, other financial info, other user content, and user ID, each for app functionality only and not for tracking), and press Publish. Ask an agent first to re-check the answer about location, which the log flagged after the map search was added.",
+      "link": {
+        "label": "Open App Privacy for CentMemo",
+        "url": "https://appstoreconnect.apple.com/apps/6837824241/distribution/privacy"
+      },
+      "minutes": 5,
+      "blocks": "Version 1.0 cannot be submitted until the privacy answers are published.",
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "Progress log, App Privacy labels answered, not published",
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/AUTONOMOUS_PROGRESS.md#L903"
+      },
+      "check": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "centmemo-wallet-clip",
+      "kind": "do",
+      "title": "Record yourself signing in and connecting Apple Wallet on your iPhone",
+      "why": "The recording for Apple's reviewer was made on a test phone with no Apple Card, so only your phone can show Sign in with Apple and the Wallet connection really working.",
+      "step": "On your own iPhone, start the iOS screen recording, open CentMemo, sign in with Apple, tap Connect Apple Wallet in Settings, stop the recording, and hand the clip to an agent. Check that no balance or purchase you would not want Apple to see is on screen.",
+      "link": {
+        "label": "Open the note about what the recording still needs",
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/AUTONOMOUS_PROGRESS.md#L806"
+      },
+      "minutes": 10,
+      "blocks": "The review recording for version 1.0 is incomplete without it.",
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "Progress log, what the App Store submission still needs",
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/AUTONOMOUS_PROGRESS.md#L806"
+      },
+      "check": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "centmemo-entitlement-correction",
+      "kind": "do",
+      "title": "Send Apple the correction about what CentMemo reads from Wallet",
+      "why": "The original request to Apple said the app reads balances and payment due dates and promised deletion within 30 days of access being turned off, which does not match what the app does, and a search of your mail on December 18 found no message sent in that conversation since November 23.",
+      "step": "In Gmail, open Drafts, find the reply in the FinanceKit conversation with Apple's Wallet Entitlements team that an agent drafted on December 9, read it, change anything that is not how you would say it, and send it.",
+      "link": {
+        "label": "Open Gmail drafts",
+        "url": "https://mail.google.com/mail/#drafts"
+      },
+      "minutes": 5,
+      "blocks": null,
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "Wallet data compliance notes, Open, item 2",
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/docs/store/FINANCEKIT-COMPLIANCE.md#L55"
+      },
+      "check": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "centmemo-security-program",
+      "kind": "review",
+      "title": "Approve the security plan that Apple's Wallet terms require",
+      "why": "Apple's terms for Wallet data require a written security program owned by a named person, and the one written on December 9 says at its top that you have not yet approved it.",
+      "step": "Read the security program, then tell an agent that it is approved or what to change, and say whether two-step sign-in is turned on for your Supabase, GitHub, Cloudflare, Apple, and domain accounts, which the plan promises and no agent can check.",
+      "link": {
+        "label": "Open the security program",
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/docs/SECURITY-PROGRAM.md"
+      },
+      "minutes": 10,
+      "blocks": null,
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "Security program, opening paragraph and the line on two-factor sign-in",
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/docs/SECURITY-PROGRAM.md#L53"
+      },
+      "check": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "centmemo-claude-test",
+      "kind": "do",
+      "title": "Ask Claude about your CentMemo memos, in a chat and on schedule",
+      "why": "You added the connector on November 22 and no note says it was ever used by a real person, and since December 9 only Sign in with Apple is accepted, so nobody has seen Claude renew its own access, least of all in a scheduled task where you are not there to sign in again.",
+      "step": "In Claude, ask one question that needs CentMemo, such as which purchases this month have no memo yet. Then set up one scheduled task that asks the same thing tomorrow. Tell an agent whether each one answered.",
+      "link": {
+        "label": "Open Claude",
+        "url": "https://claude.ai/"
+      },
+      "minutes": 10,
+      "blocks": null,
+      "optional": true,
+      "waiting_on": null,
+      "source": {
+        "label": "Scratchpad, Blocked on Ben",
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/SCRATCHPAD.md#L35"
+      },
+      "check": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "centmemo-directory-status",
+      "kind": "do",
+      "title": "Check whether the Claude directory submission for CentMemo was sent",
+      "why": "You and an agent filled the form on November 22 and the last note leaves the acknowledgments, the reviewer password, and the Submit button to you; nothing in the repository says it was submitted or that Anthropic replied, and only your Claude account can show which.",
+      "step": "Signed in to Claude, open the directory's manage page and look at the CentMemo entry. Tell an agent whether it shows a draft, a submission in review, or a listing. If it is still a draft, the promotion notes say the directory comes after the app is in the store, so it can wait.",
+      "link": {
+        "label": "Open the directory's manage page",
+        "url": "https://claude.ai/directory/manage"
+      },
+      "minutes": 2,
+      "blocks": null,
+      "optional": true,
+      "waiting_on": null,
+      "source": {
+        "label": "Progress log, the directory form filled with the owner, November 22, 2026",
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/AUTONOMOUS_PROGRESS.md#L943"
+      },
+      "check": {
+        "type": "none"
+      }
+    }
+  ],
+  "waiting_on_others": [
+    {
+      "title": "Apple's answer on whether Wallet data may be included in the Claude connector. The first reply on December 9 did not answer the question, and your narrower follow-up went out on December 10.",
+      "who": "Apple Developer Support",
+      "since": "2026-12-10",
+      "source": {
+        "label": "The question sent to Apple Developer Support, and its status",
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/docs/store/DEVELOPER-SUPPORT-QUESTION.md"
+      }
+    }
+  ],
+  "retired": [
+    {
+      "was": "iPad UI Automation (Settings > Developer).",
+      "reason": "Done. The note meant a switch on the iPad Pro used for testing (Settings, Developer, Enable UI Automation) that lets a Mac press buttons in the app for automated tests. It is on: a full set of automated taps ran on that iPad on November 24, 2026. What stopped later runs is different: after the iPad restarts or locks, it shows \"Enter iPad Passcode for XCTest\" and only you can type the passcode. That is needed only at the moment an agent next runs tests on the iPad, and the agent should ask you then.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Apple's answer on the connector and Wallet data (FinanceKit Addendum 3.2, Developer Support case 103023652799).",
+      "reason": "Waiting on Apple, not on you. The scratchpad said the follow-up was still a Gmail draft; a search of your mail on December 18 shows it was sent on December 10, 2026, and no reply has come.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "The Claude Duet test: add the connector on claude.ai, then ask once live and once in a scheduled task. (Listed twice, in the scratchpad and the progress log.)",
+      "reason": "Half done and rewritten. The connector is added; the two asks are now one optional hand-off.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "D15b SettingUITests/testFindOnTheMapNearHere on the iPhone 12: Find on the map → Current Location → a guess near the phone.",
+      "reason": "An agent can do this on the test iPhone; it is an automated check of the map search that has not been watched to the end.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "D15b update, 2026-11-24: on the iPhone 12 Find on the map shows and Current Location taps; iOS then asks for location (first use).",
+      "reason": "An agent can do this. It is a progress note on the same map check, not a request.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "iOS photo copy upload (\"Keep a copy in CentMemo\"): the bench declines Photos access; needs a phone with access, and Ben's OK (writes to his account).",
+      "reason": "An agent can do this. You answered on November 24, 2026 that an agent may add to and delete from your account as it sees fit, and the test iPhone can be given Photos access by the test itself or checked on the Mac app.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "The iPhone 12 Screen Time limit blocks CentMemo from about 9:20pm to past midnight (and likely overnight Downtime).",
+      "reason": "Nothing to do. It is a fact about the test phone that tells agents to test in the afternoon; the note itself says never to change Screen Time.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "CentMemo in fleet rollout 2 (store listing and review contact name the one support address).",
+      "reason": "Done. The listing source, the review notes, and the directory answers already name the app's own support address; the box is ticked.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Your words: who CentMemo is for, the one line, and the paragraph (promotion notes).",
+      "reason": "Folded into the hand-off about the App Store listing words. Nothing is promoted until the app is in the store, so the promotion notes can take the same words then.",
+      "on": "2026-12-18"
+    }
+  ]
+}

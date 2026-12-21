@@ -1,0 +1,681 @@
+{
+ "app": "ear-drama",
+ "checked_on": "2026-12-21",
+ "next": {
+  "title": "Write the screen-recording tours Apple's reviewer needs for version 1.3: joining a reading, a class with seat cards, and a finished recording.",
+  "why": "Apple rejected an earlier version in November for a missing recording, the 1.3 paperwork says none exists for the new flows and the tours are not written, and writing them needs no decision from you.",
+  "source": {
+   "label": "Next store version, section 3, item 2, and section 6",
+   "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/store/NEXT-VERSION.md"
+  }
+ },
+ "for_you": [
+  {
+   "id": "ear-drama-submit-1-3",
+   "kind": "decide",
+   "title": "Say when version 1.3 goes to Apple and Google",
+   "why": "Version 1.3 is the large December release (making a play together, seat cards for classes, downloads, a new sign-in page); 1.3.2 was uploaded to TestFlight and Play's internal track on December 21, nothing is in review at either store, and the agents will not submit without your word.",
+   "step": "Tell an agent which.",
+   "link": {
+    "label": "Open where the 1.3 release stands",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/LOOP-QUEUE.md"
+   },
+   "minutes": 5,
+   "blocks": "Nothing reaches the App Store or Google Play until you say so; the people using the app stay on 1.2.9.",
+   "optional": false,
+   "waiting_on": "The store words, the privacy label, and the iPhone and iPad checks below are best done first.",
+   "source": {
+    "label": "1.3 loop queue, where it stands, December 21, 2026",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/LOOP-QUEUE.md"
+   },
+   "check": {
+    "type": "none"
+   },
+   "choices": [
+    {
+     "label": "Submit after the fresh review on December 23 and the iPhone checks",
+     "note": "The tap flows on the iPhone, the Duo, and the iPad are still unseen, and a first-time-user review is scheduled for that morning",
+     "recommended": true
+    },
+    {
+     "label": "Submit to Apple now with what has been seen"
+    },
+    {
+     "label": "Hold 1.3 until January"
+    }
+   ]
+  },
+  {
+   "id": "ear-drama-store-words-1-3",
+   "kind": "review",
+   "title": "Read and approve the store words for version 1.3",
+   "why": "The What's New text, the review notes, and the Google Play listing for 1.3 are drafts until you approve them, and one sentence is known to be wrong: the Apple TV description promises downloads for the car or a flight, and Apple TV has no downloads.",
+   "step": "Read sections 1 and 2 of the 1.3 paperwork and the two What's New files, change anything that does not sound like you, and replace the Apple TV sentence about downloads with your own. Also say yes or no to one new support-page sentence: a class made on 1.3 needs its students on 1.3.",
+   "link": {
+    "label": "Open the 1.3 store paperwork",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/store/NEXT-VERSION.md"
+   },
+   "minutes": 30,
+   "blocks": "The 1.3 submission; a reviewer who compares the Apple TV text to the app would find a false claim.",
+   "optional": false,
+   "waiting_on": null,
+   "source": {
+    "label": "Next store version, section 8, what only the owner can do",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/store/NEXT-VERSION.md"
+   },
+   "check": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "ear-drama-privacy-label-1-3",
+   "kind": "do",
+   "title": "Set Apple's privacy label to match version 1.3",
+   "why": "Version 1.3 sends more to the server than 1.2 did (names a teacher types, voice takes passing to a director or teacher, a teacher's note to a student), Apple rejects an app whose label and behavior disagree, and the label can only be set by hand in your account.",
+   "step": "In App Store Connect, open Ear Drama, then App Privacy, and enter the rows from section 4 of the 1.3 paperwork. One row is your call: whether a teacher's short note to a student counts as \"Emails or Text Messages\" (the paperwork suggests yes, to be safe); tell an agent which you chose, because the app's own privacy file must say the same.",
+   "link": {
+    "label": "Open App Store Connect",
+    "url": "https://appstoreconnect.apple.com/apps"
+   },
+   "minutes": 30,
+   "blocks": "The 1.3 submission to Apple.",
+   "optional": false,
+   "waiting_on": null,
+   "source": {
+    "label": "Next store version, section 4, App Privacy label",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/store/NEXT-VERSION.md"
+   },
+   "check": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "ear-drama-unblock-test-devices",
+   "kind": "do",
+   "title": "Remove the Ear Drama time limit on the iPhone 12",
+   "why": "On December 21 the final check of 1.3 on the iPhone 12 was covered by a Screen Time message, \"You've reached your limit on Ear Drama\", and the Duo and the iPad refused automated taps because each wanted its passcode, so the recording and reading flows of 1.3 have not been seen on any iPhone or iPad build that will ship.",
+   "step": "On the iPhone 12, open Settings, Screen Time, App Limits, and delete the limit on Ear Drama. Then unlock the iPhone Duo and the iPad once each and enter the passcode when the device asks to enable UI Automation. Tell an agent when all three are ready.",
+   "link": {
+    "label": "Open the Apple device pass notes",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/DEVICE-PASS-APPLE.md"
+   },
+   "minutes": 5,
+   "blocks": "The last device pass of 1.3 on iPhone and iPad, and the screen recording Apple's reviewer needs.",
+   "optional": false,
+   "waiting_on": null,
+   "source": {
+    "label": "Apple device pass, final pass of 1.3.0, December 21, 2026",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/DEVICE-PASS-APPLE.md"
+   },
+   "check": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "ear-drama-google-play-setup",
+   "kind": "do",
+   "title": "Finish Google Play's setup questions so Ear Drama can be reviewed",
+   "why": "Ear Drama has never been sent to Google for review; version 1.3.2 sits on the internal test track, the listing words, screenshots, and a draft of the data safety answers are ready, and the remaining steps are declarations and an account that only you can give.",
+   "step": "In Play Console, open Ear Drama and finish App content, using the first-release page as your script. Four things need you in particular: create a test Google account for Google's reviewers and enter it under App access; accept the terms and answer the content rating questions; enter the data safety answers from the draft, choosing whether voice recordings count as shared (they pass through the server to a director, a teacher, or a reading room); and confirm the audience is 13 and over. Then approve the listing words. Which steps are already ticked could not be read from outside the console.",
+   "link": {
+    "label": "Open Play Console",
+    "url": "https://play.google.com/console"
+   },
+   "minutes": 60,
+   "blocks": "The first Android release cannot be sent to Google for review.",
+   "optional": false,
+   "waiting_on": null,
+   "source": {
+    "label": "Google Play, the first public release, the five that matter most",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/store/PLAY-FIRST-RELEASE.md"
+   },
+   "check": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "ear-drama-takedown-records-statement",
+   "kind": "decide",
+   "title": "Decide how to correct what Apple was told about takedown records",
+   "why": "On December 1, 2026 the reply to Apple's reviewer said \"we do not keep the requester's details\" and the evidence page said \"we keep none of the requester's details\", but the server keeps a requester's name, email, and notice details until three years after the case closes, which is also what the privacy and take-down pages tell the public. The review notes drafted for version 1.3 on December 19 and 20 mention the take-down page and say nothing about how long records are kept, so the old sentence still stands uncorrected.",
+   "step": "Tell an agent which.",
+   "link": {
+    "label": "Open the reply that was sent to Apple",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/store/APP-REVIEW-5.2.3-REPLY.md"
+   },
+   "minutes": 5,
+   "blocks": "The review notes for version 1.3 cannot be called final until this sentence is settled.",
+   "optional": false,
+   "waiting_on": null,
+   "source": {
+    "label": "The reply to App Review of December 1, 2026, and the server's takedown code",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/worker/src/takedown.js"
+   },
+   "check": {
+    "type": "none"
+   },
+   "choices": [
+    {
+     "label": "Tell Apple the true sentence in the next release's review notes",
+     "note": "The public pages and the server already agree with each other",
+     "recommended": true
+    },
+    {
+     "label": "Change the server to erase a requester's details when a case closes",
+     "note": "The privacy and take-down pages change to match"
+    },
+    {
+     "label": "Leave the old reply as it stands"
+    }
+   ]
+  },
+  {
+   "id": "ear-drama-apple-tv-launch-time",
+   "kind": "decide",
+   "title": "Decide how Apple TV should start, now that it takes 8.7 seconds",
+   "why": "On a release build on the real Apple TV, 8.7 seconds pass before the remote can move anything, against the design's own rule of 2 seconds; the cause is the sidebar the design also requires, so one of the two rules has to give.",
+   "step": "Tell an agent which.",
+   "link": {
+    "label": "Open what still stands before 1.3",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/FIX-LIST-1.3.0.md"
+   },
+   "minutes": 5,
+   "blocks": "The Apple TV launch fix cannot be built until the rule is chosen; Google TV and Fire TV follow the same rule.",
+   "optional": false,
+   "waiting_on": null,
+   "source": {
+    "label": "1.3 fix list, pending owner decisions, item 11",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/FIX-LIST-1.3.0.md"
+   },
+   "check": {
+    "type": "none"
+   },
+   "choices": [
+    {
+     "label": "Ship 1.3 as it is and fix the slow start next",
+     "note": "Relaxes the 2 second rule for this release only"
+    },
+    {
+     "label": "Change the Apple TV layout so the remote works within 2 seconds",
+     "note": "Drops or reworks the sidebar; holds 1.3 on Apple TV until built and seen"
+    },
+    {
+     "label": "Keep the sidebar and change the rule to a longer time"
+    }
+   ]
+  },
+  {
+   "id": "ear-drama-school-approval",
+   "kind": "decide",
+   "title": "Decide whether school approval opens with version 1.3",
+   "why": "A class with students under 13 cannot take a student until the school's approval is recorded, and the 1.3 paperwork found that switch unset, so a teacher or an Apple reviewer who taps School approval reads \"Not open yet.\"; an older note from December 17 says it was set, and the live setting could not be read from here.",
+   "step": "Tell an agent which.",
+   "link": {
+    "label": "Open the 1.3 store paperwork, section 3",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/store/NEXT-VERSION.md"
+   },
+   "minutes": 5,
+   "blocks": "Whether under-13 classes work in 1.3, and one of the five review risks named in the paperwork.",
+   "optional": false,
+   "waiting_on": null,
+   "source": {
+    "label": "Next store version, section 3, item 1",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/store/NEXT-VERSION.md"
+   },
+   "check": {
+    "type": "none"
+   },
+   "choices": [
+    {
+     "label": "Open school approval now, using the policy words approved November 21",
+     "note": "An agent sets the policy version on the server and checks it"
+    },
+    {
+     "label": "Ship 1.3 with \"Not open yet.\" and open it later",
+     "note": "Classes for 13 and over work either way"
+    }
+   ]
+  },
+  {
+   "id": "ear-drama-small-calls-1-3",
+   "kind": "decide",
+   "title": "Confirm the defaults on six small questions holding version 1.3",
+   "why": "Six small choices are recorded as yours, and each has a default the agents have left in place: Delete Ear Drama shown in the system's red although red otherwise means recording; no Settings command in the Mac menu; no Apple Watch app; Android backups of app data stay off; Android 10 stays the oldest Android served, which leaves out older Fire devices; and no application to Google's Teacher Approved program, which is for children's apps.",
+   "step": "Tell an agent whether the defaults stand, or which to change.",
+   "link": {
+    "label": "Open the list of pending decisions",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/FIX-LIST-1.3.0.md"
+   },
+   "minutes": 10,
+   "blocks": "Six rows of the 1.3 fix list stay open until answered.",
+   "optional": false,
+   "waiting_on": null,
+   "source": {
+    "label": "1.3 fix list, pending owner decisions, items 1 and 6 to 10",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/FIX-LIST-1.3.0.md"
+   },
+   "check": {
+    "type": "none"
+   },
+   "choices": [
+    {
+     "label": "Keep all six defaults",
+     "recommended": true,
+     "note": "Each is the cautious choice already in the build"
+    },
+    {
+     "label": "Keep the defaults but talk through one or two"
+    }
+   ]
+  },
+  {
+   "id": "ear-drama-siri-once",
+   "kind": "do",
+   "title": "Ask Siri to resume Ear Drama once on your iPhone",
+   "why": "The What's New text for 1.3 says Ear Drama works with Siri and Spotlight, and no one has ever driven either, because an agent cannot speak to Siri.",
+   "step": "On an iPhone with the 1.3 TestFlight build, say \"Resume Ear Drama\" to Siri, then search for a show by name in Spotlight. Tell an agent what happened.",
+   "link": {
+    "label": "Open the 1.3 store paperwork",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/store/NEXT-VERSION.md"
+   },
+   "minutes": 2,
+   "blocks": "Two claims in the 1.3 What's New text stay unproven.",
+   "optional": false,
+   "waiting_on": null,
+   "source": {
+    "label": "Next store version, section 8",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/store/NEXT-VERSION.md"
+   },
+   "check": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "ear-drama-listen-to-sounds",
+   "kind": "do",
+   "title": "Listen through the 120 sounds offered for plays",
+   "why": "The sound library added on December 20 has every license checked, but no person has heard the 120 sounds, so a mislabeled or unpleasant one would reach classrooms as it is.",
+   "step": "Open the sound library in the app's recording studio (or the pack on archive.org) and play each sound once; note any that is wrong, mislabeled, or not fit for a class.",
+   "link": {
+    "label": "Open the sound pack on archive.org",
+    "url": "https://archive.org/details/eardrama-sounds-1"
+   },
+   "minutes": 60,
+   "blocks": null,
+   "optional": false,
+   "waiting_on": null,
+   "source": {
+    "label": "1.3 fix list, release mechanics",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/docs/audit/2026-12/FIX-LIST-1.3.0.md"
+   },
+   "check": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "ear-drama-copyright-agent-email",
+   "kind": "do",
+   "title": "Update the copyright agent record to the Ear Drama support address",
+   "why": "The take-down page now tells rights holders to write to support@eardrama.org, and the agent record at the U.S. Copyright Office should name the same email so a notice sent from either place reaches you; the record was registered in October with a personal address, and what it shows today could not be read from outside your account.",
+   "step": "Sign in to the Copyright Office's designated agent directory, open registration DMCA-1083942, and change the agent's email to support@eardrama.org. If it already says that, there is nothing to do.",
+   "link": {
+    "label": "Open the Copyright Office agent directory",
+    "url": "https://dmca.copyright.gov/osp/"
+   },
+   "minutes": 10,
+   "blocks": null,
+   "optional": false,
+   "waiting_on": null,
+   "source": {
+    "label": "Pull request 6, store fields for the owner, item 4",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/pull/6"
+   },
+   "check": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "ear-drama-support-address-test",
+   "kind": "do",
+   "title": "Send one test message to the Ear Drama support address",
+   "why": "Every public page, the take-down form, and the security contact point to support@eardrama.org, the 1.3 store listings will too, and no note since December 18 records a message arriving there.",
+   "step": "From any other account, send a short message to support@eardrama.org and confirm it lands in the inbox you set up on December 18.",
+   "link": {
+    "label": "Open the Ear Drama support page",
+    "url": "https://eardrama.org/support/"
+   },
+   "minutes": 2,
+   "blocks": "The announcement checklist lists this as the first thing to confirm before telling listeners.",
+   "optional": false,
+   "waiting_on": null,
+   "source": {
+    "label": "Announcement kit, Before any of it",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/promotion/announce-1.2.9/KIT.md"
+   },
+   "check": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "ear-drama-own-words",
+   "kind": "write",
+   "title": "Write who Ear Drama is for, one line, and one paragraph",
+   "why": "These three pieces are the only description of Ear Drama that will be used in public, they must be your own words, and all three are still empty.",
+   "step": "In the promotion notes, fill the three sections marked \"For the owner to write\": who it is for, one line, and a paragraph. Two things you have already said about schools and about re-recording are quoted there to start from.",
+   "link": {
+    "label": "Open the promotion notes",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/PROMOTION.md"
+   },
+   "minutes": 30,
+   "blocks": "The 1.2.9 announcement, a press page, and the Product Hunt launch in late January all wait for these words.",
+   "optional": false,
+   "waiting_on": null,
+   "source": {
+    "label": "Promotion notes, the first three sections",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/PROMOTION.md"
+   },
+   "check": {
+    "type": "none"
+   },
+   "series": "own-words"
+  },
+  {
+   "id": "ear-drama-announce-1-2-9",
+   "kind": "write",
+   "title": "Tell listeners that Ear Drama is on iPhone and Mac",
+   "why": "Ear Drama has been on the App Store for iPhone and Mac since December 7, 2026 and no one has been told; you decided on December 17 to tell listeners, in your own words, posted by you. Version 1.2.9 is still the one people can get today, and the much larger version 1.3 is built and waiting for your word to submit.",
+   "step": "Open the announcement kit, which holds the checked facts for 1.2.9, a list of things not to promise, and the places old-time radio listeners gather. Either post now about what is live, or wait and announce 1.3 when Apple approves it; if you wait, ask an agent to refresh the kit's facts for 1.3 first. Then write a post for each place you choose, post it yourself, and give the links to an agent to record.",
+   "link": {
+    "label": "Open the announcement kit",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/promotion/announce-1.2.9/KIT.md"
+   },
+   "minutes": 60,
+   "blocks": null,
+   "optional": false,
+   "waiting_on": "Your one line and paragraph come first, and the test message to the support address.",
+   "source": {
+    "label": "Announcement kit for 1.2.9",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/promotion/announce-1.2.9/KIT.md"
+   },
+   "check": {
+    "type": "none"
+   },
+   "series": "announce"
+  },
+  {
+   "id": "ear-drama-photo-archive-keys",
+   "kind": "do",
+   "title": "Sign up for free photo archive keys for more pictures",
+   "why": "Keys from the National Archives, the New York Public Library, and the Digital Public Library of America would let the catalog find more photographs of shows and performers; nothing is worse if you never do this.",
+   "step": "Request a free API key from each of the three (each is a short sign-up form in your name), then hand the keys to an agent to store in the Keychain. No key for any of the three is in use today.",
+   "link": {
+    "label": "Open the list of what waits on you",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/LOOP-PLAN.md#L512"
+   },
+   "minutes": 30,
+   "blocks": null,
+   "optional": true,
+   "waiting_on": null,
+   "source": {
+    "label": "Loop plan, Needs Ben",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/LOOP-PLAN.md#L512"
+   },
+   "check": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "ear-drama-trademark",
+   "kind": "decide",
+   "title": "Decide whether to look into a trademark for the Ear Drama name",
+   "why": "In October you chose neither a clearance search nor a filing for now, with the note to look again before a public store release, and the app has been public on the App Store since December 7.",
+   "step": "A legal and money choice that is yours alone; the notes hold no new evidence either way.",
+   "link": {
+    "label": "Open the list of ideas set aside",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/SCRATCHPAD.md"
+   },
+   "minutes": 10,
+   "blocks": null,
+   "optional": true,
+   "waiting_on": null,
+   "source": {
+    "label": "Scratchpad, Out of scope, the trademark row (Decision 060)",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/SCRATCHPAD.md"
+   },
+   "check": {
+    "type": "none"
+   },
+   "choices": [
+    {
+     "label": "Leave it as it is"
+    },
+    {
+     "label": "Ask for a clearance search"
+    },
+    {
+     "label": "File for the trademark"
+    }
+   ]
+  },
+  {
+   "id": "ear-drama-human-shaped-answers",
+   "kind": "write",
+   "title": "Write your answers in Ear Drama's human-shaped statement",
+   "why": "The statement that humanshaped.org reads for Ear Drama has the evidence filled in by an agent, and every answer and every line in your words has been blank since October 23, so its status stays \"working toward\".",
+   "step": "Open the statement and, for each principle, choose meets, not yet, or does not apply, and add a sentence or two of your own. Start with the line at the top that says what the app is for and who it is for.",
+   "link": {
+    "label": "Open the human-shaped statement",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/HUMAN-SHAPED.md"
+   },
+   "minutes": 60,
+   "blocks": null,
+   "optional": true,
+   "waiting_on": null,
+   "source": {
+    "label": "Design loop, Owner: only you, item 5",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/DESIGN-LOOP.md"
+   },
+   "check": {
+    "type": "none"
+   }
+  }
+ ],
+ "waiting_on_others": [
+  {
+   "title": "Apple's answer to the request to put Ear Drama in CarPlay",
+   "who": "Apple",
+   "since": "2026-11-14",
+   "source": {
+    "label": "Scratchpad, Waiting on you, item 10",
+    "url": "https://github.com/bhwilkoff/Ear-Drama/blob/23e71db0723917add86bdf5dbb6244fb4699bc3f/SCRATCHPAD.md#L22"
+   }
+  }
+ ],
+ "retired": [
+  {
+   "was": "T4 gaps (2026-11-19), each with its path: (1) the TV shows its own pairing code ... (5) No device run of any T4 screen",
+   "reason": "An agent can do this. The first gap is done: both televisions showed a pairing code and joined a reading on December 3, 2026. The rest is building and device checks.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "B6 Round 3 leftovers (... left: Duo Record indent and Apple class review on a device).",
+   "reason": "An agent can do this.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "B13 Device follow-ups (Pixel door, TV foot done 2026-11-23; left: Duo indent, class review needs sign-in).",
+   "reason": "An agent can do this.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "Record a play on a device (M7's play gate): a two-role scene on the iPhone and on the Pixel, with headphones.",
+   "reason": "Stale. On December 18, 2026 you asked for a full audit of casting, recording, and reading, and chose four rule changes (headphones among them), so the recording screens this asked you to try are being rebuilt. The audit's last unit is a pass on real devices; a fresh request belongs after that.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "H1-H4 sessions.",
+   "reason": "Stale. These were four hands-on sessions with people in a room (a table read with four to six people, recording in the room, and two more), to be asked for when a bench test passed. The recording and reading flow is being rebuilt in the December audit, so the sessions belong after it.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "Kokoro re-export for Android and web word marks",
+   "reason": "The note does not say what is needed. It is listed as an owner call in the log of November 23, 2026, with no question written down.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "a read-only Cloudflare analytics token for a usage check",
+   "reason": "An agent can do this. Since November 30, 2026 agents use your Cloudflare token from the Keychain; whether it can read usage numbers was not tried.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "owner calls (Android Auto empty tabs ...)",
+   "reason": "Done. You asked on November 24, 2026 for the Android Auto tabs to be filled and they were, the same day.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "Waiting on the owner: deleting 11 old Release assets that hold the Workshop's texts",
+   "reason": "Done. Closed on November 27, 2026: the Generic Radio Workshop preferred that the scripts be hosted by Ear Drama, so the old files need not be deleted.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "other third-party text in the public cache",
+   "reason": "An agent can do this. It is an open build item to keep that text out of future public caches.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "macOS Documents prompt: Don't Allow.",
+   "reason": "The note does not say what is needed.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "O1 Play it ... an evening on the phone and the Apple TV",
+   "reason": "Done. You played shipping builds and sent feedback on November 26 and November 28, 2026.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "O6 Before a public store release: store words, the CarPlay entitlement, the radio-script rule and the GRW ask",
+   "reason": "Done or moved. Store words were approved November 14, the Workshop answered November 24, CarPlay is with Apple, and the trademark question is its own optional hand-off.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "Left for the owner: tvOS resubmission (Top Shelf, read/pair) vs the open 5.2.3 review",
+   "reason": "An agent can do this. The review it was waiting behind is over: iPhone and Mac 1.2.9 went live on December 7, 2026. The Apple TV fixes ride the next release.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "LuLu for Mac network (the firewall held the test build)",
+   "reason": "Could not be verified since December 3, 2026. It matters only when an agent next runs a test build on your Mac, and it will be asked then.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "accounts for sign-in and SharePlay; a speaker for Cast/AirPlay",
+   "reason": "An agent can do most of this with test accounts in the audit's device pass; the note does not say what is needed from you beyond that.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "Ear Drama: on the next App Store release, run tools/asc_listing.py on each new version (support URL and App Review contact)",
+   "reason": "An agent can do this at the next release. It is recorded in the fleet's rollout 2, as you asked.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "Play's privacy policy URL and public contact phone (Ear Drama)",
+   "reason": "Done and set aside. The privacy policy address was saved on December 18, 2026; you said the remaining contact changes are not as important and they are recorded in rollout 2.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "mail forwarding for support@eardrama.org; reading and merging the public-pages pull request 6",
+   "reason": "Done. You set up the address and pull request 6 was merged on December 18, 2026; the pages were fetched and show the one address.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "Product Hunt: Ear Drama first, late January 2027",
+   "reason": "Decided on December 17, 2026, and nothing is yours to do until late January. The press page, screenshots, and short video it needs are agent work, and your one line and paragraph are their own hand-off.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "Press page missing; screenshots not in the repository; a short video missing",
+   "reason": "An agent can do this.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "Listing draft, Open for the owner: the subtitle, the category, whether the take-down address belongs in the description",
+   "reason": "Stale. The category was answered October 23 and the store words were approved November 14, 2026; the listing is live.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "Whether to promise a general reply time (support page)",
+   "reason": "Nothing depends on it. The support page promises no reply time today, and security (5 days) and take-down (48 hours) keep theirs.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "Eleven feature rows marked planned on one platform or another in the parity table",
+   "reason": "An agent can do this.",
+   "on": "2026-12-18"
+  },
+  {
+   "was": "Decide what choosing a play does on Apple TV",
+   "reason": "Resolved in the code since December 18: a play's tile on Apple TV is now a real button that opens the play's facts and Show a Reading. Pressing it on the real Apple TV is still unseen, which is an agent's device check.",
+   "on": "2026-12-21"
+  },
+  {
+   "was": "O4 Remove the Ear Drama App Limit on the iPhone 12 for good.",
+   "reason": "Now a hand-off: it blocked the final iPhone pass of 1.3 on December 21, 2026.",
+   "on": "2026-12-21"
+  },
+  {
+   "was": "Apple privacy label: draft still needs the owner's hand in Connect",
+   "reason": "Now a hand-off, with the 1.3 rows written out in the store paperwork.",
+   "on": "2026-12-21"
+  },
+  {
+   "was": "confirm APPLE_PRIVATE_KEY is set, then one test deletion",
+   "reason": "An agent can do this: read the server's list of secret names and run one test account deletion. A log line of November 29, 2026 says the key was set.",
+   "on": "2026-12-21"
+  },
+  {
+   "was": "touch Apple's three sheets during the recording (UI Automation, Sign in with Apple, Delete Account's re-authorization)",
+   "reason": "Not yet. The recording tours for 1.3 are not written; an agent asks when a recording is ready to run.",
+   "on": "2026-12-21"
+  },
+  {
+   "was": "the Apple \"Streams only\" line (gz:G27, I039) against Decision 071",
+   "reason": "The note does not say what is needed: no file read here states what the line says or what the choice is.",
+   "on": "2026-12-21"
+  },
+  {
+   "was": "wm:W09, one Worker line, whether inviting a play already recorded may reset its parts",
+   "reason": "The note does not say what is needed in words a person could answer; an agent should write the question out with its choices.",
+   "on": "2026-12-21"
+  },
+  {
+   "was": "CT-14 Johnny Dollar stays shown under the unclaimed rule unless the owner rules otherwise",
+   "reason": "Has a standing answer: it stays shown under your existing rule, and nothing changes unless you say so.",
+   "on": "2026-12-21"
+  },
+  {
+   "was": "confirm the App signing key's SHA-256 in the Console equals assetlinks.json",
+   "reason": "An agent can do this through the Play API or the read-only console view used on December 19.",
+   "on": "2026-12-21"
+  },
+  {
+   "was": "look at Dashboard and Setup > Developer account to learn personal or organization",
+   "reason": "Done. Read from the console on December 19, 2026: an organization account, so no closed test with twelve testers is required.",
+   "on": "2026-12-21"
+  },
+  {
+   "was": "make the feature graphic and at least two phone screenshots from the Pixel 8a",
+   "reason": "Done on December 20, 2026: five phone screenshots and two feature graphics are in the repository. Choosing between the two graphics is part of approving the listing.",
+   "on": "2026-12-21"
+  },
+  {
+   "was": "The owner's history, queue and follows were set aside by the Duo test tool and restored ... not read back: the owner should look.",
+   "reason": "Mentioned to the coordinator. It is a glance, not a task: open Ear Drama on the Duo and see that your history is there.",
+   "on": "2026-12-21"
+  },
+  {
+   "was": "the Duo's Line by line page showing the title page and not the line being recorded",
+   "reason": "An agent can do this. It is a defect seen on the Duo, not a choice.",
+   "on": "2026-12-21"
+  }
+ ]
+}

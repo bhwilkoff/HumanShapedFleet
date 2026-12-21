@@ -1,0 +1,179 @@
+{
+  "app": "bsky-dreams",
+  "checked_on": "2026-12-18",
+  "next": {
+    "title": "Bring the code for version 1.51, which is live in the App Store, into the main line of the repository.",
+    "why": "The release that people downloaded on November 29 was built from a side branch that was never merged, so the main line still says 1.50 and the next release built from it would undo the media, reader, and posting fixes; the merge conflicts with the December 18 contact changes and will come to you as a pull request to read and merge.",
+    "source": {
+      "label": "The unmerged release branch, five commits ahead of main",
+      "url": "https://github.com/bhwilkoff/Bsky-Dreams/compare/main...claude/peaceful-heisenberg-ut9ubw"
+    }
+  },
+  "for_you": [
+    {
+      "id": "bsky-dreams-web-sign-in-storage",
+      "kind": "decide",
+      "title": "Decide how the web app keeps people signed in",
+      "why": "On the web, a person's Bluesky handle and App Password are saved unencrypted in the browser, so anyone who can open that browser, a browser extension, or a harmful script that ever got onto the page could read them and post, read, and message as that person until the App Password is revoked; the iPhone app keeps them in the Keychain and is not affected.",
+      "step": "Tell an agent which.",
+      "link": {
+        "label": "Open the decision that chose browser storage",
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f7751bde33ae7ec1ffb8deb4926a580647f1ea36/DECISIONS.md#L134"
+      },
+      "minutes": 5,
+      "blocks": "No agent will change how sign-in works on the web until you choose.",
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "The web sign-in code, which saves the handle and App Password",
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f7751bde33ae7ec1ffb8deb4926a580647f1ea36/js/auth.js#L106-L113"
+      },
+      "check": {
+        "type": "none"
+      },
+      "choices": [
+        {
+          "label": "Stop saving the App Password; keep only the session",
+          "note": "People sign in again now and then; removes the most valuable thing in the browser",
+          "recommended": true
+        },
+        {
+          "label": "Leave it as it is",
+          "note": "The privacy page already says so, and an App Password can be revoked at Bluesky"
+        },
+        {
+          "label": "Move the web app to Bluesky's own sign-in page",
+          "note": "The app never sees a password; a larger change, for later"
+        }
+      ]
+    },
+    {
+      "id": "bsky-dreams-announce-1-51",
+      "kind": "decide",
+      "title": "Announce version 1.51, or mark it not announced on purpose",
+      "why": "Version 1.51 has been in the App Store since November 29 with no record of anyone being told, and the promotion plan says you post by hand in your own words.",
+      "link": {
+        "label": "Open the promotion notes at Announced",
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f7751bde33ae7ec1ffb8deb4926a580647f1ea36/PROMOTION.md#L42"
+      },
+      "minutes": 5,
+      "blocks": null,
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "Promotion notes, Announced",
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f7751bde33ae7ec1ffb8deb4926a580647f1ea36/PROMOTION.md#L42"
+      },
+      "check": {
+        "type": "none"
+      },
+      "series": "announce",
+      "choices": [
+        {
+          "label": "Post once from your own Bluesky account",
+          "note": "Give an agent the link to record"
+        },
+        {
+          "label": "Not announced, on purpose",
+          "note": "An agent records it"
+        }
+      ]
+    },
+    {
+      "id": "bsky-dreams-your-words",
+      "kind": "write",
+      "title": "Write who Bsky Dreams is for, its one line, and its paragraph",
+      "why": "These three pieces are reused, dated and unchanged, wherever the app is described, and agents are not allowed to write them for you.",
+      "step": "Open the promotion notes, read the earlier sentences of yours quoted under each of the three headings, and keep, change, or replace each one. Edit the file on GitHub or say the words to an agent to record with the date.",
+      "link": {
+        "label": "Open the promotion notes",
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f7751bde33ae7ec1ffb8deb4926a580647f1ea36/PROMOTION.md#L5"
+      },
+      "minutes": 10,
+      "blocks": "A press page, directory listings, and any later announcement wait on these words.",
+      "optional": true,
+      "waiting_on": null,
+      "source": {
+        "label": "Promotion notes, the three sections marked for the owner to write",
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/f7751bde33ae7ec1ffb8deb4926a580647f1ea36/PROMOTION.md#L5"
+      },
+      "check": {
+        "type": "none"
+      },
+      "series": "own-words"
+    }
+  ],
+  "waiting_on_others": [],
+  "retired": [
+    {
+      "was": "A Klipy API key is hardcoded in the client (js/app.js and the iOS compose view).",
+      "reason": "An agent can do this, and it puts no person at risk. The key names the app to the GIF service, not the person, and no account information travels with it. The risk is to the app: the key sits in a public repository and in the shipped apps, so someone could copy it and use up or get cancelled the app's GIF search. An app with no server cannot hide a key; an agent can put a small free relay in front of it if that ever matters. A replacement key would need your Klipy account, and only if the key is misused.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "The App Store support link still points at GitHub issues.",
+      "reason": "Already recorded in fleet rollout 2 for the next App Store release; you asked for it to be documented, not done now.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "M17: Text Shot Builder — Canvas-based editor: background, font, alignment → PNG attached to compose",
+      "reason": "An agent can do this. It is a planned feature with no decision waiting.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "M18: Post Collections + Export — Bookmark posts → named collections → export as image strip or JSON",
+      "reason": "An agent can do this. It is a planned feature with no decision waiting.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "M23: RSS/News Contextual Sidebar — CORS-friendly RSS feeds (BBC, Reuters, AP, NPR) → keyword-matched \"In the news\" panel in search",
+      "reason": "An agent can do this. It is a planned feature with no decision waiting.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Blob limit 1 MB — resizeImageFile() handles it but loses GIF animation",
+      "reason": "An agent can do this. It is a known limit of the web app, not a question for you.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Notifications: no polling; stale until user navigates to view",
+      "reason": "An agent can do this.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Reader readURLs (@State) is separate from SwiftData SeenPost — needs reconciliation for persistent read-state display",
+      "reason": "An agent can do this.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "app.bsky-dreams.prefs sync not yet wired — iOS uses SwiftData CachedPreferences only",
+      "reason": "An agent can do this.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Block: unblock works from Profile (2026-10-08); still none from a post card",
+      "reason": "An agent can do this.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "AT Protocol OAuth: when it stabilizes, app-password auth should be revisited",
+      "reason": "Folded into the hand-off about how the web app keeps people signed in, as its third choice.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Firehose/WebSocket: real-time notifications and DMs are architecturally blocked without a server",
+      "reason": "Nothing to do. It is a standing fact about an app with no server, not a request.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Next for iOS (profile interaction graph, reader read-state, preferences sync, scroll position) and the two deferred items in the October backlog (Siri shortcuts, the interaction graph port)",
+      "reason": "An agent can do this. All are planned features or ports from the web.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Parity: Profile interaction graph (frequent conversations): planned on iOS.",
+      "reason": "An agent can do this.",
+      "on": "2026-12-18"
+    }
+  ]
+}

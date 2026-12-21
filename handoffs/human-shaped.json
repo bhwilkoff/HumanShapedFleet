@@ -1,0 +1,283 @@
+{
+  "app": "human-shaped",
+  "checked_on": "2026-12-18",
+  "next": {
+    "title": "Check on the real iPhone the parts of Live presentation and the phone room page that no device has shown yet",
+    "why": "The last two work logs each end with a short list of things built and tested in a browser but never seen on a real phone (photos sent to the board, a person's own page with reactions and group notes, the \"How sure?\" answer, and the drawing toolbar on the room page), and an agent can now drive the owner's iPhone to see them.",
+    "source": {
+      "label": "research/inroom/README.md, the December 13 and 14 entries",
+      "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/research/inroom/README.md#L47"
+    }
+  },
+  "for_you": [
+    {
+      "id": "human-shaped-about-maker-line",
+      "kind": "review",
+      "title": "Read the new sentence about your other apps on the About page",
+      "why": "The sentence would appear under \"Who makes it\" on humanshaped.org and speaks about you, and an agent wrote it, so it should not go live until you have read it.",
+      "step": "Open the pull request, read the one added sentence, and either merge it as it is or change it to your own words first (the pencil icon on the file lets you edit it in place).",
+      "link": {
+        "label": "Open the pull request",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/9"
+      },
+      "minutes": 2,
+      "blocks": "The link from humanshaped.org to your page of apps.",
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "Pull request 9, Human Shaped: one quiet maker line on About",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/9"
+      },
+      "check": {
+        "type": "pr_open",
+        "repository": "bhwilkoff/UniversalAppTemplate",
+        "number": 9
+      },
+      "series": "maker-line"
+    },
+    {
+      "id": "human-shaped-live-presentation-page",
+      "kind": "review",
+      "title": "Read the draft Live presentation page and say when to link it",
+      "why": "The page that introduces Live presentation to leaders has been live but hidden since December 13, linked from nowhere and kept out of search, until you have read its words.",
+      "step": "Open the page, read it as a leader deciding whether to try Live presentation, and tell an agent what to change, or that it can now be linked from the site.",
+      "link": {
+        "label": "Open the draft page on humanshaped.org",
+        "url": "https://humanshaped.org/live-presentation/"
+      },
+      "minutes": 10,
+      "blocks": "Linking the page from the menu, the home page, and the Sessions page, and letting search engines list it.",
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "PAGES.md, Live presentation",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/PAGES.md#L185"
+      },
+      "check": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "human-shaped-credentials-other-subjects",
+      "kind": "decide",
+      "title": "Decide whether a course on another subject can give credentials",
+      "why": "A credential asks for an app's repository and live address, and a course on another subject has neither, so no learner in one can ever earn the credential.",
+      "step": "Tell an agent which.",
+      "link": {
+        "label": "Open the note on GitHub",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/BUILDER-LOOP.md#L46"
+      },
+      "minutes": 5,
+      "blocks": "Any change to how credentials appear in courses on other subjects.",
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "BUILDER-LOOP.md, For Ben",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/BUILDER-LOOP.md#L46"
+      },
+      "check": {
+        "type": "none"
+      },
+      "choices": [
+        {
+          "label": "Hide credentials in courses on other subjects, for now",
+          "note": "Those courses have no repositories, and a credential records an app someone built",
+          "recommended": true
+        },
+        {
+          "label": "Let the leader of such a course name other evidence"
+        }
+      ]
+    },
+    {
+      "id": "human-shaped-own-declaration",
+      "kind": "write",
+      "title": "Write the site's own human-shaped declaration and who it could harm",
+      "why": "The method asks every builder for both in their own words, and the site that teaches the method has neither, which a review of the site found in October.",
+      "step": "Write the declaration for humanshaped.org and your answer to \"whom could this harm?\", starting from the template's blank declaration, and hand both to an agent to place on the site.",
+      "link": {
+        "label": "Open the blank declaration in the template",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/main/docs/human-shaped/HUMAN-SHAPED-template.md"
+      },
+      "minutes": 60,
+      "blocks": "The site meeting its own principles about declaring itself and naming possible harm.",
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "LOOP-PLAN.md, Needs Ben",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/LOOP-PLAN.md#L578"
+      },
+      "check": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "human-shaped-promotion-words",
+      "kind": "write",
+      "title": "Write your one line, paragraph, and who Human Shaped is for",
+      "why": "Every introduction, press page, and announcement of Human Shaped reuses these three pieces, and no agent may write them for you.",
+      "step": "Open the promotion notes, find the three places marked \"For the owner to write\", and write each one; your own earlier sentences from the vision are quoted beside them to start from.",
+      "link": {
+        "label": "Open the promotion notes on GitHub",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/PROMOTION.md#L15"
+      },
+      "minutes": 30,
+      "blocks": "A press page and any announcement of Human Shaped.",
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "PROMOTION.md, Who it is for, One line, and Paragraph",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/PROMOTION.md#L15"
+      },
+      "check": {
+        "type": "none"
+      },
+      "series": "own-words"
+    },
+    {
+      "id": "human-shaped-licenses",
+      "kind": "decide",
+      "title": "Confirm the open licenses for the site's words and code",
+      "why": "The site has told visitors since October 2 that its words are Creative Commons Attribution 4.0 and its code is MIT, a default an agent chose and you have not yet confirmed.",
+      "step": "Tell an agent which.",
+      "link": {
+        "label": "Open the license page on GitHub",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/LICENSE.md"
+      },
+      "minutes": 2,
+      "blocks": null,
+      "optional": true,
+      "waiting_on": null,
+      "source": {
+        "label": "LOOP-PLAN.md, Needs Ben",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/LOOP-PLAN.md#L583"
+      },
+      "check": {
+        "type": "none"
+      },
+      "choices": [
+        {
+          "label": "Keep both: Creative Commons Attribution 4.0 for words, MIT for code",
+          "note": "They match the promise that everything on the site is meant to be borrowed",
+          "recommended": true
+        },
+        {
+          "label": "Name different licenses"
+        }
+      ]
+    },
+    {
+      "id": "human-shaped-minerva-drive-files",
+      "kind": "do",
+      "title": "Delete two stray files from your Minerva Google Drive",
+      "why": "On November 28 an agent saved an early copy of a demo session to your Minerva Drive by pressing the wrong account, and agents stay out of that account, so only you can remove it; nobody has looked to see whether it is still there.",
+      "step": "In Google Drive, signed in to your Minerva account, find the folder named \"Human Shaped sessions\" and the file \"Seeing Through Chance.json\" inside it, and delete the file, and the folder too if it holds nothing else.",
+      "link": {
+        "label": "Open Google Drive (choose your Minerva account)",
+        "url": "https://drive.google.com/drive/search?q=%22Human%20Shaped%20sessions%22"
+      },
+      "minutes": 2,
+      "blocks": null,
+      "optional": true,
+      "waiting_on": null,
+      "source": {
+        "label": "BUILDER-LOOP.md, For Ben",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/BUILDER-LOOP.md#L41"
+      },
+      "check": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "human-shaped-phone-in-meet",
+      "kind": "do",
+      "title": "Join a Meet call from a phone and open the room page",
+      "why": "People on phones are sent to the room page because Meet's phone apps cannot show add-ons, and nobody has yet learned whether the call's sound keeps playing once they switch to the browser.",
+      "step": "Start a session in a Meet call on your computer, join the same call in the Meet app on a phone, then open humanshaped.org/room in the phone's browser and type the call's code. Tell an agent whether you could still hear the call and whether the drawing tools were usable by touch. An Android phone is worth trying too if one is at hand.",
+      "link": {
+        "label": "Open the room page",
+        "url": "https://humanshaped.org/room/"
+      },
+      "minutes": 10,
+      "blocks": null,
+      "optional": true,
+      "waiting_on": null,
+      "source": {
+        "label": "BUILDER-LOOP.md, For Ben",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/BUILDER-LOOP.md#L34"
+      },
+      "check": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "human-shaped-safari-in-meet",
+      "kind": "do",
+      "title": "Run a session from Safari in a Meet call",
+      "why": "Safari is the browser you use, and it is the one browser where a session inside a Meet call has never been tried, because your Safari is signed in to the Minerva account that agents stay out of.",
+      "step": "The next time you are in a Meet call in Safari, open the Human Shaped panel, start any session, open the board, and draw with the mouse. Tell an agent about anything that does not work.",
+      "link": {
+        "label": "Start a new Meet call",
+        "url": "https://meet.new"
+      },
+      "minutes": 10,
+      "blocks": null,
+      "optional": true,
+      "waiting_on": null,
+      "source": {
+        "label": "BUILDER-LOOP.md, For Ben",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/BUILDER-LOOP.md#L27"
+      },
+      "check": {
+        "type": "none"
+      }
+    }
+  ],
+  "waiting_on_others": [
+    {
+      "title": "Zoom is reviewing the Human Shaped app for its marketplace, and nothing about the app changes until Zoom answers",
+      "who": "Zoom",
+      "since": "2026-12-16",
+      "source": {
+        "label": "research/zoom/submission-drafts/SUPERSEDED.md",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/research/zoom/submission-drafts/SUPERSEDED.md"
+      }
+    },
+    {
+      "title": "Google was reviewing the updated Meet add-on listing sent November 30; the repository does not record an answer, and the approved October listing stays live meanwhile",
+      "who": "Google",
+      "since": "2026-11-30",
+      "source": {
+        "label": "BUILDER-LOOP.md, the December 2 handoff",
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/b677ae4755d75c7d4913e2ba8d7a1d27ba840f3e/BUILDER-LOOP.md#L789"
+      }
+    }
+  ],
+  "retired": [
+    {
+      "was": "Decisions from the milestones, all with a default already built: 1. Cohort apps in public: the default is the student's own opt-in; DECISIONS.md says \"included automatically\" (M1, hub-privacy-notes)....",
+      "reason": "An October list of eleven questions, each with a working default that has been in use for two months; nothing is blocked by any of them. One is struck as done in the list itself, and three are about the template and were settled there (both Google tools are named, three skills plus a pointer are linked, and the placeholder palette shipped). The rest stand as built unless the owner wants them changed.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "C5. Test in Safari (Ben's browser), driving it from the terminal.",
+      "reason": "The same job as the Safari hand-off above. An agent checked the room page in Safari on November 28; what is left needs the owner's own Safari, which is signed in to an account agents stay out of.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "P4. A real iPhone and Android phone in a call (needs Ben or someone with a phone).",
+      "reason": "The same job as the phone hand-off above. The part an agent can do, looking at the room page's touch layout on the real iPhone, is in this app's next piece of work.",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Rollout 2, Human Shaped: already so; no store listing names another address.",
+      "reason": "Done. The box is ticked in the fleet's rollout issue 2, and the support, privacy, and terms pages on humanshaped.org all show the one support address (read from the fleet's December 18 check).",
+      "on": "2026-12-18"
+    },
+    {
+      "was": "Rollout 1, One support address per app, on its own domain: Human Shaped.",
+      "reason": "Done. The rollout issue closed on December 18 with Human Shaped ticked.",
+      "on": "2026-12-18"
+    }
+  ]
+}
