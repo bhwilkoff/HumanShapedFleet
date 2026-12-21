@@ -144,8 +144,8 @@ says it is done (a merged or closed pull request) and reports a file older
 than fourteen days as stale. An agent that leaves something for the owner
 adds a hand-off. `python3 tools/handoffs_due.py` lists the hand-offs whose source
 file has changed since it was quoted, so a session rereads only those.
-Whether the weekly reviewer does that rereading is the owner's decision,
-because it adds usage.
+The weekly reviewer rereads up to ten of them (REVIEWER.md step 3b;
+the owner approved the added usage on December 21, 2026).
 
 ### As built, December 21, 2026
 
