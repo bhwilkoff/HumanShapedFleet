@@ -2,8 +2,8 @@
   "app": "tidbits-trivia",
   "checked_on": "2026-12-18",
   "next": {
-    "title": "Find which Google Play release still carries the old billing library and replace it",
-    "why": "Google Play says it will reject every Android update until the app uses Billing Library 8 or later, yet the repository has used 8.3.0 since August 29 and the current build is in production, so an older build is probably still active on a testing or television track.",
+    "title": "Check that Google Play has cleared its billing library warning",
+    "why": "Both test tracks moved to version 1.10.0 on December 21; Play rechecks on its own and the warning had not been seen to clear.",
     "source": {
       "label": "Fleet rollout 2, Tidbits Trivia line",
       "url": "https://github.com/bhwilkoff/HumanShapedFleet/issues/2"
@@ -338,6 +338,11 @@
       "was": "Play: docs/play-store-listing.md is out of date (placeholder privacy URL, Data safety says nothing collected)",
       "reason": "An agent can do this once the owner has changed the Data safety answers; the stored answers file must change at the same time so a tool run does not restore the old declaration.",
       "on": "2026-12-18"
+    },
+    {
+      "was": "Find which Google Play release still carries the old billing library",
+      "reason": "Done December 21: internal and closed testing held builds from before August 29; both now carry 1.10.0.",
+      "on": "2026-12-21"
     }
   ]
 }

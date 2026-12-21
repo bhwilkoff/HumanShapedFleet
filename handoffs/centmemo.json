@@ -2,14 +2,38 @@
   "app": "centmemo",
   "checked_on": "2026-12-18",
   "next": {
-    "title": "Make deleting an account also end the person's Sign in with Apple link, which Apple's review expects before version 1.0 can be submitted.",
-    "why": "The log found on November 24 that the app keeps nothing it could use to tell Apple the account is gone, said this needs a design before submission, and nothing since shows it was done.",
+    "title": "Turn on the step that ends Sign in with Apple when an account is deleted",
+    "why": "The change is written and tested in pull request 8 and waits only for the Apple key.",
     "source": {
-      "label": "Progress log, finding for the App Store submission, November 24, 2026",
-      "url": "https://github.com/bhwilkoff/CentMemo/blob/951bcc9cdf4b061e84cab05a396c128e56b6880c/AUTONOMOUS_PROGRESS.md#L2235"
+      "label": "Pull request 8",
+      "url": "https://github.com/bhwilkoff/CentMemo/pull/8"
     }
   },
   "for_you": [
+    {
+      "id": "centmemo-apple-developer-sign-in",
+      "kind": "do",
+      "title": "Sign in to Apple Developer so an agent can finish account deletion",
+      "why": "Apple expects deleting an account to also end Sign in with Apple, and CentMemo 1.0 cannot be submitted until it does.",
+      "step": "Sign in at Apple Developer in Chrome on your Mac, then tell an agent; it makes the key, stores it, and ships the change.",
+      "link": {
+        "label": "Apple Developer keys",
+        "url": "https://developer.apple.com/account/resources/authkeys/list"
+      },
+      "minutes": 2,
+      "blocks": "CentMemo version 1.0",
+      "optional": false,
+      "waiting_on": null,
+      "source": {
+        "label": "Pull request 8, ending Sign in with Apple on deletion",
+        "url": "https://github.com/bhwilkoff/CentMemo/pull/8"
+      },
+      "check": {
+        "type": "pr_open",
+        "repository": "bhwilkoff/CentMemo",
+        "number": 8
+      }
+    },
     {
       "id": "centmemo-maker-line",
       "kind": "review",

@@ -2,11 +2,11 @@
   "app": "archive-watch",
   "checked_on": "2026-12-18",
   "next": {
-    "title": "Repair the daily social post so a film title with quotation marks cannot break it",
-    "why": "The December 18 run posted \"The Edge of Night\" to Bluesky and then failed to save its record of the post, because the quotation marks in the title broke the save command, so the same film can be posted again and the check stays red; the December 17 failure was separate (Bluesky refused a post and a video clip never became fetchable) and should be read in the same pass.",
+    "title": "Find and record Google's answer to the YouTube quota request",
+    "why": "Google's review window closed around October 6 and no answer is written down, which holds YouTube sign-in on Android.",
     "source": {
-      "label": "The failed Social post run of December 18",
-      "url": "https://github.com/bhwilkoff/Archive-Watch/actions/runs/50205508587"
+      "label": "Pull request 20, the last Archive Watch work",
+      "url": "https://github.com/bhwilkoff/Archive-Watch/pull/20"
     }
   },
   "for_you": [
@@ -239,6 +239,11 @@
       "was": "A Public Domain Day draft waits for the owner's words.",
       "reason": "The reminder wording was chosen on December 16 (the A wording) and the Public Domain Day page is live on every app and the website. A post about it is part of the announcement decision above.",
       "on": "2026-12-18"
+    },
+    {
+      "was": "Repair the daily social post for film titles with quotation marks",
+      "reason": "Done in pull request 20, merged December 21; the missing Bluesky post record was restored.",
+      "on": "2026-12-21"
     }
   ]
 }
