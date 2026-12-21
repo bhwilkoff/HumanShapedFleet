@@ -136,3 +136,31 @@ them for future work."
 - Found along the way: Play lists one policy issue for Tidbits Trivia
   (Google Play Billing Library 8.0.0 or later; updates are rejected until
   then). It is noted in rollout 2.
+
+## The page rebuilt for a person (December 18 to 21, 2026)
+
+Ben, December 18: "almost none of the information is designed for (or is
+understandable) by a human. Each page is just a list of things that have
+happened at some point for each of the repositories. ... In no way does
+this view help to simplify or create consistency across all of my apps."
+
+- **Cause:** the page quoted agents' shorthand from loop logs as if each
+  fragment were an action, and no screen compared the apps on one list.
+  DESIGN.md section 0 records the corrected rules.
+- **Built:** the first screen is now a grid (a row per app, a column per
+  standard, eight standards), then For you, then Next for each app.
+  `tools/standards.py` and `tools/handoffs.py` feed it.
+- **Hand-offs:** `handoffs/<app>.json`, one per app. About 150 old notes
+  were read against their repositories; 51 are written hand-offs (29 not
+  optional), 7 wait on others, and the rest were retired with the reason.
+  Jobs that repeat across apps show as one card; decisions list choices.
+- **Verified by looking:** the live Fleet view at 1280 in dark, after a
+  real collection. The builder also read the light, phone, For you, and
+  app-page views before they went live.
+- **Never observed:** the page in the owner's own browser; keyboard use of
+  the grid; Copy prompt on the new rows; a hand-off dropping when its pull
+  request closes; the phone layout on a real phone.
+- **Known gaps:** five apps show Health as not measured because they have
+  no Pulse; hand-off files go stale unless each session updates them (the
+  Copy prompt now asks for that, and the weekly reviewer does not yet);
+  the weekly usage line still shows a reading from December 18.
