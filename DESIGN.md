@@ -126,6 +126,16 @@ apply; a question mark for not measured. One legend line under the grid.
 }
 ```
 
+Two optional fields make the fleet's sameness visible:
+
+- `series` (a slug such as `own-words`): the same job in several apps. Items
+  sharing a series show as ONE card with a row per app. The card's title, why,
+  and step come from `handoffs/_series.json`. Five apps each needing the
+  owner's own description is one job, not five.
+- `choices` (on a `decide` item): two to four options, each a short label and
+  an optional note, at most one marked `recommended`. The page lists them for
+  reading; it has no inputs.
+
 The reader test for every title, why, and step: someone who has never opened
 the repository can tell what to do and why it matters. `tests/test_handoffs.py`
 holds the shape, the lengths, and a ban on file names, code names ("P4",
