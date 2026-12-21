@@ -997,7 +997,7 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
             a["next"] = None
             a["work"] = None
             a["promotion"] = None
-            if clone and e["branch"] == "main":
+            if clone:
                 a["promotion"] = isolated(errors, e["id"], "PROMOTION.md", lambda: src_promotion(clone, a["live_versions"]))
             if clone:
                 a["next"] = isolated(errors, e["id"], "notes", lambda: src_notes(e, clone, owner_words))

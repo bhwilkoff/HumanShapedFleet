@@ -136,6 +136,9 @@ adds a hand-off; the weekly reviewer rereads each file against the app.
 
 ### As built, December 21, 2026
 
+- **The grid comes first.** Order on the first screen: summary line, the grid with its legend,
+  For you, Next for each app. **Why:** the owner's second complaint was that nothing showed
+  consistency across the apps, and under five cards the grid sat 1,650 pixels down.
 - **Which five cards show.** Every hand-off is ranked across the whole fleet: what holds up other
   work first, then the shortest. The first five are shown under their Decide, Review, Do by hand,
   and Write headings; "All N" opens `#/for-you`. **Why:** taking the first five in heading order
@@ -155,7 +158,7 @@ adds a hand-off; the weekly reviewer rereads each file against the app.
   written to each app as `standards`; `handoff` sits beside it. The page computes neither.
 - **What is not measured, and says so:** health for an app with no Pulse; whether a newer version
   is in review for an app with no Pulse; stores that number releases their own way (Roku, Fire
-  TV); your words and announcements for an app whose notes are not on a `main` branch.
+  TV); your words and announcements for an app with no promotion notes on its own branch.
 - **Left the first screen:** Needs you (quoted notes, held and Yours pull requests, Pulse items),
   the hours bars and the due order, Agent work this week, and Worth watching. The app page shows
   the app's hand-offs and its row of standards; its quoted next-work lines sit folded under

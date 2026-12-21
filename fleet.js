@@ -1141,9 +1141,9 @@ if (typeof document !== "undefined") (function () {
 
   function viewFleet() {
     if (!data.apps.length) return h("p", { class: "muted", text: "No apps in fleet.json." });
-    return h("div", { class: "fleet" }, summaryLine(), forYouBlock(),
+    return h("div", { class: "fleet" }, summaryLine(),
       h("section", {}, h("h2", { text: "Every app, same standards" }), grid()),
-      nextBlock());
+      forYouBlock(), nextBlock());
   }
 
   function viewForYou() {

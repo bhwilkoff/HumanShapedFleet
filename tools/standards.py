@@ -347,7 +347,7 @@ def std_announced(app: dict) -> dict:
     if not live:
         return na("Does not apply yet: no store serves a release of this app, so there is nothing to announce.")
     if not p:
-        return entry("unknown", "Not measured", "This app has no promotion notes on its main branch, so the page cannot tell what was announced.")
+        return entry("unknown", "Not measured", "This app has no promotion notes, so the page cannot tell what was announced.")
     todo = p.get("unannounced") or []
     if not todo:
         return entry("met", "Up to date", "Every release people can get is either announced or marked as not announced on purpose.", promotion_link(app))
@@ -360,7 +360,7 @@ def std_words(app: dict) -> dict:
         return not_an_app(app)
     p = app.get("promotion")
     if not p:
-        return entry("unknown", "Not measured", "The page reads your words from the promotion notes on an app's main branch, and this app has none there.")
+        return entry("unknown", "Not measured", "This app has no promotion notes, which is where the page reads your one line, your paragraph, and who the app is for.")
     n = p.get("owner_slots_open") or 0
     if not n:
         return entry("met", "Written", "Your one line, your paragraph, and who the app is for are all written.", promotion_link(app))
