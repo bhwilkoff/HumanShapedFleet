@@ -20,6 +20,8 @@ Decisions are the owner's, by multiple choice on December 22. A session resuming
 
 - **Claude merges everything.** The owner never merges by hand. Where a change needs their decision, a session asks it as a question and then merges. MERGE-POLICY.md calls that tier "Ask first", and "Ear Drama only through pull requests" reads the same way.
 
+- **Apple runners (December 22, 2026):** current public Xcode everywhere, set in one shared workflow (`xcode-27`, never a beta); every app re-runs never-started jobs and builds Apple only when Apple files change. GitHub failed to provide a Mac to about 56% of Xcode 27 jobs and 39% of Xcode 26 jobs that day. Owned in the template: `docs/maintaining/REUSABLE-WORKFLOWS.md`, which also lists the media jobs that keep other runners.
+
 ## Waves
 
 1. Skills reach sessions (done: descriptions restored). Research: background Mac harness; useful tests. Design (Fable).
