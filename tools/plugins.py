@@ -7,6 +7,10 @@ entry in an app's settings is left as it is. A managed plugin on the list is set
 true. One that is off the list is set to false where the app turns it on now, and
 left out otherwise, so the user-level setting governs it.
 
+Each list is the four core plugins plus the plugin of every skill the app `uses`, each with
+the file that shows it. A named file that is gone is an error. Repositories that are not apps
+are listed under `plugins.other_repos`.
+
 It reads each app's settings from its local checkout at origin/<branch> (fetch first)
 and writes nothing.
 
@@ -63,6 +67,24 @@ def read_settings(checkout: Path, branch: str) -> dict:
     return json.loads(git("show", f"{ref}:{SETTINGS}").stdout)
 
 
+def missing_plugins(entry: dict, cfg: dict) -> list[str]:
+    """Skills the app uses whose plugin its list lacks, or that have no known plugin."""
+    return sorted(s for s in entry.get("uses", {})
+                  if cfg["skill_home"].get(s) not in entry["plugins"])
+
+
+def gone_evidence(entry: dict, checkout: Path) -> list[str]:
+    """Files named in `uses` that are no longer on origin/<branch>."""
+    ref = f"origin/{entry['branch']}"
+    return sorted(path for path in set(entry.get("uses", {}).values())
+                  if subprocess.run(["git", "-C", str(checkout), "cat-file", "-e", f"{ref}:{path}"],
+                                    capture_output=True).returncode)
+
+
+def entries(manifest: dict) -> list[dict]:
+    return [a for a in manifest["apps"] if "plugins" in a] + manifest["plugins"].get("other_repos", [])
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", help="comma-separated app ids")
@@ -70,7 +92,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     manifest = json.loads((ROOT / "fleet.json").read_text())
     only = set(args.only.split(",")) if args.only else None
-    apps = [a for a in manifest["apps"] if "plugins" in a]
+    apps = entries(manifest)
     if only and only - {a["id"] for a in apps}:
         ap.error(f"no plugin list for: {', '.join(sorted(only - {a['id'] for a in apps}))}")
     failed = False
@@ -79,7 +101,12 @@ def main(argv=None) -> int:
             continue
         head = f"{app['id']} ({app['repository']}, {app['branch']}, {SETTINGS})"
         try:
-            settings = read_settings(args.root.expanduser() / app["local_dir"], app["branch"])
+            checkout = args.root.expanduser() / app["local_dir"]
+            settings = read_settings(checkout, app["branch"])
+            if missing := missing_plugins(app, manifest["plugins"]):
+                raise ValueError(f"the list lacks the plugin for: {', '.join(missing)}")
+            if gone := gone_evidence(app, checkout):
+                raise ValueError(f"`uses` names files that are gone: {', '.join(gone)}")
             diff = {k: v for k, v in change(settings, app["plugins"], manifest["plugins"]).items() if v}
         except (ValueError, json.JSONDecodeError) as e:
             print(f"{head}: ERROR {e}")

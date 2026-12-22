@@ -27,6 +27,95 @@
       "ios-platform-skills",
       "ios-gaming-skills",
       "apple-kit-skills"
+    ],
+    "core": [
+      "app-method@universal-app-skills",
+      "app-platforms@universal-app-skills",
+      "app-data@universal-app-skills",
+      "app-shipping@universal-app-skills"
+    ],
+    "skill_home": {
+      "androidtv-compose-focus": "app-tv@universal-app-skills",
+      "app-intents": "ios-app-framework-skills@swift-ios-skills",
+      "app-store-review": "ios-engineering-skills@swift-ios-skills",
+      "apple-on-device-ai": "ios-ai-ml-skills@swift-ios-skills",
+      "avkit": "ios-app-framework-skills@swift-ios-skills",
+      "carplay": "ios-app-framework-skills@swift-ios-skills",
+      "claude-connector-mcp": "app-learning@universal-app-skills",
+      "cloudkit": "ios-data-framework-skills@swift-ios-skills",
+      "coreml": "ios-ai-ml-skills@swift-ios-skills",
+      "financekit": "ios-data-framework-skills@swift-ios-skills",
+      "gamekit": "ios-gaming-skills@swift-ios-skills",
+      "github-and-google-learning-infrastructure": "app-learning@universal-app-skills",
+      "google-meet-addon": "app-learning@universal-app-skills",
+      "in-room-presenting": "app-learning@universal-app-skills",
+      "ios-networking": "ios-engineering-skills@swift-ios-skills",
+      "live-learning-sessions": "app-learning@universal-app-skills",
+      "mapkit": "ios-app-framework-skills@swift-ios-skills",
+      "media-privacy-review": "app-social@universal-app-skills",
+      "natural-language": "ios-ai-ml-skills@swift-ios-skills",
+      "pencilkit": "ios-hardware-skills@swift-ios-skills",
+      "roku-brightscript-app": "app-tv@universal-app-skills",
+      "screencapturekit": "ios-app-framework-skills@swift-ios-skills",
+      "shared-canvas-editing": "app-learning@universal-app-skills",
+      "shareplay-activities": "ios-platform-skills@swift-ios-skills",
+      "short-video-editing": "app-social@universal-app-skills",
+      "smarttv-web-app": "app-tv@universal-app-skills",
+      "social-post-craft": "app-social@universal-app-skills",
+      "social-video-teaser-craft": "app-social@universal-app-skills",
+      "speech-recognition": "ios-ai-ml-skills@swift-ios-skills",
+      "storekit": "ios-app-framework-skills@swift-ios-skills",
+      "swift-charts": "swift-core-skills@swift-ios-skills",
+      "swift-concurrency": "swift-core-skills@swift-ios-skills",
+      "swiftdata": "swift-core-skills@swift-ios-skills",
+      "swiftui-patterns": "swiftui-skills@swift-ios-skills",
+      "tvos-platform-patterns": "app-tv@universal-app-skills",
+      "vision-framework": "ios-ai-ml-skills@swift-ios-skills",
+      "widgetkit": "ios-app-framework-skills@swift-ios-skills",
+      "zoom-apps": "app-learning@universal-app-skills"
+    },
+    "other_repos": [
+      {
+        "id": "garage-door",
+        "repository": "bhwilkoff/GarageDoor",
+        "branch": "main",
+        "local_dir": "GarageDoor",
+        "plugins": [
+          "app-method@universal-app-skills",
+          "app-platforms@universal-app-skills",
+          "app-data@universal-app-skills",
+          "app-shipping@universal-app-skills",
+          "swiftui-skills@swift-ios-skills",
+          "swift-core-skills@swift-ios-skills",
+          "ios-engineering-skills@swift-ios-skills"
+        ],
+        "uses": {
+          "swiftui-patterns": "apple/iOS/ContentView_iOS.swift",
+          "swift-concurrency": "apple/Core/Networking/APIClient.swift",
+          "ios-networking": "apple/Core/Networking/APIClient.swift",
+          "swiftdata": "apple/App/AppNameApp.swift"
+        }
+      },
+      {
+        "id": "acr-helper",
+        "repository": "bhwilkoff/ACR-Helper",
+        "branch": "main",
+        "local_dir": "ACR-Helper",
+        "plugins": [
+          "app-method@universal-app-skills",
+          "app-platforms@universal-app-skills",
+          "app-data@universal-app-skills",
+          "app-shipping@universal-app-skills",
+          "app-learning@universal-app-skills",
+          "ios-app-framework-skills@swift-ios-skills"
+        ],
+        "uses": {
+          "google-meet-addon": "AGENTS.md",
+          "live-learning-sessions": "AGENTS.md",
+          "github-and-google-learning-infrastructure": "AGENTS.md",
+          "screencapturekit": ".claude/skills/review-demo-video/tools/window_record.swift"
+        }
+      }
     ]
   },
   "apps": [
@@ -40,9 +129,14 @@
         "app-platforms@universal-app-skills",
         "app-data@universal-app-skills",
         "app-shipping@universal-app-skills",
-        "app-learning@universal-app-skills",
-        "app-social@universal-app-skills"
+        "app-learning@universal-app-skills"
       ],
+      "uses": {
+        "in-room-presenting": "research/inroom/PLAN.md",
+        "zoom-apps": "research/zoom/README.md",
+        "google-meet-addon": "meet/built/index.html",
+        "live-learning-sessions": "path/index.html"
+      },
       "branch": "site",
       "platforms": [
         "web"
@@ -94,18 +188,37 @@
       "plugins": [
         "app-method@universal-app-skills",
         "app-platforms@universal-app-skills",
+        "app-tv@universal-app-skills",
         "app-data@universal-app-skills",
         "app-shipping@universal-app-skills",
-        "app-tv@universal-app-skills",
+        "app-learning@universal-app-skills",
         "app-social@universal-app-skills",
         "swiftui-skills@swift-ios-skills",
         "swift-core-skills@swift-ios-skills",
-        "ios-engineering-skills@swift-ios-skills",
         "ios-app-framework-skills@swift-ios-skills",
         "ios-data-framework-skills@swift-ios-skills",
-        "ios-platform-skills@swift-ios-skills",
-        "ios-ai-ml-skills@swift-ios-skills"
+        "ios-ai-ml-skills@swift-ios-skills",
+        "ios-engineering-skills@swift-ios-skills",
+        "ios-platform-skills@swift-ios-skills"
       ],
+      "uses": {
+        "claude-connector-mcp": "worker/src/mcp.js",
+        "tvos-platform-patterns": "docs/TV-DESIGN.md",
+        "androidtv-compose-focus": "android/app/src/main/java/app/archivewatch/android/ui/tv/TvJoinRoom.kt",
+        "smarttv-web-app": "tv.js",
+        "roku-brightscript-app": "roku/manifest",
+        "social-video-teaser-craft": ".github/workflows/social-post.yml",
+        "swiftui-patterns": "ArchiveWatch/ArchiveWatch/Views/JoinRoomTV.swift",
+        "swift-concurrency": "ArchiveWatch/ArchiveWatch/Services/WatchTogether.swift",
+        "app-store-review": ".github/workflows/appstore-build.yml",
+        "widgetkit": "ArchiveWatch/ArchiveWatch/Services/WidgetSnapshotWriter.swift",
+        "app-intents": "ArchiveWatch/ArchiveWatch/App/ArchiveWatchIntents.swift",
+        "avkit": "ArchiveWatch/ArchiveWatch/Services/SystemCaptions.swift",
+        "cloudkit": "ArchiveWatch/ArchiveWatch/Services/CloudKitSyncService.swift",
+        "shareplay-activities": "ArchiveWatch/ArchiveWatch/Services/WatchTogether.swift",
+        "speech-recognition": "ArchiveWatch/ArchiveWatch/Services/AutoCaptions.swift",
+        "vision-framework": "tools/CoverScorerCLI/Sources/CoverScorerCLI/main.swift"
+      },
       "branch": "main",
       "platforms": [
         "web",
@@ -176,17 +289,34 @@
       "plugins": [
         "app-method@universal-app-skills",
         "app-platforms@universal-app-skills",
+        "app-tv@universal-app-skills",
         "app-data@universal-app-skills",
         "app-shipping@universal-app-skills",
-        "app-tv@universal-app-skills",
+        "app-social@universal-app-skills",
         "swiftui-skills@swift-ios-skills",
         "swift-core-skills@swift-ios-skills",
-        "ios-engineering-skills@swift-ios-skills",
         "ios-app-framework-skills@swift-ios-skills",
-        "ios-platform-skills@swift-ios-skills",
+        "ios-ai-ml-skills@swift-ios-skills",
+        "ios-engineering-skills@swift-ios-skills",
         "ios-hardware-skills@swift-ios-skills",
-        "ios-ai-ml-skills@swift-ios-skills"
+        "ios-platform-skills@swift-ios-skills"
       ],
+      "uses": {
+        "tvos-platform-patterns": "AGENTS.md",
+        "androidtv-compose-focus": "AGENTS.md",
+        "smarttv-web-app": "AGENTS.md",
+        "roku-brightscript-app": "AGENTS.md",
+        "social-video-teaser-craft": "AGENTS.md",
+        "swiftui-patterns": "apple/iOS/PlayerViews_iOS.swift",
+        "swift-concurrency": "apple/Core/ListenTogether/SharePlayRoom.swift",
+        "app-store-review": ".github/workflows/appstore-build.yml",
+        "app-intents": "apple/App/ListenIntents.swift",
+        "avkit": "apple/iOS/PlayerViews_iOS.swift",
+        "carplay": "apple/iOS/CarPlay_iOS.swift",
+        "shareplay-activities": "apple/Core/ListenTogether/SharePlayRoom.swift",
+        "pencilkit": "apple/Core/Plays/InkCore.swift",
+        "coreml": "apple/Core/Plays/KokoroBench.swift"
+      },
       "branch": "main",
       "platforms": [
         "web",
@@ -264,16 +394,28 @@
       "plugins": [
         "app-method@universal-app-skills",
         "app-platforms@universal-app-skills",
+        "app-tv@universal-app-skills",
         "app-data@universal-app-skills",
         "app-shipping@universal-app-skills",
-        "app-tv@universal-app-skills",
+        "app-learning@universal-app-skills",
         "swiftui-skills@swift-ios-skills",
         "swift-core-skills@swift-ios-skills",
-        "ios-engineering-skills@swift-ios-skills",
         "ios-app-framework-skills@swift-ios-skills",
-        "ios-gaming-skills@swift-ios-skills",
-        "ios-ai-ml-skills@swift-ios-skills"
+        "ios-ai-ml-skills@swift-ios-skills",
+        "ios-engineering-skills@swift-ios-skills",
+        "ios-gaming-skills@swift-ios-skills"
       ],
+      "uses": {
+        "tvos-platform-patterns": "TidbitsTrivia/tvOS/ContentView_tvOS.swift",
+        "in-room-presenting": "docs/LIVE-ROOM-CONTRACT.md",
+        "swiftui-patterns": "TidbitsTrivia/tvOS/ContentView_tvOS.swift",
+        "swift-concurrency": "TidbitsTrivia/Core/Networking/LiveRoom.swift",
+        "app-store-review": ".github/workflows/appstore-build.yml",
+        "app-intents": "TidbitsTrivia/Core/Store/TidbitsIntents.swift",
+        "gamekit": "TidbitsTrivia/Core/Networking/GameKitTransport.swift",
+        "apple-on-device-ai": "TidbitsTrivia/Core/AI/DelightfulQuizGenerator.swift",
+        "storekit": "TidbitsTrivia/Core/Networking/StoreKitStore.swift"
+      },
       "branch": "main",
       "platforms": [
         "web",
@@ -361,10 +503,18 @@
         "app-shipping@universal-app-skills",
         "swiftui-skills@swift-ios-skills",
         "swift-core-skills@swift-ios-skills",
-        "ios-engineering-skills@swift-ios-skills",
         "ios-app-framework-skills@swift-ios-skills",
-        "ios-ai-ml-skills@swift-ios-skills"
+        "ios-ai-ml-skills@swift-ios-skills",
+        "ios-engineering-skills@swift-ios-skills"
       ],
+      "uses": {
+        "swiftui-patterns": "BskyDreams-iOS/Bsky Dreams/BskyDreamsApp.swift",
+        "swift-concurrency": "BskyDreams-iOS/Bsky Dreams/BskyDreamsApp.swift",
+        "app-store-review": "BskyDreams-iOS/Bsky Dreams/BskyDreamsApp.swift",
+        "avkit": "BskyDreams-iOS/Bsky Dreams/Components/ImageGridView.swift",
+        "swift-charts": "BskyDreams-iOS/Bsky Dreams/Views/Analytics/AnalyticsView.swift",
+        "natural-language": "BskyDreams-iOS/Bsky Dreams/Views/Reader/ReaderView.swift"
+      },
       "branch": "main",
       "platforms": [
         "web",
@@ -429,12 +579,22 @@
         "app-learning@universal-app-skills",
         "swiftui-skills@swift-ios-skills",
         "swift-core-skills@swift-ios-skills",
-        "ios-engineering-skills@swift-ios-skills",
         "ios-app-framework-skills@swift-ios-skills",
         "ios-data-framework-skills@swift-ios-skills",
-        "ios-hardware-skills@swift-ios-skills",
-        "ios-ai-ml-skills@swift-ios-skills"
+        "ios-ai-ml-skills@swift-ios-skills",
+        "ios-engineering-skills@swift-ios-skills",
+        "ios-hardware-skills@swift-ios-skills"
       ],
+      "uses": {
+        "claude-connector-mcp": "supabase/functions/mcp/index.ts",
+        "swiftui-patterns": "apple/iOS/Views/PlaceViews.swift",
+        "swift-concurrency": "apple/Core/Finance/FinanceSource.swift",
+        "app-store-review": "apple/Core/Finance/FinanceSource.swift",
+        "financekit": "apple/Core/Finance/FinanceSource.swift",
+        "pencilkit": "apple/iOS/Components/InkViews.swift",
+        "vision-framework": "apple/iOS/Components/InkViews.swift",
+        "mapkit": "apple/iOS/Views/PlaceViews.swift"
+      },
       "branch": "main",
       "platforms": [
         "web",
@@ -484,16 +644,36 @@
       "plugins": [
         "app-method@universal-app-skills",
         "app-platforms@universal-app-skills",
+        "app-tv@universal-app-skills",
         "app-data@universal-app-skills",
         "app-shipping@universal-app-skills",
-        "app-tv@universal-app-skills",
         "app-learning@universal-app-skills",
         "app-social@universal-app-skills",
         "swiftui-skills@swift-ios-skills",
         "swift-core-skills@swift-ios-skills",
-        "ios-engineering-skills@swift-ios-skills",
-        "ios-app-framework-skills@swift-ios-skills"
+        "ios-engineering-skills@swift-ios-skills"
       ],
+      "uses": {
+        "tvos-platform-patterns": ".claude/skills/tvos-platform-patterns/SKILL.md",
+        "androidtv-compose-focus": ".claude/skills/androidtv-compose-focus/SKILL.md",
+        "smarttv-web-app": ".claude/skills/smarttv-web-app/SKILL.md",
+        "roku-brightscript-app": ".claude/skills/roku-brightscript-app/SKILL.md",
+        "claude-connector-mcp": ".claude/skills/claude-connector-mcp/SKILL.md",
+        "in-room-presenting": ".claude/skills/in-room-presenting/SKILL.md",
+        "google-meet-addon": ".claude/skills/google-meet-addon/SKILL.md",
+        "zoom-apps": ".claude/skills/zoom-apps/SKILL.md",
+        "live-learning-sessions": ".claude/skills/live-learning-sessions/SKILL.md",
+        "github-and-google-learning-infrastructure": ".claude/skills/github-and-google-learning-infrastructure/SKILL.md",
+        "shared-canvas-editing": ".claude/skills/shared-canvas-editing/SKILL.md",
+        "social-video-teaser-craft": ".claude/skills/social-video-teaser-craft/SKILL.md",
+        "social-post-craft": ".claude/skills/social-post-craft/SKILL.md",
+        "short-video-editing": ".claude/skills/short-video-editing/SKILL.md",
+        "media-privacy-review": ".claude/skills/media-privacy-review/SKILL.md",
+        "swiftui-patterns": "apple/iOS/ContentView_iOS.swift",
+        "swift-concurrency": "apple/Core/Networking/APIClient.swift",
+        "app-store-review": ".github/workflows/appstore-build.yml",
+        "swiftdata": "apple/App/AppNameApp.swift"
+      },
       "branch": "main",
       "platforms": [
         "web",

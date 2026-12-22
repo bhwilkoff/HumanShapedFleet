@@ -38,20 +38,27 @@ class Change(unittest.TestCase):
 class FleetLists(unittest.TestCase):
     def setUp(self):
         self.manifest = json.loads((ROOT / "fleet.json").read_text())
-        self.apps = {a["id"]: a for a in self.manifest["apps"]}
+        self.cfg = self.manifest["plugins"]
+        self.entries = {e["id"]: e for e in plugins.entries(self.manifest)}
 
-    def test_every_app_and_the_template_has_a_list_of_managed_plugins(self):
-        known = plugins.managed(self.manifest["plugins"])
-        for app in self.apps.values():
-            if app["kind"] in ("app", "template"):
-                self.assertTrue(app.get("plugins"), app["id"])
-                self.assertEqual(set(app["plugins"]) - known, set(), app["id"])
+    def test_every_app_template_and_swift_tool_has_a_list(self):
+        wanted = {a["id"] for a in self.manifest["apps"] if a["kind"] in ("app", "template")}
+        self.assertEqual(set(self.entries), wanted | {"garage-door", "acr-helper"})
 
-    def test_web_only_apps_load_no_apple_or_tv_skills(self):
-        for app in self.apps.values():
-            if app["platforms"] == ["web"]:
-                extra = [n for n in app["plugins"] if n.endswith("@swift-ios-skills") or n.startswith("app-tv@")]
-                self.assertEqual(extra, [], app["id"])
+    def test_every_skill_an_app_uses_has_its_plugin(self):
+        for i, e in self.entries.items():
+            self.assertEqual(plugins.missing_plugins(e, self.cfg), [], i)
+
+    def test_dropping_a_used_skills_plugin_is_caught(self):
+        e = dict(self.entries["archive-watch"])
+        e["plugins"] = [p for p in e["plugins"] if not p.startswith("app-learning@")]
+        self.assertEqual(plugins.missing_plugins(e, self.cfg), ["claude-connector-mcp"])
+
+    def test_each_list_is_core_plus_what_is_used_and_nothing_else(self):
+        for i, e in self.entries.items():
+            used = {self.cfg["skill_home"][s] for s in e["uses"]}
+            self.assertEqual(set(e["plugins"]), set(self.cfg["core"]) | used, i)
+            self.assertLessEqual(set(e["plugins"]), plugins.managed(self.cfg), i)
 
 
 if __name__ == "__main__":
