@@ -16,7 +16,7 @@ Decisions are the owner's, by multiple choice on December 22. A session resuming
 
 - **Old tests:** delete the ones that cannot fail or that nobody would act on, one line of reason each in the commit.
 - **Design and copy tests measure against documented expectations,** not a frozen "perfect" screenshot or sentence: native design language where possible, copy in the owner's voice, features that support human-shaped software, and the design and writing skills and guardrails. The apps keep improving.
-- **A failing check blocks merging.** The first job is clearing today's failures.
+- **A failing check gets fixed, quickly.** The point is the fix, not the block: whoever sees a failure fixes it and pushes. A merge waits only while that happens. No required-check settings are needed.
 
 ## Waves
 
