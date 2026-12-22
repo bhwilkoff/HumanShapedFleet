@@ -13,7 +13,9 @@ Every line on the page is quoted from an app's own file, taken from GitHub or Pu
 
 ## Needs you is verified
 
-An item appears under Needs you only when it is confirmed: a live fact (a held or owner-tier pull request, a fresh Pulse decide item) or a note in the app's own files carrying `Verified: YYYY-MM-DD` from the last 14 days. Every other waiting-on-the-owner line is counted as an unverified note on the app's page, and the first step of that app's copied prompt asks a session to check each one against reality and date what is still true. A failing workflow goes to Next, not Needs you, because the collector cannot tell whether it needs a person.
+An item appears under Needs you only when it is confirmed: a live fact (a held or owner-tier pull request, a fresh Pulse decide item) or a note in the app's own files carrying `Verified: YYYY-MM-DD` from the last 14 days. Every other waiting-on-the-owner line is counted as an unverified note on the app's page, and the copied prompt asks a session to check each such note against reality and date what is still true. A failing workflow goes to Next, not Needs you, because the collector cannot tell whether it needs a person.
+
+**Copy prompt carries no status.** It is one fixed text (`promptFor` in `fleet.js`), the same for every app but for the name. It sends the session to its own brief, read from the repository at that moment, and to a fetch and the app's notes where there is no brief. What the page shows was true when it was collected, and it says when that was; it is for reading, not for starting work from.
 
 ## Notes the collector reads
 
