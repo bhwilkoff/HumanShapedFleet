@@ -184,3 +184,14 @@ updates?"
   new step.
 - **Left alone:** Ear Drama (the owner is working there) and everything on
   Zoom (in review).
+
+## The cohesive-system build, day one (December 22, 2026)
+
+Decisions: BUILD.md. Design and build list: SYSTEM.md. State at 11:55 AM Mountain.
+
+- **Done:** owner's skills show descriptions again (undo: `~/.claude/backups/setup-2026-12-22/restore.sh`); `~/.claude/CLAUDE.md` written; merge policy for guards (fleet 4, template 10); Copy prompt carries no status (fleet 3); live state reader (fleet 5, 6); Mac harness (template 12); plugin publish gate (skills 1).
+- **Open:** template 11 (fleet plugin, in final check); template 13 (test standard, fixing review defects); fleet 7 (version pathway, fixing).
+- **Not installed yet:** the fleet plugin, `~/.device-bench.json`, `~/.humanshaped/fleet/config.json` (drafts were in a session scratchpad). Install only after template 11 passes.
+- **Not yet observed:** the Mac window tool and browser wrapper since their fixes; anything on a real device.
+- **Next packages:** 6 (shared instructions), 7 (shorter skill listing), 9, 11, 12 (needs the owner's yes: it removes memories), ship guard, test deletions per app.
+- **Scripts that name the Duo directly, do not run until fixed:** Ear Drama `read_bench.py`, Duet-Connect `wallet_tour.py`.
