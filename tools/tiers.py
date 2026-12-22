@@ -44,6 +44,9 @@ CLAUDE_SETTINGS_KEYS = ("hooks", "enabledPlugins", "extraKnownMarketplaces")
 # An app's own copies of hooks the plugin replaces. Claude's to remove, never to add or edit.
 REPLACED_HOOKS = (".claude/hooks/session-start.sh", ".claude/hooks/device-guard.py")
 
+# A real settings file nests about six deep. Past this it is not judged, and so is the owner's.
+SETTINGS_DEPTH = 40
+
 BIG_DIFF_LINES = 1500
 # Hold and release comments count only from people who can write to the repository.
 TRUSTED = ("OWNER", "MEMBER", "COLLABORATOR")
@@ -68,9 +71,19 @@ def is_plugin_file(path: str) -> bool:
     return not any(m in low for m in OWNER_ONLY_MARKS if m != "/hooks/")
 
 
+def _depth(value) -> int:
+    """How deep the lists and objects go, counted without recursion."""
+    deepest, level = 0, [value]
+    while level := [v for v in level if isinstance(v, (dict, list))]:
+        deepest += 1
+        level = [x for v in level for x in (v.values() if isinstance(v, dict) else v)]
+    return deepest
+
+
 def _object(text: str | None) -> dict | None:
     """A settings file as an object. A missing file (None) is empty; a file that is not
-    one plain object, or that names a key twice, is None: it cannot be judged by key."""
+    one plain object, names a key twice, or nests absurdly deep is None: it cannot be
+    judged by key, and it must never raise, or one pull request would hide all the others."""
     if text is None:
         return {}
 
@@ -80,9 +93,9 @@ def _object(text: str | None) -> dict | None:
         return dict(pairs)
     try:
         got = json.loads(text, object_pairs_hook=once)
-    except ValueError:
+    except (ValueError, RecursionError):
         return None
-    return got if isinstance(got, dict) else None
+    return got if isinstance(got, dict) and _depth(got) <= SETTINGS_DEPTH else None
 
 
 def settings_keys(settings: tuple[str | None, str | None] | None) -> set[str] | None:
@@ -128,12 +141,13 @@ def author_kind(login: str, user_type: str | None, body: str | None, branch: str
 
 def tier_for(files: list[str], kind: str, is_template: bool, truncated: bool = False,
              settings: tuple[str | None, str | None] | None = None, removed: tuple[str, ...] = (),
-             guards_by_owner: bool = False) -> tuple[str, str]:
+             guards_by_owner: bool = False, same_repository: bool = False) -> tuple[str, str]:
     """The tier and a plain reason. A pull request is automatic only when every
     changed file is shared, a workflow opened it, and it goes into an app.
     One file outside the shared list makes it the owner's, except the guard files:
     the template's plugin, the three settings keys, and a replaced hook's removal.
-    Those are Claude's, or the owner's in an app marked `guards_by_owner`.
+    Those are Claude's, or the owner's in an app marked `guards_by_owner`, or when the
+    pull request comes from a fork (or nothing says it does not).
 
     `settings` is the text of SETTINGS_FILE before and after (None on a side: no file
     there); leaving it out means it was not read, and an unread one is the owner's."""
@@ -159,6 +173,8 @@ def tier_for(files: list[str], kind: str, is_template: bool, truncated: bool = F
     if outside:
         more = f" and {len(outside) - 1} more" if len(outside) > 1 else ""
         return OWNER, f"changes {outside[0]}{more}, which is not a shared file"
+    if guards and not same_repository:
+        return OWNER, f"changes {guards[0]} from outside this repository"
     if guards and guards_by_owner:
         return OWNER, f"changes {guards[0]}, and the owner merges guards and settings in this app"
     if guards:
@@ -235,7 +251,7 @@ def summarize(pr: dict, files: list[dict], truncated: bool, comments: list[dict]
     same_repo = ((head.get("repo") or {}).get("full_name") or "").lower() == (((pr.get("base") or {}).get("repo") or {}).get("full_name") or "x").lower()
     kind = author_kind(user.get("login", ""), user.get("type"), pr.get("body"), None if head.get("ref") == SYNC_BRANCH and not same_repo else head.get("ref"))
     removed = tuple(f["filename"] for f in files if f.get("status") == "removed")
-    tier, why = tier_for(changed_paths(files), kind, is_template, truncated, settings, removed, guards_by_owner)
+    tier, why = tier_for(changed_paths(files), kind, is_template, truncated, settings, removed, guards_by_owner, same_repo)
     lines = sum(f.get("additions", 0) + f.get("deletions", 0) for f in files)
     hold = hold_state(comments)
     draft = bool(pr.get("draft"))
@@ -243,7 +259,7 @@ def summarize(pr: dict, files: list[dict], truncated: bool, comments: list[dict]
     return {
         "number": pr["number"], "title": (pr.get("title") or "")[:140], "url": pr["html_url"],
         "created_at": pr["created_at"], "author": user.get("login", "unknown"), "author_kind": kind,
-        "draft": draft, "tier": tier, "tier_reason": why, "files": len(files),
+        "head_sha": head.get("sha"), "draft": draft, "tier": tier, "tier_reason": why, "files": len(files),
         "changed_lines": lines, "checks": checks, "held": hold["held"], "held_reason": hold["reason"],
         "awaiting_claude": tier == CLAUDE and not hold["held"] and not draft and not big,
     }

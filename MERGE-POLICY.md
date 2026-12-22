@@ -30,8 +30,10 @@ Even inside those folders, a path that contains any of these marks is the owner'
 The owner, December 22, 2026, allowed the fleet to carry safety hooks, fixed-model agents, and shared instructions after a Claude review. Permission settings stay the owner's. Three kinds of change are therefore Claude's to review, and nothing merges them unread:
 
 - **`fleet-plugin/` in the template**: the plugin's guards, agents, and commands, including its `hooks/` folder. Every other mark above still makes a path the owner's there. In an app, a folder of that name is not shared.
-- **`.claude/settings.json`, read by key.** A change confined to `hooks`, `enabledPlugins`, and `extraKnownMarketplaces` is Claude's. A change to `permissions` or to any other key is the owner's, and so is a file that cannot be read, is not plain JSON, or names a key twice. `.claude/settings.local.json` is always the owner's.
+- **`.claude/settings.json`, read by key.** A change confined to `hooks`, `enabledPlugins`, and `extraKnownMarketplaces` is Claude's. A change to `permissions` or to any other key is the owner's, and so is a file that cannot be read, is not plain JSON, or names a key twice, or nests more than 40 deep. `.claude/settings.local.json` is always the owner's.
 - **Removing an app's old hook that the plugin replaces**: `.claude/hooks/session-start.sh` or `.claude/hooks/device-guard.py`, when the same pull request removes the settings entry that ran it. Adding or editing a file in that folder is the owner's.
+
+From a fork, all three are the owner's: only a branch in the repository itself is Claude's to review.
 
 In an app marked `guards_by_owner` in `fleet.json` (Ear Drama, while the owner works there), all three are the owner's.
 
@@ -54,8 +56,8 @@ A reviewer, a person or a Claude session, reads the diff and the list of changed
 11. Does any guard return `allow`, or approve anything? It must not. A guard may only deny or add context.
 12. Does any guard make a network call, or write anywhere but `~/.humanshaped/fleet/`? It must not. The session brief may run `git fetch` and read GitHub; nothing else may.
 13. Does every agent file name its model, and is it `haiku`, `sonnet`, `opus`, or `fable`? Both must be yes. `inherit` is not a model.
-14. For `.claude/settings.json`: does every hook the diff adds run a script already in that repository or in the fleet plugin, and is every marketplace it adds, and the marketplace of every plugin it turns on, one that `fleet.json` names under `plugins`? Both must be yes. If a hook file is removed, does the plugin already do that hook's work? It must.
-15. If every answer was right, merge it with a comment that says "Reviewed against MERGE-POLICY.md: clean." plus one plain sentence on what changed. Otherwise comment "Held:" followed by the reason in one sentence and leave it open.
+14. For `.claude/settings.json`: does every hook the diff adds run a script already in that repository or in the fleet plugin, and is every marketplace it adds, and the marketplace of every plugin it turns on, one that `fleet.json` names under `plugins`? Both must be yes. If a hook file is removed, does the plugin already do that hook's work? It must. If you cannot tell from the diff, hold it and say which of these the diff does not show.
+15. If every answer was right, merge it with the command the queue printed, which names the commit it listed, so that GitHub refuses the merge if anything was pushed since. Add a comment that says "Reviewed against MERGE-POLICY.md: clean." plus one plain sentence on what changed. Otherwise comment "Held:" followed by the reason in one sentence and leave it open.
 
 ## Untrusted content
 

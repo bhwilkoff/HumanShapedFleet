@@ -15,6 +15,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -24,6 +25,7 @@ import collect  # noqa: E402
 import tiers  # noqa: E402
 
 ROOT = collect.ROOT
+SHA = re.compile(r"[0-9a-f]{40}")
 
 
 def live_pulls() -> tuple[list[dict], list[str]]:
@@ -77,11 +79,15 @@ def _render_rows(rows: list[dict]) -> str:
         r, n = p["repository"], p["number"]
         checks = {"passing": "checks pass", "failing": "checks FAIL (hold it)", "pending": "checks still running (leave it for next time)",
                   "none": "no checks ran"}[p["checks"]]
+        # Pinned to the commit the tier was read from: GitHub refuses it if anything was pushed since.
+        sha = p.get("head_sha") or ""
+        merge = (f"gh api -X PUT repos/{r}/pulls/{n}/merge -f merge_method=squash -f sha={sha}" if SHA.fullmatch(sha)
+                 else "none: its commit was not recorded, so leave it for next time")
         lines += [
             f"{r}#{n}: {p['files']} files, {p['changed_lines']} changed lines, {checks}, opened by {p['author_kind']}",
             f"  read the file list:  gh api repos/{r}/pulls/{n}/files --jq '.[].filename'",
             f"  read the diff:       gh api repos/{r}/pulls/{n} -H 'Accept: application/vnd.github.diff'",
-            f"  merge when clean:    gh api -X PUT repos/{r}/pulls/{n}/merge -f merge_method=squash",
+            f"  merge when clean:    {merge}",
             f"  comment when clean:  gh api repos/{r}/issues/{n}/comments -f body=\"Reviewed against MERGE-POLICY.md: clean. <one sentence>\"",
             f"  hold with a reason:  gh api repos/{r}/issues/{n}/comments -f body=\"Held: <the reason in one sentence>\"",
             "",
