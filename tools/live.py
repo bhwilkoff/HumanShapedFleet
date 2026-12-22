@@ -32,9 +32,13 @@ import tiers  # noqa: E402
 API = "https://api.github.com"
 GITHUB_LIMIT, PR_LIMIT, LINES = 2.0, 8, 5
 FAILED = {"failure", "timed_out", "startup_failure", "action_required"}
+DEADLINE = [float("inf")]           # --budget as one clock, git calls included
 
 
 def git(clone: Path, *args: str, timeout: float = 2.0, env=None) -> str | None:
+    timeout = min(timeout, DEADLINE[0] - time.monotonic())
+    if timeout <= 0.02:
+        return None
     try:
         r = subprocess.run(["git", "-C", str(clone), *args], capture_output=True, text=True,
                            errors="replace", timeout=timeout, env=env)
@@ -56,9 +60,11 @@ def checkout_of(app: dict) -> Path | None:
 
 def notes(app: dict, clone: Path, ref: str, owner_words) -> dict:
     files, why = {}, {}
+    unread = False
     for name in app.get("state_files") or statefiles.DEFAULT_FILES:
         files[name] = git(clone, "show", f"{ref}:{name}")
-    return statefiles.read_app(files, app["repository"], ref, owner_words, why)
+        unread = unread or (files[name] is None and time.monotonic() >= DEADLINE[0] - 0.02)
+    return {**statefiles.read_app(files, app["repository"], ref, owner_words, why), "unread": unread}
 
 
 def state_lines(found: dict) -> list[str]:
@@ -162,7 +168,8 @@ def github_lines(data: dict, branch: str) -> list[str]:
 
 def app_brief(app: dict, data: dict, clone: Path, ref: str, budget: float, offline: bool) -> list[str]:
     owner_words = data.get("owner_words") or statefiles.DEFAULT_OWNER_WORDS
-    state = state_lines(notes(app, clone, ref, owner_words))
+    found = notes(app, clone, ref, owner_words)
+    state = state_lines(found)
     hub, missed = {}, []
     sha = (git(clone, "rev-parse", ref) or "").strip()
     if not offline and budget > 0.2 and sha:
@@ -182,6 +189,9 @@ def app_brief(app: dict, data: dict, clone: Path, ref: str, budget: float, offli
         extra.append("- GitHub did not answer in time: checks and pull requests are not all shown.")
     # The app's own first item leads; the rest of its list fills what the other sources leave.
     room = max(LINES - len(extra), 1)
+    if found["unread"]:
+        extra.insert(0, "- The state files were not all read in time.")
+        room = max(LINES - len(extra), 1)
     return (state[:room] + extra)[:LINES] or ["- Nothing is listed in the state files."]
 
 
@@ -201,8 +211,10 @@ def all_brief(data: dict, budget: float, offline: bool) -> list[str]:
         if not clone:
             out.append(f"- {app['name']}: no local checkout")
             continue
-        state = notes(app, clone, f"origin/{app.get('branch', 'main')}", owner_words)["candidates"]
-        out.append(f"- {app['name']}: {state[0]['text'][:110] if state else 'no next item listed'}")
+        found = notes(app, clone, f"origin/{app.get('branch', 'main')}", owner_words)
+        state = found["candidates"]
+        nothing = "not read in time" if found["unread"] else "no next item listed"
+        out.append(f"- {app['name']}: {state[0]['text'][:110] if state else nothing}")
     return out
 
 
@@ -217,6 +229,7 @@ def main(argv=None) -> int:
     ap.add_argument("--budget", type=float, default=GITHUB_LIMIT + 0.5)
     ap.add_argument("--offline", action="store_true")
     a = ap.parse_args(argv)
+    DEADLINE[0] = time.monotonic() + a.budget
     data = manifest()
     if a.all:
         print("\n".join(all_brief(data, a.budget, a.offline)))
