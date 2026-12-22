@@ -1,10 +1,14 @@
 """tools/live.py: the next-work lines a session brief shows, from a checkout at a ref."""
+import contextlib
+import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -111,6 +115,24 @@ class Live(unittest.TestCase):
         self.assertEqual(len(lines), 5, lines)
         self.assertIn("Item 0.", lines[0])
         self.assertIn("Press the button", lines[-1])
+
+    def test_the_budget_covers_git_and_what_was_read_is_printed(self):
+        real = shutil.which("git")
+        fake = self.tmp / "fakebin" / "git"
+        fake.parent.mkdir()
+        fake.write_text(f'#!/bin/sh\ncase "$*" in *" show "*) exec sleep 30;; esac\nexec {real} "$@"\n')
+        fake.chmod(0o755)
+        (self.root / "fleet.json").write_text(json.dumps(DATA))
+        for argv in (["--app", "demo", "--dir", str(self.clone), "--ref", "HEAD"], ["--all"]):
+            out = io.StringIO()
+            start = time.monotonic()
+            with mock.patch.dict(os.environ, {"PATH": f"{fake.parent}{os.pathsep}{os.environ['PATH']}"}), \
+                    mock.patch.object(live, "checkout_of", lambda app: self.clone), \
+                    contextlib.redirect_stdout(out):
+                live.main(argv + ["--brief", "--offline", "--budget", "1"])
+            self.assertLess(time.monotonic() - start, 1.7)
+            self.assertIn("read in time", out.getvalue())
+        live.DEADLINE[0] = float("inf")
 
     def test_all_has_one_line_for_each_app(self):
         self.git("update-ref", "refs/remotes/origin/main", "HEAD")
