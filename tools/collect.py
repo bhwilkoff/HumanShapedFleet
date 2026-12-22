@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tiers  # noqa: E402
 import handoffs
+import pathway
 import promotion
 import rollouts
 import standards
@@ -203,7 +204,9 @@ def src_workflows(gh: GitHub, entry: dict) -> dict:
             other += 1
     failing.sort(key=lambda f: f["date"], reverse=True)
     return {"total": len(active), "with_runs": len(latest), "passing": passing,
-            "other": other, "failing": failing}
+            "other": other, "failing": failing,
+            "code": pathway.code_checks((active[wid]["path"], active[wid]["name"], r.get("conclusion"))
+                                        for wid, r in latest.items())}
 
 
 def src_version(gh: GitHub, entry: dict) -> dict | None:
@@ -903,6 +906,108 @@ def src_promotion(clone: Path, live: list[dict]) -> dict | None:
     return parsed
 
 
+def src_uploads(gh: GitHub, entry: dict, clone: Path) -> dict:
+    """Successful runs of the workflows that upload a test build, by store family, each with
+    the version in the repository at the commit it built. A row with no version stands for
+    something that could not be read; a family with no key has no upload workflow to read."""
+    out: dict = {}
+    runs: list[tuple[str, dict]] = []
+    for name, family in pathway.UPLOAD_WORKFLOWS.items():
+        unread = {"sha": None, "url": None, "version": None}
+        try:
+            got = gh.get(f"/repos/{entry['repository']}/actions/workflows/{name}/runs",
+                         {"status": "success",
+                          "per_page": 100 if name == pathway.BUILD_AND_UPLOAD else 20}, allow_404=True)
+            source = git_show(clone, f".github/workflows/{name}", head_sha(clone)) if got else None
+        except RuntimeError:
+            out.setdefault(family, []).append(unread)
+            continue
+        if got is None:
+            continue
+        if name != pathway.BUILD_AND_UPLOAD:
+            out.setdefault(family, [])
+        runs += [(family, r) for r in got.get("workflow_runs", [])
+                 if pathway.uploads_a_build(name, source, r)]
+    versions = versions_at(clone, entry["version_file"], {r["head_sha"] for _, r in runs})
+    for family, r in runs:
+        sha = r["head_sha"]
+        # An app whose only uploader also runs checks can prove a build, never that there is none.
+        rows = out.setdefault(family, [{"sha": None, "url": None, "version": None}])
+        rows.append({"sha": sha, "url": r["html_url"], "version": versions.get(sha)})
+    return out
+
+
+def _git(clone: Path, *args: str, text: str | None = None) -> subprocess.CompletedProcess:
+    """git that never goes to the network for a missing object."""
+    return subprocess.run(["git", "-C", str(clone), *args], capture_output=True, text=True, input=text,
+                          errors="replace", timeout=300, env={**os.environ, "GIT_NO_LAZY_FETCH": "1"})
+
+
+def fetch_objects(clone: Path, oids: list[str]) -> None:
+    """Many missing file contents in one request, where a partial clone would ask once for each."""
+    subprocess.run(["git", "-C", str(clone), "-c", "fetch.negotiationAlgorithm=noop", "fetch", "origin",
+                    "--no-tags", "--no-write-fetch-head", "--recurse-submodules=no",
+                    "--filter=blob:none", "--stdin"], input="".join(f"{o}\n" for o in oids),
+                   capture_output=True, text=True, timeout=300,
+                   env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+
+
+def versions_at(clone: Path, path: str, shas: set[str]) -> dict[str, str | None]:
+    """The version `path` held at each commit that the clone can answer for."""
+    blobs = {}
+    for sha in shas:
+        row = _git(clone, "ls-tree", sha, "--", path).stdout.split()
+        if len(row) > 2:
+            blobs[sha] = row[2]
+    wanted = sorted(set(blobs.values()))
+    for _ in (1, 2):  # once more when the first request drops
+        missing = [o for o in wanted if _git(clone, "cat-file", "-e", o).returncode != 0]
+        if not missing:
+            break
+        fetch_objects(clone, missing)
+    read = {}
+    for oid in wanted:
+        got = _git(clone, "cat-file", "blob", oid)
+        read[oid] = pathway.number(parse_version(got.stdout)["version"]) if got.returncode == 0 else None
+    return {sha: read[oid] for sha, oid in blobs.items()}
+
+
+def changed_between(clone: Path, a: str, b: str) -> list[str] | None:
+    r = subprocess.run(["git", "-C", str(clone), "diff", "--name-only", "--no-renames", a, b],
+                       capture_output=True, text=True, timeout=120)
+    return r.stdout.splitlines() if r.returncode == 0 else None
+
+
+def in_repository(clone: Path, path: str) -> bool | None:
+    r = subprocess.run(["git", "-C", str(clone), "ls-tree", "--name-only", "HEAD", "--", path],
+                       capture_output=True, text=True, timeout=60)
+    return bool(r.stdout.strip()) if r.returncode == 0 else None
+
+
+def src_pathway(gh: GitHub, entry: dict, app: dict, clone: Path) -> dict | None:
+    """The stage of the app's current version (tools/pathway.py)."""
+    if not entry.get("version_file"):
+        return None
+    ref = head_sha(clone)
+    names = list(entry.get("state_files") or statefiles.DEFAULT_FILES) + ["DECISIONS.md"]
+
+    def text(name):
+        try:
+            return git_show(clone, name, ref)
+        except (RuntimeError, subprocess.TimeoutExpired):
+            return pathway.UNREAD
+    return pathway.read_app(entry, app, {n: text(n) for n in names}, text("VERSIONS.json"),
+                            src_uploads(gh, entry, clone), ref,
+                            lambda a, b: changed_between(clone, a, b),
+                            lambda p: in_repository(clone, p))
+
+
+def pathway_or_unread(errors: list, gh: GitHub, entry: dict, app: dict, clone: Path | None) -> dict | None:
+    """The app's path; with no clone, or a failure on the way, a path that says it was not read."""
+    got = isolated(errors, entry["id"], "version path", lambda: src_pathway(gh, entry, app, clone)) if clone else None
+    return got or pathway.not_read(entry)
+
+
 def src_rollouts(gh: GitHub, repo: str, apps: list[dict], t: dt.datetime) -> list[dict]:
     rows = gh.get(f"/repos/{repo}/issues", {"labels": "rollout", "state": "all", "sort": "created", "direction": "desc", "per_page": 50})
     keep = []
@@ -1023,6 +1128,7 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
             a["promotion"] = None
             if clone:
                 a["promotion"] = isolated(errors, e["id"], "PROMOTION.md", lambda: src_promotion(clone, a["live_versions"]))
+            a["pathway"] = pathway_or_unread(errors, gh, e, a, clone)
             if clone:
                 a["next"] = isolated(errors, e["id"], "notes", lambda: src_notes(e, clone, owner_words))
                 ticks = (a["next"] or {}).get("ticks", [])

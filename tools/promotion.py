@@ -43,7 +43,7 @@ def read(text: str) -> dict:
     body = next((v for k, v in secs.items() if k.startswith("announced")), None)
     announced: list[str] = []
     declined: list[str] = []
-    rows = 0
+    dated: list[str] = []
     if body is not None:
         for line in body.splitlines():
             s = line.strip()
@@ -54,7 +54,8 @@ def read(text: str) -> dict:
                 v = VERSION.search(cells[1]) if len(cells) > 1 else None
                 if v:
                     announced.append(v.group(1))
-                    rows += 1
+                    if re.search(r"\d", cells[0]):
+                        dated.append(v.group(1))
                 continue
             m = ON_PURPOSE.search(line)
             if m and not _quoted(line, m):
@@ -64,7 +65,7 @@ def read(text: str) -> dict:
         if any(k.startswith(n) for n in OWNER_SECTIONS) and SLOT.search(v):
             slots += 1
     return {"found_announced_section": body is not None, "announced": sorted(set(announced)),
-            "declined": sorted(set(declined)), "owner_slots_open": slots}
+            "declined": sorted(set(declined)), "dated": sorted(set(dated)), "owner_slots_open": slots}
 
 
 def unannounced(parsed: dict, live: list[dict]) -> list[dict]:
