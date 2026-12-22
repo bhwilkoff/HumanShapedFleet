@@ -133,7 +133,7 @@ Facts from the docs that this depends on: a plugin whose manifest pins `version`
 
 ## 8. The version pathway
 
-One path per version: **idea, built, seen on a device, test build, store, announced.** A version's stage is computed, never typed: it is the first stage with no evidence. Most evidence is already measurable, so it is measured and not recorded twice.
+One path per version: **idea, built, seen on a device, test build, store, announced.** A version's stage is computed, never typed: it is the furthest stage with evidence, and every stage without it is marked, so a missing idea line hides nothing measured after it. A source that could not be read is "not measured", never an absence. Most evidence is already measurable, so it is measured and not recorded twice.
 
 | Stage | Evidence | Read from |
 |---|---|---|

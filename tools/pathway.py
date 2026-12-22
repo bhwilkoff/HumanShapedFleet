@@ -1,8 +1,9 @@
 """Where each app's current version is on its one path (SYSTEM.md section 8).
 
 idea, built, seen on a device, test build, store, announced. A stage is computed
-from evidence, never typed: the next stage is the first one with no evidence, and
-the version's stage is the one before it. Standard library only; writes nothing.
+from evidence, never typed. The version's stage is the furthest one with evidence;
+every stage without it is marked, and a source that could not be read is "not
+measured", never an absence. Standard library only; writes nothing.
 
 VERSIONS.json, at the root of an app's repository, holds only what nothing else
 can show. Every field shown is required.
@@ -21,7 +22,10 @@ can show. Every field shown is required.
     }
 
 `platform` is a name from the app's `platforms` in fleet.json. `artifact` is a
-file committed in the repository, or an https address. `ship` is a copy of the
+file committed in the repository, or an https address. `device` is a bench key
+(lower case, digits, and hyphens) and `build` a build number, because both are
+published; a `reason` is published cut to 160 characters, with addresses, paths,
+links, and serial-like words removed. `ship` is a copy of the
 owner's ship record. This file is written by agents, so the copy is shown and
 never taken as approval.
 """
@@ -52,6 +56,17 @@ NUMBER = re.compile(r"(?<![\w.])v?(\d+(?:\.\d+)+)(?![\w]|\.\d)")
 DATE = re.compile(r"\b20\d{2}-\d{2}-\d{2}\b|\b(?:January|February|March|April|May|June|July|August|"
                   r"September|October|November|December) \d{1,2}, 20\d{2}\b")
 IDEA_WORDS = 5
+# VERSIONS.json is written by agents and its words reach a public page.
+SHAPES = {"device": re.compile(r"[a-z0-9][a-z0-9-]{0,31}"), "build": re.compile(r"\d{1,12}(?:\.\d{1,6}){0,3}")}
+REASON_MAX = 160
+PRIVATE = re.compile(
+    r"\S*@\S+|\b[a-z][a-z0-9+.-]*://\S+|(?<![\w])[~/]\S*/\S+|\b\d{1,3}(?:\.\d{1,3}){3}\b|"
+    r"\+?\d[\d ().-]{7,}\d|\b(?=[\w-]*\d)(?=[\w-]*[A-Za-z])[\w-]{8,}\b")
+
+
+def public_reason(text: str) -> str:
+    said = PRIVATE.sub("[removed]", " ".join(text.split()))
+    return said if len(said) <= REASON_MAX else said[:REASON_MAX - 3].rstrip() + "..."
 
 
 def device_platforms(platforms) -> list[str]:
@@ -132,7 +147,11 @@ def read_versions(text: str | None) -> tuple[dict, list[str]]:
             elif key == "seen" and not re.fullmatch(r"[0-9a-f]{7,40}", row["commit"]):
                 problems.append(f"VERSIONS.json: seen record {i} has no commit sha.")
             else:
-                out[key].append(row)
+                bad = [f for f, shape in SHAPES.items() if key == "seen" and not shape.fullmatch(row[f])]
+                if bad:
+                    problems.append(f"VERSIONS.json: seen record {i} has no plain {_join(bad)}.")
+                else:
+                    out[key].append(row)
     return out, problems
 
 
@@ -141,37 +160,44 @@ def docs_only(paths) -> bool:
     return all(p == "VERSIONS.json" or p.startswith("docs/") or p.endswith(".md") for p in paths)
 
 
-def current(record_commit: str, targets: list[str], changed) -> bool:
-    """Whether what was seen is the same code as one of `targets`. `changed(a, b)` lists the
-    files that differ, or None when either commit cannot be read."""
+def current(record_commit: str, targets: list[str], changed) -> bool | None:
+    """Whether what was seen is the same code as one of `targets`, or None when that cannot
+    be told. `changed(a, b)` lists the files that differ, or None when git cannot compare."""
+    unread = False
     for target in targets:
         paths = changed(record_commit, target)
-        if paths is not None and docs_only(paths):
+        if paths is None:
+            unread = True
+        elif docs_only(paths):
             return True
-    return False
+    return None if unread else False
 
 
 def seen_platforms(doc: dict, version: str, platforms: list[str], targets: list[str], changed,
                    exists) -> list[dict]:
-    """One row per platform the version ships on: seen, cannot (with the reason), or not_seen."""
+    """One row per platform the version ships on: seen, cannot (with the reason), not_seen, or
+    unread when a record is there and git could not check it."""
     out = []
     for p in platforms:
         mine = [r for r in doc["seen"] if r["version"] == version and r["platform"] == p]
         row = {"platform": p, "name": PLATFORM_NAMES.get(p, p), "state": "not_seen",
                "detail": "No record that anyone saw it."}
         for r in sorted(mine, key=lambda r: r["on"], reverse=True):
-            if not r["artifact"].startswith("https://") and not exists(r["artifact"]):
-                row["detail"] = f"The record's artifact, {r['artifact']}, is not in the repository."
-            elif not current(r["commit"], targets, changed):
-                row["detail"] = f"Seen at {r['commit'][:7]} on {r['on']}; the code has changed since."
-            else:
-                row.update(state="seen", detail=f"Build {r['build']} on {r['device']}, {r['on']}.",
-                           artifact=r["artifact"])
+            there = True if r["artifact"].startswith("https://") else exists(r["artifact"])
+            same = current(r["commit"], targets, changed) if there else False
+            if there and same:
+                row.update(state="seen", detail=f"Build {r['build']} on {r['device']}, {r['on']}.")
                 break
+            if there is None or same is None:
+                row.update(state="unread", detail=f"The record of {r['on']} could not be checked "
+                                                  f"against the repository.")
+            elif row["state"] != "unread":
+                row["detail"] = ("The record's artifact is not in the repository." if not there else
+                                 f"Seen at {r['commit'][:7]} on {r['on']}; the code has changed since.")
         if row["state"] != "seen":
             why = next((c for c in doc["cannot_see"] if c["version"] == version and c["platform"] == p), None)
             if why:
-                row.update(state="cannot", detail=why["reason"])
+                row.update(state="cannot", detail=public_reason(why["reason"]))
         out.append(row)
     return out
 
@@ -180,7 +206,8 @@ def test_build_gate(doc: dict, version: str, platforms: list[str], commit: str, 
                     exists) -> list[str]:
     """Why a test build of `commit` may not go out; empty when it may (SYSTEM.md section 8)."""
     rows = seen_platforms(doc, version, device_platforms(platforms), [commit], changed, exists)
-    return [f"{version} has not been seen on {r['name']}. {r['detail']}" for r in rows if r["state"] == "not_seen"]
+    return [f"{version} is not shown as seen on {r['name']}. {r['detail']}" for r in rows
+            if r["state"] in ("not_seen", "unread")]
 
 
 # --------------------------------------------------------------- each stage
@@ -227,11 +254,22 @@ def seen(rows: list[dict], url: str | None) -> dict:
         return _stage("unmet", f"Not yet seen on {names}.", url, gap=f"not yet seen on {names}")
     cannot = [r for r in rows if r["state"] == "cannot"]
     said = "".join(f" {r['name']} could not be seen: {r['detail']}" for r in cannot)
-    return _stage("met", f"Seen on {len(rows) - len(cannot)} of {len(rows)} platforms.{said}", url)
+    unread = [r["platform"] for r in rows if r["state"] == "unread"]
+    if unread:
+        names = _join([PLATFORM_NAMES.get(p, p) for p in unread])
+        return _stage("unknown", f"The records for {names} could not be checked.{said}", url,
+                      gap="device records not checked")
+    count = f"Seen on {len(rows) - len(cannot)} of {len(rows)} platforms.{said}"
+    if len(cannot) == len(rows):
+        # Written reasons let a test build go; they are not sight.
+        return _stage("unmet", count, url, "unknown", gap="seen on no device")
+    return _stage("met", count, url)
 
 
 def test_build(version: str, stores: list[str], uploads: dict | None, live: list[dict],
-               pulse_stores: list[dict]) -> dict:
+               pulse_stores: list[dict], read: dict) -> dict:
+    """`uploads[family]` is missing when no upload workflow was found, and holds a row with
+    no version for each run or workflow that could not be read. `read[family]` is the store's."""
     """Evidence that the build exists in a test track of every store the app is in. A version
     a store already serves or reviews was necessarily built."""
     if not stores:
@@ -249,14 +287,15 @@ def test_build(version: str, stores: list[str], uploads: dict | None, live: list
         if run or in_store:
             have.append(TEST_PLACES[fam])
             url = url or (run or {}).get("url")
-        elif uploads is None or uploads.get(fam) is None:
+        elif (not read.get(fam) or (uploads or {}).get(fam) is None
+              or any(r.get("version") is None for r in uploads[fam])):
             unknown.append(TEST_PLACES[fam])
         else:
             missing.append(TEST_PLACES[fam])
     if missing:
         return _stage("unmet", f"No {version} build in {_join(missing, 'or')}.", gap="no test build yet")
     if unknown:
-        return _stage("unknown", f"The uploads to {_join(unknown)} could not be read.", gap="test build not read")
+        return _stage("unknown", f"Whether {version} is in {_join(unknown, 'or')} could not be read.", gap="test build not read")
     return _stage("met", f"{version} was uploaded to {_join(have)}.", url)
 
 
@@ -286,7 +325,7 @@ def store(version: str, stores: list[str], platforms: list[str], live: list[dict
         if review and review == missing and not unknown:
             return _stage("unmet", f"{version} is in review at {_join(review)}.{word}", url, "waiting",
                           gap=f"in review at {_join(review)}")
-        return _stage("unmet", f"{version} is not yet in {_join(missing)}.{word}", url,
+        return _stage("unmet", f"{version} is not yet in {_join(missing)}.{word}", url, "you",
                       gap=f"not yet in {_join(missing)}")
     if unknown:
         said = f"{_join(unknown)} could not be read."
@@ -297,41 +336,36 @@ def store(version: str, stores: list[str], platforms: list[str], live: list[dict
 def announced(version: str, promotion: dict | None, url: str | None) -> dict:
     """The owner's dated row in PROMOTION.md, or their "not announced, on purpose"."""
     if promotion is None:
-        return _stage("unknown", "There is no PROMOTION.md to read.", gap="announcement not read")
+        return _stage("unknown", "PROMOTION.md could not be read.", gap="announcement not read")
     if version in promotion.get("declined", []):
         return _stage("met", f"{version} is not announced, on purpose.", url)
     if version in promotion.get("dated", []):
         return _stage("met", f"{version} has a dated row in the Announced table.", url)
     return _stage("unmet", f"{version} has no dated Announced row and no on-purpose line.", url,
-                  gap="not yet announced")
+                  "you", gap="not yet announced")
 
 
 # -------------------------------------------------------------- the version
 
 def compute(version: str, stages: dict) -> dict:
-    """`stage` is the last stage reached in order, `next` the first with no evidence."""
+    """`stage` is the furthest stage with evidence, `next` the first without. A missing idea
+    line is marked and hides nothing measured after it."""
     rows = [{"key": k, "name": n, **stages[k]} for k, n in STAGES]
-    gap = next((i for i, r in enumerate(rows) if r["state"] != "met"), None)
-    reached = rows[-1] if gap is None else (rows[gap - 1] if gap else None)
+    met = [r for r in rows if r["state"] == "met"]
+    missing = [r for r in rows[1:] if r["state"] != "met"] + [r for r in rows[:1] if r["state"] != "met"]
+    reached, gap = (met[-1] if met else None), (missing[0] if missing else None)
     if gap is None:
         line = f"{version}: {'not announced, on purpose' if 'on purpose' in rows[-1]['detail'] else 'announced'}."
     else:
-        said = rows[gap]["gap"]
-        if reached:
-            word = {"seen": "seen", "test_build": "in testing", "store": "in the store"}.get(
-                reached["key"], reached["name"].lower())
-            line = f"{version}: {word}; {said}."
-        else:
-            line = f"{version}: {said}."
-        if gap < 4 and rows[4]["state"] == "met":
-            line += " The store already serves it."
-        # The owner's word opens the store, and only the owner announces.
-        if rows[gap]["state"] == "unmet" and rows[gap]["mark"] == "agent" and rows[gap]["key"] in ("store", "announced"):
-            rows[gap]["mark"] = "you"
+        word = reached and {"seen": "seen", "test_build": "in testing", "store": "in the store"}.get(
+            reached["key"], reached["name"].lower())
+        line = f"{version}: {word}; {gap['gap']}." if word else f"{version}: {gap['gap']}."
+        if gap["key"] != "idea" and rows[0]["state"] != "met":
+            line += " No dated idea line."
     for r in rows:
         del r["gap"]
-    return {"version": version, "stage": reached["key"] if reached else None,
-            "next": None if gap is None else rows[gap]["key"], "line": line, "stages": rows}
+    return {"version": version, "stage": reached and reached["key"],
+            "next": gap and gap["key"], "line": line, "stages": rows}
 
 
 def read_app(entry: dict, app: dict, files: dict, versions_text: str | None, uploads: dict | None,
@@ -353,7 +387,8 @@ def read_app(entry: dict, app: dict, files: dict, versions_text: str | None, upl
     pulse_stores = pulse.get("stores") or []
     listing = (app.get("surfaces") or {}).get("store") or {}
     live = app.get("live_versions") or []
-    read = {"apple": bool(pulse_stores) or listing.get("status") in ("ok", "not_listed"),
+    read = {"apple": any(s.get("store") == "App Store" for s in pulse_stores)
+            or listing.get("status") in ("ok", "not_listed"),
             "play": any(s.get("store") == "Google Play" for s in pulse_stores)}
     targets = [r["sha"] for rows in (uploads or {}).values() for r in rows or []
                if r.get("version") == version] + [head]
@@ -364,7 +399,7 @@ def read_app(entry: dict, app: dict, files: dict, versions_text: str | None, upl
         "idea": idea(version, files, lambda name, line: f"{blob}/{name}#L{line}"),
         "built": built(version, entry["version_file"], app.get("workflows"), repo_url),
         "seen": seen(on, versions_url),
-        "test_build": test_build(version, stores, uploads, live, pulse_stores),
+        "test_build": test_build(version, stores, uploads, live, pulse_stores, read),
         "store": store(version, stores, platforms, live, pulse_stores, read, shipped,
                        listing.get("track_url") or app.get("pulse")),
         "announced": announced(version, app.get("promotion"),

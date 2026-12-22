@@ -179,8 +179,9 @@ the owner approved the added usage on December 21, 2026).
 
 ### The version path (added December 22, 2026)
 
-Each row of Next for each app carries one line: the version, the stage it has reached, and the
-first thing not yet shown ("1.3.13: built; not yet seen on iPhone or Apple TV."). It links to the
+Each row of Next for each app carries one line: the version, the furthest stage with evidence,
+and the first thing not yet shown ("1.3.13: built; not yet seen on iPhone or Apple TV."). A
+missing idea line is said and hides nothing after it. What could not be read is "not measured". It links to the
 app's page, which lists the six stages of SYSTEM.md section 8 with the grid's marks, what proves
 each one, and every platform seen or not, with the written reason where one cannot be. The page
 computes nothing: `tools/pathway.py` does. **Why:** one sentence answers where a release stands

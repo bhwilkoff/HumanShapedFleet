@@ -1083,8 +1083,8 @@ if (typeof document !== "undefined") (function () {
     return h("div", { class: "vpath" }, h("h2", { text: `Version ${p.version}` }),
       h("p", { class: "muted small", text: p.line }),
       h("ul", { class: "stdlist" }, p.stages.map((s) => row(s.mark, s.name, s.detail, s.url))),
-      p.next === "seen" || p.platforms.some((r) => r.state === "cannot")
-        ? h("ul", { class: "stdlist platforms" }, p.platforms.map((r) => row(r.state === "seen" ? "met" : r.state === "cannot" ? "na" : "agent", r.name, r.detail))) : null,
+      p.platforms.some((r) => r.state !== "seen")
+        ? h("ul", { class: "stdlist platforms" }, p.platforms.map((r) => row({ seen: "met", cannot: "na", unread: "unknown" }[r.state] || "agent", r.name, r.detail))) : null,
       p.problems.length ? h("ul", { class: "plain bad" }, p.problems.map((x) => h("li", { text: x }))) : null);
   }
 
