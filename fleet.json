@@ -73,50 +73,7 @@
       "vision-framework": "ios-ai-ml-skills@swift-ios-skills",
       "widgetkit": "ios-app-framework-skills@swift-ios-skills",
       "zoom-apps": "app-learning@universal-app-skills"
-    },
-    "other_repos": [
-      {
-        "id": "garage-door",
-        "repository": "bhwilkoff/GarageDoor",
-        "branch": "main",
-        "local_dir": "GarageDoor",
-        "plugins": [
-          "app-method@universal-app-skills",
-          "app-platforms@universal-app-skills",
-          "app-data@universal-app-skills",
-          "app-shipping@universal-app-skills",
-          "swiftui-skills@swift-ios-skills",
-          "swift-core-skills@swift-ios-skills",
-          "ios-engineering-skills@swift-ios-skills"
-        ],
-        "uses": {
-          "swiftui-patterns": "apple/iOS/ContentView_iOS.swift",
-          "swift-concurrency": "apple/Core/Networking/APIClient.swift",
-          "ios-networking": "apple/Core/Networking/APIClient.swift",
-          "swiftdata": "apple/App/AppNameApp.swift"
-        }
-      },
-      {
-        "id": "acr-helper",
-        "repository": "bhwilkoff/ACR-Helper",
-        "branch": "main",
-        "local_dir": "ACR-Helper",
-        "plugins": [
-          "app-method@universal-app-skills",
-          "app-platforms@universal-app-skills",
-          "app-data@universal-app-skills",
-          "app-shipping@universal-app-skills",
-          "app-learning@universal-app-skills",
-          "ios-app-framework-skills@swift-ios-skills"
-        ],
-        "uses": {
-          "google-meet-addon": "AGENTS.md",
-          "live-learning-sessions": "AGENTS.md",
-          "github-and-google-learning-infrastructure": "AGENTS.md",
-          "screencapturekit": ".claude/skills/review-demo-video/tools/window_record.swift"
-        }
-      }
-    ]
+    }
   },
   "apps": [
     {
@@ -634,6 +591,79 @@
           "in_app": true,
           "page": "support"
         }
+      }
+    },
+    {
+      "id": "garage-door",
+      "name": "GarageDoor",
+      "kind": "tool",
+      "repository": "bhwilkoff/GarageDoor",
+      "plugins": [
+        "app-method@universal-app-skills",
+        "app-platforms@universal-app-skills",
+        "app-data@universal-app-skills",
+        "app-shipping@universal-app-skills",
+        "swiftui-skills@swift-ios-skills",
+        "swift-core-skills@swift-ios-skills",
+        "ios-engineering-skills@swift-ios-skills"
+      ],
+      "uses": {
+        "swiftui-patterns": "apple/iOS/ContentView_iOS.swift",
+        "swift-concurrency": "apple/Core/Networking/APIClient.swift",
+        "ios-networking": "apple/Core/Networking/APIClient.swift",
+        "swiftdata": "apple/App/AppNameApp.swift"
+      },
+      "branch": "main",
+      "platforms": [
+        "web",
+        "ios",
+        "android"
+      ],
+      "active": true,
+      "platforms_basis": "Checked December 22, 2026: apple/ holds the iOS app, android-agent/ the agent that runs on the Pixel, and web files sit at the root. A personal utility, so it is kept as a tool.",
+      "parity": null,
+      "local_dir": "GarageDoor",
+      "sync": {
+        "add_new_files": false,
+        "also_add": [
+          "docs/AGENT-RULES.md"
+        ],
+        "why": "A tool that keeps a small part of the template: the files it already holds are updated, and only the shared instructions are added."
+      }
+    },
+    {
+      "id": "acr-helper",
+      "name": "ACR Helper",
+      "kind": "tool",
+      "repository": "bhwilkoff/ACR-Helper",
+      "plugins": [
+        "app-method@universal-app-skills",
+        "app-platforms@universal-app-skills",
+        "app-data@universal-app-skills",
+        "app-shipping@universal-app-skills",
+        "app-learning@universal-app-skills",
+        "ios-app-framework-skills@swift-ios-skills"
+      ],
+      "uses": {
+        "google-meet-addon": "AGENTS.md",
+        "live-learning-sessions": "AGENTS.md",
+        "github-and-google-learning-infrastructure": "AGENTS.md",
+        "screencapturekit": ".claude/skills/review-demo-video/tools/window_record.swift"
+      },
+      "branch": "main",
+      "platforms": [
+        "web"
+      ],
+      "active": true,
+      "platforms_basis": "Checked December 22, 2026: a Google Meet add-on, a static web app; AGENTS.md says there are no native apps. A private working tool, so it is kept as a tool.",
+      "parity": null,
+      "local_dir": "ACR-Helper",
+      "sync": {
+        "add_new_files": false,
+        "also_add": [
+          "docs/AGENT-RULES.md"
+        ],
+        "why": "A tool that keeps a small part of the template: the files it already holds are updated, and only the shared instructions are added."
       }
     },
     {

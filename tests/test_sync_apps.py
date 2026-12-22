@@ -293,8 +293,8 @@ class RenamedFiles(unittest.TestCase):
 class Selection(unittest.TestCase):
     def test_only_apps_made_from_the_template(self):
         entries = [{"id": "a", "kind": "app"}, {"id": "b", "kind": "app", "drift": False}, {"id": "c", "kind": "template"},
-                   {"id": "d", "kind": "plugin", "drift": "plugin"}, {"id": "e", "kind": "app", "template_sync": False}]
-        self.assertEqual([e["id"] for e in sync_apps.syncable(entries)], ["a"])
+                   {"id": "d", "kind": "plugin", "drift": "plugin"}, {"id": "e", "kind": "app", "template_sync": False}, {"id": "f", "kind": "tool"}]
+        self.assertEqual([e["id"] for e in sync_apps.syncable(entries)], ["a", "f"])
 
 
 TEMPLATE_CHECKOUT = ROOT.parent / "UniversalAppTemplate" / "tools" / "template_sync.json"
@@ -345,6 +345,11 @@ class UpdatesOnly(Base):
         self.assertNotIn("docs/new/e.md", self.paths(only))
         self.assertTrue(only["updates_only"])
         self.assertIn("docs/a.md", self.paths(only))  # a file it has, behind, is still updated
+
+    def test_a_named_path_is_added_to_a_tool_and_no_other(self):
+        plan = sync_apps.plan_app(self.template, self.app, "x", add_new_files=False, also_add=["docs/new/e.md"])
+        only = sync_apps.plan_app(self.template, self.app, "x", add_new_files=False)
+        self.assertEqual(set(self.paths(plan)) - set(self.paths(only)), {"docs/new/e.md"})
 
     def test_the_default_adds_new_files(self):  # negative control
         plan = sync_apps.plan_app(self.template, self.app, "x")

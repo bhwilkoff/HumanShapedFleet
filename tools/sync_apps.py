@@ -53,8 +53,8 @@ TRAILER = "Fleet-Template-Sync"
 CLASSES = ("synced", "seeded", "never")
 OWNER_QUOTE = ("I'd like to find a better ... tooling/system that will allow me to keep every app up to date "
                "with new features and shipping the latest version of our tooling and documentation.")
-CLAUDE_TRAILERS = ("Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n"
-                   "Claude-Session: https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH")
+CLAUDE_TRAILERS = ("Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\n"
+                   "Claude-Session: https://claude.ai/code/session_01FPuSAna8ghfKMrZYWtrqHk")
 
 
 # ------------------------------------------------------------- the manifest
@@ -219,14 +219,15 @@ def clip(text: str, n: int = 90) -> str:
 
 
 def plan_app(template: Template, app_root: Path, app_id: str, accepted: list[dict] | None = None, cap: int | None = None,
-             add_new_files: bool = True) -> dict:
+             add_new_files: bool = True, also_add: tuple | list = ()) -> dict:
     """What the sync would write into one app. Pure reading: nothing is changed.
 
     files: synced paths to write, each `behind` (the app holds an older template
     version) or `new` (the app lacks it and the manifest adds it). edited: synced
     paths the app changed itself, left alone. accepted: synced paths the owner keeps
     on purpose. Anything outside the synced class never appears. With `add_new_files`
-    false (an app that was not made from the template) a file the app lacks is never added."""
+    false (an app that was not made from the template) a file the app lacks is never added,
+    except the paths named in `also_add`."""
     m = template.manifest
     accepted = accepted or []
     files, edited, kept = [], [], []
@@ -236,7 +237,7 @@ def plan_app(template: Template, app_root: Path, app_id: str, accepted: list[dic
         target = app_root / path
         data = template.read(path)
         if not target.is_file():
-            if add_new_files and adds_missing(m, path):
+            if (add_new_files or path in also_add) and adds_missing(m, path):
                 if path_accepted(accepted, app_id, path):
                     kept.append(path)
                     continue
@@ -294,7 +295,7 @@ def pr_body(template_repo: str, plan: dict, old_commit: str | None) -> str:
               "so the fleet merges this pull request once every check has passed. To keep a file different on purpose, list its path "
               "in `accepted` in the fleet's fleet.json. Opened by the fleet's `tools/sync_apps.py`.", "",
               "🤖 Generated with [Claude Code](https://claude.com/claude-code)", "",
-              "https://claude.ai/code/session_01FPuSAnuZjiqcxEbnBBCRjH"]
+              "https://claude.ai/code/session_01FPuSAna8ghfKMrZYWtrqHk"]
     return "\n".join(lines)
 
 
@@ -513,8 +514,8 @@ def merge_ready(entries: list[dict], gh: str, out=print) -> int:
 # --------------------------------------------------------------------- main
 
 def syncable(entries: list[dict]) -> list[dict]:
-    """Apps made from the template: kind app, not marked drift:false, not marked template_sync:false."""
-    return [e for e in entries if e.get("kind") == "app" and e.get("drift", True) is not False
+    """Apps and tools that take the template's files: not marked drift:false, not marked template_sync:false."""
+    return [e for e in entries if e.get("kind") in ("app", "tool") and e.get("drift", True) is not False
             and e.get("template_sync", True) is not False]
 
 
@@ -567,7 +568,8 @@ def main(argv: list[str] | None = None) -> int:
             try:
                 work = clone(e["repository"], tmp / e["id"], e["branch"])
                 plan = plan_app(template, work, e["id"], fleet.get("accepted", []),
-                                add_new_files=(e.get("sync") or {}).get("add_new_files", True))
+                                add_new_files=(e.get("sync") or {}).get("add_new_files", True),
+                                also_add=(e.get("sync") or {}).get("also_add", []))
                 plans.append({"name": e["name"], **plan})
                 if not args.json:
                     print_plan(e, plan)

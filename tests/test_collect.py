@@ -471,7 +471,7 @@ class Manifest(unittest.TestCase):
         for a in self.m["apps"]:
             for key in ("id", "name", "kind", "repository", "branch", "platforms"):
                 self.assertIn(key, a, f"{a.get('id')} lacks {key}")
-            self.assertIn(a["kind"], ("app", "template", "plugin"))
+            self.assertIn(a["kind"], ("app", "tool", "template", "plugin"))
             self.assertRegex(a["repository"], r"^[\w.-]+/[\w.-]+$")
             self.assertRegex(a["id"], r"^[a-z0-9-]+$")
             self.assertNotIn(a["id"], ids)
