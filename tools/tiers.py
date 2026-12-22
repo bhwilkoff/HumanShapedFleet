@@ -7,6 +7,8 @@ rules live in one place.
 """
 from __future__ import annotations
 
+import json
+
 AUTOMATIC, CLAUDE, OWNER = "automatic", "claude", "owner"
 TIERS = (AUTOMATIC, CLAUDE, OWNER)
 
@@ -32,6 +34,19 @@ OWNER_ONLY_MARKS = (
     "/hooks/", "/classifiers/",
 )
 
+# What a Claude session may merge after reading it, and the automatic tier never may.
+# The template's plugin folder: guards, agents, and commands that run on the owner's machine.
+PLUGIN_FOLDER = "fleet-plugin/"
+# One settings file is read by key. A diff confined to these keys is Claude's; any other
+# key, permissions first of all, is the owner's.
+SETTINGS_FILE = ".claude/settings.json"
+CLAUDE_SETTINGS_KEYS = ("hooks", "enabledPlugins", "extraKnownMarketplaces")
+# An app's own copies of hooks the plugin replaces. Claude's to remove, never to add or edit.
+REPLACED_HOOKS = (".claude/hooks/session-start.sh", ".claude/hooks/device-guard.py")
+
+# A real settings file nests about six deep. Past this it is not judged, and so is the owner's.
+SETTINGS_DEPTH = 40
+
 BIG_DIFF_LINES = 1500
 # Hold and release comments count only from people who can write to the repository.
 TRUSTED = ("OWNER", "MEMBER", "COLLABORATOR")
@@ -46,6 +61,64 @@ def is_shared(path: str) -> bool:
     if any(m in low for m in OWNER_ONLY_MARKS):
         return False
     return p in SHARED_FILES or p.startswith(SHARED_FOLDERS)
+
+
+def is_plugin_file(path: str) -> bool:
+    """A file of the template's plugin. Its hooks are Claude's to review; every other owner mark still holds."""
+    if not path.startswith(PLUGIN_FOLDER) or ".." in path.split("/"):
+        return False
+    low = "/" + path.lower()
+    return not any(m in low for m in OWNER_ONLY_MARKS if m != "/hooks/")
+
+
+def _depth(value) -> int:
+    """How deep the lists and objects go, counted without recursion."""
+    deepest, level = 0, [value]
+    while level := [v for v in level if isinstance(v, (dict, list))]:
+        deepest += 1
+        level = [x for v in level for x in (v.values() if isinstance(v, dict) else v)]
+    return deepest
+
+
+def _object(text: str | None) -> dict | None:
+    """A settings file as an object. A missing file (None) is empty; a file that is not
+    one plain object, names a key twice, or nests absurdly deep is None: it cannot be
+    judged by key, and it must never raise, or one pull request would hide all the others."""
+    if text is None:
+        return {}
+
+    def once(pairs):
+        if len({k for k, _ in pairs}) != len(pairs):
+            raise ValueError("a key appears twice")
+        return dict(pairs)
+    try:
+        got = json.loads(text, object_pairs_hook=once)
+    except (ValueError, RecursionError):
+        return None
+    return got if isinstance(got, dict) and _depth(got) <= SETTINGS_DEPTH else None
+
+
+def settings_keys(settings: tuple[str | None, str | None] | None) -> set[str] | None:
+    """The top-level keys that differ between the settings file before and after, or None
+    when either side could not be read."""
+    if settings is None:
+        return None
+    before, after = _object(settings[0]), _object(settings[1])
+    if before is None or after is None:
+        return None
+    # Compared as text, because Python calls 1 and true equal and a settings file does not.
+    text = lambda d, k: json.dumps(d[k], sort_keys=True) if k in d else None
+    return {k for k in before.keys() | after.keys() if text(before, k) != text(after, k)}
+
+
+def removes_hook_entry(path: str, settings: tuple[str | None, str | None] | None) -> bool:
+    """The settings before the change ran this hook file, and the settings after do not name it."""
+    if settings is None:
+        return False
+    before, after = _object(settings[0]), _object(settings[1])
+    if before is None or after is None:
+        return False
+    return path in json.dumps(before.get("hooks")) and path not in json.dumps(after)
 
 
 SYNC_BRANCH = "fleet/template-sync"
@@ -66,16 +139,46 @@ def author_kind(login: str, user_type: str | None, body: str | None, branch: str
     return "person"
 
 
-def tier_for(files: list[str], kind: str, is_template: bool, truncated: bool = False) -> tuple[str, str]:
+def tier_for(files: list[str], kind: str, is_template: bool, truncated: bool = False,
+             settings: tuple[str | None, str | None] | None = None, removed: tuple[str, ...] = (),
+             guards_by_owner: bool = False, same_repository: bool = False) -> tuple[str, str]:
     """The tier and a plain reason. A pull request is automatic only when every
     changed file is shared, a workflow opened it, and it goes into an app.
-    One file outside the shared list makes it the owner's."""
+    One file outside the shared list makes it the owner's, except the guard files:
+    the template's plugin, the three settings keys, and a replaced hook's removal.
+    Those are Claude's, or the owner's in an app marked `guards_by_owner`, or when the
+    pull request comes from a fork (or nothing says it does not).
+
+    `settings` is the text of SETTINGS_FILE before and after (None on a side: no file
+    there); leaving it out means it was not read, and an unread one is the owner's."""
     if truncated or not files:
         return OWNER, "the list of changed files is incomplete or empty"
-    outside = [f for f in files if not is_shared(f)]
+    guards, outside = [], []
+    keys = settings_keys(settings) if SETTINGS_FILE in files else None
+    for f in files:
+        if is_shared(f):
+            continue
+        if f == SETTINGS_FILE:
+            if keys is None:
+                return OWNER, f"changes {f}, which could not be read by key"
+            other = sorted(keys - set(CLAUDE_SETTINGS_KEYS))
+            if other:
+                return OWNER, f"changes {', '.join(other)} in {f}"
+            guards.append(f)
+        elif (is_template and is_plugin_file(f)) or (
+                f in REPLACED_HOOKS and f in removed and keys is not None and removes_hook_entry(f, settings)):
+            guards.append(f)
+        else:
+            outside.append(f)
     if outside:
         more = f" and {len(outside) - 1} more" if len(outside) > 1 else ""
         return OWNER, f"changes {outside[0]}{more}, which is not a shared file"
+    if guards and not same_repository:
+        return OWNER, f"changes {guards[0]} from outside this repository"
+    if guards and guards_by_owner:
+        return OWNER, f"changes {guards[0]}, and the owner merges guards and settings in this app"
+    if guards:
+        return CLAUDE, f"changes {guards[0]}, which is always read before it merges"
     if kind == "workflow" and not is_template:
         return AUTOMATIC, "a workflow changed only shared files in an app"
     if is_template:
@@ -131,15 +234,24 @@ def hold_state(comments: list[dict]) -> dict:
     return state
 
 
+def changed_paths(files: list[dict]) -> list[str]:
+    """Every path a pull request touches. A rename touches two: the old one counts as well."""
+    out = []
+    for f in files:
+        out += [p for p in (f.get("filename"), f.get("previous_filename")) if p]
+    return out
+
+
 def summarize(pr: dict, files: list[dict], truncated: bool, comments: list[dict],
-              checks: str, is_template: bool, now_iso: str) -> dict:
+              checks: str, is_template: bool, now_iso: str,
+              settings: tuple[str | None, str | None] | None = None, guards_by_owner: bool = False) -> dict:
     """One row for data/fleet.json from the raw pull request pieces."""
     user = pr.get("user") or {}
     head = pr.get("head") or {}
     same_repo = ((head.get("repo") or {}).get("full_name") or "").lower() == (((pr.get("base") or {}).get("repo") or {}).get("full_name") or "x").lower()
     kind = author_kind(user.get("login", ""), user.get("type"), pr.get("body"), None if head.get("ref") == SYNC_BRANCH and not same_repo else head.get("ref"))
-    paths = [f["filename"] for f in files]
-    tier, why = tier_for(paths, kind, is_template, truncated)
+    removed = tuple(f["filename"] for f in files if f.get("status") == "removed")
+    tier, why = tier_for(changed_paths(files), kind, is_template, truncated, settings, removed, guards_by_owner, same_repo)
     lines = sum(f.get("additions", 0) + f.get("deletions", 0) for f in files)
     hold = hold_state(comments)
     draft = bool(pr.get("draft"))
@@ -147,7 +259,7 @@ def summarize(pr: dict, files: list[dict], truncated: bool, comments: list[dict]
     return {
         "number": pr["number"], "title": (pr.get("title") or "")[:140], "url": pr["html_url"],
         "created_at": pr["created_at"], "author": user.get("login", "unknown"), "author_kind": kind,
-        "draft": draft, "tier": tier, "tier_reason": why, "files": len(paths),
+        "head_sha": head.get("sha"), "draft": draft, "tier": tier, "tier_reason": why, "files": len(files),
         "changed_lines": lines, "checks": checks, "held": hold["held"], "held_reason": hold["reason"],
         "awaiting_claude": tier == CLAUDE and not hold["held"] and not draft and not big,
     }

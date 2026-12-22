@@ -268,6 +268,28 @@ class Apply(Base):
         self.assertIn("Left alone because the app changed them: `docs/c.md`", body)
 
 
+class RenamedFiles(unittest.TestCase):
+    def test_an_app_file_renamed_into_docs_never_merges_itself(self):
+        def api(path, gh=None, **kw):
+            if "/files" in path:
+                return [{"filename": "docs/app.js", "previous_filename": "js/app.js", "status": "renamed"}]
+            if "/comments" in path or "/commits?" in path:
+                return []
+            if "/check-runs" in path:
+                return {"check_runs": [{"status": "completed", "conclusion": "success"}]}
+            if path.endswith("/status"):
+                return {"statuses": []}
+            repo = {"full_name": "o/app"}
+            return {"html_url": "u", "head": {"sha": "s", "ref": "fleet/template-sync", "repo": repo}, "base": {"repo": repo}}
+        old, sync_apps.ghrest.api = sync_apps.ghrest.api, api
+        try:
+            ok, why = sync_apps.merge_verdict(sync_apps.read_pull("o/app", 1, "gh"), True)
+        finally:
+            sync_apps.ghrest.api = old
+        self.assertFalse(ok)
+        self.assertIn("js/app.js", why)
+
+
 class Selection(unittest.TestCase):
     def test_only_apps_made_from_the_template(self):
         entries = [{"id": "a", "kind": "app"}, {"id": "b", "kind": "app", "drift": False}, {"id": "c", "kind": "template"},
@@ -292,6 +314,11 @@ class WithTheRealManifest(unittest.TestCase):
         self.assertEqual(tuple(s["folders"]), tiers.SHARED_FOLDERS)
         self.assertEqual(tuple(s["files"]), tiers.SHARED_FILES)
         self.assertEqual(tuple(s["owner_marks"]), tiers.OWNER_ONLY_MARKS)
+        g = self.m["guards"]
+        self.assertEqual(g["plugin_folder"], tiers.PLUGIN_FOLDER)
+        self.assertEqual(g["settings_file"], tiers.SETTINGS_FILE)
+        self.assertEqual(tuple(g["settings_keys"]), tiers.CLAUDE_SETTINGS_KEYS)
+        self.assertEqual(tuple(g["replaced_hooks"]), tiers.REPLACED_HOOKS)
 
     def test_a_synced_path_the_mirror_does_not_call_shared_would_be_caught(self):  # negative control
         m = json.loads(json.dumps(self.m))

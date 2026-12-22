@@ -164,6 +164,7 @@
         "LOOP-PLAN.md"
       ],
       "local_dir": "Ear-Drama",
+      "guards_by_owner": true,
       "sync": {
         "add_new_files": true,
         "why": "It was made from the template and its own instructions point at the template's docs, so new template files are added."
