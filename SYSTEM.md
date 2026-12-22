@@ -9,7 +9,7 @@ A fact, a rule, or a mechanism has one home. Every other place points to it by n
 | Level | Holds | Never holds | Reaches a session by |
 |---|---|---|---|
 | **User** (`~/.claude/CLAUDE.md`, `~/.claude/settings.json`, `~/.humanshaped/fleet/`, `~/.device-lease/`, `~/.device-bench.json`) | The owner's working rules for every project; permissions; this machine's facts (bench devices, limits, where the fleet checkout is); live leases and the session registry | App facts; how-to knowledge | Loaded by Claude Code on this machine only. Private, in no repository |
-| **`fleet` plugin** (new, in the owner's marketplace) | Everything that must *happen* the same way in every repository: hooks, fixed-model agents, and the commands `/fleet:brief`, `/fleet:ship`, `/fleet:upstream` | Rules as prose (a guard's refusal message is the rule's only wording outside the user file); app or machine facts | Installed once at user scope, so every folder on the machine has the same copy; cloud sessions get it through the account's plugin sync |
+| **`fleet` plugin** (new, in the owner's marketplace) | Everything that must *happen* the same way in every repository: hooks, fixed-model agents, and the commands `/fleet:brief`, `/fleet:ship`, `/fleet:cleanup`, `/fleet:upstream` | Rules as prose (a guard's refusal message is the rule's only wording outside the user file); app or machine facts | Installed once at user scope, so every folder on the machine has the same copy; cloud sessions get it through the account's plugin sync |
 | **Skill plugins** (the seven existing) | How-to knowledge: lessons from shipped apps | Rules, enforcement, app facts | Same channel as the `fleet` plugin, scoped per app (section 9) |
 | **Template** | The source of all plugin content (`.claude/skills/`, new `fleet-plugin/`); shared docs and tools (the `synced` class); the starting files of a new app (`seeded`) | The owner's personal rules; any one app's facts | Plugin build, sync pull requests, or copy at app creation (section 7) |
 | **Fleet** (this repository) | The list of apps (`fleet.json`); cross-app state (hand-offs, rollouts, usage); the merge policy; the tools that read every app (`collect.py`, `live.py`, `pathway.py`) and the one that writes (`sync_apps.py`); the page | Rules for working inside an app; copies of app files | The page; `live.py`, called by the session brief |
@@ -81,6 +81,11 @@ All in the plugin's `hooks/hooks.json` (docs: a top-level `"hooks"` wrapper; scr
 | `PreToolUse`, `Agent` | `agent_guard.py` | Section 3 |
 | `SubagentStart`, `SubagentStop` | `agent_guard.py --count` | Live agent count |
 | `PreToolUse`, `Bash` | `device_guard.py` | Below |
+| `PreToolUse`, `Bash` | `wait_guard.py` | Denies a wait with no deadline, a wait over two hours, and a server or watcher nothing ends |
+| `SessionStart`; `PostToolUse` and `PostToolUseFailure`, `Bash` | `leftovers.py --start`, `--ran` | Records what each command leaves running, and which agent ran it |
+| `SubagentStart`; `SubagentStop` | `leftovers.py --agent-start`, `--agent-stop` | Tells agents not to wait idle; asks once about what is still running, then stops what nobody tracks |
+| `Stop` | `leftovers.py --turn` | Names background work listed for over an hour. A hook cannot tell whether it is alive or clear it; the main session uses TaskStop |
+| `SessionEnd` | `leftovers.py --end` | When Claude Code has exited, stops what it left. `/fleet:cleanup` does the same after a crash |
 | `PreToolUse`, `Bash`, `Write`, `Edit` | `ship_guard.py` | Denies a store submission or release with no ship record, and writing a record by hand (section 8) |
 | `PostToolUse`, `AskUserQuestion` | `ship_guard.py --answer` | Records the owner's "Ship <version>" answer when every check holds |
 | `SessionStart`; `ConfigChange` | `ship_guard.py --settings` | Remembers the hooks in the settings files; blocks a reload that would change them mid-session |
