@@ -181,9 +181,11 @@ the owner approved the added usage on December 21, 2026).
 
 Each row of Next for each app carries one line: the version, the furthest stage with evidence,
 and the first thing not yet shown ("1.3.13: built; not yet seen on iPhone or Apple TV."). A
-missing idea line is said and hides nothing after it. What could not be read is "not measured". It links to the
-app's page, which lists the six stages of SYSTEM.md section 8 with the grid's marks, what proves
-each one, and every platform seen or not, with the written reason where one cannot be. The page
+missing idea line is said and hides nothing after it. What could not be read is "not measured",
+and a release declined on purpose never reads as announced. It links to the app's page, which lists
+the six stages of SYSTEM.md section 8 with the grid's marks and what proves each one. Every platform,
+seen or not, sits inside "Seen on a device", the stage it proves. Where one could not be seen, the
+page links to the written reason and never quotes it. Only build and test checks decide "Built". The page
 computes nothing: `tools/pathway.py` does. **Why:** one sentence answers where a release stands
 without a ninth grid column, and the detail is one tap away.
 

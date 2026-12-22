@@ -29,9 +29,13 @@ def versions(*seen, cannot=(), ship=()):
 BOTH = versions(record("ios"), record("tvos"))
 
 
+def checks(passing=2, failing=(), no_result=()):
+    return {"code": {"passing": passing, "failing": list(failing), "no_result": list(no_result)}}
+
+
 def app(**over):
-    return {"version": {"version": "1.3.13"}, "workflows": {"passing": 2, "failing": []},
-            "surfaces": {"store": {"status": "ok"}}, "live_versions": [], "pulse_data": None,
+    return {"version": {"version": "1.3.13"}, "workflows": checks(),
+            "surfaces": {"store": {"status": "ok", "version": "1.2.9"}}, "live_versions": [], "pulse_data": None,
             "promotion": {"declined": [], "dated": []}, **over}
 
 
@@ -61,7 +65,7 @@ class Stages(unittest.TestCase):
         self.assertEqual(p["line"], "1.3.13: built; not yet seen on iPhone or Apple TV.")
 
     def test_each_stage_opens_the_next(self):
-        got = [path(files={})["next"], path(a=app(workflows={"passing": 1, "failing": [{"name": "Web"}]}))["next"],
+        got = [path(files={})["next"], path(a=app(workflows=checks(1, ["Web tests"])))["next"],
                path()["next"], path(text=BOTH)["next"], path(text=BOTH, uploads=uploaded())["next"],
                path(a=app(live_versions=LIVE), text=BOTH, uploads=uploaded())["next"],
                path(a=app(live_versions=LIVE, promotion={"dated": ["1.3.13"]}), text=BOTH, uploads=uploaded())["next"]]
@@ -75,8 +79,10 @@ class Stages(unittest.TestCase):
         p = path(text=text)
         self.assertEqual((p["stage"], stage(p, "store")["state"]), ("built", "unmet"))
 
-    def test_no_version_number_no_path(self):
-        self.assertIsNone(path(a=app(version=None)))
+    def test_no_version_file_no_path_and_an_unread_version_says_so(self):
+        for version in (None, {"missing": "AppVersion.xcconfig"}, {"version": "$(VERSION)"}):
+            p = path(a=app(version=version))
+            self.assertEqual((p["line"], p["stages"]), ("Its version could not be read.", []), version)
         self.assertIsNone(path(entry={**ENTRY, "version_file": None}))
 
 
@@ -94,9 +100,38 @@ class Idea(unittest.TestCase):
 
 class Built(unittest.TestCase):
     def test_a_check_that_fails_or_never_ran_is_not_built(self):
-        for flows, state in (({"passing": 1, "failing": [{"name": "Web"}]}, "unmet"),
-                             ({"passing": 0, "failing": []}, "unknown"), (None, "unknown")):
+        for flows, state in ((checks(1, ["Web tests"]), "unmet"), (checks(0), "unknown"), (None, "unknown"),
+                             (checks(3, no_result=["Web tests"]), "unknown"), (checks(1), "met")):
             self.assertEqual(stage(path(a=app(workflows=flows)), "built")["state"], state, flows)
+
+    def test_only_build_and_test_checks_count(self):
+        at = ".github/workflows/{}.yml".format
+        runs = [(at("cover-generation"), "Cover generation", "failure"), (at("takedown-check"), "Takedown", "failure"),
+                (at("rebuild-catalog"), "Rebuild catalog", "failure"),
+                ("dynamic/pages/pages-build-deployment", "pages-build-deployment", "failure"),
+                (at("web-tests"), "Web tests", "success"), (at("appstore-build"), "App Store build", "success")]
+        self.assertEqual(pathway.code_checks(runs), {"passing": 2, "failing": [], "no_result": []})
+        p = path(a=app(workflows={"failing": [{"name": "Cover generation"}], "code": pathway.code_checks(runs)}))
+        self.assertEqual(p["stage"], "built")
+        self.assertNotIn("Cover generation", json.dumps(p))
+        self.assertEqual(pathway.code_checks(runs[:4])["passing"], 0)
+        for name in ("apple-build", "web-fit", "worker-test", "apple-radio-check"):
+            self.assertEqual(pathway.code_checks([(at(name), name, "timed_out")])["failing"], [name])
+        self.assertEqual(pathway.code_checks([(at("web-fit"), "Web fit", "cancelled")])["no_result"], ["Web fit"])
+
+    def test_the_collector_sorts_the_checks(self):
+        class Hub:
+            def get(_, url, params=None, allow_404=False):
+                if url.endswith("/actions/workflows"):
+                    return {"workflows": [{"id": 1, "state": "active", "name": "Cover generation",
+                                           "path": ".github/workflows/cover-generation.yml"},
+                                          {"id": 2, "state": "active", "name": "Web tests",
+                                           "path": ".github/workflows/web-tests.yml"}]}
+                return {"workflow_runs": [{"workflow_id": i, "conclusion": c, "updated_at": "x", "html_url": "u"}
+                                          for i, c in ((1, "failure"), (2, "success"))]}
+        got = collect.src_workflows(Hub(), {**ENTRY, "branch": "main"})
+        self.assertEqual(got["code"], {"passing": 1, "failing": [], "no_result": []})
+        self.assertEqual([f["name"] for f in got["failing"]], ["Cover generation"])
 
 
 class Seen(unittest.TestCase):
@@ -115,12 +150,12 @@ class Seen(unittest.TestCase):
             bad = record("ios")
             del bad[field]
             p = path(text=versions(bad))
-            self.assertEqual(self.one(versions(bad))["state"], "not_seen", field)
+            self.assertEqual(self.one(versions(bad))["state"], "unread", field)
             self.assertIn(field, p["problems"][0])
 
     def test_a_date_and_a_sha_are_checked(self):
-        self.assertEqual(self.one(versions(record("ios", on="yesterday")))["state"], "not_seen")
-        self.assertEqual(self.one(versions(record("ios", commit="HEAD")))["state"], "not_seen")
+        self.assertEqual(self.one(versions(record("ios", on="yesterday")))["state"], "unread")
+        self.assertEqual(self.one(versions(record("ios", commit="HEAD")))["state"], "unread")
 
     def test_the_artifact_must_exist(self):
         self.assertEqual(self.one(BOTH, exists=lambda p: False)["state"], "not_seen")
@@ -136,20 +171,87 @@ class Seen(unittest.TestCase):
         changed = lambda x, y: [] if y == B else ["js/app.js"]
         self.assertEqual(self.one(BOTH, changed=changed, uploads=uploaded(sha=B))["state"], "seen")
 
-    def test_a_written_reason_stands_in_and_is_shown(self):
+    def test_a_written_reason_stands_in_and_is_linked(self):
         text = versions(record("ios"), cannot=[{"version": "1.3.13", "platform": "tvos",
                                                 "reason": "The Apple TV is away.", "on": "2026-12-20"}])
         p = path(text=text)
         self.assertEqual(p["next"], "test_build")
-        self.assertIn("The Apple TV is away.", stage(p, "seen")["detail"])
+        self.assertIn("Apple TV could not be seen; VERSIONS.json has why.", stage(p, "seen")["detail"])
+        self.assertTrue(p["platforms"][1]["url"].endswith("/VERSIONS.json"))
 
     def test_an_unreadable_file_counts_for_nothing_and_says_so(self):
-        p = path(text="{oops")
-        self.assertEqual(p["next"], "seen")
-        self.assertTrue(p["problems"])
+        for text in ("{oops", "[]", '{"seen": {}}', pathway.UNREAD):
+            p = path(text=text)
+            self.assertEqual((p["next"], stage(p, "seen")["state"]), ("seen", "unknown"), text)
+            self.assertTrue(p["problems"])
+
+
+UNREAD_RUN = {"sha": None, "url": None, "version": None}
 
 
 class Unread(unittest.TestCase):
+    """Nothing that could not be read is ever told as a no."""
+
+    def test_every_source_unread_leaves_no_stage_unmet(self):
+        # Each source alone, then all of them: the stages it feeds must turn from "unmet" to "unknown".
+        old = lambda x, y: ["app.swift"]
+        feeds = {
+            "files": ({"files": {"DECISIONS.md": pathway.UNREAD}}, {"idea"}),
+            "checks": ({"a": app(workflows=None)}, {"built"}),
+            "records": ({"text": pathway.UNREAD}, {"seen"}),
+            "uploads": ({"uploads": {}, "text": BOTH, "changed": old}, {"seen", "test_build"}),
+            "an upload's version": ({"uploads": {"apple": [UNREAD_RUN]}, "text": BOTH, "changed": old},
+                                    {"seen", "test_build"}),
+            "git": ({"text": BOTH, "changed": lambda x, y: None}, {"seen"}),
+            "the store": ({"a": app(surfaces=None)}, {"test_build", "store"}),
+            "the promotion notes": ({"a": app(promotion=None)}, {"announced"}),
+        }
+        for name, (kw, stages) in feeds.items():
+            p = path(**kw)
+            for key in stages:
+                self.assertEqual((stage(p, key)["state"], stage(p, key)["mark"]), ("unknown", "unknown"), (name, key))
+        p = path(a=app(workflows=None, surfaces=None, promotion=None), files={"DECISIONS.md": pathway.UNREAD},
+                 text=pathway.UNREAD, uploads={}, changed=lambda x, y: None, exists=lambda p: None)
+        self.assertEqual({s["state"] for s in p["stages"]}, {"unknown"})
+        self.assertEqual({r["state"] for r in p["platforms"]}, {"unread"})
+
+    def test_an_unread_upload_is_not_called_changed_code(self):
+        for uploads in ({}, {"apple": [UNREAD_RUN]}, {"apple": [{"sha": A, "url": "u", "version": None}]}):
+            p = path(text=BOTH, uploads=uploads, changed=lambda x, y: ["app.swift"])
+            self.assertNotIn("changed since", json.dumps(p), uploads)
+            self.assertNotIn("ot yet seen", json.dumps(p), uploads)
+        read = path(text=BOTH, uploads=uploaded("1.3.12", B), changed=lambda x, y: ["app.swift"])
+        self.assertIn("changed since", json.dumps(read))
+
+    def test_every_store_of_the_app_must_have_its_uploads_read(self):
+        both = {**ENTRY, "stores": {"apple_bundle_id": "x", "play_package": "y"}}
+        p = path(text=BOTH, entry=both, uploads={"apple": []}, changed=lambda x, y: ["app.swift"])
+        self.assertEqual({r["state"] for r in p["platforms"]}, {"unread"})
+
+    def test_a_broken_record_clouds_only_what_it_names(self):
+        p = path(text=versions(record("ios", commit="HEAD")))
+        self.assertEqual([r["state"] for r in p["platforms"]], ["unread", "not_seen"])
+        p = path(text=versions(record("Someone's phone")))
+        self.assertEqual({r["state"] for r in p["platforms"]}, {"unread"})
+        p = path(text=versions(record("ios", commit="HEAD", version="1.3.12")))
+        self.assertEqual({r["state"] for r in p["platforms"]}, {"not_seen"})
+
+    def test_a_reason_does_not_hide_a_record_that_could_not_be_checked(self):
+        why = [{"version": "1.3.13", "platform": "ios", "reason": "Away.", "on": "2026-12-20"}]
+        p = path(text=versions(record("ios"), cannot=why), changed=lambda x, y: None)
+        self.assertEqual(p["platforms"][0]["state"], "unread")
+
+    def test_a_live_store_row_without_a_version_is_unread(self):
+        row = {"store": "App Store", "platform": "Mac", "class": "live", "live": None, "version": None}
+        p = path(a=app(pulse_data={"stores": [row]}, surfaces=None))
+        self.assertEqual((stage(p, "store")["state"], stage(p, "test_build")["state"]), ("unknown", "unknown"))
+        p = path(a=app(surfaces={"store": {"status": "ok", "version": None}}))
+        self.assertEqual(stage(p, "store")["state"], "unknown")
+
+    def test_unreadable_pulse_rows_are_not_used(self):
+        a = app(surfaces=None, pulse_data={"unreadable": True, "stores": [{"store": "App Store", "platform": "Mac"}]})
+        self.assertEqual(stage(path(a=a), "store")["state"], "unknown")
+
     def test_a_commit_git_cannot_compare_is_not_called_changed(self):
         p = path(text=BOTH, changed=lambda x, y: None, exists=lambda p: True)
         self.assertEqual(stage(p, "seen")["state"], "unknown")
@@ -172,23 +274,33 @@ class Reasons(unittest.TestCase):
         self.assertEqual(p["line"], "1.3.13: built; seen on no device.")
         self.assertNotEqual(p["stage"], "seen")
 
-    def test_published_words_are_scrubbed_and_cut(self):
-        secret = ["someone" + "@" + "example.com", "/Users/someone/notes.txt", "R5CT12ABCDE",
-                  "192.168.1.20", "303-555-0142", "https://example.com/?k=1"]
-        p = path(text=versions(record("ios"), cannot=self.cannot("tvos", reason=" ".join(secret) + " " + "word " * 80)))
-        said = json.dumps(p)
-        for s in secret:
-            self.assertNotIn(s, said)
-        row = [r for r in p["platforms"] if r["platform"] == "tvos"][0]
-        self.assertLessEqual(len(row["detail"]), pathway.REASON_MAX)
+    LEAKS = ["00008110-001A2B3C4D5E", "a4:83:e7:12:34:56", "bens-mbp.local", "C:\\Users\\someone\\shots",
+             "www.example.com/private", "bens-iphone", "303-555-0142", "someone at 12 Maple Street"]
 
-    def test_device_and_build_must_be_plain_and_the_artifact_is_not_published(self):
-        for field, value in (("device", "Someone's iPhone"), ("build", "284 by someone")):
-            p = path(text=versions(record("ios", **{field: value})))
-            self.assertNotIn(value, json.dumps(p), field)
-            self.assertIn(field, p["problems"][0])
-        p = path(text=versions(record("ios", artifact="https://example.com/private")))
-        self.assertNotIn("example.com/private", json.dumps(p))
+    def test_no_text_from_the_file_is_published(self):
+        """Every field that takes free text, filled with each identifier, in good and in broken records."""
+        for leak in self.LEAKS:
+            for field in pathway.RECORD_FIELDS:
+                text = versions({**record("ios"), field: leak}, cannot=[
+                    {"version": "1.3.13", "platform": "tvos", "reason": "Away.", "on": "2026-12-20",
+                     ("reason" if field in ("device", "build", "commit", "artifact") else field): leak}],
+                    ship=[{"version": "1.3.13", "on": leak}])
+                for changed in (None, lambda x, y: ["a.swift"], lambda x, y: None):
+                    said = json.dumps(path(text=text, changed=changed))
+                    self.assertNotIn(json.dumps(leak)[1:-1], said, field)
+
+    def test_the_whole_published_row(self):
+        p = path(text=versions(record("ios", device="iphone12"), cannot=self.cannot("tvos")))
+        self.assertEqual([r["detail"] for r in p["platforms"]],
+                         ["Seen on an iPhone on 2026-12-20, at commit aaaaaaa.",
+                          "Could not be seen. The reason was written on 2026-12-20."])
+        self.assertEqual(path(text=versions(record("ios", device="bens-iphone")))["platforms"][0]["detail"],
+                         "Seen on 2026-12-20, at commit aaaaaaa.")
+
+    def test_a_hash_git_does_not_know_is_not_published(self):
+        udid = "00008110001a2b3c4d5e00008110001a2b3c4d5e"
+        p = path(text=versions(record("ios", commit=udid)), changed=lambda x, y: None)
+        self.assertNotIn(udid[:7], json.dumps(p))
 
 
 class Order(unittest.TestCase):
@@ -293,7 +405,20 @@ class Announced(unittest.TestCase):
 
     def test_a_dated_row_or_the_on_purpose_line(self):
         self.assertEqual(self.state(self.TABLE.format("December 21, 2026")), "met")
-        self.assertEqual(self.state("## Announced\n1.3.13: not announced, on purpose.\n"), "met")
+        self.assertEqual(self.state(self.DECLINED), "declined")
+
+    DECLINED = "## Announced\n1.3.13: not announced, on purpose.\n"
+
+    def test_declined_is_never_told_as_announced(self):
+        notes = promotion.read(self.DECLINED)
+        p = path(a=app(promotion=notes))
+        self.assertEqual((p["stage"], p["line"]), ("built", "1.3.13: built; not yet seen on iPhone or Apple TV."))
+        p = path(a=app(live_versions=LIVE, promotion=notes), text=BOTH, uploads=uploaded())
+        self.assertEqual((p["stage"], p["next"], p["line"]),
+                         ("store", None, "1.3.13: in the store; not announced, on purpose."))
+        self.assertEqual(stage(p, "announced")["mark"], "met")
+        p = path(a=app(live_versions=LIVE, promotion={"dated": ["1.3.13"]}), text=BOTH, uploads=uploaded())
+        self.assertEqual(p["line"], "1.3.13: announced.")
 
     def test_an_undated_row_does_not_close_it(self):
         self.assertEqual(self.state(self.TABLE.format("")), "unmet")
@@ -326,6 +451,8 @@ class Collected(unittest.TestCase):
             def get(_, url, params=None, allow_404=False):
                 if "appstore-build.yml" not in url:
                     return None
+                if sha is None:
+                    raise RuntimeError("502")
                 return {"workflow_runs": [{"head_sha": sha, "html_url": "u"}]}
         return collect.src_pathway(Hub(), ENTRY, app(pulse_data=PULSE_PLAY), Path(self.d))
 
@@ -337,7 +464,30 @@ class Collected(unittest.TestCase):
         self.assertEqual(rows, {"ios": "seen", "tvos": "not_seen"})  # tvos.png is not committed
         self.assertEqual(stage(self.run_path(self.built), "test_build")["state"], "met")
         self.commit("app.swift", "x")
-        self.assertEqual({r["state"] for r in self.run_path(B)["platforms"]}, {"not_seen"})
+        old = self.commit("AppVersion.xcconfig", "MARKETING_VERSION = 1.3.12\n")
+        self.assertEqual({r["state"] for r in self.run_path(old)["platforms"]}, {"not_seen"})
+        for unread in (B, None):  # a commit the clone lacks, and a run list GitHub would not give
+            self.assertEqual({r["platform"]: r["state"] for r in self.run_path(unread)["platforms"]},
+                             {"ios": "unread", "tvos": "not_seen"})
+
+    def test_a_file_git_could_not_read_is_unread(self):
+        real = collect.git_show
+        self.addCleanup(setattr, collect, "git_show", real)
+
+        def broken(clone, name, ref="HEAD"):
+            if name in ("VERSIONS.json", "DECISIONS.md"):
+                raise RuntimeError("fetch failed")
+            return real(clone, name, ref)
+        collect.git_show = broken
+        p = self.run_path(self.built)
+        self.assertEqual((stage(p, "idea")["state"], stage(p, "seen")["state"]), ("unknown", "unknown"))
+
+    def test_no_clone_or_a_failure_says_the_version_was_not_read(self):
+        entry, errors = {**ENTRY, "id": "a"}, []
+        for clone in (None, Path(self.d, "gone")):
+            got = collect.pathway_or_unread(errors, None, entry, app(), clone)
+            self.assertEqual(got["line"], "Its version could not be read.")
+        self.assertEqual(len(errors), 1)
 
     def test_no_upload_workflow_leaves_the_family_unknown(self):
         class Hub:

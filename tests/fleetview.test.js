@@ -124,3 +124,15 @@ test("words the owner asked never to see are in no sentence the page can show", 
   const py = fs.readFileSync(path.join(__dirname, "..", "tools", "standards.py"), "utf8").split("\n").filter((l) => /entry\(|na\(/.test(l) && /\b(drift|tier|surfaces|hand-?off)\b/i.test(l.replace(/\.get\("[^"]*"\)|app\["[^"]*"\]/g, "")));
   assert.deepStrictEqual(py, []);
 });
+
+test("every platform's row sits inside Seen on a device, and in no other stage", () => {
+  const stage = (key) => ({ key, name: key, mark: "agent", detail: "D.", url: null });
+  const rows = f.pathwayRows({ stages: ["idea", "seen", "announced"].map(stage), platforms: [
+    { platform: "ios", name: "iPhone", state: "seen", detail: "S.", url: null },
+    { platform: "tvos", name: "Apple TV", state: "cannot", detail: "C.", url: "https://example.com/VERSIONS.json" },
+    { platform: "macos", name: "Mac", state: "unread", detail: "U.", url: null },
+    { platform: "roku", name: "Roku", state: "not_seen", detail: "N.", url: null }] });
+  assert.deepStrictEqual(rows.map((r) => r.platforms.length), [0, 4, 0]);
+  assert.deepStrictEqual(rows[1].platforms.map((r) => r.state), ["met", "na", "unknown", "agent"]);
+  assert.strictEqual(rows[1].platforms[1].url, "https://example.com/VERSIONS.json");
+});

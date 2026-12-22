@@ -204,7 +204,9 @@ def src_workflows(gh: GitHub, entry: dict) -> dict:
             other += 1
     failing.sort(key=lambda f: f["date"], reverse=True)
     return {"total": len(active), "with_runs": len(latest), "passing": passing,
-            "other": other, "failing": failing}
+            "other": other, "failing": failing,
+            "code": pathway.code_checks((active[wid]["path"], active[wid]["name"], r.get("conclusion"))
+                                        for wid, r in latest.items())}
 
 
 def src_version(gh: GitHub, entry: dict) -> dict | None:
@@ -985,11 +987,22 @@ def src_pathway(gh: GitHub, entry: dict, app: dict, clone: Path) -> dict | None:
         return None
     ref = head_sha(clone)
     names = list(entry.get("state_files") or statefiles.DEFAULT_FILES) + ["DECISIONS.md"]
-    files = {n: git_show(clone, n, ref) for n in names}
-    return pathway.read_app(entry, app, files, git_show(clone, "VERSIONS.json", ref),
+
+    def text(name):
+        try:
+            return git_show(clone, name, ref)
+        except (RuntimeError, subprocess.TimeoutExpired):
+            return pathway.UNREAD
+    return pathway.read_app(entry, app, {n: text(n) for n in names}, text("VERSIONS.json"),
                             src_uploads(gh, entry, clone), ref,
                             lambda a, b: changed_between(clone, a, b),
                             lambda p: in_repository(clone, p))
+
+
+def pathway_or_unread(errors: list, gh: GitHub, entry: dict, app: dict, clone: Path | None) -> dict | None:
+    """The app's path; with no clone, or a failure on the way, a path that says it was not read."""
+    got = isolated(errors, entry["id"], "version path", lambda: src_pathway(gh, entry, app, clone)) if clone else None
+    return got or pathway.not_read(entry)
 
 
 def src_rollouts(gh: GitHub, repo: str, apps: list[dict], t: dt.datetime) -> list[dict]:
@@ -1110,11 +1123,9 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
             a["next"] = None
             a["work"] = None
             a["promotion"] = None
-            a["pathway"] = None
             if clone:
                 a["promotion"] = isolated(errors, e["id"], "PROMOTION.md", lambda: src_promotion(clone, a["live_versions"]))
-                a["pathway"] = isolated(errors, e["id"], "version path",
-                                        lambda: src_pathway(gh, e, a, clone))
+            a["pathway"] = pathway_or_unread(errors, gh, e, a, clone)
             if clone:
                 a["next"] = isolated(errors, e["id"], "notes", lambda: src_notes(e, clone, owner_words))
                 ticks = (a["next"] or {}).get("ticks", [])
