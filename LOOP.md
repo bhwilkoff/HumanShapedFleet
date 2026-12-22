@@ -164,3 +164,23 @@ this view help to simplify or create consistency across all of my apps."
   no Pulse; hand-off files go stale unless each session updates them (the
   Copy prompt now asks for that, and the weekly reviewer does not yet);
   the weekly usage line still shows a reading from December 18.
+
+## The documented work (December 21, 2026)
+
+Ben: "Can you continue the work on the fleet with all documented tasks and
+updates?"
+
+- **Merged:** Archive Watch 20 (film titles can no longer break the daily
+  social post; a data deletion page; one missing post record restored),
+  Bsky Dreams 135 (main matches the live 1.51), Tidbits Trivia 9 and
+  CentMemo 8 and 9 (account deletion ends Sign in with Apple).
+- **Done live:** Play's internal and closed testing tracks for Tidbits
+  Trivia now carry 1.10.0. CentMemo has its own Sign in with Apple key,
+  its server secrets are set, and `delete-account` is deployed.
+- **Fleet:** `tools/handoffs_due.py` finds hand-offs whose source changed;
+  the Monday reviewer rereads up to ten of them.
+- **Not yet observed:** a real Apple account deleted; the next scheduled
+  social post; Play clearing its billing warning; the reviewer running its
+  new step.
+- **Left alone:** Ear Drama (the owner is working there) and everything on
+  Zoom (in review).
