@@ -119,7 +119,27 @@ def src_github(gh: GitHub, entry: dict, t: dt.datetime) -> dict:
     return out
 
 
-def src_pulls(gh: GitHub, repo: str, is_template: bool, t: dt.datetime) -> list[dict]:
+def settings_before_after(gh: GitHub, repo: str, pr: dict, files: list[dict]) -> tuple[str | None, str | None] | None:
+    """The settings file where the pull request branched off and at its head, or None when it
+    is not changed or cannot be read. An unread one is the owner's (tools/tiers.py)."""
+    row = next((f for f in files if f.get("filename") == tiers.SETTINGS_FILE), None)
+    if not row or row.get("status") not in ("added", "modified", "removed"):
+        return None
+
+    def read(ref: str) -> str:
+        got = gh.get(f"/repos/{repo}/contents/{tiers.SETTINGS_FILE}", {"ref": ref})
+        return base64.b64decode(got["content"]).decode()
+    try:
+        head = pr["head"]["sha"]
+        # The branch point, not the base branch now: only the pull request's own changes count.
+        base = gh.get(f"/repos/{repo}/compare/{pr['base']['sha']}...{head}", {"per_page": 1})["merge_base_commit"]["sha"]
+        return (None if row["status"] == "added" else read(base),
+                None if row["status"] == "removed" else read(head))
+    except (RuntimeError, KeyError, TypeError, ValueError):
+        return None
+
+
+def src_pulls(gh: GitHub, repo: str, is_template: bool, t: dt.datetime, guards_by_owner: bool = False) -> list[dict]:
     """Every open pull request in one repository, with its tier from the files it changes."""
     rows = gh.get(f"/repos/{repo}/pulls", {"state": "open", "per_page": 100})
     out = []
@@ -131,7 +151,8 @@ def src_pulls(gh: GitHub, repo: str, is_template: bool, t: dt.datetime) -> list[
         sha = pr["head"]["sha"]
         runs = gh.get(f"/repos/{repo}/commits/{sha}/check-runs", {"per_page": 100}).get("check_runs", [])
         statuses = gh.get(f"/repos/{repo}/commits/{sha}/status").get("statuses", [])
-        row = tiers.summarize(pr, files, truncated, comments, tiers.checks_state(runs, statuses), is_template, iso(t))
+        row = tiers.summarize(pr, files, truncated, comments, tiers.checks_state(runs, statuses), is_template, iso(t),
+                              settings_before_after(gh, repo, pr, files), guards_by_owner)
         row["repository"] = repo
         out.append(row)
     return out
@@ -947,7 +968,7 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
             if e["repository"] not in seen_repos:
                 seen_repos.add(e["repository"])
                 got = isolated(errors, e["id"], "pull requests", lambda: src_pulls(
-                    gh, e["repository"], e["repository"] == manifest["template"], t))
+                    gh, e["repository"], e["repository"] == manifest["template"], t, bool(e.get("guards_by_owner"))))
                 if got is not None:
                     pulls_read.add(e["repository"])
                 for row in got or []:

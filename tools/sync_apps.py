@@ -451,7 +451,7 @@ def read_pull(repo: str, number: int, gh: str) -> dict:
         "url": pr["html_url"],
         "isDraft": bool(pr.get("draft")),
         "isCrossRepository": head_repo != (pr["base"].get("repo") or {}).get("full_name"),
-        "files": [{"path": f.get("filename", "")} for f in files],
+        "files": [{"path": p} for p in tiers.changed_paths(files)],
         "statusCheckRollup": [{"__typename": "CheckRun", "status": r.get("status"), "conclusion": r.get("conclusion")} for r in runs]
                              + [{"__typename": "StatusContext", "state": s.get("state")} for s in statuses],
         "comments": [{"authorAssociation": c.get("author_association"), "body": c.get("body")} for c in comments],

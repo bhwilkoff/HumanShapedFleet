@@ -44,7 +44,8 @@ def live_pulls() -> tuple[list[dict], list[str]]:
             continue
         seen.add(e["repository"])
         try:
-            out += collect.src_pulls(gh, e["repository"], e["repository"] == manifest["template"], t)
+            out += collect.src_pulls(gh, e["repository"], e["repository"] == manifest["template"], t,
+                                     bool(e.get("guards_by_owner")))
         except Exception as err:  # one repository never hides the rest
             failed.append(f"{e['repository']}: {str(err)[:160]}")
     return out, failed

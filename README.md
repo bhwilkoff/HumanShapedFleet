@@ -44,7 +44,7 @@ The collector uses only the Python standard library and `git`. Each source is is
 
 ## Pull requests and who merges them
 
-`MERGE-POLICY.md` sets three tiers (automatic, Claude reviews, yours) from the files a pull request changes, with a numbered review checklist and the rule for holding and releasing. The collector lists every open pull request in the fleet's repositories with its tier, checks, author, age, and hold state (`tools/tiers.py`), and the page shows them under Pull requests, with held ones in Needs attention. `tools/review_queue.py` prints only the pull requests that wait for a Claude review, with the commands to read each diff; `REVIEWER.md` is the weekly reviewer's prompt, and it logs one line per pull request in `reviews/LOG.md`. This repository changes no setting in any other repository and turns on no auto-merge.
+`MERGE-POLICY.md` sets three tiers (automatic, Claude reviews, yours) from the files a pull request changes, and for `.claude/settings.json` from the keys it changes, with a numbered review checklist and the rule for holding and releasing. The collector lists every open pull request in the fleet's repositories with its tier, checks, author, age, and hold state (`tools/tiers.py`), and the page shows them under Pull requests, with held ones in Needs attention. `tools/review_queue.py` prints only the pull requests that wait for a Claude review, with the commands to read each diff; `REVIEWER.md` is the weekly reviewer's prompt, and it logs one line per pull request in `reviews/LOG.md`. This repository changes no setting in any other repository and turns on no auto-merge.
 
 ## Keeping apps current with the template
 

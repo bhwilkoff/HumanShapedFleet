@@ -1,3 +1,4 @@
+import base64
 import io
 import json
 import sys
@@ -7,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+import collect  # noqa: E402
 import review_queue  # noqa: E402
 import tiers  # noqa: E402
 
@@ -49,6 +51,139 @@ class Tier(unittest.TestCase):
             self.assertIn(f"`{item}`", policy, item)
         for mark in ("settings.json", "approvals.yml"):
             self.assertIn(mark, policy)
+
+
+HOOKS = {"SessionStart": [{"hooks": [{"type": "command", "command": "bash .claude/hooks/session-start.sh"}]}]}
+SET = {"hooks": HOOKS, "enabledPlugins": {"a@m": True}, "permissions": {"allow": ["Bash(ls *)"]}}
+SETTINGS = ".claude/settings.json"
+OLD_HOOK = ".claude/hooks/session-start.sh"
+
+
+def after(**change):
+    """The settings before, and after `change`; a key set to None is taken out."""
+    new = {k: v for k, v in {**SET, **change}.items() if v is not None}
+    return json.dumps(SET), json.dumps(new)
+
+
+class Guards(unittest.TestCase):
+    """If one of these fails, a guard or a permission could merge without the review the owner asked for."""
+
+    def tier(self, files, settings=None, removed=(), kind="workflow", template=False, **kw):
+        return tiers.tier_for(files, kind, template, False, settings, removed, **kw)
+
+    def test_the_plugin_is_claudes_in_the_template_and_never_automatic(self):
+        for path in ("fleet-plugin/hooks/hooks.json", "fleet-plugin/scripts/agent_guard.py", "fleet-plugin/agents/builder.md"):
+            for kind in ("workflow", "agent", "person"):
+                self.assertEqual(self.tier([path, "docs/a.md"], kind=kind, template=True)[0], "claude", (path, kind))
+            self.assertEqual(self.tier([path])[0], "owner", "an app has no plugin folder")
+
+    def test_owner_marks_still_hold_inside_the_plugin(self):
+        for path in ("fleet-plugin/settings.json", "fleet-plugin/scripts/read_token.py", "fleet-plugin/.env",
+                     "fleet-plugin/../js/app.js", "fleet-plugins/a.py"):
+            self.assertEqual(self.tier([path], template=True)[0], "owner", path)
+
+    def test_the_three_settings_keys_are_claudes_and_never_automatic(self):
+        for change in ({"hooks": None}, {"enabledPlugins": {"a@m": False}}, {"extraKnownMarketplaces": {"m": {}}}):
+            for template in (False, True):
+                self.assertEqual(self.tier([SETTINGS, "docs/a.md"], after(**change), template=template)[0], "claude", change)
+
+    def test_permissions_or_any_other_key_is_the_owners(self):
+        for change in ({"permissions": {"allow": ["Bash(*)"]}}, {"permissions": None}, {"env": {"A": "1"}}, {"model": "opus"},
+                       {"hooks": None, "permissions": {"allow": []}}):
+            tier, why = self.tier([SETTINGS], after(**change))
+            self.assertEqual(tier, "owner", change)
+            self.assertIn([k for k in change if k != "hooks"][0], why)
+
+    def test_a_value_python_calls_equal_is_still_a_change(self):
+        pair = json.dumps({"env": {"A": 1}}), json.dumps({"env": {"A": True}})
+        self.assertEqual(self.tier([SETTINGS], pair)[0], "owner")
+
+    def test_settings_that_cannot_be_judged_are_the_owners(self):
+        good = json.dumps(SET)
+        twice = '{"permissions": {"allow": ["Bash(*)"]}, "permissions": %s, "hooks": {}}' % json.dumps(SET["permissions"])
+        for pair in (None, (good, "{not json"), (good, "[]"), ("// a note\n" + good, good), (good, twice)):
+            self.assertEqual(self.tier([SETTINGS], pair)[0], "owner", pair)
+        self.assertEqual(self.tier([SETTINGS], (json.dumps({"hooks": HOOKS}), "[]"))[0], "owner")
+        self.assertEqual(self.tier([".claude/settings.local.json"], after(hooks=None))[0], "owner")
+
+    def test_a_new_or_deleted_settings_file_is_judged_by_the_keys_in_it(self):
+        plugins = json.dumps({"enabledPlugins": {}})
+        self.assertEqual(self.tier([SETTINGS], (None, plugins))[0], "claude")
+        self.assertEqual(self.tier([SETTINGS], (None, json.dumps(SET)))[0], "owner")
+        self.assertEqual(self.tier([SETTINGS], (json.dumps(SET), None))[0], "owner")
+
+    def test_an_old_hook_goes_only_with_its_settings_entry(self):
+        both = [OLD_HOOK, SETTINGS]
+        self.assertEqual(self.tier(both, after(hooks=None), (OLD_HOOK,))[0], "claude")
+        self.assertEqual(self.tier(both, after(hooks=None))[0], "owner", "edited, not removed")
+        self.assertEqual(self.tier(both, after(enabledPlugins={}), (OLD_HOOK,))[0], "owner", "its entry stayed")
+        self.assertEqual(self.tier([OLD_HOOK], None, (OLD_HOOK,))[0], "owner", "no settings change")
+        self.assertEqual(self.tier(both, after(hooks=None, permissions=None), (OLD_HOOK,))[0], "owner")
+
+    def test_a_hook_the_plugin_does_not_replace_is_the_owners_to_remove(self):
+        mine = ".claude/hooks/mine.sh"
+        pair = json.dumps({"hooks": {"Stop": [mine]}}), "{}"
+        self.assertEqual(self.tier([mine, SETTINGS], pair, (mine,))[0], "owner")
+
+    def test_where_the_owner_merges_guards_every_guard_file_is_theirs(self):
+        self.assertEqual(self.tier([SETTINGS], after(hooks=None), guards_by_owner=True)[0], "owner")
+        self.assertEqual(self.tier(SHARED, guards_by_owner=True)[0], "automatic")
+        flagged = [a["id"] for a in json.loads((ROOT / "fleet.json").read_text())["apps"] if a.get("guards_by_owner")]
+        self.assertEqual(flagged, ["ear-drama"])
+
+    def test_the_policy_names_the_same_guard_files(self):
+        policy = (ROOT / "MERGE-POLICY.md").read_text().split("## Guard files")[1].split("\n## ")[0]
+        for item in (tiers.PLUGIN_FOLDER, tiers.SETTINGS_FILE, *tiers.CLAUDE_SETTINGS_KEYS, *tiers.REPLACED_HOOKS):
+            self.assertIn(f"`{item}`", policy, item)
+
+
+class SettingsFromGitHub(unittest.TestCase):
+    """The collector reads both sides of the settings file, from the branch point and not the base branch now."""
+
+    class GH:
+        def __init__(self, files, texts):
+            self.files, self.texts = files, texts
+
+        def get(self, path, params=None, allow_404=False):
+            if path.endswith("/pulls"):
+                p, _ = pr([], login="bhwilkoff", utype="User")
+                return [{**p, "head": {"ref": "b", "sha": "HEAD"}, "base": {"sha": "TIP"}}]
+            if path.endswith("/files"):
+                return self.files
+            if "/compare/TIP...HEAD" in path:
+                return {"merge_base_commit": {"sha": "FORK"}}
+            if "/contents/" in path:
+                if params["ref"] not in self.texts:
+                    raise RuntimeError("GitHub answered 404")
+                return {"content": base64.b64encode(self.texts[params["ref"]].encode()).decode()}
+            return [] if path.endswith("/comments") else {}
+
+    def tier(self, texts, status="modified", **kw):
+        files = [{"filename": SETTINGS, "status": status, "additions": 1, "deletions": 1}]
+        return collect.src_pulls(self.GH(files, texts), "o/app", False, collect.now(), **kw)[0]["tier"]
+
+    def test_reads_by_key_against_the_branch_point(self):
+        old, new = after(hooks=None)
+        moved = json.dumps({"permissions": {"allow": ["changed on main since"]}})
+        self.assertEqual(self.tier({"FORK": old, "HEAD": new, "TIP": moved}), "claude")
+        self.assertEqual(self.tier({"FORK": old, "HEAD": after(permissions=None)[1], "TIP": after(permissions=None)[1]}), "owner")
+
+    def test_a_failed_read_is_the_owners(self):
+        old, new = after(hooks=None)
+        self.assertEqual(self.tier({"HEAD": new}), "owner")
+        self.assertEqual(self.tier({"FORK": old}), "owner")
+
+    def test_the_owner_flag_reaches_the_tier(self):
+        old, new = after(hooks=None)
+        self.assertEqual(self.tier({"FORK": old, "HEAD": new}, guards_by_owner=True), "owner")
+
+
+class Renames(unittest.TestCase):
+    def test_moving_an_app_file_into_a_shared_folder_is_the_owners(self):
+        p, f = pr(["docs/app.js"])
+        f[0].update(status="renamed", previous_filename="js/app.js")
+        r = tiers.summarize(p, f, False, [], "passing", False, "2026-12-17T00:00:00Z")
+        self.assertEqual((r["tier"], r["files"]), ("owner", 1))
 
 
 class Authors(unittest.TestCase):
