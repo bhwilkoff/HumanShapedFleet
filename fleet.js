@@ -689,6 +689,13 @@ const KIND_GROUPS = [{ kind: "decide", name: "Decide" }, { kind: "review", name:
 const CARD_LIMIT = 5;
 const longDay = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
 
+/* The six stages in order, with every platform's row inside "Seen on a device", the stage they prove. */
+const PLATFORM_MARKS = { seen: "met", cannot: "na", unread: "unknown", not_seen: "agent" };
+function pathwayRows(p) {
+  return p.stages.map((s) => ({ state: s.mark, name: s.name, detail: s.detail, url: s.url,
+    platforms: s.key !== "seen" ? [] : p.platforms.map((r) => ({ state: PLATFORM_MARKS[r.state] || "unknown", name: r.name, detail: r.detail, url: r.url })) }));
+}
+
 function standardOf(app, key) {
   return (app.standards && app.standards[key]) || { state: "unknown", label: "Not collected", detail: "This standard has not been collected yet. It fills in at the next collection.", link: null, who: null };
 }
@@ -771,7 +778,7 @@ function fleetSummary(data) {
     forYou: fy.cards.length, collected: data.collected_at || null };
 }
 
-if (typeof module !== "undefined") module.exports = { STANDARDS, STATE_WORDS, KIND_GROUPS, CARD_LIMIT, standardOf, gridRows, standardCounts, timeWords, forYouCards, groupCards, fleetSummary, surfaceFacts, unannouncedRelease, rolloutsBehind, currentWeek, usageThisWeek, candidates, nextFor, needsYou, dueOrder, dueScore, DUE, barScale, promptFor, featuresFor, acceptedReport, evaluate, fmtTime, fmtDay, fmtDayTime, shortDay, nothingKnown, storesLine, pulseLines, takesPlugins, syncLine, upstreamSummary, pullSummary, TIER_NAMES, RULES, THRESHOLDS, attention, staleness, versionLike, versionTag, commitCount, storeLinks, platformName };
+if (typeof module !== "undefined") module.exports = { pathwayRows, STANDARDS, STATE_WORDS, KIND_GROUPS, CARD_LIMIT, standardOf, gridRows, standardCounts, timeWords, forYouCards, groupCards, fleetSummary, surfaceFacts, unannouncedRelease, rolloutsBehind, currentWeek, usageThisWeek, candidates, nextFor, needsYou, dueOrder, dueScore, DUE, barScale, promptFor, featuresFor, acceptedReport, evaluate, fmtTime, fmtDay, fmtDayTime, shortDay, nothingKnown, storesLine, pulseLines, takesPlugins, syncLine, upstreamSummary, pullSummary, TIER_NAMES, RULES, THRESHOLDS, attention, staleness, versionLike, versionTag, commitCount, storeLinks, platformName };
 
 /* ------------------------------------------------------------------ page */
 
@@ -933,10 +940,12 @@ if (typeof document !== "undefined") (function () {
     if (url.startsWith("#/template")) return "See the Template view";
     if (/\/pull\/\d+/.test(url)) return "Open the pull request";
     if (/\/issues\/\d+/.test(url)) return "Open the list of what is left";
+    if (/\/actions\/runs\//.test(url)) return "Open the run";
     if (/\/actions/.test(url)) return "Open the checks";
     if (/PROMOTION\.md/.test(url)) return "Open the promotion notes";
     if (/apps\.apple\.com/.test(url)) return "Open the App Store listing";
     if (/\/pulse\/?$/.test(url)) return "Open Pulse";
+    if (/\/blob\//.test(url)) return "Open the file";
     return "Open the page";
   }
 
@@ -1065,6 +1074,26 @@ if (typeof document !== "undefined") (function () {
       rest.length ? h("p", { class: "more" }, rest.flatMap((x, i) => (i ? [" · ", x] : [x]))) : null);
   }
 
+  /* The version's one line, linking to its six stages on the app's page. */
+  function pathRow(app) {
+    return app.pathway ? h("p", { class: "vline small" }, link(`#/app/${app.id}`, app.pathway.line)) : null;
+  }
+
+  /* The six stages, what proves each, and every platform not seen (SYSTEM.md section 8). */
+  function appPathway(app) {
+    const p = app.pathway;
+    if (!p) return null;
+    const row = (r) => h("li", { class: `s-${r.state}` }, mark(r.state),
+      h("span", { class: "vh", text: `${STATE_WORDS[r.state]}: ` }),
+      h("span", { class: "sname", text: r.name }),
+      h("span", { class: "stext" }, r.detail, " ", r.url ? link(r.url, linkWords(r.url)) : null),
+      r.platforms && r.platforms.length ? h("ul", { class: "platforms" }, r.platforms.map(row)) : null);
+    return h("div", { class: "vpath" }, h("h2", { text: p.version ? `Version ${p.version}` : "Version" }),
+      h("p", { class: "muted small", text: p.line }),
+      p.stages.length ? h("ul", { class: "stdlist" }, pathwayRows(p).map(row)) : null,
+      p.problems.length ? h("ul", { class: "plain bad" }, p.problems.map((x) => h("li", { text: x }))) : null);
+  }
+
   function nextBlock() {
     const rows = gridRows(data);
     const list = [...rows.apps, ...rows.tooling.filter((a) => a.handoff && a.handoff.next)];
@@ -1077,7 +1106,8 @@ if (typeof document !== "undefined") (function () {
           h("div", { class: "what" }, nx
             ? [h("p", { class: "ntitle", text: nx.title }), h("p", { class: "nwhy muted", text: nx.why }),
               hf.stale ? h("p", { class: "muted small", text: `Last checked ${longDay(hf.checked_on)}.` }) : null]
-            : h("p", { class: "muted", text: "No next step written yet." })),
+            : h("p", { class: "muted", text: "No next step written yet." }),
+            pathRow(app)),
           h("div", { class: "act" }, copyButton(app)));
       })));
   }
@@ -1247,6 +1277,7 @@ if (typeof document !== "undefined") (function () {
       h("h2", { text: "Next" }),
       written ? h("div", { class: "nexts" }, h("p", { class: "ntitle", text: written.title }), h("p", { class: "nwhy muted", text: written.why }),
         h("p", { class: "source muted" }, srcLink(written.source))) : h("p", { class: "muted", text: "No next step written yet." }),
+      appPathway(app),
       appStandards(app),
       appForYou(app),
       nextRows.length ? h("details", {}, h("summary", { text: `Also open in its notes (${nextRows.length})` }),

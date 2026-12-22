@@ -197,8 +197,14 @@ h3.who a:hover { text-decoration: underline; }
 .stdlist .mark { margin-top: 3px; }
 .stdlist .sname { font-weight: 600; }
 .stdlist .s-met, .stdlist .s-na { color: var(--muted); }
-.stdlist .s-met .mark { color: var(--success); }
-.stdlist .stext { max-width: 80ch; }
+.stdlist .s-met > .mark { color: var(--success); }
+.stdlist .stext { max-width: 80ch; overflow-wrap: anywhere; }
+.stdlist .platforms { grid-column: 2 / -1; list-style: none; margin: 4px 0 0; padding: 0; }
+.stdlist .platforms li { grid-template-columns: 14px 96px minmax(0, 1fr); padding: 5px 0; border-bottom: 0; }
+.stdlist .platforms .sname { font-weight: 400; }
+.vline { margin: 6px 0 0; }
+.vline a { color: var(--muted); }
+.stdlist .s-agent > .mark { color: var(--text); }
 
 @media (min-width: 900px) {
   .group { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 0 20px; }

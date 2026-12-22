@@ -133,22 +133,22 @@ Facts from the docs that this depends on: a plugin whose manifest pins `version`
 
 ## 8. The version pathway
 
-One path per version: **idea, built, seen on a device, test build, store, announced.** A version's stage is computed, never typed: it is the first stage with no evidence. Most evidence is already measurable, so it is measured and not recorded twice.
+One path per version: **idea, built, seen on a device, test build, store, announced.** A version's stage is computed, never typed: it is the furthest stage with evidence, and every stage without it is marked, so a missing idea line hides nothing measured after it. A source that could not be read is "not measured", never an absence. Most evidence is already measurable, so it is measured and not recorded twice.
 
 | Stage | Evidence | Read from |
 |---|---|---|
 | Idea | A dated line saying what and why | The app's state file or `DECISIONS.md` |
-| Built | The version in `version_file` on main, checks passing, slot T satisfied | Git and GitHub |
+| Built | The version in `version_file` on main, build and test checks passing (data jobs do not count), slot T satisfied | Git and GitHub |
 | Seen on a device | One record per platform the version ships on: device key, build, commit, date, artifact | `VERSIONS.json`, written by the harness (`fleet:device`, slot M) |
 | Test build | The build exists in TestFlight or Play internal testing | Store tools already in the app |
 | Store | The owner's ship word, then submitted, in review, released | Ship record; public store lookup |
 | Announced | A row in `PROMOTION.md`'s Announced table, or "not announced, on purpose" | `tools/promotion.py` |
 
-`VERSIONS.json` in the app holds only what nothing else can show: the seen records and a copy of the ship record. `tools/pathway.py` here computes every app's stage for the page and the brief ("1.3.13: built; not yet seen on iPhone or Apple TV").
+`VERSIONS.json` in the app holds only what nothing else can show: the seen records, the written reasons, and a copy of the ship record (format: the top of `tools/pathway.py`). Agents write it and the page is public, so the page publishes only known platforms and device kinds, dates, and commits found in the repository, and links to the file for the rest. `tools/pathway.py` here computes every app's stage for the page and the brief ("1.3.13: built; not yet seen on iPhone or Apple TV").
 
 **Gates.**
 
-- No test build without a seen record for each platform in it, at that commit or a later one whose diff is docs only. A platform that cannot be seen needs a written reason, which the page shows.
+- No test build without a seen record for each platform in it, at that commit or a later one whose diff is docs only. A platform that cannot be seen needs a written reason in `VERSIONS.json`, which the page links to and does not quote.
 - **Ship.** When the owner types `ship` or `ship <version>`, the `UserPromptSubmit` hook writes `~/.humanshaped/fleet/ship/<app>-<version>.json`. Only a typed prompt reaches that hook, so an agent's own text cannot create the record, and `ship_guard.py` denies commands that write to that folder. The guard denies store submission and release commands (the patterns live with the guard) unless a ship record exists for the version in `version_file`. One record covers submission and release on every store for that version, and nothing after it.
 - **Announce.** `/fleet:ship` also prepares the promotion kit at the store stage: release notes, real screenshots and a short video from the harness, and a press page built from facts with the owner's slots left empty and visibly marked. The stage closes only with the owner's own dated words or their "not announced, on purpose". No agent text fills a slot.
 
