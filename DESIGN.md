@@ -74,7 +74,7 @@ Top to bottom:
    repository under a "Tooling" divider, with only the columns that apply).
    Columns are the standards in the table below. Each cell is a mark and at
    most three words. Choosing a cell opens one line under the row: what is
-   so, what is missing, who acts, and the link or Copy prompt. A footer row
+   so, what is missing, who acts, and the link. A footer row
    counts how many apps meet each standard.
 4. **Next for each app**: one plain sentence per app (from its hand-off
    file), with Copy prompt. No bars, no hours.
@@ -437,6 +437,17 @@ The row says "24 days ago", never "overdue", and nothing turns red as time
 passes. The header shows "Week 2 of 7" and the reset times, never an allowance.
 
 ## 5. Starting a session from the page
+**Replaced December 22, 2026.** The owner: "Any prompt I would copy from the
+fleet interface (if we continue with that model), must be based upon the very
+last updates we made for the app and not whatever was last updated within the
+fleet interface." Copy prompt is now one fixed text, the same for every app but
+for the name (`promptFor` in `fleet.js`; SYSTEM.md section 2). It carries no
+item, link, date, or count, and sends the session to its own brief. It sits on
+each app's page and on every row of Next for each app. A cell of the grid no
+longer has one: the text cannot name the cell, so the cell keeps its link. The
+text below, down to "This is how apps gain", is kept as the record of what it
+was.
+
 **Copy prompt** copies text built only from fixed sentences and the app's own
 data. The template, exactly:
 

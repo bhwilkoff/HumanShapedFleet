@@ -113,28 +113,6 @@ test("the summary counts apps, met cells out of cells that apply, and cards", ()
   assert.deepStrictEqual(f.fleetSummary(data), { apps: 1, met: 6, of: 7, forYou: 1, collected: "2026-12-21T21:39:00Z" });
 });
 
-test("the next-step prompt carries the title, the why, and the source, and nothing else from the file", () => {
-  const a = app("ear", { name: "Ear Drama", repository: "o/Ear", handoff: handoff([], { next: { title: "Fix the join page", why: "People cannot find it.", source: { label: "Audit, part 2", url: "https://github.com/o/Ear/blob/main/AUDIT.md" } } }) });
-  assert.strictEqual(f.handoffPrompt(a, { fleet_repository: "o/fleet" }), [
-    "Work on Ear Drama (o/Ear, branch main).",
-    "The fleet page lists this as next:",
-    "Fix the join page",
-    "Why: People cannot find it.",
-    "Source: Audit, part 2, https://github.com/o/Ear/blob/main/AUDIT.md",
-    "Read AGENTS.md (or CLAUDE.md where there is none) and SCRATCHPAD.md first.",
-    "Check first that this is still true. Do this one item, verify it the way the",
-    "app's docs say, and record it in SCRATCHPAD.md.",
-    "If this leaves something only the owner can do, write it for a person in handoffs/ear.json",
-    "in o/fleet, in the shape its DESIGN.md gives, and set a new next step there.",
-  ].join("\n"));
-  assert.strictEqual(f.handoffPrompt(app("x"), {}), null);
-});
-
-test("a grid cell's prompt quotes the cell's sentence and its link", () => {
-  const p = f.standardPrompt(app("a", { name: "A" }), "Checks", std("agent", "1 failing", { detail: "The Social post check failed on December 18.", link: "https://github.com/o/a/actions/runs/1" }));
-  assert.match(p, /^Work on A \(o\/a, branch main\)\.\nThe fleet page shows this under "Checks":\nThe Social post check failed on December 18\.\nhttps:\/\/github\.com\/o\/a\/actions\/runs\/1\nRead AGENTS\.md/);
-});
-
 test("words the owner asked never to see are in no sentence the page can show", () => {
   const strip = (src) => src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
   const js = strip(fs.readFileSync(path.join(__dirname, "..", "fleet.js"), "utf8"));

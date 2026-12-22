@@ -44,35 +44,30 @@ test("a stale Pulse is not a live fact", () => {
   assert.strictEqual(f.needsYou(data([p(false)]), now).rows.length, 1);
   assert.strictEqual(f.needsYou(data([p(true)]), now).rows.length, 0);
 });
-test("the prompt equals the template, character for character", () => {
-  const a = app({ name: "A", repository: "o/a", branch: "main" });
-  const next = { first: state("Do X"), others: [{ text: "Fail", source: { url: "u1" } }, { text: "Two", source: { url: "u2" } }] };
-  assert.strictEqual(f.promptFor(a, next), [
-    "Work on A (o/a, branch main).",
-    'The fleet page lists this as next, from SCRATCHPAD.md, "Next up":',
-    '"Do X"',
-    "https://x/y#L3",
-    "Also open in this app: Fail (u1); Two (u2).",
-    "Read AGENTS.md (or CLAUDE.md where there is none) and SCRATCHPAD.md first.",
-    "If this item is already done, correct SCRATCHPAD.md and take the next open item",
-    "there. Do this one item, verify it the way the app's docs say, and record it",
-    "in SCRATCHPAD.md.",
-  ].join("\n"));
-  assert.ok(!f.promptFor(a, { first: state("Do X"), others: [] }).includes("Also open"));
+test("the copied prompt is the same bytes whatever was collected, and across apps but for the name", () => {
+  const quiet = app({ name: "A" });
+  const busy = app({ name: "A", repository: "o/other", branch: "site", workflows: { failing: [{ name: "Social post", date: now.toISOString(), url: "w" }] },
+    next: { candidates: [state("Do X")], owner_items: [owner("Approve it", null)], read: ["OTHER.md"] },
+    handoff: { checked_on: "2026-12-18", next: { title: "Fix the join page", why: "People cannot find it.", source: { label: "Audit", url: "https://x/y" } } } });
+  assert.strictEqual(f.promptFor(busy), f.promptFor(quiet));
+  assert.strictEqual(f.promptFor(app({ name: "Ear Drama" })), f.promptFor(quiet).replace("Work on A.", "Work on Ear Drama."));
 });
-test("the nothing-known prompt, and the verify-first step for unverified notes", () => {
-  const a = app({ next: { read: ["SCRATCHPAD.md"], candidates: [] } });
-  assert.strictEqual(f.promptFor(a, { first: null, others: [] }), [
-    "Work on A (o/a, branch main).",
-    "The fleet page found no open next item in SCRATCHPAD.md.",
-    "Read SCRATCHPAD.md, the parity file, and the open issues, then ask me which",
-    "to do next as one multiple-choice question, recommendation first. Write my",
-    'answer as the first item under "Next actions" in SCRATCHPAD.md\'s Current',
-    "state, then do it.",
-  ].join("\n"));
-  const withStep = f.promptFor(a, { first: null, others: [] }, { unverified: [owner("x")], today: "2026-12-17" });
-  assert.match(withStep.split("\n")[1], /^First, check each waiting-on-the-owner item in SCRATCHPAD\.md against reality/);
-  assert.match(withStep, /Verified: 2026-12-17/);
+test("the prompt reads nothing of the app but its name, and takes nothing else", () => {
+  const only = new Proxy({ name: "A" }, { get: (t, k) => { assert.strictEqual(k, "name", `the prompt read ${String(k)}`); return t[k]; } });
+  f.promptFor(only);
+  assert.strictEqual(f.promptFor.length, 1);
+  assert.strictEqual(f.promptFor({ name: "A" }, { first: state("Do X"), others: [] }, { today: "2026-12-17" }), f.promptFor({ name: "A" }));
+});
+test("the prompt sends a session to the live repository, with or without a brief", () => {
+  const p = f.promptFor({ name: "A" });
+  assert.match(p, /^Work on A\.\nStart from this session's brief/);
+  assert.match(p, /no brief, run git fetch, then read AGENTS\.md/);
+  assert.doesNotMatch(p, /https?:|\d/);
+});
+test("every Copy prompt button copies that one text", () => {
+  const js = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "fleet.js"), "utf8");
+  assert.deepStrictEqual(js.match(/clipboard\.writeText\([^)]*\)/g), ["clipboard.writeText(text)"]);
+  assert.deepStrictEqual(js.match(/const text = [^;]*;(?=\s*try \{\s*await navigator\.clipboard)/g), ["const text = promptFor(app);"]);
 });
 test("the due order: days plus waiting, owner-only items change nothing", () => {
   const old = app({ id: "o", name: "Old", work: { last_agent_work: daysAgo(24), weeks: [] } });
