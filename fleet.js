@@ -640,44 +640,25 @@ function barScale(data) {
 
 /* ---------------------------------------------------------------- copy prompt */
 
-function unverifiedStep(app, unverifiedList, today) {
-  if (!unverifiedList || !unverifiedList.length) return null;
-  const files = [...new Set(unverifiedList.map((o) => o.file))].join(" and ");
-  return `First, check each waiting-on-the-owner item in ${files} against reality (the store, the repository, the released versions). Remove what is done, and mark what is still true with "Verified: ${today}".`;
-}
-
-function promptFor(app, next, opts = {}) {
-  const head = `Work on ${app.name} (${app.repository}, branch ${app.branch}).`;
-  const step = unverifiedStep(app, opts.unverified, opts.today);
-  const lines = [head];
-  if (step) lines.push(step);
-  const f = next.first;
-  if (!f) {
-    const read = ((app.next && app.next.read) || []).join(", ") || "its notes";
-    lines.push(`The fleet page found no open next item in ${read}.`,
-      "Read SCRATCHPAD.md, the parity file, and the open issues, then ask me which",
-      "to do next as one multiple-choice question, recommendation first. Write my",
-      "answer as the first item under \"Next actions\" in SCRATCHPAD.md's Current",
-      "state, then do it.");
-    return lines.join("\n");
-  }
-  const quote = f.quoted ? `"${f.text}"` : f.text;
-  if (f.kind === "state") {
-    lines.push(`The fleet page lists this as next, from ${f.file}, "${f.section}":`, quote, f.source.url);
-  } else {
-    lines.push(`The fleet page lists this as next, from ${f.source.label}:`, quote, f.source.url || "");
-  }
-  const also = next.others.slice(0, 3).map((c) => `${c.text} (${c.source.url})`);
-  if (also.length) lines.push(`Also open in this app: ${also.join("; ")}.`);
-  lines.push("Read AGENTS.md (or CLAUDE.md where there is none) and SCRATCHPAD.md first.");
-  if (f.kind === "state") {
-    lines.push(`If this item is already done, correct ${f.file} and take the next open item`,
-      "there. Do this one item, verify it the way the app's docs say, and record it",
-      "in SCRATCHPAD.md.");
-  } else {
-    lines.push("Check first that this is still true. Do this one item, verify it the way the", "app's docs say, and record it in SCRATCHPAD.md.");
-  }
-  return lines.filter((l) => l !== "").join("\n");
+/* The same text for every app at every moment; only the name changes. It says where to
+   read the state and never what the state is, because this page is hours old by the time
+   it is copied. It takes the app and nothing else, so no fact on the page can reach it. */
+function promptFor(app) {
+  return [`Work on ${app.name}.`,
+    "Start from this session's brief, which reads the repository as it is now. If there is",
+    "no brief, run git fetch, then read AGENTS.md (or CLAUDE.md where there is none) and the",
+    "app's notes (SCRATCHPAD.md unless AGENTS.md names others) from the branch this app ships",
+    "from, as it is on origin.",
+    "Check each note that waits on the owner against reality: remove what is done, and mark",
+    "what is still true with \"Verified:\" and today's date.",
+    "Then take the first open next item and check that it is still true. If it is already",
+    "done, correct the notes and take the next one. Do that one item, verify it the way the",
+    "app's docs say, and record it in the notes.",
+    "If there is no open item, ask me which to do next as one multiple-choice question,",
+    "recommendation first, and write my answer into the notes as the next item.",
+    "If something is left that only the owner can do, write it for a person in this app's",
+    "file under handoffs/ in the HumanShapedFleet repository, in the shape its DESIGN.md gives.",
+  ].join("\n");
 }
 
 /* Features to consider, app page only: eight to a list, then "N more". */
@@ -790,29 +771,7 @@ function fleetSummary(data) {
     forYou: fy.cards.length, collected: data.collected_at || null };
 }
 
-const PROMPT_TAIL = ["Read AGENTS.md (or CLAUDE.md where there is none) and SCRATCHPAD.md first.",
-  "Check first that this is still true. Do this one item, verify it the way the", "app's docs say, and record it in SCRATCHPAD.md."];
-
-/* The prompt for an app's written next step: its title, why, and source, and nothing invented. */
-function handoffPrompt(app, data) {
-  const nx = app.handoff && app.handoff.next;
-  if (!nx) return null;
-  const fleet = (data && data.fleet_repository) || "bhwilkoff/HumanShapedFleet";
-  return [`Work on ${app.name} (${app.repository}, branch ${app.branch}).`,
-    "The fleet page lists this as next:", nx.title, `Why: ${nx.why}`,
-    `Source: ${nx.source.label}, ${nx.source.url}`, ...PROMPT_TAIL,
-    `If this leaves something only the owner can do, write it for a person in handoffs/${app.id}.json`,
-    `in ${fleet}, in the shape its DESIGN.md gives, and set a new next step there.`].join("\n");
-}
-
-/* The prompt for one cell of the grid that an agent can close. */
-function standardPrompt(app, column, std) {
-  const link = std.link ? (std.link.startsWith("#") ? `https://bhwilkoff.github.io/HumanShapedFleet/${std.link}` : std.link) : "";
-  return [`Work on ${app.name} (${app.repository}, branch ${app.branch}).`,
-    `The fleet page shows this under "${column}":`, std.detail, link, ...PROMPT_TAIL].filter((l) => l !== "").join("\n");
-}
-
-if (typeof module !== "undefined") module.exports = { STANDARDS, STATE_WORDS, KIND_GROUPS, CARD_LIMIT, standardOf, gridRows, standardCounts, timeWords, forYouCards, groupCards, fleetSummary, handoffPrompt, standardPrompt, surfaceFacts, unannouncedRelease, rolloutsBehind, currentWeek, usageThisWeek, candidates, nextFor, needsYou, dueOrder, dueScore, DUE, barScale, promptFor, featuresFor, acceptedReport, evaluate, fmtTime, fmtDay, fmtDayTime, shortDay, nothingKnown, storesLine, pulseLines, takesPlugins, syncLine, upstreamSummary, pullSummary, TIER_NAMES, RULES, THRESHOLDS, attention, staleness, versionLike, versionTag, commitCount, storeLinks, platformName };
+if (typeof module !== "undefined") module.exports = { STANDARDS, STATE_WORDS, KIND_GROUPS, CARD_LIMIT, standardOf, gridRows, standardCounts, timeWords, forYouCards, groupCards, fleetSummary, surfaceFacts, unannouncedRelease, rolloutsBehind, currentWeek, usageThisWeek, candidates, nextFor, needsYou, dueOrder, dueScore, DUE, barScale, promptFor, featuresFor, acceptedReport, evaluate, fmtTime, fmtDay, fmtDayTime, shortDay, nothingKnown, storesLine, pulseLines, takesPlugins, syncLine, upstreamSummary, pullSummary, TIER_NAMES, RULES, THRESHOLDS, attention, staleness, versionLike, versionTag, commitCount, storeLinks, platformName };
 
 /* ------------------------------------------------------------------ page */
 
@@ -924,8 +883,6 @@ if (typeof document !== "undefined") (function () {
 
   const dialogHost = () => document.getElementById("promptdialog") || document.body.appendChild(h("dialog", { id: "promptdialog" }));
 
-  const copyButton = (app, next, unverified) => textCopyButton(() => promptFor(app, next, { unverified, today: todayLocal() }));
-
   function quoteBlock(item, clamp) {
     return h("p", { class: `quote${clamp ? " clamp" : ""}`, text: item.quoted ? `“${item.text}”` : item.text });
   }
@@ -951,10 +908,10 @@ if (typeof document !== "undefined") (function () {
   };
   const mark = (state) => svgEl("svg", { class: "mark", width: 14, height: 14, viewBox: "0 0 14 14", "aria-hidden": "true", focusable: "false" }, ...(MARKS[state] || MARKS.unknown)());
 
-  function textCopyButton(getText) {
+  function copyButton(app) {
     const btn = h("button", { type: "button", class: "copy" }, "Copy prompt");
     btn.addEventListener("click", async () => {
-      const text = getText();
+      const text = promptFor(app);
       try {
         await navigator.clipboard.writeText(text);
         btn.textContent = "Copied";
@@ -969,12 +926,6 @@ if (typeof document !== "undefined") (function () {
       }
     });
     return btn;
-  }
-
-  /* The app's written next step when it has one; otherwise the older prompt built from its notes. */
-  function appCopyButton(app) {
-    if (app.handoff && app.handoff.next) return textCopyButton(() => handoffPrompt(app, data));
-    return copyButton(app, nextFor(app, data), needsYou(data).unverified[app.id]);
   }
 
   function linkWords(url) {
@@ -1001,8 +952,7 @@ if (typeof document !== "undefined") (function () {
     return h("div", { class: "gd" },
       h("p", { class: "gdtext" }, h("strong", { text: `${col.name}. ` }), std.detail, who ? ` ${who}` : ""),
       h("p", { class: "gdact" },
-        std.link ? link(std.link, linkWords(std.link), "go") : null,
-        std.state === "agent" ? textCopyButton(() => standardPrompt(app, col.name, std)) : null));
+        std.link ? link(std.link, linkWords(std.link), "go") : null));
   }
 
   function cellButton(app, col, std) {
@@ -1128,7 +1078,7 @@ if (typeof document !== "undefined") (function () {
             ? [h("p", { class: "ntitle", text: nx.title }), h("p", { class: "nwhy muted", text: nx.why }),
               hf.stale ? h("p", { class: "muted small", text: `Last checked ${longDay(hf.checked_on)}.` }) : null]
             : h("p", { class: "muted", text: "No next step written yet." })),
-          h("div", { class: "act" }, nx ? textCopyButton(() => handoffPrompt(app, data)) : null));
+          h("div", { class: "act" }, copyButton(app)));
       })));
   }
 
@@ -1291,7 +1241,7 @@ if (typeof document !== "undefined") (function () {
     const written = app.handoff && app.handoff.next;
     return h("div", { class: "detail" },
       h("p", { class: "crumb" }, link("#/apps", "Apps")),
-      h("div", { class: "dhead" }, h("h1", { text: app.name }), appCopyButton(app)),
+      h("div", { class: "dhead" }, h("h1", { text: app.name }), copyButton(app)),
       h("p", { class: "muted", text: [app.platforms && app.platforms.length ? app.platforms.map(platformName).join(", ") : app.kind, app.local_dir ? `Local folder ~/Documents/GitHub/${app.local_dir}` : null].filter(Boolean).join(" · ") }),
       links(app),
       h("h2", { text: "Next" }),
