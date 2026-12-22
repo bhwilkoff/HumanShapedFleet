@@ -2,8 +2,8 @@
   "app": "centmemo",
   "checked_on": "2026-12-18",
   "next": {
-    "title": "Turn on the step that ends Sign in with Apple when an account is deleted",
-    "why": "The change is written and tested in pull request 8 and waits only for the Apple key.",
+    "title": "Ship an iPhone and Mac build with the new account deletion step",
+    "why": "The server and website have it; the apps people install do not yet.",
     "source": {
       "label": "Pull request 8",
       "url": "https://github.com/bhwilkoff/CentMemo/pull/8"
@@ -11,16 +11,16 @@
   },
   "for_you": [
     {
-      "id": "centmemo-apple-developer-sign-in",
+      "id": "centmemo-delete-test-account",
       "kind": "do",
-      "title": "Sign in to Apple Developer so an agent can finish account deletion",
-      "why": "Apple expects deleting an account to also end Sign in with Apple, and CentMemo 1.0 cannot be submitted until it does.",
-      "step": "Sign in at Apple Developer in Chrome on your Mac, then tell an agent; it makes the key, stores it, and ships the change.",
+      "title": "Delete a spare CentMemo account to confirm Apple sign-in ends",
+      "why": "Apple expects this to work before version 1.0, and no real Apple account has been deleted since it was built.",
+      "step": "On centmemo.com, sign in with an Apple ID whose CentMemo data you can lose, delete the account, and say what it reported.",
       "link": {
-        "label": "Apple Developer keys",
-        "url": "https://developer.apple.com/account/resources/authkeys/list"
+        "label": "Open CentMemo",
+        "url": "https://centmemo.com/"
       },
-      "minutes": 2,
+      "minutes": 5,
       "blocks": "CentMemo version 1.0",
       "optional": false,
       "waiting_on": null,
@@ -29,9 +29,7 @@
         "url": "https://github.com/bhwilkoff/CentMemo/pull/8"
       },
       "check": {
-        "type": "pr_open",
-        "repository": "bhwilkoff/CentMemo",
-        "number": 8
+        "type": "none"
       }
     },
     {
@@ -292,6 +290,11 @@
       "was": "Your words: who CentMemo is for, the one line, and the paragraph (promotion notes).",
       "reason": "Folded into the hand-off about the App Store listing words. Nothing is promoted until the app is in the store, so the promotion notes can take the same words then.",
       "on": "2026-12-18"
+    },
+    {
+      "was": "Make deleting an account also end Sign in with Apple",
+      "reason": "Done December 21: merged, the key made, and the server step deployed.",
+      "on": "2026-12-21"
     }
   ]
 }

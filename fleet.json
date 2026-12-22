@@ -120,6 +120,10 @@
           {
             "kind": "takedown",
             "url": "https://archivewatch.org/takedown.html"
+          },
+          {
+            "kind": "delete_account",
+            "url": "https://archivewatch.org/delete-account.html"
           }
         ],
         "deletion": {
