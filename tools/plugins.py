@@ -9,7 +9,7 @@ left out otherwise, so the user-level setting governs it.
 
 Each list is the four core plugins plus the plugin of every skill the app `uses`, each with
 the file that shows it. A named file that is gone is an error. Repositories that are not apps
-are listed under `plugins.other_repos`.
+are entries of kind `tool` like the rest.
 
 It reads each app's settings from its local checkout at origin/<branch> (fetch first)
 and writes nothing.
@@ -82,7 +82,7 @@ def gone_evidence(entry: dict, checkout: Path) -> list[str]:
 
 
 def entries(manifest: dict) -> list[dict]:
-    return [a for a in manifest["apps"] if "plugins" in a] + manifest["plugins"].get("other_repos", [])
+    return [a for a in manifest["apps"] if "plugins" in a]
 
 
 def main(argv=None) -> int:

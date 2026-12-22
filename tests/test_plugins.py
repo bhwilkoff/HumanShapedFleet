@@ -42,8 +42,9 @@ class FleetLists(unittest.TestCase):
         self.entries = {e["id"]: e for e in plugins.entries(self.manifest)}
 
     def test_every_app_template_and_swift_tool_has_a_list(self):
-        wanted = {a["id"] for a in self.manifest["apps"] if a["kind"] in ("app", "template")}
-        self.assertEqual(set(self.entries), wanted | {"garage-door", "acr-helper"})
+        wanted = {a["id"] for a in self.manifest["apps"] if a["kind"] in ("app", "tool", "template")}
+        self.assertEqual(set(self.entries), wanted)
+        self.assertLessEqual({"garage-door", "acr-helper"}, wanted)
 
     def test_every_skill_an_app_uses_has_its_plugin(self):
         for i, e in self.entries.items():
