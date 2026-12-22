@@ -571,7 +571,7 @@ def _registered(data: dict, key: str, repo: str) -> bool:
     return False
 
 
-def plugin_setup(settings: dict, cfg: dict) -> dict:
+def plugin_setup(settings: dict, cfg: dict, wanted: list[str] | None = None) -> dict:
     """Whether an app takes its skills from the owner's plugins: the marketplace is
     registered and some of the owner's plugins are enabled. Counts the plugins of the
     owner's set that are on, and says whether the Apple skills' author is registered."""
@@ -579,6 +579,8 @@ def plugin_setup(settings: dict, cfg: dict) -> dict:
     enabled_all = data.get("enabledPlugins") if isinstance(data.get("enabledPlugins"), dict) else {}
     market = cfg["marketplace"]
     owners = list(cfg["plugins"])
+    if wanted is not None:  # the app's own list in fleet.json: the others are off on purpose
+        owners = [n for n in owners if f"{n}@{market}" in wanted]
     on = sorted(n for n in owners if enabled_all.get(f"{n}@{market}") is True)
     registered = _registered(data, market, cfg["repo"])
     apple = _registered(data, cfg["apple_marketplace"], cfg["apple_repo"])
@@ -598,7 +600,8 @@ def compare_maps(template: dict[str, str], app: dict[str, str]) -> dict:
 
 def compare_trees(template_root: Path, app_root: Path, kind: str = "app",
                   not_ours: set[str] | None = None, history: bool = False,
-                  plugin_cfg: dict | None = None, plugin_hashes: dict[str, str] | None = None) -> dict:
+                  plugin_cfg: dict | None = None, plugin_hashes: dict[str, str] | None = None,
+                  wanted: list[str] | None = None) -> dict:
     skill_glob = ".claude/skills/*/SKILL.md" if kind == "app" else "plugins/*/skills/*/SKILL.md"
     t_all = skill_hashes(template_root, ".claude/skills/*/SKILL.md")
     a_sk = skill_hashes(app_root, skill_glob)
@@ -613,7 +616,7 @@ def compare_trees(template_root: Path, app_root: Path, kind: str = "app",
     out = compare_maps(t_out, a_sk)
     plugins = None
     if kind == "app" and plugin_cfg:
-        plugins = plugin_setup(read_settings(app_root), plugin_cfg)
+        plugins = plugin_setup(read_settings(app_root), plugin_cfg, wanted)
     takes = bool(plugins and plugins["takes"])
     if takes:
         # The plugin supplies the skills: a skill the app does not carry is not missing.
@@ -1008,7 +1011,7 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
                     kind = "plugin" if e.get("drift") == "plugin" else "app"
                     return compare_trees(template_dir, clone, kind, set(e.get("skills_not_ours", [])),
                                          bool(kind == "app" and full and template_history and template_history[0]),
-                                         plugin_cfg, plugin_hashes)
+                                         plugin_cfg, plugin_hashes, e.get("plugins"))
                 a["drift"] = isolated(errors, e["id"], "drift", do_drift)
             a["sync"] = None
             if drifts and clone and sync_template and sync_apps.syncable([e]):

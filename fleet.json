@@ -15,7 +15,19 @@
     ],
     "apple_repo": "dpearson2699/swift-ios-skills",
     "apple_marketplace": "swift-ios-skills",
-    "apple_plugin": "all-ios-skills"
+    "apple_plugin": "all-ios-skills",
+    "apple_bundles": [
+      "swiftui-skills",
+      "swift-core-skills",
+      "ios-app-framework-skills",
+      "ios-data-framework-skills",
+      "ios-ai-ml-skills",
+      "ios-engineering-skills",
+      "ios-hardware-skills",
+      "ios-platform-skills",
+      "ios-gaming-skills",
+      "apple-kit-skills"
+    ]
   },
   "apps": [
     {
@@ -23,6 +35,14 @@
       "name": "Human Shaped",
       "kind": "app",
       "repository": "bhwilkoff/UniversalAppTemplate",
+      "plugins": [
+        "app-method@universal-app-skills",
+        "app-platforms@universal-app-skills",
+        "app-data@universal-app-skills",
+        "app-shipping@universal-app-skills",
+        "app-learning@universal-app-skills",
+        "app-social@universal-app-skills"
+      ],
       "branch": "site",
       "platforms": [
         "web"
@@ -71,6 +91,21 @@
       "name": "Archive Watch",
       "kind": "app",
       "repository": "bhwilkoff/Archive-Watch",
+      "plugins": [
+        "app-method@universal-app-skills",
+        "app-platforms@universal-app-skills",
+        "app-data@universal-app-skills",
+        "app-shipping@universal-app-skills",
+        "app-tv@universal-app-skills",
+        "app-social@universal-app-skills",
+        "swiftui-skills@swift-ios-skills",
+        "swift-core-skills@swift-ios-skills",
+        "ios-engineering-skills@swift-ios-skills",
+        "ios-app-framework-skills@swift-ios-skills",
+        "ios-data-framework-skills@swift-ios-skills",
+        "ios-platform-skills@swift-ios-skills",
+        "ios-ai-ml-skills@swift-ios-skills"
+      ],
       "branch": "main",
       "platforms": [
         "web",
@@ -138,6 +173,20 @@
       "name": "Ear Drama",
       "kind": "app",
       "repository": "bhwilkoff/Ear-Drama",
+      "plugins": [
+        "app-method@universal-app-skills",
+        "app-platforms@universal-app-skills",
+        "app-data@universal-app-skills",
+        "app-shipping@universal-app-skills",
+        "app-tv@universal-app-skills",
+        "swiftui-skills@swift-ios-skills",
+        "swift-core-skills@swift-ios-skills",
+        "ios-engineering-skills@swift-ios-skills",
+        "ios-app-framework-skills@swift-ios-skills",
+        "ios-platform-skills@swift-ios-skills",
+        "ios-hardware-skills@swift-ios-skills",
+        "ios-ai-ml-skills@swift-ios-skills"
+      ],
       "branch": "main",
       "platforms": [
         "web",
@@ -212,6 +261,19 @@
       "name": "Tidbits Trivia",
       "kind": "app",
       "repository": "bhwilkoff/Tidbits-Trivia",
+      "plugins": [
+        "app-method@universal-app-skills",
+        "app-platforms@universal-app-skills",
+        "app-data@universal-app-skills",
+        "app-shipping@universal-app-skills",
+        "app-tv@universal-app-skills",
+        "swiftui-skills@swift-ios-skills",
+        "swift-core-skills@swift-ios-skills",
+        "ios-engineering-skills@swift-ios-skills",
+        "ios-app-framework-skills@swift-ios-skills",
+        "ios-gaming-skills@swift-ios-skills",
+        "ios-ai-ml-skills@swift-ios-skills"
+      ],
       "branch": "main",
       "platforms": [
         "web",
@@ -292,6 +354,17 @@
       "name": "Bsky Dreams",
       "kind": "app",
       "repository": "bhwilkoff/Bsky-Dreams",
+      "plugins": [
+        "app-method@universal-app-skills",
+        "app-platforms@universal-app-skills",
+        "app-data@universal-app-skills",
+        "app-shipping@universal-app-skills",
+        "swiftui-skills@swift-ios-skills",
+        "swift-core-skills@swift-ios-skills",
+        "ios-engineering-skills@swift-ios-skills",
+        "ios-app-framework-skills@swift-ios-skills",
+        "ios-ai-ml-skills@swift-ios-skills"
+      ],
       "branch": "main",
       "platforms": [
         "web",
@@ -348,6 +421,20 @@
       "name": "CentMemo",
       "kind": "app",
       "repository": "bhwilkoff/CentMemo",
+      "plugins": [
+        "app-method@universal-app-skills",
+        "app-platforms@universal-app-skills",
+        "app-data@universal-app-skills",
+        "app-shipping@universal-app-skills",
+        "app-learning@universal-app-skills",
+        "swiftui-skills@swift-ios-skills",
+        "swift-core-skills@swift-ios-skills",
+        "ios-engineering-skills@swift-ios-skills",
+        "ios-app-framework-skills@swift-ios-skills",
+        "ios-data-framework-skills@swift-ios-skills",
+        "ios-hardware-skills@swift-ios-skills",
+        "ios-ai-ml-skills@swift-ios-skills"
+      ],
       "branch": "main",
       "platforms": [
         "web",
@@ -394,6 +481,19 @@
       "name": "Universal App Template",
       "kind": "template",
       "repository": "bhwilkoff/UniversalAppTemplate",
+      "plugins": [
+        "app-method@universal-app-skills",
+        "app-platforms@universal-app-skills",
+        "app-data@universal-app-skills",
+        "app-shipping@universal-app-skills",
+        "app-tv@universal-app-skills",
+        "app-learning@universal-app-skills",
+        "app-social@universal-app-skills",
+        "swiftui-skills@swift-ios-skills",
+        "swift-core-skills@swift-ios-skills",
+        "ios-engineering-skills@swift-ios-skills",
+        "ios-app-framework-skills@swift-ios-skills"
+      ],
       "branch": "main",
       "platforms": [
         "web",
