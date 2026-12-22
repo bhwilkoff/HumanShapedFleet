@@ -172,7 +172,7 @@ the owner approved the added usage on December 21, 2026).
 - **What is not measured, and says so:** health for an app with no Pulse; whether a newer version
   is in review for an app with no Pulse; stores that number releases their own way (Roku, Fire
   TV); your words and announcements for an app with no promotion notes on its own branch.
-- **Left the first screen:** Needs you (quoted notes, held and Yours pull requests, Pulse items),
+- **Left the first screen:** Needs you (quoted notes, held and Ask first pull requests, Pulse items),
   the hours bars and the due order, Agent work this week, and Worth watching. The app page shows
   the app's hand-offs and its row of standards; its quoted next-work lines sit folded under
   "Also open in its notes".
@@ -204,7 +204,7 @@ router (the Pulse lesson: they disagreed once and a tab looked dead).
 
 **Moves off the first screen:** the card per app (to Apps), drift and skills
 lines, Could go upstream, plugin lines (to Template), the full pull request list
-(to Pull requests; only Yours and held ones reach Needs you). The Now view has no
+(to Pull requests; only Ask first and held ones reach Needs you). The Now view has no
 per-app cards at all.
 
 ### Now, top to bottom
@@ -213,7 +213,7 @@ per-app cards at all.
 2. **Needs you**: only what an agent cannot do. One row per app, in the same
    order as Next: the first item quoted, its source, its date when the text
    carries one, and "N more" linking to the app page. Sources: held pull
-   requests, Yours-tier pull requests, Pulse decide items, the owner sections of
+   requests, Ask first pull requests, Pulse decide items, the owner sections of
    the app's state files (section 2), and the fleet's own `LOOP.md` "Waiting on
    the owner". Empty: "Nothing is waiting for you." plus what was checked.
 3. **Next for each app**: one row per active app, in the suggested order
@@ -272,7 +272,7 @@ Every candidate carries `who`: `agent` or `you`. **Next** shows the first
 | 6 | The first row of the parity file with a Planned cell | "Profile interaction graph: planned on iOS." | agent |
 | 7 | The oldest open issue | the issue's title, quoted | agent |
 | 8 | The newest commit is over 60 days past the last version tag | "The newest commit is 74 days past v1.4.0." | agent |
-| - | Held and Yours pull requests, Pulse decide items, owner sections, legend marks meaning an owner decision | Needs you | you |
+| - | Held and Ask first pull requests, Pulse decide items, owner sections, legend marks meaning an owner decision | Needs you | you |
 
 Sentences in rows 1 to 4 and 6 to 8 are fixed templates in `fleet.js` filled
 with data. Row 5 is a quotation. Nothing else.

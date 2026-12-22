@@ -19,7 +19,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
-TIERS = [("automatic", "Automatic"), ("claude", "Claude reviews"), ("owner", "Yours")]
+TIERS = [("automatic", "Automatic"), ("claude", "Claude reviews"), ("owner", "Ask first")]
 SHOW = 8
 
 

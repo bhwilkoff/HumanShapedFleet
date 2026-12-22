@@ -15,7 +15,7 @@
       "kind": "review",
       "title": "Read the new sentence about your other apps on the About page",
       "why": "The sentence would appear under \"Who makes it\" on humanshaped.org and speaks about you, and an agent wrote it, so it should not go live until you have read it.",
-      "step": "Open the pull request, read the one added sentence, and either merge it as it is or change it to your own words first (the pencil icon on the file lets you edit it in place).",
+      "step": "Open the pull request, read the one added sentence, then tell an agent to keep it, change it to your words, or drop it. The agent merges or closes the pull request.",
       "link": {
         "label": "Open the pull request",
         "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/9"

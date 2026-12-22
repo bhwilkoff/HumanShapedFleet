@@ -379,7 +379,7 @@ function acceptedReport(data, now = new Date(), thresholds = THRESHOLDS) {
   return { entries: data.accepted || [], spent: ev.spent };
 }
 
-const TIER_NAMES = { automatic: "Automatic", claude: "Claude reviews", owner: "Yours" };
+const TIER_NAMES = { automatic: "Automatic", claude: "Claude reviews", owner: "Ask first" };
 
 function pullSummary(data) {
   const prs = data.pull_requests || [];
@@ -1399,9 +1399,9 @@ if (typeof document !== "undefined") (function () {
     const group = (title, rows) => rows.length ? h("div", {}, h("h3", { text: `${title} (${rows.length})` }), h("ul", { class: "prs" }, rows.map(prRow))) : null;
     return h("div", {}, h("h1", { text: "Pull requests" }),
       !s.total ? h("p", { class: "clear", text: "Nothing is waiting." }) : h("div", {},
-        h("p", { class: "muted", text: `${plural(s.total, "pull request", "pull requests")} open: ${s.byTier.automatic} automatic, ${s.byTier.claude} for Claude to review, ${s.byTier.owner} for you.` }),
+        h("p", { class: "muted", text: `${plural(s.total, "pull request", "pull requests")} open: ${s.byTier.automatic} automatic, ${s.byTier.claude} for Claude to review, ${s.byTier.owner} to ask you about first.` }),
         group("Waiting for a Claude review", s.awaiting), group("Held", s.held),
-        group("Automatic, stuck on a failing check", s.stuck), group("Yours to decide", s.owner)));
+        group("Automatic, stuck on a failing check", s.stuck), group("Ask first, then Claude merges", s.owner)));
   }
 
   function identifiers(app) {
@@ -1442,7 +1442,7 @@ if (typeof document !== "undefined") (function () {
       u.history ? null : h("p", { class: "muted", text: "The history of this repository or the template could not be read, so which side is newer is unknown." }),
       total || u.unknown.length ? null : h("p", { class: "clear", text: "Nothing here is newer than the template, and nothing is only here." }),
       rows("Newer in the app", u.newer_in_app, "Changed in the app after the template's copy."),
-      rows("Changed in both", u.changed_in_both, "Each side changed it; merge by hand, keeping both."),
+      rows("Changed in both", u.changed_in_both, "Each side changed it; an agent combines them, keeping both."),
       u.only_in_app.length ? h("details", {}, h("summary", { text: `Only in the app (${u.only_in_app.length})` }),
         h("ul", {}, u.only_in_app.map((r) => h("li", {}, h("strong", { text: r.name }), r.description ? ` ${r.description}` : "")))) : null,
       rows("Newer in the template", u.newer_in_template, "The app's copy is behind; the sync brings it up to date."),
