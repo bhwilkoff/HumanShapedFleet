@@ -18,7 +18,7 @@ Decisions are the owner's, by multiple choice on December 22. A session resuming
 - **Design and copy tests measure against documented expectations,** not a frozen "perfect" screenshot or sentence: native design language where possible, copy in the owner's voice, features that support human-shaped software, and the design and writing skills and guardrails. The apps keep improving.
 - **A failing check gets fixed, quickly.** The point is the fix, not the block: whoever sees a failure fixes it and pushes. A merge waits only while that happens. No required-check settings are needed.
 
-- **Claude merges everything.** The owner never merges by hand. Where a change needs their decision, a session asks it as a question and then merges. Read "the owner's" tier in MERGE-POLICY.md and "Ear Drama only through pull requests" that way.
+- **Claude merges everything.** The owner never merges by hand. Where a change needs their decision, a session asks it as a question and then merges. MERGE-POLICY.md calls that tier "Ask first", and "Ear Drama only through pull requests" reads the same way.
 
 ## Waves
 

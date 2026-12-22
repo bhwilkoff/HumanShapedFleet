@@ -15,6 +15,6 @@
     "kind": "review",
     "title": "Read the one sentence about you that an agent wrote",
     "why": "It would appear on a public page and speaks about you, so it waits until you have read it or put it in your own words.",
-    "step": "Open each pull request, read the one added sentence, then edit it, merge it, or close it."
+    "step": "Open each pull request, read the one added sentence, then tell an agent to keep it, change it to your words, or drop it. The agent merges or closes it."
   }
 }

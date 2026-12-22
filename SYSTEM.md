@@ -106,9 +106,9 @@ All in the plugin's `hooks/hooks.json` (docs: a top-level `"hooks"` wrapper; scr
 MERGE-POLICY.md today makes every hook and every settings file the owner's. The owner has since allowed the fleet to carry safety hooks, fixed-model agents, and shared instructions after a Claude review. The amendment:
 
 - **`fleet-plugin/**` in the template is the Claude tier, never automatic.** Added checklist questions: every deny rule has a failing-when-removed test in the same diff; no guard returns `allow`; no network call; writes stay under the state folder; an agent file's model is one of the four names.
-- **`.claude/settings.json` is read by key.** A diff confined to `hooks`, `enabledPlugins`, and `extraKnownMarketplaces` is the Claude tier. A diff that touches `permissions` or any other key is the owner's. `tools/tiers.py` gains this one content rule; every other rule stays path-based.
+- **`.claude/settings.json` is read by key.** A diff confined to `hooks`, `enabledPlugins`, and `extraKnownMarketplaces` is the Claude tier. A diff that touches `permissions` or any other key is asked about first, then Claude merges it. `tools/tiers.py` gains this one content rule; every other rule stays path-based.
 - **Removing an app's old `.claude/hooks/` file** that the plugin replaces is the Claude tier, when the same diff removes its settings entry.
-- Ear Drama takes all of this as pull requests the owner merges while they work there.
+- While the owner works in Ear Drama, a session asks about each of these there first, then merges it.
 
 ## 7. How a change reaches every app, and how the template changes
 
@@ -188,4 +188,4 @@ Each package can be built alone. "Check" is a test that fails today or would fai
 | T | Test standard | Per its research; contract in section 5 | Per research | Per research, plus: the checker fails on a planted test that cannot fail | None |
 | 13 | Final review | None; findings go to LOOP.md | Fable, alone | In a fresh session in every repository: the brief is current, an unnamed agent launch is refused, the listing is within target; each miss is listed | All |
 
-Packages 1 to 8 and 12 can start now. Three steps are the owner's and are surfaced as hand-offs, not blockers: adding the `fleet` plugin to the account for cloud sessions, merging Ear Drama's pull requests, and the pull request that removes simulator approvals from three apps' permission settings.
+Packages 1 to 8 and 12 can start now. Three steps are the owner's and are surfaced as hand-offs, not blockers: adding the `fleet` plugin to the account for cloud sessions, answering whether Ear Drama's pull requests should merge, and the pull request that removes simulator approvals from three apps' permission settings.

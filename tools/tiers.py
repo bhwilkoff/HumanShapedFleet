@@ -176,7 +176,7 @@ def tier_for(files: list[str], kind: str, is_template: bool, truncated: bool = F
     if guards and not same_repository:
         return OWNER, f"changes {guards[0]} from outside this repository"
     if guards and guards_by_owner:
-        return OWNER, f"changes {guards[0]}, and the owner merges guards and settings in this app"
+        return OWNER, f"changes {guards[0]}, which is asked about before it merges in this app"
     if guards:
         return CLAUDE, f"changes {guards[0]}, which is always read before it merges"
     if kind == "workflow" and not is_template:

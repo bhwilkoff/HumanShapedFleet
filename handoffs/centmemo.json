@@ -37,7 +37,7 @@
       "kind": "review",
       "title": "Read the one sentence about you on CentMemo's support page",
       "why": "An agent wrote a sentence that speaks about you on a public page, and nothing that speaks for you goes live until you have put it in your own words or approved it.",
-      "step": "Open the pull request, read the one added sentence on the Support page, then either edit it into your own words and merge, merge it as it is, or close it.",
+      "step": "Open the pull request, read the one added sentence on the Support page, then tell an agent to keep it, change it to your words, or drop it. The agent merges or closes the pull request.",
       "link": {
         "label": "Open the pull request",
         "url": "https://github.com/bhwilkoff/CentMemo/pull/6"

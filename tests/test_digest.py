@@ -61,7 +61,7 @@ class Text(unittest.TestCase):
         self.assertIn("5 hours", t)
         self.assertIn("Alpha: Approve it ([o/a #9](https://github.com/o/a/pull/9))", t)
         self.assertIn("1 of 2 done; open for Alpha.", t)
-        self.assertIn("Yours: 1 pull request:", t)
+        self.assertIn("Ask first: 1 pull request:", t)
         self.assertIn("behind by 2 files, last synced to template abcdef012.", t)
         self.assertIn("21% of the week used", t)
 

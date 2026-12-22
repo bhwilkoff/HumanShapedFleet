@@ -202,6 +202,6 @@ Decisions: BUILD.md. Design and build list: SYSTEM.md. State at 11:55 AM Mountai
 - **Merged:** version pathway (fleet 7); shared instructions (template 16, 17, 18 and the app pull requests); shorter skill descriptions and per-app plugin lists (template 14, fleet 8); Human Shaped tests (template 15); Bsky Dreams tests (136); the test standard (template 13).
 - **Listing, measured:** Archive Watch 89,020 to 66,327 characters, GarageDoor to 52,943. The targets (40,000 and 25,000) are missed.
 - **Memory notes:** 56 removed and 18 edited, backed up. 12 about models and pacing wait for the owner.
-- **Owner's to merge:** Ear Drama 10, 11, 13, 14 and its shared-instructions pull request; Archive Watch 23.
+- **To ask about, then Claude merges:** Ear Drama 10, 11, 13, 14 and its shared-instructions pull request; Archive Watch 23.
 - **Never observed:** the Mac window tool and browser wrapper since their fixes; anything on a device; the Bsky Dreams UI tests whose checks changed (they need a signed-in account and post to it); humanshaped.org after the merge.
 - **Open:** ship guard and `/fleet:ship` (package 10, second half); package 9 (old hooks and stale checkouts, GarageDoor and ACR Helper in `fleet.json`); package 11 (press pages); about 170 Human Shaped tests that match source text; Ear Drama's and Archive Watch's test cleanup.

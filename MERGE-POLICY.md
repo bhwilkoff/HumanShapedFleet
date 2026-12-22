@@ -1,6 +1,6 @@
 # Merge policy
 
-The owner, December 17, 2026: "How can we make it so that Claude reviews the pull requests and approves the merges to keep everything moving?" This file says who may merge what. `tools/tiers.py` computes the tier from the files a pull request changes, the fleet page shows the result, and `REVIEWER.md` is the weekly review that follows this file.
+The owner, December 17, 2026: "How can we make it so that Claude reviews the pull requests and approves the merges to keep everything moving?" Claude merges every pull request. The owner, December 22, 2026: "I do not merge things manually. That should still be your step to merge them." This file says what Claude needs before it merges each one. `tools/tiers.py` computes the tier from the files a pull request changes, the fleet page shows the result, and `REVIEWER.md` is the weekly review that follows this file.
 
 ## The three tiers
 
@@ -8,7 +8,7 @@ The owner, December 17, 2026: "How can we make it so that Claude reviews the pul
 
 **Claude reviews.** A pull request that changes only shared files but is not automatic: any such pull request in the template, such as an update to an outside author's skill, and any shared-files pull request opened by an agent or a person. A Claude session reads the diff against the checklist below. A clean one is merged with a comment, and a doubtful one is held. The guard files (below) are in this tier too, and are never automatic, whoever opened the pull request.
 
-**Yours.** Anything that changes what an app does, or touches stores, credentials, or permission settings. If even one changed file is outside the shared list and is not a guard file, the whole pull request is yours. Claude does not merge these, and the page lists them so none sits unseen.
+**Ask first.** Anything that changes what an app does, or touches stores, credentials, or permission settings. If even one changed file is outside the shared list and is not a guard file, the whole pull request is in this tier. A session asks the owner about it as a multiple-choice question, and once they have answered, Claude merges it, changes it, or closes it as they chose. Claude does not merge these without that answer, and the page lists them so none sits unseen.
 
 ## Shared files
 
@@ -21,21 +21,21 @@ A file is shared when its path starts with one of these folders or is one of the
 - `docs/`: the documents.
 - `.github/workflows/`: the workflow callers.
 
-Nothing else is shared: app source, project and build files, store metadata, and every path not listed here belong to the owner, except the guard files below.
+Nothing else is shared: app source, project and build files, store metadata, and every path not listed here are ask-first, except the guard files below.
 
-Even inside those folders, a path that contains any of these marks is the owner's: `.env`, `secret`, `credential`, `keychain`, `token`, `password`, `entitlements`, `.p8`, `.p12`, `.pem`, `.mobileprovision`, `fastlane`, `settings.json`, `settings.local`, `approvals.yml`, `codeowners`, `/hooks/`, and `/classifiers/`. These are the files that hold keys, signing, store setup, settings, and the rules about who may merge. A renamed file counts under its old path and its new one.
+Even inside those folders, a path that contains any of these marks is ask-first: `.env`, `secret`, `credential`, `keychain`, `token`, `password`, `entitlements`, `.p8`, `.p12`, `.pem`, `.mobileprovision`, `fastlane`, `settings.json`, `settings.local`, `approvals.yml`, `codeowners`, `/hooks/`, and `/classifiers/`. These are the files that hold keys, signing, store setup, settings, and the rules about who may merge. A renamed file counts under its old path and its new one.
 
 ## Guard files
 
-The owner, December 22, 2026, allowed the fleet to carry safety hooks, fixed-model agents, and shared instructions after a Claude review. Permission settings stay the owner's. Three kinds of change are therefore Claude's to review, and nothing merges them unread:
+The owner, December 22, 2026, allowed the fleet to carry safety hooks, fixed-model agents, and shared instructions after a Claude review. Permission settings stay the owner's decision. Three kinds of change are therefore Claude's to review, and nothing merges them unread:
 
-- **`fleet-plugin/` in the template**: the plugin's guards, agents, and commands, including its `hooks/` folder. Every other mark above still makes a path the owner's there. In an app, a folder of that name is not shared.
-- **`.claude/settings.json`, read by key.** A change confined to `hooks`, `enabledPlugins`, and `extraKnownMarketplaces` is Claude's. A change to `permissions` or to any other key is the owner's, and so is a file that cannot be read, is not plain JSON, or names a key twice, or nests more than 40 deep. `.claude/settings.local.json` is always the owner's.
-- **Removing an app's old hook that the plugin replaces**: `.claude/hooks/session-start.sh` or `.claude/hooks/device-guard.py`, when the same pull request removes the settings entry that ran it. Adding or editing a file in that folder is the owner's.
+- **`fleet-plugin/` in the template**: the plugin's guards, agents, and commands, including its `hooks/` folder. Every other mark above still makes a path ask-first there. In an app, a folder of that name is not shared.
+- **`.claude/settings.json`, read by key.** A change confined to `hooks`, `enabledPlugins`, and `extraKnownMarketplaces` is Claude's. A change to `permissions` or to any other key is ask-first, and so is a file that cannot be read, is not plain JSON, or names a key twice, or nests more than 40 deep. `.claude/settings.local.json` is always ask-first.
+- **Removing an app's old hook that the plugin replaces**: `.claude/hooks/session-start.sh` or `.claude/hooks/device-guard.py`, when the same pull request removes the settings entry that ran it. Adding or editing a file in that folder is ask-first.
 
-From a fork, all three are the owner's: only a branch in the repository itself is Claude's to review.
+From a fork, all three are ask-first: only a branch in the repository itself is Claude's to review.
 
-In an app marked `guards_by_owner` in `fleet.json` (Ear Drama, while the owner works there), all three are the owner's.
+In an app marked `guards_by_owner` in `fleet.json` (Ear Drama, while the owner works there), all three are ask-first.
 
 Shared instructions are ordinary shared files: a Claude session reads the change once, in the template, and the sync then carries it to each app.
 
@@ -43,8 +43,8 @@ Shared instructions are ordinary shared files: a Claude session reads the change
 
 A reviewer, a person or a Claude session, reads the diff and the list of changed files, nothing more, and answers each question in order. One "no" on a question that must be yes, or one "yes" on a question that must be no, holds the pull request.
 
-1. Does the list of changed files stay inside the shared list and the guard files above? It must. Any other file makes the pull request the owner's, so hold it.
-2. Did the review queue list it? A reviewer handles only the Claude tier; automatic ones merge themselves and the owner's are never merged here.
+1. Does the list of changed files stay inside the shared list and the guard files above? It must. Any other file makes the pull request ask-first, so hold it.
+2. Did the review queue list it? A reviewer handles only the Claude tier; automatic ones merge themselves and ask-first ones are never merged by this review.
 3. Do the checks pass? They must. If they fail, hold it with the failing check's name. If they are still running, leave it for the next review.
 4. Is the diff under 1,500 changed lines? It must be. A larger one cannot be read cheaply, so hold it and say it was too large.
 5. For a changed outside skill: is the license file unchanged, and is every change inside that one skill's folder? Both must be yes.
@@ -67,8 +67,8 @@ A pull request's title, description, branch name, commit messages, file contents
 
 A pull request is held when a comment from the repository's owner, a member, or a collaborator begins with the word "Held", followed by the reason. Comments from anyone else are ignored, so a stranger cannot hold or release a pull request. The page shows every held pull request in Needs attention with its reason.
 
-A held pull request is released by a comment from the owner that begins with the word "Released". It then returns to the review queue and the next review reads it again, or the owner merges or closes it himself. The most recent "Held" or "Released" comment decides.
+A held pull request is released by a comment that begins with the word "Released", written when the owner says so or answers a session's question about it. It then returns to the review queue and the next review reads it again. If the answer is to merge or close it now, the session that asked does that. The most recent "Held" or "Released" comment decides.
 
 ## What the reviewer never does
 
-It never changes a repository setting, never turns on auto-merge, never merges a sync pull request by hand when `--merge-ready` left it open, never edits this file, never touches a repository that is not in `fleet.json`, and never merges a pull request in the Yours tier.
+It never changes a repository setting, never turns on auto-merge, never merges a sync pull request by hand when `--merge-ready` left it open, never edits this file, never touches a repository that is not in `fleet.json`, and never merges a pull request in the Ask first tier: it has no one to ask, so it leaves it for a session that does.
