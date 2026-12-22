@@ -81,8 +81,9 @@ All in the plugin's `hooks/hooks.json` (docs: a top-level `"hooks"` wrapper; scr
 | `PreToolUse`, `Agent` | `agent_guard.py` | Section 3 |
 | `SubagentStart`, `SubagentStop` | `agent_guard.py --count` | Live agent count |
 | `PreToolUse`, `Bash` | `device_guard.py` | Below |
-| `PreToolUse`, `Bash` | `ship_guard.py` | Section 8 |
-| `UserPromptSubmit` | `ship_guard.py --word` | Records the owner's "ship" |
+| `PreToolUse`, `Bash`, `Write`, `Edit` | `ship_guard.py` | Denies a store submission or release with no ship record, and writing a record by hand (section 8) |
+| `PostToolUse`, `AskUserQuestion` | `ship_guard.py --answer` | Records the owner's "Ship <version>" answer when every check holds |
+| `SessionStart`; `ConfigChange` | `ship_guard.py --settings` | Remembers the hooks in the settings files; blocks a reload that would change them mid-session |
 
 **`device_guard.py`** generalizes the one guard that exists today in a single app:
 
@@ -141,7 +142,7 @@ One path per version: **idea, built, seen on a device, test build, store, announ
 | Built | The version in `version_file` on main, build and test checks passing (data jobs do not count), slot T satisfied | Git and GitHub |
 | Seen on a device | One record per platform the version ships on: device key, build, commit, date, artifact | `VERSIONS.json`, written by the harness (`fleet:device`, slot M) |
 | Test build | The build exists in TestFlight or Play internal testing | Store tools already in the app |
-| Store | The owner's ship word, then submitted, in review, released | Ship record; public store lookup |
+| Store | The owner's answer to `/fleet:ship`, then submitted, in review, released | Ship record; public store lookup |
 | Announced | A row in `PROMOTION.md`'s Announced table, or "not announced, on purpose" | `tools/promotion.py` |
 
 `VERSIONS.json` in the app holds only what nothing else can show: the seen records, the written reasons, and a copy of the ship record (format: the top of `tools/pathway.py`). Agents write it and the page is public, so the page publishes only known platforms and device kinds, dates, and commits found in the repository, and links to the file for the rest. `tools/pathway.py` here computes every app's stage for the page and the brief ("1.3.13: built; not yet seen on iPhone or Apple TV").
@@ -149,10 +150,10 @@ One path per version: **idea, built, seen on a device, test build, store, announ
 **Gates.**
 
 - No test build without a seen record for each platform in it, at that commit or a later one whose diff is docs only. A platform that cannot be seen needs a written reason in `VERSIONS.json`, which the page links to and does not quote.
-- **Ship.** When the owner types `ship` or `ship <version>`, the `UserPromptSubmit` hook writes `~/.humanshaped/fleet/ship/<app>-<version>.json`. Only a typed prompt reaches that hook, so an agent's own text cannot create the record, and `ship_guard.py` denies commands that write to that folder. The guard denies store submission and release commands (the patterns live with the guard) unless a ship record exists for the version in `version_file`. One record covers submission and release on every store for that version, and nothing after it.
+- **Ship.** `/fleet:ship` asks the owner one multiple-choice question that names the app and version. The answer writes `~/.humanshaped/fleet/ship/<app>-<version>.json` only with no `agent_id`, an entry point other than `sdk-cli`, no timeout marker, the guard's own question word for word, and the exact "Ship <version>" label. Without a record for the version, `ship_guard.py` denies the fleet's store tools when they submit or release, and `gh workflow run` of a workflow that would (`appstore-submit.yml`, `appstore-build*.yml` when it submits, `play-release.yml` to production, `windows-store.yml` when it publishes), read with the defaults in the app's own copy. Builds, TestFlight, Play's test tracks, `git`, and the rest of `gh` are never denied. One record covers submission and release on every store for that version, and nothing after it.
 - **Announce.** `/fleet:ship` also prepares the promotion kit at the store stage: release notes, real screenshots and a short video from the harness, and a press page built from facts with the owner's slots left empty and visibly marked. The stage closes only with the owner's own dated words or their "not announced, on purpose". No agent text fills a slot.
 
-**Correction, December 22 (not yet built).** `UserPromptSubmit` also fires for scheduled and loop prompts, background agent reports, and other sessions' messages, with no origin field, so a typed "ship" cannot be told apart from an agent's text. The ship record needs proof an agent cannot produce The owner chose December 22: a multiple-choice dialog that names the version, not Touch ID. The ship record is written only from that dialog's answer, in the main session. Tested the same day: a script acting as permission host, a PreToolUse hook, a fork subagent, or an agent pressing Enter in a terminal it started can answer it. Told this, the owner kept the dialog with checks: write the record only with no `agent_id`, an entry point other than `sdk-cli`, no timeout marker, the exact "Ship <version>" label, and the guard's own question wording; block mid-session hook changes with `ConfigChange`. It stops accidents, timeouts, subagents, loops, and `-p` runs. It is not proof against an agent that sets out to fake it, and nothing may describe it as such.
+**What the ship record is.** The owner chose this on December 22, over Touch ID, knowing its limits. A typed "ship" was the first design, but `UserPromptSubmit` also fires for scheduled prompts, agent reports, and other sessions' messages, with nothing to tell them apart. The dialog stops accidents, timeouts, subagents, loops, and `-p` runs. A script acting as permission host, a hook on disk before the session began, or an agent pressing Enter in a terminal it started can still answer it, and a workflow started another way (`gh api`, a tag) is not seen. It is not proof against an agent that sets out to fake it, and nothing may describe it as such.
 
 ## 9. A shorter skill listing
 
