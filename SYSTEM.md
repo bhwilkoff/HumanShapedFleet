@@ -144,7 +144,7 @@ One path per version: **idea, built, seen on a device, test build, store, announ
 | Store | The owner's ship word, then submitted, in review, released | Ship record; public store lookup |
 | Announced | A row in `PROMOTION.md`'s Announced table, or "not announced, on purpose" | `tools/promotion.py` |
 
-`VERSIONS.json` in the app holds only what nothing else can show: the seen records and a copy of the ship record. `tools/pathway.py` here computes every app's stage for the page and the brief ("1.3.13: built; not yet seen on iPhone or Apple TV").
+`VERSIONS.json` in the app holds only what nothing else can show: the seen records, the written reasons, and a copy of the ship record (format: the top of `tools/pathway.py`). `tools/pathway.py` here computes every app's stage for the page and the brief ("1.3.13: built; not yet seen on iPhone or Apple TV").
 
 **Gates.**
 

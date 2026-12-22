@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tiers  # noqa: E402
 import handoffs
+import pathway
 import promotion
 import rollouts
 import standards
@@ -900,6 +901,64 @@ def src_promotion(clone: Path, live: list[dict]) -> dict | None:
     return parsed
 
 
+def src_uploads(gh: GitHub, entry: dict, clone: Path) -> dict:
+    """Successful runs of the workflows that upload a test build, by store family, each with
+    the version in the repository at the commit it built. None for a family that could not be read."""
+    out: dict = {}
+    for name, family in pathway.UPLOAD_WORKFLOWS.items():
+        try:
+            got = gh.get(f"/repos/{entry['repository']}/actions/workflows/{name}/runs",
+                         {"status": "success", "per_page": 100}, allow_404=True)
+        except RuntimeError:
+            out[family] = None
+            continue
+        rows = out.setdefault(family, [])
+        source = git_show(clone, f".github/workflows/{name}", head_sha(clone)) if got else None
+        for r in (got or {}).get("workflow_runs", []):
+            if not pathway.uploads_a_build(name, source, r):
+                continue
+            try:
+                text = git_show(clone, entry["version_file"], r["head_sha"]) \
+                    if _has_commit(clone, r["head_sha"]) else None
+            except RuntimeError:  # one build that cannot be read leaves the family unread
+                out[family] = rows = None
+                continue
+            if rows is not None and text:
+                rows.append({"sha": r["head_sha"], "url": r["html_url"],
+                             "version": pathway.number(parse_version(text)["version"])})
+    return out
+
+
+def _has_commit(clone: Path, sha: str) -> bool:
+    return subprocess.run(["git", "-C", str(clone), "cat-file", "-e", f"{sha}^{{commit}}"],
+                          capture_output=True, timeout=60).returncode == 0
+
+
+def changed_between(clone: Path, a: str, b: str) -> list[str] | None:
+    r = subprocess.run(["git", "-C", str(clone), "diff", "--name-only", "--no-renames", a, b],
+                       capture_output=True, text=True, timeout=120)
+    return r.stdout.splitlines() if r.returncode == 0 else None
+
+
+def in_repository(clone: Path, path: str) -> bool:
+    r = subprocess.run(["git", "-C", str(clone), "ls-tree", "--name-only", "HEAD", "--", path],
+                       capture_output=True, text=True, timeout=60)
+    return r.returncode == 0 and bool(r.stdout.strip())
+
+
+def src_pathway(gh: GitHub, entry: dict, app: dict, clone: Path) -> dict | None:
+    """The stage of the app's current version (tools/pathway.py)."""
+    if not entry.get("version_file"):
+        return None
+    ref = head_sha(clone)
+    names = list(entry.get("state_files") or statefiles.DEFAULT_FILES) + ["DECISIONS.md"]
+    files = {n: git_show(clone, n, ref) for n in names}
+    return pathway.read_app(entry, app, files, git_show(clone, "VERSIONS.json", ref),
+                            src_uploads(gh, entry, clone), ref,
+                            lambda a, b: changed_between(clone, a, b),
+                            lambda p: in_repository(clone, p))
+
+
 def src_rollouts(gh: GitHub, repo: str, apps: list[dict], t: dt.datetime) -> list[dict]:
     rows = gh.get(f"/repos/{repo}/issues", {"labels": "rollout", "state": "all", "sort": "created", "direction": "desc", "per_page": 50})
     keep = []
@@ -1018,8 +1077,11 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
             a["next"] = None
             a["work"] = None
             a["promotion"] = None
+            a["pathway"] = None
             if clone:
                 a["promotion"] = isolated(errors, e["id"], "PROMOTION.md", lambda: src_promotion(clone, a["live_versions"]))
+                a["pathway"] = isolated(errors, e["id"], "version path",
+                                        lambda: src_pathway(gh, e, a, clone))
             if clone:
                 a["next"] = isolated(errors, e["id"], "notes", lambda: src_notes(e, clone, owner_words))
                 ticks = (a["next"] or {}).get("ticks", [])

@@ -177,6 +177,15 @@ the owner approved the added usage on December 21, 2026).
   the app's hand-offs and its row of standards; its quoted next-work lines sit folded under
   "Also open in its notes".
 
+### The version path (added December 22, 2026)
+
+Each row of Next for each app carries one line: the version, the stage it has reached, and the
+first thing not yet shown ("1.3.13: built; not yet seen on iPhone or Apple TV."). It links to the
+app's page, which lists the six stages of SYSTEM.md section 8 with the grid's marks, what proves
+each one, and every platform seen or not, with the written reason where one cannot be. The page
+computes nothing: `tools/pathway.py` does. **Why:** one sentence answers where a release stands
+without a ninth grid column, and the detail is one tap away.
+
 ## 1. What the owner sees first
 ### Views
 One hash-routed page, five views, one `VIEWS` list read by both the tabs and the

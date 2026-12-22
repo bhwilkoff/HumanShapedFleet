@@ -198,7 +198,11 @@ h3.who a:hover { text-decoration: underline; }
 .stdlist .sname { font-weight: 600; }
 .stdlist .s-met, .stdlist .s-na { color: var(--muted); }
 .stdlist .s-met .mark { color: var(--success); }
-.stdlist .stext { max-width: 80ch; }
+.stdlist .stext { max-width: 80ch; overflow-wrap: anywhere; }
+.stdlist.platforms { border-top: 0; margin: 0 0 0 24px; }
+.vline { margin: 6px 0 0; }
+.vline a { color: var(--muted); }
+.stdlist .s-agent .mark { color: var(--text); }
 
 @media (min-width: 900px) {
   .group { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 0 20px; }

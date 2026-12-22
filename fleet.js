@@ -933,10 +933,12 @@ if (typeof document !== "undefined") (function () {
     if (url.startsWith("#/template")) return "See the Template view";
     if (/\/pull\/\d+/.test(url)) return "Open the pull request";
     if (/\/issues\/\d+/.test(url)) return "Open the list of what is left";
+    if (/\/actions\/runs\//.test(url)) return "Open the run";
     if (/\/actions/.test(url)) return "Open the checks";
     if (/PROMOTION\.md/.test(url)) return "Open the promotion notes";
     if (/apps\.apple\.com/.test(url)) return "Open the App Store listing";
     if (/\/pulse\/?$/.test(url)) return "Open Pulse";
+    if (/\/blob\//.test(url)) return "Open the file";
     return "Open the page";
   }
 
@@ -1065,6 +1067,27 @@ if (typeof document !== "undefined") (function () {
       rest.length ? h("p", { class: "more" }, rest.flatMap((x, i) => (i ? [" · ", x] : [x]))) : null);
   }
 
+  /* The version's one line, linking to its six stages on the app's page. */
+  function pathRow(app) {
+    return app.pathway ? h("p", { class: "vline small" }, link(`#/app/${app.id}`, app.pathway.line)) : null;
+  }
+
+  /* The six stages, what proves each, and every platform not seen (SYSTEM.md section 8). */
+  function appPathway(app) {
+    const p = app.pathway;
+    if (!p) return null;
+    const row = (state, name, detail, url) => h("li", { class: `s-${state}` }, mark(state),
+      h("span", { class: "vh", text: `${STATE_WORDS[state]}: ` }),
+      h("span", { class: "sname", text: name }),
+      h("span", { class: "stext" }, detail, " ", url ? link(url, linkWords(url)) : null));
+    return h("div", { class: "vpath" }, h("h2", { text: `Version ${p.version}` }),
+      h("p", { class: "muted small", text: p.line }),
+      h("ul", { class: "stdlist" }, p.stages.map((s) => row(s.mark, s.name, s.detail, s.url))),
+      p.next === "seen" || p.platforms.some((r) => r.state === "cannot")
+        ? h("ul", { class: "stdlist platforms" }, p.platforms.map((r) => row(r.state === "seen" ? "met" : r.state === "cannot" ? "na" : "agent", r.name, r.detail))) : null,
+      p.problems.length ? h("ul", { class: "plain bad" }, p.problems.map((x) => h("li", { text: x }))) : null);
+  }
+
   function nextBlock() {
     const rows = gridRows(data);
     const list = [...rows.apps, ...rows.tooling.filter((a) => a.handoff && a.handoff.next)];
@@ -1077,7 +1100,8 @@ if (typeof document !== "undefined") (function () {
           h("div", { class: "what" }, nx
             ? [h("p", { class: "ntitle", text: nx.title }), h("p", { class: "nwhy muted", text: nx.why }),
               hf.stale ? h("p", { class: "muted small", text: `Last checked ${longDay(hf.checked_on)}.` }) : null]
-            : h("p", { class: "muted", text: "No next step written yet." })),
+            : h("p", { class: "muted", text: "No next step written yet." }),
+            pathRow(app)),
           h("div", { class: "act" }, copyButton(app)));
       })));
   }
@@ -1247,6 +1271,7 @@ if (typeof document !== "undefined") (function () {
       h("h2", { text: "Next" }),
       written ? h("div", { class: "nexts" }, h("p", { class: "ntitle", text: written.title }), h("p", { class: "nwhy muted", text: written.why }),
         h("p", { class: "source muted" }, srcLink(written.source))) : h("p", { class: "muted", text: "No next step written yet." }),
+      appPathway(app),
       appStandards(app),
       appForYou(app),
       nextRows.length ? h("details", {}, h("summary", { text: `Also open in its notes (${nextRows.length})` }),
