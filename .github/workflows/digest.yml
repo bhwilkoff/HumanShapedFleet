@@ -1,48 +1,41 @@
 name: Weekly digest
 
-# Mondays at 7:30 UTC, an hour and a quarter after the 6:17 collection. It covers the ISO week that
-# just ended. It writes one file and commits it. It opens no issue, sends no message, and posts nowhere.
+# Mondays at 7:30 UTC, an hour and a quarter after the 6:17 collection. It writes one file and
+# commits it. It opens no issue, sends no message, and posts nowhere.
 on:
   schedule:
     - cron: "30 7 * * 1"
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  contents: write
+  actions: write
 
 concurrency:
   group: fleet
   cancel-in-progress: false
 
 jobs:
-  digest:
+  test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write
-      actions: write
+      contents: read
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/checkout@v7   # the code these tests run against
         with:
-          fetch-depth: 0
-      - name: Write the digest
-        id: write
+          repository: bhwilkoff/UniversalAppTemplate
+          path: .kit
+          sparse-checkout: fleet-plugin/kit
+          persist-credentials: false
+      - name: Run the tests
+        env:
+          FLEET_KIT: ${{ github.workspace }}/.kit/fleet-plugin/kit
         run: |
           python3 -m unittest tests.test_digest tests.test_handoffs tests.test_standards tests.test_no_personal_addresses
-          python3 tools/digest.py | tee out.txt
-          echo "file=$(sed 's/^wrote //' out.txt)" >> "$GITHUB_OUTPUT"
-      - name: Commit it
-        run: |
-          git config user.name "hsFleet"
-          git config user.email "actions@users.noreply.github.com"
-          git add digests
-          if git diff --cached --quiet; then
-            echo "The digest did not change; nothing committed." >> "$GITHUB_STEP_SUMMARY"
-          else
-            git commit -q -m "Weekly digest"
-            git pull --rebase -q
-            git push -q
-            echo "Committed ${{ steps.write.outputs.file }}." >> "$GITHUB_STEP_SUMMARY"
-            gh workflow run collect.yml
-          fi
-        env:
-          GH_TOKEN: ${{ github.token }}
+  weekly:
+    needs: test
+    uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-fleet-weekly.yml@main
+    with:
+      sync_plan: false

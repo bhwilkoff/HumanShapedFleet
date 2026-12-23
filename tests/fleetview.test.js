@@ -2,7 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
-const f = require("../fleet.js");
+const f = require("./kit.js").fleet();
 
 const std = (state, label = "", extra = {}) => ({ state, label, detail: "A sentence.", link: null, who: null, ...extra });
 const row = (states) => Object.fromEntries(f.STANDARDS.map((c, i) => [c.key, std(states[i] || "met")]));
@@ -115,13 +115,13 @@ test("the summary counts apps, met cells out of cells that apply, and cards", ()
 
 test("words the owner asked never to see are in no sentence the page can show", () => {
   const strip = (src) => src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
-  const js = strip(fs.readFileSync(path.join(__dirname, "..", "fleet.js"), "utf8"));
+  const js = strip(fs.readFileSync(path.join(require("./kit.js").page, "fleet.js"), "utf8"));
   const shown = [...js.matchAll(/text: (["`])((?:(?!\1).)*)\1/g)].map((m) => m[2])
     .concat([...js.matchAll(/h\("(?:h[1-4]|p|summary|li|span|strong)", \{[^}]*\}, (["`])((?:(?!\1).)*)\1/g)].map((m) => m[2]));
   assert.ok(shown.length > 100);
   const bad = shown.filter((s) => /\b(drift(ed)?|tiers?|surfaces|hand-?offs?)\b/i.test(s.replace(/\$\{[^}]*\}/g, "")));
   assert.deepStrictEqual(bad, []);
-  const py = fs.readFileSync(path.join(__dirname, "..", "tools", "standards.py"), "utf8").split("\n").filter((l) => /entry\(|na\(/.test(l) && /\b(drift|tier|surfaces|hand-?off)\b/i.test(l.replace(/\.get\("[^"]*"\)|app\["[^"]*"\]/g, "")));
+  const py = fs.readFileSync(path.join(require("./kit.js").page, "..", "tools", "standards.py"), "utf8").split("\n").filter((l) => /entry\(|na\(/.test(l) && /\b(drift|tier|surfaces|hand-?off)\b/i.test(l.replace(/\.get\("[^"]*"\)|app\["[^"]*"\]/g, "")));
   assert.deepStrictEqual(py, []);
 });
 

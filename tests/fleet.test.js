@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const f = require("../fleet.js");
+const f = require("./kit.js").fleet();
 
 const now = new Date("2026-12-17T20:00:00Z");
 const daysAgo = (n) => new Date(now - n * 86400000).toISOString();
@@ -65,7 +65,7 @@ test("the prompt sends a session to the live repository, with or without a brief
   assert.doesNotMatch(p, /https?:|\d/);
 });
 test("every Copy prompt button copies that one text", () => {
-  const js = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "fleet.js"), "utf8");
+  const js = require("node:fs").readFileSync(require("node:path").join(require("./kit.js").page, "fleet.js"), "utf8");
   assert.deepStrictEqual(js.match(/clipboard\.writeText\([^)]*\)/g), ["clipboard.writeText(text)"]);
   assert.deepStrictEqual(js.match(/const text = [^;]*;(?=\s*try \{\s*await navigator\.clipboard)/g), ["const text = promptFor(app);"]);
 });

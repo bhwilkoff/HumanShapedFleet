@@ -792,5 +792,6 @@
     }
   ],
   "fleet_repository": "bhwilkoff/HumanShapedFleet",
-  "publish_usage": true
+  "publish_usage": true,
+  "auto_merge_syncs": true
 }
