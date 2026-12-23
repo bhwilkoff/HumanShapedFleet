@@ -16,16 +16,20 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 import threading
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import handoffs  # noqa: E402
+import pathway  # noqa: E402
 import statefiles  # noqa: E402
 import tiers  # noqa: E402
 
@@ -64,6 +68,9 @@ def notes(app: dict, clone: Path, ref: str, owner_words) -> dict:
     for name in app.get("state_files") or statefiles.DEFAULT_FILES:
         files[name] = git(clone, "show", f"{ref}:{name}")
         unread = unread or (files[name] is None and time.monotonic() >= DEADLINE[0] - 0.02)
+        # In the template itself an unfilled file is a new app's first steps, not work here.
+        if app.get("kind") == "template" and files[name] and "[APP NAME]" in files[name].split("\n", 1)[0]:
+            files[name] = ""
     return {**statefiles.read_app(files, app["repository"], ref, owner_words, why), "unread": unread}
 
 
@@ -78,6 +85,43 @@ def handoff_lines(app_id: str, today: dt.date, pr_is_open) -> list[str]:
         return []
     stale = " (not reread in two weeks)" if doc.get("stale") else ""
     return [f"- Waiting on the owner: {len(items)}. First: {items[0]['title']}{stale}"]
+
+
+def version_lines(app: dict, clone: Path, ref: str) -> list[str]:
+    """The version pathway's line as last collected (data/fleet.json). Computing it takes
+    far more GitHub calls than a brief has time for, so it is read and dated, and the
+    version at `ref` is checked against it."""
+    if not app.get("version_file"):
+        return []
+    found = []
+    for text in (git(ROOT, "show", "origin/main:data/fleet.json"), read_text(ROOT / "data" / "fleet.json")):
+        try:
+            data = json.loads(text or "")
+            when = dt.datetime.fromisoformat(data["collected_at"].replace("Z", "+00:00"))
+            line = next(a for a in data["apps"] if a["id"] == app["id"])["pathway"]
+            found.append((when, line["version"], line["line"]))
+        except (ValueError, KeyError, TypeError, AttributeError, StopIteration):
+            continue
+    if not found:
+        return []
+    when, version, line = max(found, key=lambda f: f[0])
+    when = when.astimezone(ZoneInfo("America/Denver"))
+    said = f"{when:%b} {when.day}, {when.strftime('%I:%M %p').lstrip('0')}"
+    source = git(clone, "show", f"{ref}:{app['version_file']}")
+    m = re.search(r"^\s*MARKETING_VERSION\s*=\s*(\S+)", source or "", re.M)
+    here = pathway.number(m[1]) if m else None
+    if not here:
+        return [f"- Version path (collected {said}; the version here was not read): {line}"]
+    if here != version:
+        return [f"- Version path: {here} is here; the collection of {said} saw {line}"]
+    return [f"- Version path (collected {said}): {line}"]
+
+
+def read_text(path: Path) -> str | None:
+    try:
+        return path.read_text()
+    except OSError:
+        return None
 
 
 def token() -> str | None:
@@ -96,8 +140,12 @@ def get(path: str, tok: str | None, timeout: float):
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "hsFleet-brief"}
     if tok and base == API:
         headers["Authorization"] = f"Bearer {tok}"
-    with urllib.request.urlopen(urllib.request.Request(base + path, headers=headers), timeout=timeout) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(urllib.request.Request(base + path, headers=headers), timeout=timeout) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as err:
+        err.close()         # an answer that is an error still holds its connection
+        raise
 
 
 def github(repo: str, sha: str, is_template: bool, limit: float) -> tuple[dict, list[str]]:
@@ -113,6 +161,12 @@ def github(repo: str, sha: str, is_template: bool, limit: float) -> tuple[dict, 
         runs = get(f"/repos/{repo}/commits/{sha}/check-runs?per_page=100", tok, left())["check_runs"]
         out["failing"] = sorted({r["name"] for r in runs if r.get("conclusion") in FAILED})
 
+    def one_check(p, failed: dict):
+        sha_ = (p.get("head") or {}).get("sha")
+        if sha_:
+            runs = get(f"/repos/{repo}/commits/{sha_}/check-runs?per_page=100", tok, left())["check_runs"]
+            failed[p["number"]] = any(r.get("conclusion") in FAILED for r in runs)
+
     def pulls():
         rows = get(f"/repos/{repo}/pulls?state=open&per_page=30", tok, left())
         out["open"] = [p["number"] for p in rows]
@@ -127,7 +181,9 @@ def github(repo: str, sha: str, is_template: bool, limit: float) -> tuple[dict, 
                                                  len(files) >= 100)[0]
 
         out["tiers"] = tiered
-        run_all([lambda p=p: one(p) for p in rows[:PR_LIMIT]], end)
+        out["pr_failed"] = failed = {}
+        run_all([lambda p=p: one(p) for p in rows[:PR_LIMIT]]
+                + [lambda p=p: one_check(p, failed) for p in rows[:PR_LIMIT]], end)
 
     missed = run_all([checks, pulls], end)
     return out, (["no answer from GitHub"] if missed else [])
@@ -159,7 +215,9 @@ def github_lines(data: dict, branch: str) -> list[str]:
     if data.get("open"):
         by: dict[str, list[str]] = {}
         for n in data["open"]:
-            by.setdefault(data.get("tiers", {}).get(n, "tier not read"), []).append(f"#{n}")
+            failed = data.get("pr_failed", {}).get(n)
+            checks = ", checks failed" if failed else ", checks not read" if failed is None else ""
+            by.setdefault(data.get("tiers", {}).get(n, "tier not read") + checks, []).append(f"#{n}")
         lines.append("- Open pull requests: " + "; ".join(f"{t}: {' '.join(ns[:6])}" for t, ns in by.items()))
     return lines
 
@@ -187,6 +245,8 @@ def app_brief(app: dict, data: dict, clone: Path, ref: str, budget: float, offli
     extra += handoff_lines(app["id"], dt.date.today(), pr_is_open)
     if missed:
         extra.append("- GitHub did not answer in time: checks and pull requests are not all shown.")
+    # One line is always left for the app's own next item.
+    extra += version_lines(app, clone, ref)[:max(LINES - 1 - len(extra), 0)]
     # The app's own first item leads; the rest of its list fills what the other sources leave.
     room = max(LINES - len(extra), 1)
     if found["unread"]:

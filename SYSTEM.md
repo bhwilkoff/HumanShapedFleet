@@ -27,7 +27,7 @@ The owner opens a folder and runs `claude`. Nothing else is asked of them. The `
 
 **Order of work, with a hard budget of 4 seconds:**
 
-1. **Register** this session in `~/.humanshaped/fleet/sessions/<session_id>.json` (folder, branch, process, start time, model from the hook input). `SessionEnd` removes it; an entry whose process is gone is ignored.
+1. **Register** this session in `~/.humanshaped/fleet/sessions/<session_id>.json` (folder, branch, process, start time, model from the hook input). `SessionEnd` removes it; an entry whose process is gone is ignored. Claude Code's own `~/.claude/sessions/*.json` (read only) adds the sessions that have no entry, such as those started before the plugin; either kind in the folder stops the fast-forward. The hook input at SessionStart often names no model (observed on 2.1.356), so the first later guard or `Stop` hook records it.
 2. **Fetch** `origin` if the last fetch is older than 5 minutes, with a 3-second limit, no credential prompt, and the process killed at the limit. Offline or slow is not an error: the brief says "Offline: state as of 2:10 PM" and continues from local refs. It never retries inside the hook; `/fleet:brief` reruns it on request.
 3. **Make the checkout current.** Clean tree, on the default branch, and behind: fast-forward only, and say so. Dirty tree or another branch: change nothing, print "behind main by N", and read state files from `origin/<branch>` with `git show`, so the brief is never older than the last fetch.
 4. **Print**, in this order, one line each unless noted:
@@ -36,7 +36,7 @@ The owner opens a folder and runs `claude`. Nothing else is asked of them. The `
    - **Leases**: every live file in `~/.device-lease/` (holder, task, expiry). Mac resources appear here because the Mac harness (slot M) uses the same folder. Free bench devices are listed as free, so "unleased means yours" is visible.
    - **Usage**: the latest weekly reading and its reset time from `~/.humanshaped/fleet/usage-latest.json`.
    - **Session model**, with a note only when it is not Sonnet (section 3).
-   - **Next work** (up to 5 lines): from the app's own state files at the fetched commit, plus failing checks on the head commit, open pull requests by tier, the owner's hand-offs, and the version pathway's next step (section 8).
+   - **Next work** (up to 5 lines): from the app's own state files at the fetched commit (in the template, never a new app's unfilled starting file), plus failing checks on the head commit, open pull requests by tier (saying when their checks failed or were not read), the owner's hand-offs, and the version pathway's next step (section 8), read from the last collection and dated, because computing it takes more GitHub calls than the brief has time for.
    - **Guard errors** since the last session, if any.
 
 **One parser.** `tools/statefiles.py` in this repository stays the only reader of state files. The brief calls `<fleet checkout>/tools/live.py --app <id> --brief` (path from `~/.humanshaped/fleet/config.json`) inside the budget. `live.py` runs the page's rules over the local, just-fetched refs, and adds GitHub facts through REST with a 2-second limit, skipped when offline. Where there is no fleet checkout (a cloud session, a stranger using the template), the brief prints the state file's current-state section and nothing fleet-specific. Opened in this repository, the brief is `live.py --all`: every app's line from live refs.
