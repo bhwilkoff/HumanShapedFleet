@@ -205,3 +205,15 @@ Decisions: BUILD.md. Design and build list: SYSTEM.md. State at 11:55 AM Mountai
 - **To ask about, then Claude merges:** Ear Drama 10, 11, 13, 14 and its shared-instructions pull request; Archive Watch 23.
 - **Never observed:** the Mac window tool and browser wrapper since their fixes; anything on a device; the Bsky Dreams UI tests whose checks changed (they need a signed-in account and post to it); humanshaped.org after the merge.
 - **Open:** ship guard and `/fleet:ship` (package 10, second half); package 9 (old hooks and stale checkouts, GarageDoor and ACR Helper in `fleet.json`); package 11 (press pages); about 170 Human Shaped tests that match source text; Ear Drama's and Archive Watch's test cleanup.
+
+### Evening, December 22
+
+- **Merged:** Apple jobs build once per change (template 29 and all five Apple apps; each showed a main run that skipped the Mac jobs). Leftover cleanup and its wait guard. Press pages for six apps. Old session hook retired from the template (30). Template sync to every app.
+- **Final review (package 13):** the brief arrived in 1 to 2 seconds in nine folders and an unnamed launch was refused. Misses, and what happened:
+  - Sync broke four press pages: fixed, and the sync now rebuilds them (fleet 14).
+  - Brief missed older sessions, failed checks, the version line, and the model; `/fleet:upstream` was missing: fixed (fleet 15, template 31). Installed 1.0.3.
+  - GarageDoor and ACR Helper lacked the shared instructions: fixed (PR 4 in each).
+  - Skill listing targets are missed in every folder (Apple apps 53,000 to 67,000 against 40,000; others 31,000 to 72,000 against 25,000). Built-in and Anthropic skills take about 12,500, so 25,000 needs a new target. Not yet measured since GarageDoor and ACR Helper lost their duplicate copies.
+- **Never observed:** the cleanup's recording, question, session-end stop, and `/fleet:cleanup` on this Mac; `/fleet:upstream`; a new session on 1.0.3; cloud sessions; the Mac window and browser tools; anything on a device.
+- **For the owner:** restart the sessions opened before the plugin (UniversalAppTemplate, Ear Drama), and the Mac.
+- **Open:** test cleanup (Human Shaped source-text tests, Archive Watch, Ear Drama).
