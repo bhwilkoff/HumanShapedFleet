@@ -217,3 +217,11 @@ Decisions: BUILD.md. Design and build list: SYSTEM.md. State at 11:55 AM Mountai
 - **Never observed:** the cleanup's recording, question, session-end stop, and `/fleet:cleanup` on this Mac; `/fleet:upstream`; a new session on 1.0.3; cloud sessions; the Mac window and browser tools; anything on a device.
 - **For the owner:** restart the sessions opened before the plugin (UniversalAppTemplate, Ear Drama), and the Mac.
 - **Open:** test cleanup (Human Shaped source-text tests, Archive Watch, Ear Drama).
+
+### Overnight, December 23: test cleanup
+
+- **Human Shaped** (template 32): 1,980 tests, 76 deleted, 21 added. Cohort panel, paired-phone button, Zoom keep-a-copy, and dark-mode flash have no test.
+- **Archive Watch** (31): 23 of 358 test files deleted; the flaky join-code test fixed.
+- **Ear Drama** (22, then 23 and 24, every test file read): 873 net JavaScript checks, 135 Swift and Kotlin tests, and 51 Python checks removed. Nothing checks the tvOS pill overlap or Now Playing on tvOS tabs; many Swift suites run in no workflow.
+- **testproof** crashed on a deleted test file: fixed (template 33), plugin 1.0.4.
+- Every package in SYSTEM.md section 10 is built. Misses stay as listed under the final review.
