@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { attention, staleness, THRESHOLDS, versionTag, commitCount, storeLinks, upstreamSummary, storesLine, pulseLines, takesPlugins, syncLine, acceptedReport } = require("../fleet.js");
+const { attention, staleness, THRESHOLDS, versionTag, commitCount, storeLinks, upstreamSummary, storesLine, pulseLines, takesPlugins, syncLine, acceptedReport } = require("./kit.js").fleet();
 
 const now = new Date("2026-12-17T12:00:00Z");
 const daysAgo = (n) => new Date(now - n * 86400000).toISOString();
@@ -87,7 +87,7 @@ test("stale data is called stale after two days", () => {
   assert.strictEqual(staleness({}, now).stale, true);
 });
 
-const { pullSummary } = require("../fleet.js");
+const { pullSummary } = require("./kit.js").fleet();
 const pr = (over = {}) => ({ app: "a", app_name: "A", repository: "o/a", number: 1, title: "T", tier: "owner", checks: "passing", held: false, held_reason: null, awaiting_claude: false, ...over });
 test("no pull requests: nothing is waiting and raises nothing (negative control)", () => {
   const s = pullSummary({ apps: [] });
