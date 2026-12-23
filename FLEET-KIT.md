@@ -113,19 +113,16 @@ One Sonnet builder each. T is the template, F is HumanShapedFleet.
 - **DNS:** a session adds the record. The rule: "Use what is stored or an already signed-in connection." Not checked: that the WordPress.com connection reaches this domain.
 - **Words:** labels and commands only. Any welcome sentence is the owner's to write ("No AI-written lists or copy in the product").
 
-## Questions for the owner
+## The owner's answers, December 23, 2026 (these override anything above)
 
-1. **What should visitors see at fleet.humanshaped.org?**
-   - Everything the page shows today (Recommended)
-   - Everything except weekly usage
-   - Everything except usage and For you
-2. **When do other people's fleets get your changes?**
-   - After your own fleet has run them for a day without a failure (Recommended)
-   - Only when you say so
-   - At once
-3. **Should a new app copied from the template include your building notes (`docs/maintaining`, with 213 KB of your quoted prompts)?**
-   - No, they stay in the template only (Recommended)
-   - Yes, as teaching material
-4. **Who tries it before "Get your own" appears on the page?**
-   - One person you pick, after the clean-room test (Recommended)
-   - Nobody; the clean-room test is enough
+1. Visitors see everything the page shows today.
+2. Other fleets get changes after the owner's own fleet has run them for a day without a failure.
+3. "We should synthesize the lessons we have learned and the best ways to prompt for better results as teaching materials, but full prompts are likely not entirely useful except as examples for how to write prompts."
+4. "We should be building it so that it works the same way it does today, you make a copy of the template and you get all of the tools and resources that will help you to build Human Shaped Software. It doesn't come with a guarentee, but our proof that the tools work across all of these apps we've built make it so that it has been fully tested. The next app we build will be further proof."
+
+What changes:
+
+- The way in is copying the template, not an install command. A copy enables the fleet plugin through its own settings, so the guards, brief, and `/fleet:new` are there with nothing else to install. `#/yours` points at the template.
+- No outside tester gates the "Get your own" link. The clean-room test stays.
+- Package 9 also keeps `docs/maintaining`'s quoted prompts out of copies.
+- New package 14: teaching material in the template, the lessons learned and how to prompt for better results, with short example prompts, reaching every copy.
