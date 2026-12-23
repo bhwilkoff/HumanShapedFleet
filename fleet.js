@@ -8,7 +8,7 @@ const THRESHOLDS = { quietDays: 30, skillsBehind: 10, releaseGapDays: 60, staleH
 const DAY = 86400000;
 const days = (from, to) => Math.floor((to - new Date(from)) / DAY);
 const monthsAgo = (d) => (d < 45 ? plural(d, "day", "days") : plural(Math.round(d / 30), "month", "months"));
-const TZ = "America/Denver";
+const TZ = "UTC";
 const shortDay = (iso, tz = TZ) => new Date(/^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso + "T12:00:00Z" : iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: /^\d{4}-\d{2}-\d{2}$/.test(iso) ? "UTC" : tz });
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const versionLike = (s) => /^v?\d+(\.\d+)*$/.test(s || "");
@@ -657,7 +657,7 @@ function promptFor(app) {
     "If there is no open item, ask me which to do next as one multiple-choice question,",
     "recommendation first, and write my answer into the notes as the next item.",
     "If something is left that only the owner can do, write it for a person in this app's",
-    "file under handoffs/ in the HumanShapedFleet repository, in the shape its DESIGN.md gives.",
+    "file under handoffs/ in the fleet repository, in the same shape as the files already there.",
   ].join("\n");
 }
 
@@ -1556,7 +1556,7 @@ if (typeof document !== "undefined") (function () {
     const apps = (data.apps || []).filter((a) => a.kind === "app" && a.active !== false);
     return h("div", {},
       h("h2", { text: `Rollouts (${list.filter((r) => r.state === "open").length} open)` }),
-      list.length ? h("p", { class: "muted small" }, "A rollout is one change for every app. A box is done when that app's own pull request has merged. ", link(`https://github.com/${data.fleet_repository || "bhwilkoff/HumanShapedFleet"}/blob/main/ROLLOUTS.md`, "How rollouts work")) : h("p", { class: "muted", text: "No rollouts yet." }),
+      list.length ? h("p", { class: "muted small" }, "A rollout is one change for every app. A box is done when that app's own pull request has merged. ", data.fleet_repository ? link(`https://github.com/${data.fleet_repository}/blob/main/ROLLOUTS.md`, "How rollouts work") : null) : h("p", { class: "muted", text: "No rollouts yet." }),
       list.length ? h("div", { class: "tablewrap" }, h("table", { class: "surf rollouts" },
         h("thead", {}, h("tr", {}, h("th", { scope: "col", text: "App" }), list.map((r) => h("th", { scope: "col" }, link(r.url, `#${r.number}`), h("div", { class: "small muted rtitle", text: `${r.title}${r.state === "closed" ? " (closed)" : ""}` }))))),
         h("tbody", {}, apps.map((a) => h("tr", {}, h("th", { scope: "row" }, link(`#/app/${a.id}`, a.name)),
@@ -1617,7 +1617,7 @@ if (typeof document !== "undefined") (function () {
     if (st.stale) {
       box.append(h("div", { class: "banner warn" },
         st.hours == null ? "This data has no collection time. " : `Collected ${st.days >= 2 ? plural(st.days, "day", "days") : plural(st.hours, "hour", "hours")} ago; the schedule may have stopped. `,
-        link("https://github.com/bhwilkoff/HumanShapedFleet/actions/workflows/collect.yml", "See the runs")));
+        data.fleet_repository ? link(`https://github.com/${data.fleet_repository}/actions/workflows/collect.yml`, "See the runs") : null));
     }
     const whole = (data.errors || []).filter((e) => !data.apps.some((a) => a.id === e.app));
     if (whole.length) box.append(h("div", { class: "banner warn", text: `Could not read: ${whole.map((e) => `${e.source} (${e.message})`).join("; ")}` }));
@@ -1628,19 +1628,21 @@ if (typeof document !== "undefined") (function () {
     if (!data) return;
     const r = parseHash();
     tabs(r.view);
-    let title = "hsFleet", body;
+    const brand = data.name || "Fleet";
+    header();
+    let title = brand, body;
     try {
       weekLine(!(r.view === "fleet" && !r.app && location.hash !== "#/for-you"));
       usageLine();
       if (r.app) {
         body = detail(r.app);
-        title = `${(data.apps.find((a) => a.id === r.app) || {}).name || "App"} - hsFleet`;
-      } else if (r.view === "fleet" && /^#\/for-you$/.test(location.hash)) { body = viewForYou(); title = "For you - hsFleet"; }
+        title = `${(data.apps.find((a) => a.id === r.app) || {}).name || "App"} - ${brand}`;
+      } else if (r.view === "fleet" && /^#\/for-you$/.test(location.hash)) { body = viewForYou(); title = `For you - ${brand}`; }
       else if (r.view === "fleet") body = viewFleet();
-      else if (r.view === "work") { body = viewWork(r.arg); title = "Agent work - hsFleet"; }
-      else if (r.view === "apps") { body = viewApps(); title = "Apps - hsFleet"; }
-      else if (r.view === "prs") { body = viewPrs(); title = "Pull requests - hsFleet"; }
-      else if (r.view === "template") { body = viewTemplate(); title = "Template - hsFleet"; }
+      else if (r.view === "work") { body = viewWork(r.arg); title = `Agent work - ${brand}`; }
+      else if (r.view === "apps") { body = viewApps(); title = `Apps - ${brand}`; }
+      else if (r.view === "prs") { body = viewPrs(); title = `Pull requests - ${brand}`; }
+      else if (r.view === "template") { body = viewTemplate(); title = `Template - ${brand}`; }
       else body = h("div", {}, h("h1", { text: "Not found" }), h("p", {}, "There is no page at that address. ", link("#/", "Go to Fleet")));
       main.replaceChildren(banners(), body);
     } catch (e) {
@@ -1649,6 +1651,13 @@ if (typeof document !== "undefined") (function () {
     }
     document.title = title;
     window.scrollTo(0, 0);
+  }
+
+  /* The fleet's name and source, from its own data. */
+  function header() {
+    const name = document.querySelector(".brand"), source = document.querySelector(".foot a");
+    if (name) name.textContent = data.name || "Fleet";
+    if (source && data.fleet_repository) source.href = `https://github.com/${data.fleet_repository}`;
   }
 
   async function loadUsage() {

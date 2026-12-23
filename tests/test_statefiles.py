@@ -15,6 +15,7 @@ def fx(name):
 
 
 def read(files, **kw):
+    kw.setdefault("owner_words", ["Ben", "you", "the owner"])      # as this fleet's fleet.json names them
     return sf.read_app(files, "o/r", "abc123", **kw)
 
 

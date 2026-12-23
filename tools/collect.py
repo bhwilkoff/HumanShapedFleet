@@ -7,7 +7,7 @@ blanks the rest. Standard library only.
 
   python3 tools/collect.py                 # collect and write data/fleet.json
   python3 tools/collect.py --dry-run       # collect, print a summary, write nothing
-  python3 tools/collect.py --only archive-watch,ear-drama
+  python3 tools/collect.py --only first-app,second-app
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(os.environ.get("FLEET_ROOT") or Path(__file__).resolve().parent.parent).resolve()   # the data
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tiers  # noqa: E402
 import handoffs
@@ -44,6 +44,7 @@ OUT = ROOT / "data" / "fleet.json"
 API = "https://api.github.com"
 SYNC_LIST_CAP = 80
 LIST_CAP = 400
+PR_CAP = 30          # open pull requests read in detail, per repository
 
 
 def now() -> dt.datetime:
@@ -140,11 +141,15 @@ def settings_before_after(gh: GitHub, repo: str, pr: dict, files: list[dict]) ->
         return None
 
 
-def src_pulls(gh: GitHub, repo: str, is_template: bool, t: dt.datetime, guards_by_owner: bool = False) -> list[dict]:
-    """Every open pull request in one repository, with its tier from the files it changes."""
+def src_pulls(gh: GitHub, repo: str, is_template: bool, t: dt.datetime, guards_by_owner: bool = False,
+              capped: list[int] | None = None) -> list[dict]:
+    """The newest PR_CAP open pull requests in one repository, each with its tier from the files
+    it changes. When there are more, their number goes into `capped`."""
     rows = gh.get(f"/repos/{repo}/pulls", {"state": "open", "per_page": 100})
+    if len(rows) > PR_CAP and capped is not None:
+        capped.append(len(rows))
     out = []
-    for pr in rows:
+    for pr in rows[:PR_CAP]:
         n = pr["number"]
         files = gh.get(f"/repos/{repo}/pulls/{n}/files", {"per_page": 100})
         truncated = len(files) >= 100
@@ -1075,9 +1080,15 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
             a["github"] = isolated(errors, e["id"], "github", lambda: src_github(gh, e, t))
             if e["repository"] not in seen_repos:
                 seen_repos.add(e["repository"])
+                capped: list[int] = []
                 got = isolated(errors, e["id"], "pull requests", lambda: src_pulls(
-                    gh, e["repository"], e["repository"] == manifest["template"], t, bool(e.get("guards_by_owner"))))
-                if got is not None:
+                    gh, e["repository"], e["repository"] == manifest["template"], t, bool(e.get("guards_by_owner")),
+                    capped))
+                if capped:
+                    many = f"{capped[0]} or more" if capped[0] >= 100 else str(capped[0])
+                    errors.append({"source": "pull requests", "app": e["id"],
+                                   "message": f"only the newest {PR_CAP} of {many} open pull requests were read"})
+                elif got is not None:     # a capped list cannot say that a pull request is closed
                     pulls_read.add(e["repository"])
                 for row in got or []:
                     row["app"] = e["id"]
@@ -1178,6 +1189,7 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
             "upkeep": upkeep, "fleet": fleet, "rollouts": rollout_list or [], "fleet_repository": fleet_repo,
             "digest": latest_digest(root, fleet_repo) if fleet_repo else None,
             "accepted": manifest.get("accepted", []), "owner_words": owner_words,
+            **({"name": manifest["name"]} if manifest.get("name") else {}),
             "standard_columns": [{"key": k, "name": n} for k, n in standards.COLUMNS],
             "handoff_series": handoffs.load_series(root, errors)}
 

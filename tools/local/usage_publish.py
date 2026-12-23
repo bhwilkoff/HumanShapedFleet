@@ -4,16 +4,21 @@
 Run by a Claude Code SessionEnd hook on the owner's Mac. Reads the local
 reading saved by usage_capture.py and, when it is newer than the published
 one by at least one point or a new week, appends it to data/usage.json in
-bhwilkoff/HumanShapedFleet through GitHub's API (the `gh` sign-in already on
+the fleet repository (fleet.json "fleet_repository") through GitHub's API (the `gh` sign-in already on
 this Mac; no token is read or stored here). Keeps the last 400 readings.
 Silent and never blocks a session: any failure exits 0.
 """
 import base64, json, os, subprocess, sys
+from pathlib import Path
 
 LOCAL = os.path.expanduser("~/.humanshaped/fleet/usage-latest.json")
-REPO = "bhwilkoff/HumanShapedFleet"
 PATH = "data/usage.json"
 KEEP = 400
+
+
+def repository():
+    root = Path(os.environ.get("FLEET_ROOT") or Path(__file__).resolve().parents[2])
+    return json.loads((root / "fleet.json").read_text()).get("fleet_repository")
 
 
 def worth_publishing(last, new):
@@ -37,7 +42,10 @@ def gh(*args, stdin=None):
 def main():
     try:
         new = json.load(open(LOCAL))
-        r = gh(f"repos/{REPO}/contents/{PATH}")
+        repo = repository()
+        if not repo:
+            return
+        r = gh(f"repos/{repo}/contents/{PATH}")
         sha, history = None, []
         if r.returncode == 0:
             body = json.loads(r.stdout)
@@ -50,7 +58,7 @@ def main():
         payload = {"message": "Usage reading\n\nPublished by the owner's session-end hook (tools/local/usage_publish.py).", "content": base64.b64encode(doc.encode()).decode()}
         if sha:
             payload["sha"] = sha
-        gh("-X", "PUT", f"repos/{REPO}/contents/{PATH}", "--input", "-", stdin=json.dumps(payload))
+        gh("-X", "PUT", f"repos/{repo}/contents/{PATH}", "--input", "-", stdin=json.dumps(payload))
     except Exception:
         pass
 

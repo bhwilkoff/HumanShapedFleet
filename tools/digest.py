@@ -11,6 +11,7 @@ issue; sending a message needs the owner's yes.
 from __future__ import annotations
 
 import argparse
+import os
 import datetime as dt
 import json
 import subprocess
@@ -18,7 +19,10 @@ import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(os.environ.get("FLEET_ROOT") or Path(__file__).resolve().parent.parent).resolve()   # the data
+# The page's own rules (fleet.js) sit beside the tools: at the root, or in page/ in the template's kit.
+PAGE = Path(__file__).resolve().parent.parent
+PAGE = PAGE / "page" if (PAGE / "page" / "fleet.js").is_file() else PAGE
 TIERS = [("automatic", "Automatic"), ("claude", "Claude reviews"), ("owner", "Ask first")]
 SHOW = 8
 
@@ -66,7 +70,7 @@ def needs_you(data_path: Path) -> list[dict] | None:
               "const n=f.needsYou(d,new Date(d.collected_at));"
               "console.log(JSON.stringify(n.rows.flatMap(r=>r.items.map(i=>({app:r.name,text:i.text,source:i.source,verified:i.verified||null,dated:i.dated||null})))));")
     try:
-        r = subprocess.run(["node", "-e", script, str(data_path)], capture_output=True, text=True, timeout=60, cwd=ROOT)
+        r = subprocess.run(["node", "-e", script, str(data_path)], capture_output=True, text=True, timeout=60, cwd=PAGE)
         return json.loads(r.stdout) if r.returncode == 0 else None
     except Exception:
         return None
@@ -207,11 +211,11 @@ def main(argv=None) -> int:
     data = json.loads(data_path.read_text())
     usage_path = ROOT / "data" / "usage.json"
     usage = json.loads(usage_path.read_text()) if usage_path.exists() else None
-    tz = ZoneInfo((data.get("week_config") or {}).get("time_zone", "America/Denver"))
+    tz = ZoneInfo((data.get("week_config") or {}).get("time_zone", "UTC"))
     now = dt.datetime.now(dt.timezone.utc)
     name, start, end = week_window(args.week, now, tz)
     text = build(data, usage, name, start, end, tz, needs_you(data_path), git_count(start, end),
-                 data.get("fleet_repository") or "bhwilkoff/HumanShapedFleet")
+                 data.get("fleet_repository") or os.environ.get("GITHUB_REPOSITORY", ""))
     if args.stdout:
         print(text)
         return 0
