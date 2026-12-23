@@ -791,5 +791,6 @@
       "reason": "Kept for the app's own bundle id, certificate and key ids, workflow names, launch hooks, aw_* intent extras, and docs/TV-DESIGN.md paths, which the template versions lack (bhwilkoff/Archive-Watch#10)."
     }
   ],
-  "fleet_repository": "bhwilkoff/HumanShapedFleet"
+  "fleet_repository": "bhwilkoff/HumanShapedFleet",
+  "publish_usage": true
 }
