@@ -2,18 +2,16 @@
 
 The owner, December 17, 2026: "I want the fleet to run by itself and allow me to understand a global view of how all of the apps are doing and what needs to be done on each one next." DESIGN.md is the design and the owner's decisions; this is how it is built.
 
-The page is static and public: `https://bhwilkoff.github.io/HumanShapedFleet/`. A scheduled workflow collects the facts twice a day (6:17 AM and 6:17 PM UTC) and publishes it. Five views, one `VIEWS` list in `fleet.js`:
+The page is static and public: `https://bhwilkoff.github.io/HumanShapedFleet/`. A scheduled workflow collects the facts twice a day (6:17 AM and 6:17 PM UTC) and publishes it. Five views, one `VIEWS` list in `fleet.js` (DESIGN.md section 0 is the current design):
 
-- **Now** (`#/`): Needs you, Next for each app in due order with its rule printed, five weekly bars, and Copy prompt; Agent work this week; Worth watching.
+- **Fleet** (`#/`): a summary line, For you hand-off cards grouped by Decide, Review, Do by hand, and Write, a grid with one row per app and one column per standard, and Next for each app with Copy prompt.
 - **Agent work** (`#/work`, `#/work/2026-12-09`): every session, pull request, loop tick, and scheduled run, one week at a time.
-- **Apps** (`#/apps`, `#/app/ear-drama`): one page per app with all its next items, unverified notes, Features to consider, five weeks of work, and facts.
+- **Apps** (`#/apps`, `#/app/ear-drama`): one page per app with its hand-offs, standards, next items, features to consider, five weeks of work, and facts.
 - **Pull requests** (`#/prs`) and **Template** (`#/template`): drift, upstream candidates, and Accepted on purpose.
 
-Every line on the page is quoted from an app's own file, taken from GitHub or Pulse, or counted. Fixed sentences are written once in `fleet.js`.
+Facts are counted or taken from GitHub, a store, or Pulse. Anything the owner is asked to do is a hand-off an agent wrote in `handoffs/<app id>.json`. Fixed sentences are written once in `fleet.js`.
 
-## Needs you is verified
-
-An item appears under Needs you only when it is confirmed: a live fact (a held or owner-tier pull request, a fresh Pulse decide item) or a note in the app's own files carrying `Verified: YYYY-MM-DD` from the last 14 days. Every other waiting-on-the-owner line is counted as an unverified note on the app's page, and the copied prompt asks a session to check each such note against reality and date what is still true. A failing workflow goes to Next, not Needs you, because the collector cannot tell whether it needs a person.
+## Copy prompt
 
 **Copy prompt carries no status.** It is one fixed text (`promptFor` in `fleet.js`), the same for every app but for the name. It sends the session to its own brief, read from the repository at that moment, and to a fetch and the app's notes where there is no brief. What the page shows was true when it was collected, and it says when that was; it is for reading, not for starting work from.
 
