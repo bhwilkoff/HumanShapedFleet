@@ -94,6 +94,14 @@ class Live(unittest.TestCase):
         self.assertEqual(lines[0], "- Ship the search screen (hand-off, read 2026-12-18)")
         self.assertNotIn("Committed item.", "\n".join(lines))
 
+    def test_the_all_apps_brief_also_drops_retired_notes(self):
+        doc = {"app": "demo", "checked_on": "2026-12-18", "for_you": [], "next": None,
+               "retired": [{"was": "Committed item.", "reason": "Done.", "on": "2026-12-18"}]}
+        (self.root / "handoffs" / "demo.json").write_text(json.dumps(doc))
+        self.git("update-ref", "refs/remotes/origin/main", "HEAD")
+        with mock.patch.object(live, "checkout_of", lambda app: self.clone):
+            self.assertEqual(live.all_brief(DATA, 0, True), ["- Demo: no next item listed"])
+
     def test_state_is_read_at_the_ref_not_from_the_working_tree(self):
         self.write("Uncommitted item.", commit=False)
         self.assertTrue(self.brief(offline=True)[0].startswith("- Committed item."))

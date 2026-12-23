@@ -280,9 +280,10 @@ def all_brief(data: dict, budget: float, offline: bool) -> list[str]:
             out.append(f"- {app['name']}: no local checkout")
             continue
         found = notes(app, clone, f"origin/{app.get('branch', 'main')}", owner_words)
-        state = found["candidates"]
+        state = [n.removeprefix("- ") for n in next_lines(app["id"])] + [
+            c["text"] for c in handoffs.still_current(found["candidates"], handoffs.retired_notes(ROOT, app["id"]))]
         nothing = "not read in time" if found["unread"] else "no next item listed"
-        out.append(f"- {app['name']}: {state[0]['text'][:110] if state else nothing}")
+        out.append(f"- {app['name']}: {state[0][:110] if state else nothing}")
     return out
 
 
