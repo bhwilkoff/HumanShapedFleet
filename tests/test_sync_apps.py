@@ -268,6 +268,47 @@ class Apply(Base):
         self.assertIn("Left alone because the app changed them: `docs/c.md`", body)
 
 
+FAKE_PRESS = """from pathlib import Path
+root = Path(__file__).resolve().parent.parent
+(root / "press/index.html").write_text("built from " + (root / "docs/templates/press/page.html").read_text())
+"""
+
+
+class PressPageSync(Base):
+    def setUp(self):
+        super().setUp()
+        app = self.dir / "seed"
+        g(self.dir, "clone", "-q", str(self.origin), str(app))
+        for root in (self.t, app):
+            write(root, "docs/templates/press/page.html", "skeleton v1\n")
+            write(root, "tools/press_page.py", FAKE_PRESS)
+        write(app, "press/_press.json", "{}")
+        write(app, "press/index.html", "built from skeleton v1\n")
+        commit(self.t, "press v1")
+        commit(app, "press v1")
+        g(app, "push", "-q", "origin", "main")
+
+    def test_a_changed_skeleton_brings_the_rebuilt_page_and_still_merges_itself(self):
+        write(self.t, "docs/templates/press/page.html", "skeleton v2\n")
+        commit(self.t, "the template changes the press skeleton")
+        template = sync_apps.Template(self.t)
+        work = self.dir / "work"
+        sync_apps.clone(str(self.origin), work, "main")
+        plan = sync_apps.plan_app(template, work, "x")
+        self.assertEqual(sync_apps.apply_plan(template, plan, "o/app", "main", work, "2026-12-22", gh=None)["action"], "pushed")
+        self.assertEqual(g(self.origin, "show", "fleet/template-sync:press/index.html"), "built from skeleton v2\n")
+        diff = g(self.origin, "diff", "--name-only", "main", "fleet/template-sync").split()
+        ok, why = sync_apps.merge_verdict(pr(files=[{"path": p} for p in diff]), True)
+        self.assertTrue(ok, why)
+
+    def test_the_built_page_is_automatic_only_with_its_source_from_the_sync(self):  # negative control
+        both = ["press/index.html", "docs/templates/press/page.html"]
+        self.assertEqual(tiers.tier_for(both, "workflow", False)[0], tiers.AUTOMATIC)
+        for files, kind, is_template in ((["press/index.html", "docs/a.md"], "workflow", False), (both, "agent", False),
+                                         (both, "workflow", True), (both + ["press/_owner.md"], "workflow", False)):
+            self.assertEqual(tiers.tier_for(files, kind, is_template)[0], tiers.OWNER, (files, kind, is_template))
+
+
 class RenamedFiles(unittest.TestCase):
     def test_an_app_file_renamed_into_docs_never_merges_itself(self):
         def api(path, gh=None, **kw):
@@ -398,7 +439,7 @@ def rest_routes(prs, workflows=2):
                                                  for c in p["comments"]]
         roll = p["statusCheckRollup"]
         r[f"repos/o/app/commits/abc/check-runs"] = {"check_runs": [
-            {"status": c["status"].lower(), "conclusion": c["conclusion"].lower()} for c in roll if c["__typename"] == "CheckRun"]}
+            {"name": c.get("name"), "status": c["status"].lower(), "conclusion": c["conclusion"].lower()} for c in roll if c["__typename"] == "CheckRun"]}
         r[f"repos/o/app/commits/abc/status"] = {"statuses": [
             {"state": c["state"].lower()} for c in roll if c["__typename"] == "StatusContext"]}
         r[base + "/commits"] = [{"commit": {"committer": {"date": c.get("committedDate")}}} for c in p.get("commits", [])]
@@ -498,6 +539,14 @@ class MergeReady(Base):
         self.assertIn("DELETE repos/o/app/git/refs/heads/fleet/template-sync", log)
         self.assertNotIn("auto", log)
         self.assertIn("merged", lines[0])
+
+    def test_a_failed_check_is_named_with_the_link_even_when_the_tier_would_also_stop_it(self):
+        bad = [{"__typename": "CheckRun", "status": "COMPLETED", "conclusion": "FAILURE", "name": "Press page"}]
+        for files in (GOOD_FILES, [{"path": "js/app.js"}]):
+            code, lines, log = self.run_merge([pr(statusCheckRollup=bad, files=files)])
+            self.assertIn("App #7: FAILED CHECK (Press page), left open", lines[0])
+            self.assertIn("https://github.com/o/app/pull/7", lines[0])
+            self.assertNotIn("/merge", log)
 
     def test_a_moved_base_branch_is_tried_once_more(self):
         sync_apps.RACE_PAUSE = 0

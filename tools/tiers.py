@@ -24,6 +24,10 @@ SHARED_FOLDERS = (
 )
 SHARED_FILES = ("AGENTS.md", "CLAUDE.md", "GEMINI.md", ".template-version")
 
+# A page built from shared files, and the files it is built from. A sync that changes a
+# source has to rebuild the page with it, or the app's own check fails.
+BUILT_FILES = {"press/index.html": ("docs/templates/press/page.html", "tools/press_page.py")}
+
 # Even inside a shared folder, a path that mentions any of these is the
 # owner's: credentials, signing, store setup, settings, and the files that
 # decide who may merge.
@@ -157,6 +161,8 @@ def tier_for(files: list[str], kind: str, is_template: bool, truncated: bool = F
     keys = settings_keys(settings) if SETTINGS_FILE in files else None
     for f in files:
         if is_shared(f):
+            continue
+        if kind == "workflow" and not is_template and any(s in files for s in BUILT_FILES.get(f, ())):
             continue
         if f == SETTINGS_FILE:
             if keys is None:

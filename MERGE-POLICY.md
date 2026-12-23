@@ -25,6 +25,8 @@ Nothing else is shared: app source, project and build files, store metadata, and
 
 Even inside those folders, a path that contains any of these marks is ask-first: `.env`, `secret`, `credential`, `keychain`, `token`, `password`, `entitlements`, `.p8`, `.p12`, `.pem`, `.mobileprovision`, `fastlane`, `settings.json`, `settings.local`, `approvals.yml`, `codeowners`, `/hooks/`, and `/classifiers/`. These are the files that hold keys, signing, store setup, settings, and the rules about who may merge. A renamed file counts under its old path and its new one.
 
+**One built page.** `press/index.html` is built from the app's own facts and words and two shared files, `docs/templates/press/page.html` and `tools/press_page.py`. When the sync changes either one, it rebuilds the page with the app's own script in the same pull request. That page counts with the shared files only in a pull request a fleet workflow or the sync branch opened into an app, that also changes one of those two files. The app's "Press page" check confirms the page is exactly what builds. In any other pull request it is ask-first.
+
 ## Guard files
 
 The owner, December 22, 2026, allowed the fleet to carry safety hooks, fixed-model agents, and shared instructions after a Claude review. Permission settings stay the owner's decision. Three kinds of change are therefore Claude's to review, and nothing merges them unread:
@@ -43,7 +45,7 @@ Shared instructions are ordinary shared files: a Claude session reads the change
 
 A reviewer, a person or a Claude session, reads the diff and the list of changed files, nothing more, and answers each question in order. One "no" on a question that must be yes, or one "yes" on a question that must be no, holds the pull request.
 
-1. Does the list of changed files stay inside the shared list and the guard files above? It must. Any other file makes the pull request ask-first, so hold it.
+1. Does the list of changed files stay inside the shared list, the built page, and the guard files above? It must. Any other file makes the pull request ask-first, so hold it.
 2. Did the review queue list it? A reviewer handles only the Claude tier; automatic ones merge themselves and ask-first ones are never merged by this review.
 3. Do the checks pass? They must. If they fail, hold it with the failing check's name. If they are still running, leave it for the next review.
 4. Is the diff under 1,500 changed lines? It must be. A larger one cannot be read cheaply, so hold it and say it was too large.

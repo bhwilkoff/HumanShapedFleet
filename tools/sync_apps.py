@@ -281,13 +281,15 @@ def compare_link(template_repo: str, old: str | None, new: str) -> str:
     return f"{base}/compare/{old}...{new}" if old else f"{base}/commit/{new}"
 
 
-def pr_body(template_repo: str, plan: dict, old_commit: str | None) -> str:
+def pr_body(template_repo: str, plan: dict, old_commit: str | None, rebuilt: bool = False) -> str:
     lines = [f"The template's shared files that this app is behind on, as of template commit "
              f"[{plan['template_commit'][:9]}]({compare_link(template_repo, old_commit, plan['template_commit'])})"
              + (f" (previous sync {old_commit[:9]})." if old_commit else ".")]
     lines += ["", f"{len(plan['files'])} file{'s' if len(plan['files']) != 1 else ''}:", ""]
     for f in plan["files"]:
         lines.append(f"- `{f['path']}`: {f['reason']}")
+    if rebuilt:
+        lines += ["", "`press/index.html` is rebuilt from these by the app's own `tools/press_page.py`."]
     if plan["edited"]:
         lines += ["", f"Left alone because the app changed them: {', '.join('`' + p + '`' for p in plan['edited'][:20])}"
                   + (f" and {len(plan['edited']) - 20} more." if len(plan["edited"]) > 20 else ".")]
@@ -313,6 +315,22 @@ def ours(work: Path, base: str, branch_ref: str) -> bool:
     return all(f"{TRAILER}:" in c for c in commits)
 
 
+def rebuild_press(work: Path, written: list[str]) -> tuple[bool, str]:
+    """Rebuild the app's press page with its own script when the sync wrote a file the page
+    is built from. Returns whether the page changed, and what the script said if it failed."""
+    page = "press/index.html"
+    if not any(p in written for p in tiers.BUILT_FILES[page]):
+        return False, ""
+    if not ((work / "press/_press.json").is_file() and (work / "tools/press_page.py").is_file()):
+        return False, ""
+    r = subprocess.run([sys.executable, "tools/press_page.py"], cwd=work, capture_output=True, text=True, timeout=300)
+    problem = "" if r.returncode == 0 else clip(r.stderr or r.stdout or f"exit {r.returncode}", 300)
+    if not git(work, "status", "--porcelain", "--", page).strip():
+        return False, problem
+    git(work, "add", "--", page)
+    return True, problem
+
+
 def apply_plan(template: Template, plan: dict, repo: str, branch: str, work: Path, today: str,
                push: bool = True, gh: str | None = "gh") -> dict:
     """Write the plan into a clone of the app and push the branch. Returns what happened."""
@@ -331,7 +349,9 @@ def apply_plan(template: Template, plan: dict, repo: str, branch: str, work: Pat
         dest.write_bytes(template.read(f["path"]))
         dest.chmod(0o755 if template.modes.get(f["path"]) == "100755" else 0o644)
     (work / STAMP).write_text(stamp_text(template, len(plan["files"]), today))
-    git(work, "add", "--", STAMP, *[f["path"] for f in plan["files"]])
+    written = [f["path"] for f in plan["files"]]
+    git(work, "add", "--", STAMP, *written)
+    rebuilt, press_problem = rebuild_press(work, written)
     if not git(work, "status", "--porcelain").strip():
         return {"action": "nothing", "why": "the branch already matches"}
     msg = (f"{TITLE}: {len(plan['files'])} shared file{'s' if len(plan['files']) != 1 else ''} from the template\n\n"
@@ -341,13 +361,14 @@ def apply_plan(template: Template, plan: dict, repo: str, branch: str, work: Pat
     if lease and git(work, "rev-parse", "HEAD^{tree}").strip() == git(work, "rev-parse", f"origin/{BRANCH}^{{tree}}").strip() \
             and git(work, "rev-parse", f"origin/{BRANCH}~1", check=False).strip() == git(work, "rev-parse", f"origin/{branch}").strip():
         return {"action": "nothing", "why": "the branch already holds exactly this"}
+    note = {"press_problem": press_problem} if press_problem else {}
     if not push:
-        return {"action": "prepared"}
+        return {"action": "prepared", **note}
     git(work, "push", "--quiet", *([f"--force-with-lease={BRANCH}:{lease}"] if lease else []), "origin", BRANCH)
-    result = {"action": "pushed"}
+    result = {"action": "pushed", **note}
     if not gh:
         return result
-    body = pr_body(TEMPLATE_REPO[0], plan, old)
+    body = pr_body(TEMPLATE_REPO[0], plan, old, rebuilt)
     owner = repo.split("/")[0]
     prs = ghrest.api(f"repos/{repo}/pulls?head={owner}:{BRANCH}&state=open&per_page=10", gh=gh) or []
     if prs:
@@ -436,6 +457,11 @@ def merge_verdict(pr: dict, repo_has_checks: bool, now: dt.datetime | None = Non
     return True, "every check finished and passed"
 
 
+def failed_checks(rollup: list[dict]) -> list[str]:
+    """The names of the checks that failed."""
+    return sorted({c.get("name") or "a check with no name" for c in rollup or [] if check_rollup([c]) == "failing"})
+
+
 def read_pull(repo: str, number: int, gh: str) -> dict:
     """One pull request in the shape merge_verdict reads, from REST calls only."""
     base = f"repos/{repo}/pulls/{number}"
@@ -453,8 +479,8 @@ def read_pull(repo: str, number: int, gh: str) -> dict:
         "isDraft": bool(pr.get("draft")),
         "isCrossRepository": head_repo != (pr["base"].get("repo") or {}).get("full_name"),
         "files": [{"path": p} for p in tiers.changed_paths(files)],
-        "statusCheckRollup": [{"__typename": "CheckRun", "status": r.get("status"), "conclusion": r.get("conclusion")} for r in runs]
-                             + [{"__typename": "StatusContext", "state": s.get("state")} for s in statuses],
+        "statusCheckRollup": [{"__typename": "CheckRun", "name": r.get("name"), "status": r.get("status"), "conclusion": r.get("conclusion")} for r in runs]
+                             + [{"__typename": "StatusContext", "name": s.get("context"), "state": s.get("state")} for s in statuses],
         "comments": [{"authorAssociation": c.get("author_association"), "body": c.get("body")} for c in comments],
         "commits": [{"committedDate": ((c.get("commit") or {}).get("committer") or {}).get("date")} for c in commits],
         "head_ref": pr["head"]["ref"],
@@ -482,6 +508,11 @@ def merge_ready(entries: list[dict], gh: str, out=print) -> int:
                 n = item["number"]
                 pr = read_pull(repo, n, gh)
                 ok, why = merge_verdict(pr, has_checks)
+                failed = failed_checks(pr["statusCheckRollup"])
+                if failed:
+                    also = "" if why == "a check failed" else f", and {why}"
+                    out(f"{e['name']} #{n}: FAILED CHECK ({', '.join(failed)}), left open{also}: {pr['url']}")
+                    continue
                 if not ok:
                     out(f"{e['name']} #{n}: left open, {why}")
                     continue
@@ -579,6 +610,8 @@ def main(argv: list[str] | None = None) -> int:
                 res = apply_plan(template, plan, e["repository"], e["branch"], work, today, gh=gh)
                 print(f"  -> {res['action']}" + (f": {res['why']}" if res.get("why") else "")
                       + (f"; pull request {res['url']} {res['pr_action']}" if res.get("pr") else ""))
+                if res.get("press_problem"):
+                    print(f"  -> press page: {res['press_problem']}")
             except Exception as ex:  # one app never stops the rest
                 code = 1
                 print(f"{e['name']}: could not sync: {ex}", file=sys.stderr)
