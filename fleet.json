@@ -793,5 +793,6 @@
   ],
   "fleet_repository": "bhwilkoff/HumanShapedFleet",
   "publish_usage": true,
-  "auto_merge_syncs": true
+  "auto_merge_syncs": true,
+  "template_ref": "main"
 }
