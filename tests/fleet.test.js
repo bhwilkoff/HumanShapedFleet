@@ -67,7 +67,8 @@ test("the prompt sends a session to the live repository, with or without a brief
 test("every Copy prompt button copies that one text", () => {
   const js = require("node:fs").readFileSync(require("node:path").join(require("./kit.js").page, "fleet.js"), "utf8");
   assert.deepStrictEqual(js.match(/clipboard\.writeText\([^)]*\)/g), ["clipboard.writeText(text)"]);
-  assert.deepStrictEqual(js.match(/const text = [^;]*;(?=\s*try \{\s*await navigator\.clipboard)/g), ["const text = promptFor(app);"]);
+  // One writer; the prompt button gives it the fixed prompt, and the only other one gives it a kit command.
+  assert.deepStrictEqual(js.match(/copyText\("[^"]*", \(\) => [^,]*, /g), ['copyText("Copy prompt", () => promptFor(app), ', 'copyText("Copy", () => s.command, ']);
 });
 test("the due order: days plus waiting, owner-only items change nothing", () => {
   const old = app({ id: "o", name: "Old", work: { last_agent_work: daysAgo(24), weeks: [] } });

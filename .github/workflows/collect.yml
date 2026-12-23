@@ -38,4 +38,5 @@ jobs:
           node --test tests/*.test.js
   fleet:
     needs: test
+    if: ${{ !cancelled() }}   # a red test still publishes the page; the run stays red
     uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-fleet.yml@main
