@@ -110,7 +110,9 @@ def version_lines(app: dict, clone: Path, ref: str) -> list[str]:
     source = git(clone, "show", f"{ref}:{app['version_file']}")
     m = re.search(r"^\s*MARKETING_VERSION\s*=\s*(\S+)", source or "", re.M)
     here = pathway.number(m[1]) if m else None
-    if here and here != version:
+    if not here:
+        return [f"- Version path (collected {said}; the version here was not read): {line}"]
+    if here != version:
         return [f"- Version path: {here} is here; the collection of {said} saw {line}"]
     return [f"- Version path (collected {said}): {line}"]
 

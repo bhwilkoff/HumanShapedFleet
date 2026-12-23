@@ -120,6 +120,8 @@ class Live(unittest.TestCase):
         app = {**APP, "version_file": "V.xcconfig"}
         text = "\n".join(live.app_brief(app, DATA, self.clone, "HEAD", 2.5, True))
         self.assertIn("Version path (collected Dec 22, 4:10 PM): 1.3.13: built; not yet seen on iPhone.", text)
+        unread = "\n".join(live.app_brief({**app, "version_file": "gone"}, DATA, self.clone, "HEAD", 2.5, True))
+        self.assertIn("the version here was not read", unread)
         self.collected("1.3.12")
         text = "\n".join(live.app_brief(app, DATA, self.clone, "HEAD", 2.5, True))
         self.assertIn("1.3.13 is here; the collection of Dec 22, 4:10 PM saw 1.3.12: built", text)
