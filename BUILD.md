@@ -21,6 +21,7 @@ Decisions are the owner's, by multiple choice on December 22. A session resuming
 - **Claude merges everything.** The owner never merges by hand. Where a change needs their decision, a session asks it as a question and then merges. MERGE-POLICY.md calls that tier "Ask first", and "Ear Drama only through pull requests" reads the same way.
 
 - **Apple runners (December 22, 2026):** current public Xcode everywhere, set in one shared workflow (`xcode-27`, never a beta); every app re-runs never-started jobs and builds Apple only when Apple files change. GitHub failed to provide a Mac to about 56% of Xcode 27 jobs and 39% of Xcode 26 jobs that day. Owned in the template: `docs/maintaining/REUSABLE-WORKFLOWS.md`, which also lists the media jobs that keep other runners.
+- **Once per change (December 22, 2026):** macOS jobs build on the pull request and are not repeated on main after the merge; direct pushes, unpassed checks, and doubt still build. Pending: UniversalAppTemplate#29 waits for a GitHub Mac runner; merge it first, then open and merge the `apple-once-per-change` branches in Archive-Watch, Ear-Drama, Tidbits-Trivia, Bsky-Dreams, and CentMemo, and confirm one main run skips the Mac jobs.
 
 ## Waves
 
