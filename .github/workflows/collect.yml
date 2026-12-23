@@ -18,7 +18,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run the tests
         run: |
           python3 -m unittest discover -s tests
@@ -78,14 +78,16 @@ jobs:
       - name: Fail only when nothing could be collected
         if: steps.collect.outputs.code != '0'
         run: exit 1
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - name: Assemble the page
         run: |
           mkdir _site
           cp index.html fleet.js fleet.css _site/
           cp -r data _site/data
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
+          # v5 leaves dotfiles out unless asked; v3 published them (.well-known/, .nojekyll).
+          include-hidden-files: true
           path: _site
     outputs:
       ok: "true"
@@ -101,4 +103,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
