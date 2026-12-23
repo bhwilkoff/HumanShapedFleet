@@ -83,9 +83,9 @@ All in the plugin's `hooks/hooks.json` (docs: a top-level `"hooks"` wrapper; scr
 | `PreToolUse`, `Bash` | `device_guard.py` | Below |
 | `PreToolUse`, `Bash` | `wait_guard.py` | Denies a wait with no deadline, a wait over two hours, and a server or watcher nothing ends |
 | `SessionStart`; `PostToolUse` and `PostToolUseFailure`, `Bash` | `leftovers.py --start`, `--ran` | Records what each command leaves running, and which agent ran it |
-| `SubagentStart`; `SubagentStop` | `leftovers.py --agent-start`, `--agent-stop` | Tells agents not to wait idle; asks once about what is still running, then stops what nobody tracks |
+| `SubagentStart`; `SubagentStop` | `leftovers.py --agent-start`, `--agent-stop` | Tells agents not to wait idle; asks once about what is still running, then stops only the processes recorded as that agent's |
 | `Stop` | `leftovers.py --turn` | Names background work listed for over an hour. A hook cannot tell whether it is alive or clear it; the main session uses TaskStop |
-| `SessionEnd` | `leftovers.py --end` | When Claude Code has exited, stops what it left. `/fleet:cleanup` does the same after a crash |
+| `SessionEnd` | `leftovers.py --end` | When Claude Code has exited, stops only the processes it recorded, five at most. Anything else that looks left is listed in the next brief. `/fleet:cleanup` does the same after a crash |
 | `PreToolUse`, `Bash`, `Write`, `Edit` | `ship_guard.py` | Denies a store submission or release with no ship record, and writing a record by hand (section 8) |
 | `PostToolUse`, `AskUserQuestion` | `ship_guard.py --answer` | Records the owner's "Ship <version>" answer when every check holds |
 | `SessionStart`; `ConfigChange` | `ship_guard.py --settings` | Remembers the hooks in the settings files; blocks a reload that would change them mid-session |
