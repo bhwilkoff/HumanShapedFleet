@@ -1168,6 +1168,8 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
     by_id = {e["id"]: e for e in entries}
     for a in apps:
         a["handoff"] = handoffs.load(root, a["id"], today, pr_is_open, errors)
+        if a.get("next"):
+            a["next"]["candidates"] = handoffs.still_current(a["next"].get("candidates") or [], handoffs.retired_notes(root, a["id"]))
         a["standards"] = standards.compute(a, by_id.get(a["id"]), rollout_list or [], pulls)
     return {"collected_at": iso(t), "template": manifest["template"],
             "template_commit": sync_template.commit if sync_template else None,

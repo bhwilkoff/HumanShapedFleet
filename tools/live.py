@@ -78,6 +78,13 @@ def state_lines(found: dict) -> list[str]:
     return [f"- {c['text']} ({c['file']}, {c['section']})" for c in found["candidates"]]
 
 
+def next_lines(app_id: str) -> list[str]:
+    """The hand-off's next step, which the page shows ahead of the state files."""
+    doc = handoffs.load(ROOT, app_id, dt.date.today(), lambda *_: None, [])
+    nx = (doc or {}).get("next")
+    return [f"- {nx['title']} (hand-off, read {doc['checked_on']})"] if nx else []
+
+
 def handoff_lines(app_id: str, today: dt.date, pr_is_open) -> list[str]:
     doc = handoffs.load(ROOT, app_id, today, pr_is_open, [])
     items = (doc or {}).get("for_you") or []
@@ -227,7 +234,8 @@ def github_lines(data: dict, branch: str) -> list[str]:
 def app_brief(app: dict, data: dict, clone: Path, ref: str, budget: float, offline: bool) -> list[str]:
     owner_words = data.get("owner_words") or statefiles.DEFAULT_OWNER_WORDS
     found = notes(app, clone, ref, owner_words)
-    state = state_lines(found)
+    found["candidates"] = handoffs.still_current(found["candidates"], handoffs.retired_notes(ROOT, app["id"]))
+    state = next_lines(app["id"]) + state_lines(found)
     hub, missed = {}, []
     sha = (git(clone, "rev-parse", ref) or "").strip()
     if not offline and budget > 0.2 and sha:

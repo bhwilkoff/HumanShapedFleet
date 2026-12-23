@@ -173,38 +173,6 @@
           "note": "Nobody can prove those are theirs"
         }
       ]
-    },
-    {
-      "id": "tidbits-trivia-game-center-challenges",
-      "kind": "decide",
-      "title": "Decide whether Game Center challenges stay in Tidbits Trivia",
-      "why": "Version 1.10.0 shipped with Apple's older way of receiving a friend's challenge, which Apple has replaced, and you ruled on December 16 that the next version either adopts the new way or drops challenges.",
-      "step": "Tell an agent which.",
-      "link": {
-        "label": "Read the December 16 rulings",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/main/SCRATCHPAD.md#next-version-owner-rulings-2026-12-16"
-      },
-      "minutes": 5,
-      "blocks": "Removing the last compiler warning in the Apple build.",
-      "optional": true,
-      "waiting_on": null,
-      "source": {
-        "label": "SCRATCHPAD.md, Next version (owner rulings, 2026-12-16)",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/main/SCRATCHPAD.md#next-version-owner-rulings-2026-12-16"
-      },
-      "check": {
-        "type": "none"
-      },
-      "choices": [
-        {
-          "label": "Keep challenges, moved to Apple's new way",
-          "note": "An agent does the move; the definitions are set up in App Store Connect"
-        },
-        {
-          "label": "Drop challenges; keep leaderboards and achievements",
-          "note": "Removes the old code and the last compiler warning"
-        }
-      ]
     }
   ],
   "waiting_on_others": [
@@ -343,6 +311,11 @@
       "was": "Find which Google Play release still carries the old billing library",
       "reason": "Done December 21: internal and closed testing held builds from before August 29; both now carry 1.10.0.",
       "on": "2026-12-21"
+    },
+    {
+      "was": "Decide whether Game Center challenges stay in Tidbits Trivia",
+      "reason": "Done. Ruled December 23: adopt Apple's new challenges; merged in pull request 19.",
+      "on": "2026-12-23"
     }
   ]
 }

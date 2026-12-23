@@ -84,6 +84,16 @@ class Live(unittest.TestCase):
     def brief(self, offline=False, ref="HEAD"):
         return live.app_brief(APP, DATA, self.clone, ref, 2.5, offline)
 
+    def test_a_retired_note_is_not_offered_and_the_hand_off_next_step_leads(self):
+        doc = {"app": "demo", "checked_on": "2026-12-18", "for_you": [],
+               "next": {"title": "Ship the search screen", "why": "It is asked for.",
+                        "source": {"label": "s", "url": "https://example.com"}},
+               "retired": [{"was": "Committed...", "reason": "Done.", "on": "2026-12-18"}]}
+        (self.root / "handoffs" / "demo.json").write_text(json.dumps(doc))
+        lines = live.app_brief(APP, DATA, self.clone, "HEAD", 5, True)
+        self.assertEqual(lines[0], "- Ship the search screen (hand-off, read 2026-12-18)")
+        self.assertNotIn("Committed item.", "\n".join(lines))
+
     def test_state_is_read_at_the_ref_not_from_the_working_tree(self):
         self.write("Uncommitted item.", commit=False)
         self.assertTrue(self.brief(offline=True)[0].startswith("- Committed item."))

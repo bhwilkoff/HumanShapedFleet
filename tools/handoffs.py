@@ -235,6 +235,22 @@ def summarize(doc: dict, today: dt.date, pr_is_open) -> dict:
     }
 
 
+def retired_notes(root: Path, app_id: str) -> list[str]:
+    """The notes a hand-off file retired: stale or done, and not to be offered as work again."""
+    try:
+        rows = json.loads((root / "handoffs" / f"{app_id}.json").read_text()).get("retired")
+        return [r["was"] for r in rows or [] if _text(r.get("was"))]
+    except (OSError, ValueError, AttributeError, TypeError):
+        return []
+
+
+def still_current(candidates: list[dict], retired: list[str]) -> list[dict]:
+    """The candidates no retired note quotes. A quote ending in three periods matches its start."""
+    def quotes(was: str, text: str) -> bool:
+        return text == was or (was.endswith("...") and text.startswith(was[:-3]))
+    return [c for c in candidates if not any(quotes(w, c["text"]) for w in retired)]
+
+
 def load(root: Path, app_id: str, today: dt.date, pr_is_open, errors: list) -> dict | None:
     """The app's hand-off, or None when it has no file or the file is bad. A bad file leaves one
     line in `errors` and never stops the collection."""
