@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-23T20:44:39Z",
+ "collected_at": "2026-12-23T20:49:17Z",
  "template": "bhwilkoff/UniversalAppTemplate",
  "template_commit": "cc5924aea661a7e49ef8b46db738b79f6a844192",
  "api_calls": 218,
@@ -10949,12 +10949,12 @@
    "created_at": "2026-12-23T19:40:55Z",
    "author": "bhwilkoff",
    "author_kind": "agent",
-   "head_sha": "ff5ca2b3c1e8f054dc3d664449281679ace6212b",
+   "head_sha": "32c8b07860370c5da1a089576230aa0d06760c5f",
    "draft": false,
    "tier": "claude",
    "tier_reason": "changes .claude/settings.json, which is always read before it merges",
-   "files": 20,
-   "changed_lines": 865,
+   "files": 22,
+   "changed_lines": 949,
    "checks": "pending",
    "held": false,
    "held_reason": null,
@@ -12131,8 +12131,8 @@
  ],
  "fleet_repository": "bhwilkoff/HumanShapedFleet",
  "digest": {
-  "name": "2026-W51",
-  "url": "https://github.com/bhwilkoff/HumanShapedFleet/blob/main/digests/2026-W51.md"
+  "name": "2026-W52",
+  "url": "https://github.com/bhwilkoff/HumanShapedFleet/blob/main/digests/2026-W52.md"
  },
  "accepted": [
   {
