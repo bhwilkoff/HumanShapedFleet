@@ -1183,7 +1183,14 @@ def collect(manifest: dict, gh: GitHub, only: set[str] | None = None, with_drift
 
 
 def token() -> str | None:
-    return os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    found = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if found:
+        return found
+    try:                                    # the owner's signed-in connection; never printed
+        r = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, timeout=5)
+        return r.stdout.strip() or None
+    except (OSError, subprocess.TimeoutExpired):
+        return None
 
 
 def main() -> int:
@@ -1199,6 +1206,8 @@ def main() -> int:
         d = a["drift"]["measure"] if a.get("drift") else "no drift measure"
         lc = (a.get("github") or {}).get("last_commit") or {}
         print(f"{a['name']}: last commit {lc.get('date', 'unknown')}; {d}")
+        if a.get("pathway"):
+            print(f"  version path: {a['pathway']['line']}")
     for e in data["errors"]:
         print(f"error: {e['app']} {e['source']}: {e['message']}", file=sys.stderr)
     readable = sum(1 for a in data["apps"] if a.get("github"))
