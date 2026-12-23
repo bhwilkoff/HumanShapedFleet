@@ -25,7 +25,7 @@ jobs:
       contents: read
       actions: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Compute the plan
         run: python3 tools/sync_apps.py --dry-run --json > plan.json
       - name: Say which files each app is behind on
