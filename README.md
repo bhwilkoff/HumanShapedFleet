@@ -2,7 +2,9 @@
 
 The owner, December 17, 2026: "I want the fleet to run by itself and allow me to understand a global view of how all of the apps are doing and what needs to be done on each one next." DESIGN.md is the design and the owner's decisions; this is how it is built.
 
-The page is static and public: `https://bhwilkoff.github.io/HumanShapedFleet/`. A scheduled workflow collects the facts twice a day (6:17 AM and 6:17 PM UTC) and publishes it. Five views, one `VIEWS` list in `fleet.js` (DESIGN.md section 0 is the current design):
+The page is static and public: `https://fleet.humanshaped.org/`. A scheduled workflow collects the facts twice a day and publishes it.
+
+The code is the template's `fleet-plugin/kit/`; this repository holds the data. The workflows call the template's reusable fleet workflows at `main`, and `tools/*.py` run the kit (`tools/_kit.py`). `FLEET_KIT=<path to a kit>` tries a change to it here. Other fleets follow the tag `v1`, which moves after this fleet has run a commit for a day without a failure. Five views, one `VIEWS` list in `fleet.js` (DESIGN.md section 0 is the current design):
 
 - **Fleet** (`#/`): a summary line, For you hand-off cards grouped by Decide, Review, Do by hand, and Write, a grid with one row per app and one column per standard, and Next for each app with Copy prompt.
 - **Agent work** (`#/work`, `#/work/2026-12-09`): every session, pull request, loop tick, and scheduled run, one week at a time.
@@ -36,7 +38,6 @@ Add one entry to `fleet.json`: `id`, `local_dir` (the checkout's folder), `name`
 ```
 GITHUB_TOKEN=$(gh auth token) python3 tools/collect.py        # writes data/fleet.json
 python3 tools/collect.py --dry-run --only ear-drama           # print, write nothing
-python3 -m http.server 8000                                   # then open the page
 python3 -m unittest discover -s tests && node --test tests/*.test.js
 ```
 
