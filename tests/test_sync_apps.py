@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -183,7 +184,8 @@ class Apply(Base):
 
     def test_pushes_the_branch_with_only_synced_files_and_the_stamp(self):
         # the app's own main on origin is the v1 clone: nothing of the app's edits is there
-        res, _ = self.apply()
+        with mock.patch.dict(sync_apps.COMMIT_EXTRA, {"note": "The owner, December 17, 2026: \"keep every app up to date\""}):
+            res, _ = self.apply()
         self.assertEqual(res["action"], "pushed")
         tree = g(self.origin, "ls-tree", "-r", "--name-only", "fleet/template-sync").split()
         diff = g(self.origin, "diff", "--name-only", "main", "fleet/template-sync").split()

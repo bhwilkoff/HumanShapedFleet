@@ -8,7 +8,7 @@ on stdin, saves the weekly reading to a local file when it changed, and
 writes the same bytes to stdout so the real status line script can follow
 in a pipe. It never fails the status line: any error is swallowed.
 
-The owner, December 17, 2026: "Capture it and show it on the fleet page."
+The fleet page shows the reading.
 Only the percentage, the reset time, and when it was read are kept. No
 tokens, cost, account, or session details.
 """

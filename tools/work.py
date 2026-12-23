@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 import tiers
 
 WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
-DEFAULT_WEEK = {"reset_weekday": "wednesday", "reset_time": "05:00", "time_zone": "America/Denver"}
+DEFAULT_WEEK = {"reset_weekday": "wednesday", "reset_time": "05:00", "time_zone": "UTC"}
 WEEKS_SHOWN = 5
 WINDOW_DAYS = 35
 

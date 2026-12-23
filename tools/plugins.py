@@ -15,18 +15,19 @@ It reads each app's settings from its local checkout at origin/<branch> (fetch f
 and writes nothing.
 
   python3 tools/plugins.py                  # every app
-  python3 tools/plugins.py --only ear-drama
+  python3 tools/plugins.py --only first-app
   python3 tools/plugins.py --root ~/code    # where the checkouts are
 """
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(os.environ.get("FLEET_ROOT") or Path(__file__).resolve().parent.parent).resolve()   # the data
 SETTINGS = ".claude/settings.json"
 
 

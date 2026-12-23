@@ -12,7 +12,7 @@ import datetime as dt
 import re
 
 DEFAULT_FILES = ["SCRATCHPAD.md", "AUTONOMOUS_PROGRESS.md"]
-DEFAULT_OWNER_WORDS = ["Ben", "you", "the owner"]
+DEFAULT_OWNER_WORDS = ["you", "the owner"]    # fleet.json "owner_words" adds the owner's name
 QUOTE_MAX = 200
 VERIFIED_DAYS = 14
 

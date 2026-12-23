@@ -1,4 +1,9 @@
 {
+  "name": "hsFleet",
+  "sync_commit": {
+    "note": "The owner, December 17, 2026: \"I'd like to find a better ... tooling/system that will allow me to keep every app up to date with new features and shipping the latest version of our tooling and documentation.\"",
+    "session": "https://claude.ai/code/session_01FPuSAna8ghfKMrZYWtrqHk"
+  },
   "template": "bhwilkoff/UniversalAppTemplate",
   "plugins": {
     "repo": "bhwilkoff/universal-app-skills",

@@ -125,22 +125,34 @@ class Live(unittest.TestCase):
         Hub.answers.pop("/check-runs")
         self.assertIn("owner, checks not read: #7", "\n".join(self.brief()))
 
-    def collected(self, version, when="2026-12-22T23:10:55Z"):
+    def collected(self, version, when="2026-12-22T23:10:55Z", week=None):
         (self.root / "data").mkdir(exist_ok=True)
-        (self.root / "data" / "fleet.json").write_text(json.dumps({"collected_at": when, "apps": [
+        (self.root / "data" / "fleet.json").write_text(json.dumps({"collected_at": when,
+            **({"week_config": {"time_zone": week}} if week else {}), "apps": [
             {"id": "demo", "pathway": {"version": version, "line": f"{version}: built; not yet seen on iPhone."}}]}))
+
+    # MEASURES (feature): a fleet that names no time zone reads its times in UTC, not in this owner's zone
+    # IF RED (1): fix when the brief is next touched
+    # SEEN RED: tools/live.py: `.get("time_zone", "UTC")` -> `.get("time_zone", "America/Denver")`
+    def test_a_fleet_with_no_time_zone_is_read_in_utc(self):
+        (self.clone / "V.xcconfig").write_text("MARKETING_VERSION = 1.3.13\n")
+        self.git("add", "-A")
+        self.git("commit", "-qm", "version")
+        self.collected("1.3.13")
+        text = "\n".join(live.app_brief({**APP, "version_file": "V.xcconfig"}, DATA, self.clone, "HEAD", 2.5, True))
+        self.assertIn("collected Dec 22, 11:10 PM", text)
 
     def test_the_version_path_is_shown_with_when_it_was_collected(self):
         (self.clone / "V.xcconfig").write_text("MARKETING_VERSION = 1.3.13\n")
         self.git("add", "-A")
         self.git("commit", "-qm", "version")
-        self.collected("1.3.13")
+        self.collected("1.3.13", week="America/Denver")
         app = {**APP, "version_file": "V.xcconfig"}
         text = "\n".join(live.app_brief(app, DATA, self.clone, "HEAD", 2.5, True))
         self.assertIn("Version path (collected Dec 22, 4:10 PM): 1.3.13: built; not yet seen on iPhone.", text)
         unread = "\n".join(live.app_brief({**app, "version_file": "gone"}, DATA, self.clone, "HEAD", 2.5, True))
         self.assertIn("the version here was not read", unread)
-        self.collected("1.3.12")
+        self.collected("1.3.12", week="America/Denver")
         text = "\n".join(live.app_brief(app, DATA, self.clone, "HEAD", 2.5, True))
         self.assertIn("1.3.13 is here; the collection of Dec 22, 4:10 PM saw 1.3.12: built", text)
 

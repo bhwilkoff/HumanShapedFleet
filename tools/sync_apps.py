@@ -14,7 +14,7 @@ that is not any past version of the template's own file is the app's own work.
 
   python3 tools/sync_apps.py --dry-run                 # the plan for every app, writes nothing
   python3 tools/sync_apps.py --dry-run --json          # the same plan as JSON
-  python3 tools/sync_apps.py --only ear-drama,centmemo # really open or update the pull requests
+  python3 tools/sync_apps.py --only first-app,second-app # really open or update the pull requests
   python3 tools/sync_apps.py --merge-ready             # merge the sync pull requests whose checks all passed
 
 Pushing to another repository needs the person's own `gh` sign-in. The scheduled
@@ -43,7 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tiers  # noqa: E402
 import ghrest  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(os.environ.get("FLEET_ROOT") or Path(__file__).resolve().parent.parent).resolve()   # the data
 FLEET = ROOT / "fleet.json"
 STAMP = ".template-version"
 BRANCH = "fleet/template-sync"
@@ -51,10 +51,10 @@ TITLE = "Template sync"
 MANIFEST_PATH = "tools/template_sync.json"
 TRAILER = "Fleet-Template-Sync"
 CLASSES = ("synced", "seeded", "never")
-OWNER_QUOTE = ("I'd like to find a better ... tooling/system that will allow me to keep every app up to date "
-               "with new features and shipping the latest version of our tooling and documentation.")
-CLAUDE_TRAILERS = ("Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\n"
-                   "Claude-Session: https://claude.ai/code/session_01FPuSAna8ghfKMrZYWtrqHk")
+CO_AUTHOR = "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>"
+# The fleet owner's own words for the sync commit, and the session to link: fleet.json
+# "sync_commit" {"note", "session"}, both optional. main() fills this in.
+COMMIT_EXTRA: dict = {}
 
 
 # ------------------------------------------------------------- the manifest
@@ -273,7 +273,7 @@ def stamp_text(template: Template, count: int, today: str) -> str:
     return json.dumps({"template": TEMPLATE_REPO[0], "commit": template.commit, "date": today, "synced": count}, indent=1) + "\n"
 
 
-TEMPLATE_REPO = ["bhwilkoff/UniversalAppTemplate"]
+TEMPLATE_REPO = [""]          # fleet.json "template"; main() fills it in
 
 
 def compare_link(template_repo: str, old: str | None, new: str) -> str:
@@ -293,11 +293,12 @@ def pr_body(template_repo: str, plan: dict, old_commit: str | None, rebuilt: boo
     if plan["edited"]:
         lines += ["", f"Left alone because the app changed them: {', '.join('`' + p + '`' for p in plan['edited'][:20])}"
                   + (f" and {len(plan['edited']) - 20} more." if len(plan["edited"]) > 20 else ".")]
+    session = COMMIT_EXTRA.get("session")
     lines += ["", "Only files the template manifest calls synced are written, and each is a shared file under MERGE-POLICY, "
               "so the fleet merges this pull request once every check has passed. To keep a file different on purpose, list its path "
               "in `accepted` in the fleet's fleet.json. Opened by the fleet's `tools/sync_apps.py`.", "",
-              "🤖 Generated with [Claude Code](https://claude.com/claude-code)", "",
-              "https://claude.ai/code/session_01FPuSAna8ghfKMrZYWtrqHk"]
+              "🤖 Generated with [Claude Code](https://claude.com/claude-code)"]
+    lines += ["", session] if session else []
     return "\n".join(lines)
 
 
@@ -355,8 +356,9 @@ def apply_plan(template: Template, plan: dict, repo: str, branch: str, work: Pat
     if not git(work, "status", "--porcelain").strip():
         return {"action": "nothing", "why": "the branch already matches"}
     msg = (f"{TITLE}: {len(plan['files'])} shared file{'s' if len(plan['files']) != 1 else ''} from the template\n\n"
-           f"The owner, December 17, 2026: \"{OWNER_QUOTE}\"\n\n"
-           f"Template commit {template.commit}.\n\n{TRAILER}: {template.commit}\n{CLAUDE_TRAILERS}\n")
+           + (f"{COMMIT_EXTRA['note']}\n\n" if COMMIT_EXTRA.get("note") else "")
+           + f"Template commit {template.commit}.\n\n{TRAILER}: {template.commit}\n{CO_AUTHOR}\n"
+           + (f"Claude-Session: {COMMIT_EXTRA['session']}\n" if COMMIT_EXTRA.get("session") else ""))
     git(work, "commit", "--quiet", "-m", msg)
     if lease and git(work, "rev-parse", "HEAD^{tree}").strip() == git(work, "rev-parse", f"origin/{BRANCH}^{{tree}}").strip() \
             and git(work, "rev-parse", f"origin/{BRANCH}~1", check=False).strip() == git(work, "rev-parse", f"origin/{branch}").strip():
@@ -581,6 +583,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     fleet = json.loads(Path(args.fleet).read_text())
     TEMPLATE_REPO[0] = fleet["template"]
+    COMMIT_EXTRA.update(fleet.get("sync_commit") or {})
     only = set(args.only.split(",")) if args.only else None
     entries = [e for e in syncable(fleet["apps"]) if not only or e["id"] in only]
     gh = None

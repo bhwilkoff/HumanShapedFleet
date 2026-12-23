@@ -26,7 +26,7 @@ import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(os.environ.get("FLEET_ROOT") or Path(__file__).resolve().parent.parent).resolve()   # the data
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import handoffs  # noqa: E402
 import pathway  # noqa: E402
@@ -112,7 +112,7 @@ def version_lines(app: dict, clone: Path, ref: str) -> list[str]:
     if not found:
         return []
     when, version, line = max(found, key=lambda f: f[0])
-    when = when.astimezone(ZoneInfo("America/Denver"))
+    when = when.astimezone(ZoneInfo((data.get("week_config") or {}).get("time_zone", "UTC")))
     said = f"{when:%b} {when.day}, {when.strftime('%I:%M %p').lstrip('0')}"
     source = git(clone, "show", f"{ref}:{app['version_file']}")
     m = re.search(r"^\s*MARKETING_VERSION\s*=\s*(\S+)", source or "", re.M)
