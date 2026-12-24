@@ -1,8 +1,8 @@
 {
- "collected_at": "2026-12-24T20:52:12Z",
+ "collected_at": "2026-12-24T22:16:37Z",
  "template": "bhwilkoff/UniversalAppTemplate",
- "template_commit": "ba0c922aa50fc9931b05cac4d78d0916cbbd49a9",
- "api_calls": 280,
+ "template_commit": "38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5",
+ "api_calls": 249,
  "errors": [],
  "apps": [
   {
@@ -23,17 +23,17 @@
     "private": false,
     "default_branch": "main",
     "last_commit": {
-     "sha": "e43e88a",
-     "date": "2026-12-24T20:38:02Z",
-     "subject": "A practice page for weighing one feature by hand (#80)",
-     "url": "https://github.com/bhwilkoff/UniversalAppTemplate/commit/e43e88ae931c3c2e4ab6a55db38206e9a3398604"
+     "sha": "e54a886",
+     "date": "2026-12-24T22:14:11Z",
+     "subject": "Weigh it up: a question the class answers on one balance (#87)",
+     "url": "https://github.com/bhwilkoff/UniversalAppTemplate/commit/e54a88637a9a4aaefcdf35bda90fcd5f36bacbb7"
     },
     "commits_7d": 14,
     "commits_7d_capped": false,
     "commits_30d": 500,
     "commits_30d_capped": true,
     "open_prs": 6,
-    "open_issues": 1
+    "open_issues": 0
    },
    "issues": null,
    "release": {
@@ -195,7 +195,7 @@
       "dated": null,
       "source": {
        "label": "BUILDER-LOOP.md, For Ben",
-       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/e43e88ae931c3c2e4ab6a55db38206e9a3398604/BUILDER-LOOP.md#L27"
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/e54a88637a9a4aaefcdf35bda90fcd5f36bacbb7/BUILDER-LOOP.md#L27"
       },
       "file": "BUILDER-LOOP.md",
       "section": "For Ben",
@@ -209,7 +209,7 @@
       "dated": null,
       "source": {
        "label": "BUILDER-LOOP.md, For Ben",
-       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/e43e88ae931c3c2e4ab6a55db38206e9a3398604/BUILDER-LOOP.md#L34"
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/e54a88637a9a4aaefcdf35bda90fcd5f36bacbb7/BUILDER-LOOP.md#L34"
       },
       "file": "BUILDER-LOOP.md",
       "section": "For Ben",
@@ -223,7 +223,7 @@
       "dated": null,
       "source": {
        "label": "BUILDER-LOOP.md, For Ben",
-       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/e43e88ae931c3c2e4ab6a55db38206e9a3398604/BUILDER-LOOP.md#L41"
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/e54a88637a9a4aaefcdf35bda90fcd5f36bacbb7/BUILDER-LOOP.md#L41"
       },
       "file": "BUILDER-LOOP.md",
       "section": "For Ben",
@@ -237,7 +237,7 @@
       "dated": null,
       "source": {
        "label": "BUILDER-LOOP.md, For Ben",
-       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/e43e88ae931c3c2e4ab6a55db38206e9a3398604/BUILDER-LOOP.md#L46"
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/e54a88637a9a4aaefcdf35bda90fcd5f36bacbb7/BUILDER-LOOP.md#L46"
       },
       "file": "BUILDER-LOOP.md",
       "section": "For Ben",
@@ -251,7 +251,7 @@
       "dated": null,
       "source": {
        "label": "LOOP-PLAN.md, Needs Ben",
-       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/e43e88ae931c3c2e4ab6a55db38206e9a3398604/LOOP-PLAN.md#L539"
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/e54a88637a9a4aaefcdf35bda90fcd5f36bacbb7/LOOP-PLAN.md#L539"
       },
       "file": "LOOP-PLAN.md",
       "section": "Needs Ben",
@@ -265,7 +265,7 @@
       "dated": null,
       "source": {
        "label": "LOOP-PLAN.md, Needs Ben",
-       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/e43e88ae931c3c2e4ab6a55db38206e9a3398604/LOOP-PLAN.md#L578"
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/e54a88637a9a4aaefcdf35bda90fcd5f36bacbb7/LOOP-PLAN.md#L578"
       },
       "file": "LOOP-PLAN.md",
       "section": "Needs Ben",
@@ -279,7 +279,7 @@
       "dated": null,
       "source": {
        "label": "LOOP-PLAN.md, Needs Ben",
-       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/e43e88ae931c3c2e4ab6a55db38206e9a3398604/LOOP-PLAN.md#L583"
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/e54a88637a9a4aaefcdf35bda90fcd5f36bacbb7/LOOP-PLAN.md#L583"
       },
       "file": "LOOP-PLAN.md",
       "section": "Needs Ben",
@@ -327,12 +327,12 @@
      "LOOP-PLAN.md"
     ],
     "ticks": [],
-    "ref": "e43e88ae931c3c2e4ab6a55db38206e9a3398604",
+    "ref": "e54a88637a9a4aaefcdf35bda90fcd5f36bacbb7",
     "parity": null
    },
    "work": {
-    "last_agent_work": "2026-12-24T20:38:02Z",
-    "last_commit": "2026-12-24T20:38:02Z",
+    "last_agent_work": "2026-12-24T22:14:11Z",
+    "last_commit": "2026-12-24T22:14:11Z",
     "weeks": [
      {
       "start": "2026-11-25T12:00:00Z",
@@ -523,8 +523,8 @@
      },
      {
       "start": "2026-12-23T12:00:00Z",
-      "hours": 4,
-      "agent_commits": 5,
+      "hours": 5,
+      "agent_commits": 6,
       "other_commits": 0,
       "automated_commits": 0,
       "upkeep_commits": 1,
@@ -533,9 +533,9 @@
        {
         "url": "https://claude.ai/code/session_01FPuSAjxiQWSUVhZnKTWsX4",
         "name": "Close four ways into a cohort that is not yours (#52)",
-        "commits": 5,
+        "commits": 6,
         "first": "2026-12-24T01:36:46Z",
-        "last": "2026-12-24T20:38:02Z",
+        "last": "2026-12-24T22:14:11Z",
         "also_in": [
          "acr-helper",
          "archive-watch",
@@ -551,7 +551,7 @@
       ],
       "no_session_link": [],
       "prs_merged": {
-       "agent": 32,
+       "agent": 37,
        "owner": 1,
        "bot": 0
       }
@@ -908,17 +908,17 @@
     "private": false,
     "default_branch": "main",
     "last_commit": {
-     "sha": "4b080b7",
-     "date": "2026-12-24T20:34:52Z",
-     "subject": "Social: posted Why Change Your Wife? [skip ci]",
-     "url": "https://github.com/bhwilkoff/Archive-Watch/commit/4b080b7820bfc95af5f9f26bc46f34251281d8fc"
+     "sha": "6dd7e07",
+     "date": "2026-12-24T22:16:44Z",
+     "subject": "CI: the three app builds run only when the app changed (#58)",
+     "url": "https://github.com/bhwilkoff/Archive-Watch/commit/6dd7e070d6c289fc4d831c63d3798cfdaab86587"
     },
-    "commits_7d": 198,
+    "commits_7d": 209,
     "commits_7d_capped": false,
     "commits_30d": 500,
     "commits_30d_capped": true,
-    "open_prs": 11,
-    "open_issues": 3
+    "open_prs": 4,
+    "open_issues": 4
    },
    "issues": [
     {
@@ -941,6 +941,13 @@
      "number": 9,
      "created_at": "2026-11-04T16:28:55Z",
      "opened_by": "bot"
+    },
+    {
+     "title": "CI: a run is failing",
+     "url": "https://github.com/bhwilkoff/Archive-Watch/issues/63",
+     "number": 63,
+     "created_at": "2026-12-24T21:24:05Z",
+     "opened_by": "bot"
     }
    ],
    "release": {
@@ -952,10 +959,17 @@
    },
    "workflows": {
     "total": 58,
-    "with_runs": 32,
-    "passing": 31,
-    "other": 1,
-    "failing": [],
+    "with_runs": 30,
+    "passing": 27,
+    "other": 2,
+    "failing": [
+     {
+      "name": "Cover generation",
+      "path": ".github/workflows/cover-generation.yml",
+      "date": "2026-12-24T22:04:43Z",
+      "url": "https://github.com/bhwilkoff/Archive-Watch/actions/runs/51672322782"
+     }
+    ],
     "code": {
      "passing": 1,
      "failing": [],
@@ -969,8 +983,8 @@
    },
    "pulse_data": {
     "url": "https://archivewatch.org/pulse/",
-    "generated_at": "2026-12-24T15:50:46Z",
-    "age_hours": 5,
+    "generated_at": "2026-12-24T22:02:15Z",
+    "age_hours": 0,
     "stale": false,
     "stores": [
      {
@@ -1078,10 +1092,10 @@
       "platform": "archivewatch.org",
       "state": "LIVE",
       "class": "live",
-      "version": "19b9aa8",
+      "version": "e732734",
       "live": null,
       "in_flight": null,
-      "since": "2026-12-24T15:37:47Z"
+      "since": "2026-12-24T21:41:08Z"
      }
     ],
     "ratings": [
@@ -1108,8 +1122,8 @@
      }
     },
     "vitals": {
-     "crash_rate": 0.00153,
-     "anr_rate": 0.01373,
+     "crash_rate": 0.00079,
+     "anr_rate": 0.01299,
      "live_clusters": 3,
      "clusters": 20
     },
@@ -1239,16 +1253,82 @@
      },
      "play-rating": {
       "state": "ok",
-      "from": "2026-11-24",
-      "through": "2026-12-21",
+      "from": "2026-11-25",
+      "through": "2026-12-22",
       "length": 28,
       "value": 4.2727,
       "prior": 3.8333,
-      "prior_on": "2026-11-23"
+      "prior_on": "2026-11-24"
      }
     }
    },
    "merged": [
+    {
+     "number": 58,
+     "title": "CI: the three app builds run only when the app changed",
+     "merged_at": "2026-12-24T22:16:44Z",
+     "url": "https://github.com/bhwilkoff/Archive-Watch/pull/58"
+    },
+    {
+     "number": 66,
+     "title": "Covers: nothing from the Mac is not a second failure",
+     "merged_at": "2026-12-24T22:16:22Z",
+     "url": "https://github.com/bhwilkoff/Archive-Watch/pull/66"
+    },
+    {
+     "number": 65,
+     "title": "Rights: renewals of 1950 films, and the candidates read",
+     "merged_at": "2026-12-24T22:16:19Z",
+     "url": "https://github.com/bhwilkoff/Archive-Watch/pull/65"
+    },
+    {
+     "number": 64,
+     "title": "Pulse: name the titles people watch on the website",
+     "merged_at": "2026-12-24T21:49:19Z",
+     "url": "https://github.com/bhwilkoff/Archive-Watch/pull/64"
+    },
+    {
+     "number": 62,
+     "title": "Pulse: publish no reviewer, device, or console link",
+     "merged_at": "2026-12-24T21:23:52Z",
+     "url": "https://github.com/bhwilkoff/Archive-Watch/pull/62"
+    },
+    {
+     "number": 60,
+     "title": "CI: one issue for the runs that are failing",
+     "merged_at": "2026-12-24T21:21:14Z",
+     "url": "https://github.com/bhwilkoff/Archive-Watch/pull/60"
+    },
+    {
+     "number": 57,
+     "title": "Cover generation: the upload runs on Linux",
+     "merged_at": "2026-12-24T21:15:44Z",
+     "url": "https://github.com/bhwilkoff/Archive-Watch/pull/57"
+    },
+    {
+     "number": 59,
+     "title": "Rights: read the renewals the check missed",
+     "merged_at": "2026-12-24T21:13:08Z",
+     "url": "https://github.com/bhwilkoff/Archive-Watch/pull/59"
+    },
+    {
+     "number": 55,
+     "title": "A page for every film arriving January 1, at /1931/",
+     "merged_at": "2026-12-24T21:08:31Z",
+     "url": "https://github.com/bhwilkoff/Archive-Watch/pull/55"
+    },
+    {
+     "number": 61,
+     "title": "Build-number check looks at the platform being built",
+     "merged_at": "2026-12-24T21:03:02Z",
+     "url": "https://github.com/bhwilkoff/Archive-Watch/pull/61"
+    },
+    {
+     "number": 56,
+     "title": "CI: the Mac runs only the tests that compile Swift",
+     "merged_at": "2026-12-24T21:01:39Z",
+     "url": "https://github.com/bhwilkoff/Archive-Watch/pull/56"
+    },
     {
      "number": 50,
      "title": "Roku: the same film asked for twice in a row plays twice",
@@ -1422,54 +1502,6 @@
      "title": "Listings, guides, tools, and the Tizen config carry the app's own contact details",
      "merged_at": "2026-12-18T15:18:33Z",
      "url": "https://github.com/bhwilkoff/Archive-Watch/pull/18"
-    },
-    {
-     "number": 15,
-     "title": "Public pages: support for every platform, privacy as the code behaves, one address",
-     "merged_at": "2026-12-18T14:32:41Z",
-     "url": "https://github.com/bhwilkoff/Archive-Watch/pull/15"
-    },
-    {
-     "number": 17,
-     "title": "Add PROMOTION.md: the owner's words and the launch kit",
-     "merged_at": "2026-12-18T00:03:46Z",
-     "url": "https://github.com/bhwilkoff/Archive-Watch/pull/17"
-    },
-    {
-     "number": 16,
-     "title": "Pause automated Instagram, Threads, and YouTube posting; keep Bluesky and Mastodon",
-     "merged_at": "2026-12-18T00:03:37Z",
-     "url": "https://github.com/bhwilkoff/Archive-Watch/pull/16"
-    },
-    {
-     "number": 14,
-     "title": "Template sync",
-     "merged_at": "2026-12-17T23:50:36Z",
-     "url": "https://github.com/bhwilkoff/Archive-Watch/pull/14"
-    },
-    {
-     "number": 13,
-     "title": "Shared workflows call the template's reusable workflows",
-     "merged_at": "2026-12-17T23:29:02Z",
-     "url": "https://github.com/bhwilkoff/Archive-Watch/pull/13"
-    },
-    {
-     "number": 11,
-     "title": "Verify the owner's waiting notes",
-     "merged_at": "2026-12-17T23:21:04Z",
-     "url": "https://github.com/bhwilkoff/Archive-Watch/pull/11"
-    },
-    {
-     "number": 12,
-     "title": "Agent instructions move to AGENTS.md",
-     "merged_at": "2026-12-17T23:19:07Z",
-     "url": "https://github.com/bhwilkoff/Archive-Watch/pull/12"
-    },
-    {
-     "number": 10,
-     "title": "Take skills from the owner's plugins; remove four stale copies",
-     "merged_at": "2026-12-17T21:13:32Z",
-     "url": "https://github.com/bhwilkoff/Archive-Watch/pull/10"
     }
    ],
    "surfaces": {
@@ -1702,8 +1734,8 @@
     "claude_imports_agents": true,
     "shared": {
      "tools": {
-      "in_both": 80,
-      "same": 17,
+      "in_both": 81,
+      "same": 18,
       "differs": [
        "tools/ScreenOCR/main.swift",
        "tools/asc_asset_library.py",
@@ -1770,8 +1802,8 @@
        "tools/with_asc.sh"
       ],
       "differs_count": 63,
-      "template_total": 185,
-      "app_total": 594
+      "template_total": 186,
+      "app_total": 607
      },
      "docs": {
       "in_both": 8,
@@ -1833,7 +1865,7 @@
      "date": "2026-12-22",
      "synced": 2
     },
-    "template_commit": "ba0c922aa50fc9931b05cac4d78d0916cbbd49a9",
+    "template_commit": "38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5",
     "behind_count": 2,
     "edited_count": 38,
     "accepted_count": 0,
@@ -1907,7 +1939,7 @@
       "dated": "2026-12-17",
       "source": {
        "label": "SCRATCHPAD.md, Open owner items",
-       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/SCRATCHPAD.md#L60"
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/SCRATCHPAD.md#L60"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open owner items",
@@ -1921,7 +1953,7 @@
       "dated": "2026-12-17",
       "source": {
        "label": "SCRATCHPAD.md, Open owner items",
-       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/SCRATCHPAD.md#L67"
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/SCRATCHPAD.md#L67"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open owner items",
@@ -1935,7 +1967,7 @@
       "dated": "2026-12-17",
       "source": {
        "label": "SCRATCHPAD.md, Open owner items",
-       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/SCRATCHPAD.md#L89"
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/SCRATCHPAD.md#L89"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open owner items",
@@ -1949,7 +1981,7 @@
       "dated": "2026-12-17",
       "source": {
        "label": "SCRATCHPAD.md, Open owner items",
-       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/SCRATCHPAD.md#L98"
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/SCRATCHPAD.md#L98"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open owner items",
@@ -1963,7 +1995,7 @@
       "dated": null,
       "source": {
        "label": "SCRATCHPAD.md, Open owner items",
-       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/SCRATCHPAD.md#L206"
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/SCRATCHPAD.md#L206"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open owner items",
@@ -1977,7 +2009,7 @@
       "dated": "2026-09-25",
       "source": {
        "label": "SCRATCHPAD.md, Open owner items",
-       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/SCRATCHPAD.md#L209"
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/SCRATCHPAD.md#L209"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open owner items",
@@ -1991,7 +2023,7 @@
       "dated": null,
       "source": {
        "label": "SCRATCHPAD.md, Open owner items",
-       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/SCRATCHPAD.md#L214"
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/SCRATCHPAD.md#L214"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open owner items",
@@ -2005,7 +2037,7 @@
       "dated": "2026-10-28",
       "source": {
        "label": "SCRATCHPAD.md, Open owner items",
-       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/SCRATCHPAD.md#L217"
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/SCRATCHPAD.md#L217"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open owner items",
@@ -2019,7 +2051,7 @@
       "dated": "2026-09-21",
       "source": {
        "label": "SCRATCHPAD.md, Open owner items",
-       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/SCRATCHPAD.md#L318"
+       "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/SCRATCHPAD.md#L318"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open owner items",
@@ -2087,7 +2119,7 @@
      "2026-07-19",
      "2026-07-19"
     ],
-    "ref": "4b080b7820bfc95af5f9f26bc46f34251281d8fc",
+    "ref": "6dd7e070d6c289fc4d831c63d3798cfdaab86587",
     "parity": {
      "file": "PARITY.md",
      "under_way": 46,
@@ -2100,7 +2132,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L130"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L131"
        }
       },
       {
@@ -2111,7 +2143,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L131"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L132"
        }
       },
       {
@@ -2122,7 +2154,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L132"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L133"
        }
       },
       {
@@ -2133,7 +2165,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L145"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L146"
        }
       },
       {
@@ -2144,7 +2176,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L172"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L173"
        }
       },
       {
@@ -2155,7 +2187,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L173"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L174"
        }
       },
       {
@@ -2166,7 +2198,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L335"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L336"
        }
       },
       {
@@ -2177,7 +2209,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L348"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L349"
        }
       },
       {
@@ -2188,7 +2220,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L360"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L361"
        }
       },
       {
@@ -2200,7 +2232,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L394"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L395"
        }
       },
       {
@@ -2211,7 +2243,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L395"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L396"
        }
       },
       {
@@ -2222,7 +2254,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L397"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L398"
        }
       },
       {
@@ -2233,7 +2265,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L398"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L399"
        }
       },
       {
@@ -2245,7 +2277,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L401"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L402"
        }
       },
       {
@@ -2256,7 +2288,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L439"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L440"
        }
       },
       {
@@ -2268,7 +2300,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L444"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L445"
        }
       },
       {
@@ -2279,7 +2311,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L446"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L447"
        }
       },
       {
@@ -2291,7 +2323,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L449"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L450"
        }
       },
       {
@@ -2305,7 +2337,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L450"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L451"
        }
       },
       {
@@ -2319,7 +2351,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L451"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L452"
        }
       },
       {
@@ -2330,7 +2362,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L461"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L462"
        }
       },
       {
@@ -2341,7 +2373,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L462"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L463"
        }
       },
       {
@@ -2353,7 +2385,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L463"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L464"
        }
       },
       {
@@ -2364,7 +2396,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L475"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L476"
        }
       },
       {
@@ -2375,7 +2407,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L476"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L477"
        }
       },
       {
@@ -2386,7 +2418,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L477"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L478"
        }
       },
       {
@@ -2397,7 +2429,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L478"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L479"
        }
       },
       {
@@ -2408,7 +2440,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L479"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L480"
        }
       },
       {
@@ -2420,7 +2452,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L480"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L481"
        }
       },
       {
@@ -2431,7 +2463,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L481"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L482"
        }
       },
       {
@@ -2442,7 +2474,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L489"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L490"
        }
       },
       {
@@ -2453,7 +2485,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L490"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L491"
        }
       },
       {
@@ -2464,7 +2496,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L491"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L492"
        }
       },
       {
@@ -2476,7 +2508,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L495"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L496"
        }
       },
       {
@@ -2489,7 +2521,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L503"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L504"
        }
       },
       {
@@ -2500,7 +2532,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L505"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L506"
        }
       },
       {
@@ -2511,7 +2543,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L524"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L525"
        }
       },
       {
@@ -2522,7 +2554,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L544"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L545"
        }
       },
       {
@@ -2533,7 +2565,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L617"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L618"
        }
       },
       {
@@ -2544,7 +2576,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L638"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L639"
        }
       },
       {
@@ -2555,7 +2587,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L658"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L659"
        }
       },
       {
@@ -2566,7 +2598,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L719"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L720"
        }
       },
       {
@@ -2577,7 +2609,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L835"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L836"
        }
       },
       {
@@ -2588,7 +2620,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L836"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L837"
        }
       },
       {
@@ -2599,7 +2631,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L837"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L838"
        }
       },
       {
@@ -2610,15 +2642,15 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PARITY.md#L842"
+        "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PARITY.md#L843"
        }
       }
      ]
     }
    },
    "work": {
-    "last_agent_work": "2026-12-24T13:23:05Z",
-    "last_commit": "2026-12-24T20:34:52Z",
+    "last_agent_work": "2026-12-24T22:16:44Z",
+    "last_commit": "2026-12-24T22:16:44Z",
     "weeks": [
      {
       "start": "2026-11-25T12:00:00Z",
@@ -2800,19 +2832,19 @@
      },
      {
       "start": "2026-12-23T12:00:00Z",
-      "hours": 7,
-      "agent_commits": 12,
+      "hours": 9,
+      "agent_commits": 23,
       "other_commits": 0,
-      "automated_commits": 26,
+      "automated_commits": 30,
       "upkeep_commits": 3,
       "ticks": 0,
       "sessions": [
        {
         "url": "https://claude.ai/code/session_01FPuSAjxiQWSUVhZnKTWsX4",
         "name": "A removal holds when a playback check shows the file again (#40)",
-        "commits": 12,
+        "commits": 23,
         "first": "2026-12-24T01:33:40Z",
-        "last": "2026-12-24T13:23:05Z",
+        "last": "2026-12-24T22:16:44Z",
         "also_in": [
          "acr-helper",
          "bsky-dreams",
@@ -2828,7 +2860,7 @@
       ],
       "no_session_link": [],
       "prs_merged": {
-       "agent": 12,
+       "agent": 23,
        "owner": 0,
        "bot": 0
       }
@@ -2914,7 +2946,7 @@
       "name": "Announced",
       "state": "unmet",
       "detail": "1.52.27 has no dated Announced row and no on-purpose line.",
-      "url": "https://github.com/bhwilkoff/Archive-Watch/blob/4b080b7820bfc95af5f9f26bc46f34251281d8fc/PROMOTION.md",
+      "url": "https://github.com/bhwilkoff/Archive-Watch/blob/6dd7e070d6c289fc4d831c63d3798cfdaab86587/PROMOTION.md",
       "mark": "you"
      }
     ],
@@ -3122,11 +3154,11 @@
      "who": "An agent"
     },
     "checks": {
-     "state": "met",
-     "label": "Passing",
-     "detail": "None of the 32 automated checks that ran here is failing.",
-     "link": "https://github.com/bhwilkoff/Archive-Watch/actions",
-     "who": null
+     "state": "agent",
+     "label": "1 failing",
+     "detail": "The Cover generation check failed on December 24.",
+     "link": "https://github.com/bhwilkoff/Archive-Watch/actions/runs/51672322782",
+     "who": "An agent"
     },
     "health": {
      "state": "agent",
@@ -3203,16 +3235,16 @@
     "private": false,
     "default_branch": "main",
     "last_commit": {
-     "sha": "58d29ae",
-     "date": "2026-12-24T20:34:39Z",
-     "subject": "CI: one issue for the runs that are failing (#61)",
-     "url": "https://github.com/bhwilkoff/Ear-Drama/commit/58d29aeb60fef710e7e82108c2d47f402dee5d6b"
+     "sha": "d514023",
+     "date": "2026-12-24T22:03:21Z",
+     "subject": "Test cards for the App Review tours; one App Store build workflow (#54)",
+     "url": "https://github.com/bhwilkoff/Ear-Drama/commit/d514023be55a9fcc2f26f6b639ef4cc6a10d8594"
     },
-    "commits_7d": 431,
+    "commits_7d": 434,
     "commits_7d_capped": false,
     "commits_30d": 500,
     "commits_30d_capped": true,
-    "open_prs": 7,
+    "open_prs": 6,
     "open_issues": 1
    },
    "issues": [
@@ -3232,7 +3264,7 @@
     "kind": "release"
    },
    "workflows": {
-    "total": 32,
+    "total": 31,
     "with_runs": 23,
     "passing": 22,
     "other": 0,
@@ -3259,8 +3291,8 @@
    },
    "pulse_data": {
     "url": "https://eardrama.org/pulse/",
-    "generated_at": "2026-12-24T18:41:36Z",
-    "age_hours": 2,
+    "generated_at": "2026-12-24T21:25:43Z",
+    "age_hours": 1,
     "stale": false,
     "stores": [
      {
@@ -3374,6 +3406,24 @@
     }
    },
    "merged": [
+    {
+     "number": 54,
+     "title": "Test cards for the App Review tours; one App Store build workflow",
+     "merged_at": "2026-12-24T22:03:22Z",
+     "url": "https://github.com/bhwilkoff/Ear-Drama/pull/54"
+    },
+    {
+     "number": 64,
+     "title": "Build-number check looks at the platform being built",
+     "merged_at": "2026-12-24T21:16:58Z",
+     "url": "https://github.com/bhwilkoff/Ear-Drama/pull/64"
+    },
+    {
+     "number": 63,
+     "title": "Pulse: publish no reviewer, device, or console link",
+     "merged_at": "2026-12-24T21:13:18Z",
+     "url": "https://github.com/bhwilkoff/Ear-Drama/pull/63"
+    },
     {
      "number": 61,
      "title": "CI: one issue for the runs that are failing",
@@ -3595,24 +3645,6 @@
      "title": "Template sync",
      "merged_at": "2026-12-22T20:41:42Z",
      "url": "https://github.com/bhwilkoff/Ear-Drama/pull/15"
-    },
-    {
-     "number": 14,
-     "title": "Load only the plugins this repository uses",
-     "merged_at": "2026-12-22T20:23:06Z",
-     "url": "https://github.com/bhwilkoff/Ear-Drama/pull/14"
-    },
-    {
-     "number": 12,
-     "title": "AGENTS.md holds this app's facts; the shared method is docs/AGENT-RULES.md",
-     "merged_at": "2026-12-22T20:22:57Z",
-     "url": "https://github.com/bhwilkoff/Ear-Drama/pull/12"
-    },
-    {
-     "number": 10,
-     "title": "Read bench: leave the personal iPhone Duo out of the default devices",
-     "merged_at": "2026-12-22T20:22:54Z",
-     "url": "https://github.com/bhwilkoff/Ear-Drama/pull/10"
     }
    ],
    "surfaces": {
@@ -3836,8 +3868,8 @@
     "claude_imports_agents": true,
     "shared": {
      "tools": {
-      "in_both": 128,
-      "same": 66,
+      "in_both": 129,
+      "same": 68,
       "differs": [
        "tools/README.md",
        "tools/_tv_cdp.mjs",
@@ -3845,7 +3877,6 @@
        "tools/app_config.py",
        "tools/apple_device.py",
        "tools/asc.py",
-       "tools/asc_build_exists.py",
        "tools/asc_certs.py",
        "tools/asc_key.py",
        "tools/asc_profiles.py",
@@ -3902,9 +3933,9 @@
        "tools/webdrive.py",
        "tools/with_asc.sh"
       ],
-      "differs_count": 62,
-      "template_total": 185,
-      "app_total": 453
+      "differs_count": 61,
+      "template_total": 186,
+      "app_total": 454
      },
      "docs": {
       "in_both": 163,
@@ -3986,7 +4017,7 @@
       ],
       "differs_count": 9,
       "template_total": 25,
-      "app_total": 30
+      "app_total": 29
      }
     },
     "plugins": {
@@ -4017,7 +4048,7 @@
      "date": "2026-12-23",
      "synced": 2
     },
-    "template_commit": "ba0c922aa50fc9931b05cac4d78d0916cbbd49a9",
+    "template_commit": "38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5",
     "behind_count": 22,
     "edited_count": 32,
     "accepted_count": 0,
@@ -4225,7 +4256,7 @@
       "dated": "2026-11-14",
       "source": {
        "label": "SCRATCHPAD.md, Waiting on you",
-       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/58d29aeb60fef710e7e82108c2d47f402dee5d6b/SCRATCHPAD.md#L22"
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/d514023be55a9fcc2f26f6b639ef4cc6a10d8594/SCRATCHPAD.md#L22"
       },
       "file": "SCRATCHPAD.md",
       "section": "Waiting on you",
@@ -4239,7 +4270,7 @@
       "dated": null,
       "source": {
        "label": "SCRATCHPAD.md, Waiting on you",
-       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/58d29aeb60fef710e7e82108c2d47f402dee5d6b/SCRATCHPAD.md#L23"
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/d514023be55a9fcc2f26f6b639ef4cc6a10d8594/SCRATCHPAD.md#L23"
       },
       "file": "SCRATCHPAD.md",
       "section": "Waiting on you",
@@ -4255,7 +4286,7 @@
       "dated": "2026-11-19",
       "source": {
        "label": "SCRATCHPAD.md, Open questions",
-       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/58d29aeb60fef710e7e82108c2d47f402dee5d6b/SCRATCHPAD.md#L79"
+       "url": "https://github.com/bhwilkoff/Ear-Drama/blob/d514023be55a9fcc2f26f6b639ef4cc6a10d8594/SCRATCHPAD.md#L79"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open questions"
@@ -4302,7 +4333,7 @@
      "SCRATCHPAD.md"
     ],
     "ticks": [],
-    "ref": "58d29aeb60fef710e7e82108c2d47f402dee5d6b",
+    "ref": "d514023be55a9fcc2f26f6b639ef4cc6a10d8594",
     "parity": {
      "file": "PARITY.md",
      "under_way": 668,
@@ -4317,7 +4348,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/58d29aeb60fef710e7e82108c2d47f402dee5d6b/PARITY.md#L147"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/d514023be55a9fcc2f26f6b639ef4cc6a10d8594/PARITY.md#L147"
        }
       },
       {
@@ -4328,7 +4359,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/58d29aeb60fef710e7e82108c2d47f402dee5d6b/PARITY.md#L148"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/d514023be55a9fcc2f26f6b639ef4cc6a10d8594/PARITY.md#L148"
        }
       },
       {
@@ -4339,7 +4370,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/58d29aeb60fef710e7e82108c2d47f402dee5d6b/PARITY.md#L161"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/d514023be55a9fcc2f26f6b639ef4cc6a10d8594/PARITY.md#L161"
        }
       },
       {
@@ -4354,7 +4385,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/58d29aeb60fef710e7e82108c2d47f402dee5d6b/PARITY.md#L196"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/d514023be55a9fcc2f26f6b639ef4cc6a10d8594/PARITY.md#L196"
        }
       },
       {
@@ -4365,7 +4396,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/58d29aeb60fef710e7e82108c2d47f402dee5d6b/PARITY.md#L202"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/d514023be55a9fcc2f26f6b639ef4cc6a10d8594/PARITY.md#L202"
        }
       },
       {
@@ -4376,7 +4407,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/58d29aeb60fef710e7e82108c2d47f402dee5d6b/PARITY.md#L211"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/d514023be55a9fcc2f26f6b639ef4cc6a10d8594/PARITY.md#L211"
        }
       },
       {
@@ -4387,7 +4418,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/58d29aeb60fef710e7e82108c2d47f402dee5d6b/PARITY.md#L230"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/d514023be55a9fcc2f26f6b639ef4cc6a10d8594/PARITY.md#L230"
        }
       },
       {
@@ -4401,7 +4432,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/58d29aeb60fef710e7e82108c2d47f402dee5d6b/PARITY.md#L233"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/d514023be55a9fcc2f26f6b639ef4cc6a10d8594/PARITY.md#L233"
        }
       },
       {
@@ -4412,7 +4443,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/58d29aeb60fef710e7e82108c2d47f402dee5d6b/PARITY.md#L234"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/d514023be55a9fcc2f26f6b639ef4cc6a10d8594/PARITY.md#L234"
        }
       },
       {
@@ -4423,7 +4454,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/58d29aeb60fef710e7e82108c2d47f402dee5d6b/PARITY.md#L296"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/d514023be55a9fcc2f26f6b639ef4cc6a10d8594/PARITY.md#L296"
        }
       },
       {
@@ -4434,7 +4465,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/58d29aeb60fef710e7e82108c2d47f402dee5d6b/PARITY.md#L325"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/d514023be55a9fcc2f26f6b639ef4cc6a10d8594/PARITY.md#L325"
        }
       },
       {
@@ -4445,7 +4476,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/58d29aeb60fef710e7e82108c2d47f402dee5d6b/PARITY.md#L374"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/d514023be55a9fcc2f26f6b639ef4cc6a10d8594/PARITY.md#L374"
        }
       },
       {
@@ -4456,15 +4487,15 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/58d29aeb60fef710e7e82108c2d47f402dee5d6b/PARITY.md#L398"
+        "url": "https://github.com/bhwilkoff/Ear-Drama/blob/d514023be55a9fcc2f26f6b639ef4cc6a10d8594/PARITY.md#L398"
        }
       }
      ]
     }
    },
    "work": {
-    "last_agent_work": "2026-12-24T20:34:39Z",
-    "last_commit": "2026-12-24T20:34:39Z",
+    "last_agent_work": "2026-12-24T22:03:21Z",
+    "last_commit": "2026-12-24T22:03:21Z",
     "weeks": [
      {
       "start": "2026-11-25T12:00:00Z",
@@ -4635,19 +4666,19 @@
      },
      {
       "start": "2026-12-23T12:00:00Z",
-      "hours": 13,
-      "agent_commits": 22,
+      "hours": 15,
+      "agent_commits": 25,
       "other_commits": 0,
-      "automated_commits": 1,
+      "automated_commits": 2,
       "upkeep_commits": 4,
       "ticks": 0,
       "sessions": [
        {
         "url": "https://claude.ai/code/session_01FPuSAjxiQWSUVhZnKTWsX4",
         "name": "Store notes: the guideline walk of December 23, what it saw and what is open (#31)",
-        "commits": 22,
+        "commits": 25,
         "first": "2026-12-23T21:50:18Z",
-        "last": "2026-12-24T20:34:39Z",
+        "last": "2026-12-24T22:03:21Z",
         "also_in": [
          "acr-helper",
          "archive-watch",
@@ -4663,7 +4694,7 @@
       ],
       "no_session_link": [],
       "prs_merged": {
-       "agent": 19,
+       "agent": 22,
        "owner": 3,
        "bot": 0
       }
@@ -4754,7 +4785,7 @@
       "name": "Announced",
       "state": "unmet",
       "detail": "1.3.17 has no dated Announced row and no on-purpose line.",
-      "url": "https://github.com/bhwilkoff/Ear-Drama/blob/58d29aeb60fef710e7e82108c2d47f402dee5d6b/PROMOTION.md",
+      "url": "https://github.com/bhwilkoff/Ear-Drama/blob/d514023be55a9fcc2f26f6b639ef4cc6a10d8594/PROMOTION.md",
       "mark": "you"
      }
     ],
@@ -5399,14 +5430,14 @@
     "private": false,
     "default_branch": "main",
     "last_commit": {
-     "sha": "804bca5",
-     "date": "2026-12-24T20:49:37Z",
-     "subject": "1.10.1: release notes and checklist after the retest (#61)",
-     "url": "https://github.com/bhwilkoff/Tidbits-Trivia/commit/804bca57f40becc931a8b5acd4142d0df1e4d78c"
+     "sha": "729b203",
+     "date": "2026-12-24T22:04:31Z",
+     "subject": "1.10.1 ship: Store release notes step, and the record (#64)",
+     "url": "https://github.com/bhwilkoff/Tidbits-Trivia/commit/729b203b9a9b057108cbe94736c2b13a81c2d24f"
     },
-    "commits_7d": 65,
+    "commits_7d": 68,
     "commits_7d_capped": false,
-    "commits_30d": 124,
+    "commits_30d": 128,
     "commits_30d_capped": false,
     "open_prs": 1,
     "open_issues": 0
@@ -5420,13 +5451,13 @@
     "kind": "tag"
    },
    "workflows": {
-    "total": 23,
-    "with_runs": 15,
-    "passing": 15,
+    "total": 24,
+    "with_runs": 17,
+    "passing": 17,
     "other": 0,
     "failing": [],
     "code": {
-     "passing": 5,
+     "passing": 6,
      "failing": [],
      "no_result": []
     }
@@ -5436,32 +5467,53 @@
     "build": "170",
     "file": "AppVersion.xcconfig"
    },
-   "pulse_data": null,
+   "pulse_data": {
+    "url": null,
+    "unreadable": "it answered 503"
+   },
    "numbers": {
-    "state": "none",
+    "state": "unreadable",
     "detail": false,
     "cells": {
      "apple-downloads": {
-      "state": "off"
+      "state": "unread"
      },
      "play-installs": {
-      "state": "off"
+      "state": "unread"
      },
      "site-visits": {
-      "state": "off"
+      "state": "unread"
      },
      "search-clicks": {
-      "state": "off"
+      "state": "unread"
      },
      "apple-rating": {
-      "state": "off"
+      "state": "unread"
      },
      "play-rating": {
-      "state": "off"
+      "state": "unread"
      }
     }
    },
    "merged": [
+    {
+     "number": 64,
+     "title": "1.10.1 ship: Store release notes step, and the record",
+     "merged_at": "2026-12-24T22:04:31Z",
+     "url": "https://github.com/bhwilkoff/Tidbits-Trivia/pull/64"
+    },
+    {
+     "number": 63,
+     "title": "Pulse: a daily reading of the stores for the fleet page",
+     "merged_at": "2026-12-24T21:49:26Z",
+     "url": "https://github.com/bhwilkoff/Tidbits-Trivia/pull/63"
+    },
+    {
+     "number": 62,
+     "title": "Android TV: no phone-remote link on the join screen",
+     "merged_at": "2026-12-24T21:20:41Z",
+     "url": "https://github.com/bhwilkoff/Tidbits-Trivia/pull/62"
+    },
     {
      "number": 61,
      "title": "1.10.1: release notes and checklist after the retest",
@@ -5683,24 +5735,6 @@
      "title": "Game Center: adopt the new challenges (1.10.1); fix the MSIX version check",
      "merged_at": "2026-12-23T16:34:12Z",
      "url": "https://github.com/bhwilkoff/Tidbits-Trivia/pull/19"
-    },
-    {
-     "number": 18,
-     "title": "Template sync",
-     "merged_at": "2026-12-23T06:48:53Z",
-     "url": "https://github.com/bhwilkoff/Tidbits-Trivia/pull/18"
-    },
-    {
-     "number": 17,
-     "title": "Build each change once",
-     "merged_at": "2026-12-23T04:37:14Z",
-     "url": "https://github.com/bhwilkoff/Tidbits-Trivia/pull/17"
-    },
-    {
-     "number": 16,
-     "title": "Pages gate: match shell files by whole path",
-     "merged_at": "2026-12-23T02:50:07Z",
-     "url": "https://github.com/bhwilkoff/Tidbits-Trivia/pull/16"
     }
    ],
    "surfaces": {
@@ -5898,8 +5932,8 @@
     "claude_imports_agents": true,
     "shared": {
      "tools": {
-      "in_both": 43,
-      "same": 9,
+      "in_both": 45,
+      "same": 11,
       "differs": [
        "tools/ScreenOCR/main.swift",
        "tools/adb_run.py",
@@ -5937,8 +5971,8 @@
        "tools/with_asc.sh"
       ],
       "differs_count": 34,
-      "template_total": 185,
-      "app_total": 325
+      "template_total": 186,
+      "app_total": 328
      },
      "docs": {
       "in_both": 9,
@@ -5955,20 +5989,21 @@
       "app_total": 103
      },
      "workflows": {
-      "in_both": 7,
+      "in_both": 8,
       "same": 0,
       "differs": [
        ".github/workflows/android-build.yml",
        ".github/workflows/apple-tests.yml",
        ".github/workflows/appstore-build.yml",
        ".github/workflows/appstore-submit.yml",
+       ".github/workflows/pulse.yml",
        ".github/workflows/retry-infra-failures.yml",
        ".github/workflows/secrets-check.yml",
        ".github/workflows/workflow-health.yml"
       ],
-      "differs_count": 7,
+      "differs_count": 8,
       "template_total": 25,
-      "app_total": 22
+      "app_total": 23
      }
     },
     "plugins": {
@@ -5999,7 +6034,7 @@
      "date": "2026-12-22",
      "synced": 1
     },
-    "template_commit": "ba0c922aa50fc9931b05cac4d78d0916cbbd49a9",
+    "template_commit": "38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5",
     "behind_count": 0,
     "edited_count": 23,
     "accepted_count": 0,
@@ -6042,7 +6077,7 @@
       "file": "SCRATCHPAD.md",
       "section": "Next up",
       "role": "next",
-      "line": 1520,
+      "line": 1521,
       "open": 1
      },
      {
@@ -6056,7 +6091,7 @@
       "file": "SCRATCHPAD.md",
       "section": "Out of scope",
       "role": "declined",
-      "line": 1552,
+      "line": 1553,
       "open": 8
      }
     ],
@@ -6070,7 +6105,7 @@
      "AUTONOMOUS_PROGRESS.md"
     ],
     "ticks": [],
-    "ref": "804bca57f40becc931a8b5acd4142d0df1e4d78c",
+    "ref": "729b203b9a9b057108cbe94736c2b13a81c2d24f",
     "parity": {
      "file": "PARITY.md",
      "under_way": 19,
@@ -6083,7 +6118,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PARITY.md#L174"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PARITY.md#L174"
        }
       },
       {
@@ -6097,7 +6132,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PARITY.md#L231"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PARITY.md#L231"
        }
       },
       {
@@ -6109,7 +6144,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PARITY.md#L255"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PARITY.md#L255"
        }
       },
       {
@@ -6121,7 +6156,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PARITY.md#L256"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PARITY.md#L256"
        }
       },
       {
@@ -6133,7 +6168,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PARITY.md#L257"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PARITY.md#L257"
        }
       },
       {
@@ -6145,7 +6180,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PARITY.md#L258"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PARITY.md#L258"
        }
       },
       {
@@ -6159,7 +6194,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PARITY.md#L262"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PARITY.md#L262"
        }
       },
       {
@@ -6173,7 +6208,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PARITY.md#L314"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PARITY.md#L314"
        }
       },
       {
@@ -6185,7 +6220,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PARITY.md#L329"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PARITY.md#L329"
        }
       },
       {
@@ -6197,7 +6232,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PARITY.md#L331"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PARITY.md#L331"
        }
       },
       {
@@ -6208,7 +6243,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PARITY.md#L344"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PARITY.md#L344"
        }
       },
       {
@@ -6220,7 +6255,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PARITY.md#L355"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PARITY.md#L355"
        }
       },
       {
@@ -6232,7 +6267,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PARITY.md#L356"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PARITY.md#L356"
        }
       },
       {
@@ -6244,7 +6279,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PARITY.md#L357"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PARITY.md#L357"
        }
       },
       {
@@ -6255,7 +6290,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PARITY.md#L407"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PARITY.md#L407"
        }
       },
       {
@@ -6266,7 +6301,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PARITY.md#L408"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PARITY.md#L408"
        }
       },
       {
@@ -6277,7 +6312,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PARITY.md#L410"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PARITY.md#L410"
        }
       },
       {
@@ -6288,7 +6323,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PARITY.md#L423"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PARITY.md#L423"
        }
       },
       {
@@ -6299,7 +6334,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PARITY.md#L427"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PARITY.md#L427"
        }
       },
       {
@@ -6310,15 +6345,15 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PARITY.md#L440"
+        "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PARITY.md#L440"
        }
       }
      ]
     }
    },
    "work": {
-    "last_agent_work": "2026-12-24T20:49:37Z",
-    "last_commit": "2026-12-24T20:49:37Z",
+    "last_agent_work": "2026-12-24T22:04:31Z",
+    "last_commit": "2026-12-24T22:04:31Z",
     "weeks": [
      {
       "start": "2026-11-25T12:00:00Z",
@@ -6477,19 +6512,19 @@
      },
      {
       "start": "2026-12-23T12:00:00Z",
-      "hours": 18,
-      "agent_commits": 33,
+      "hours": 20,
+      "agent_commits": 36,
       "other_commits": 2,
-      "automated_commits": 0,
+      "automated_commits": 1,
       "upkeep_commits": 2,
       "ticks": 0,
       "sessions": [
        {
         "url": "https://claude.ai/code/session_01FPuSAngpWao1wB1h9aB9hx",
         "name": "Game Center: adopt the new challenges (1.10.1); fix the MSIX version check (#19)",
-        "commits": 16,
+        "commits": 18,
         "first": "2026-12-23T16:34:11Z",
-        "last": "2026-12-24T20:49:37Z",
+        "last": "2026-12-24T22:04:31Z",
         "also_in": [
          "template"
         ]
@@ -6497,9 +6532,9 @@
        {
         "url": "https://claude.ai/code/session_01FPuSAjxiQWSUVhZnKTWsX4",
         "name": "Android: a Club purchase that finishes outside the paywall is kept (#32)",
-        "commits": 17,
+        "commits": 18,
         "first": "2026-12-24T01:40:53Z",
-        "last": "2026-12-24T20:34:20Z",
+        "last": "2026-12-24T21:49:26Z",
         "also_in": [
          "acr-helper",
          "archive-watch",
@@ -6515,7 +6550,7 @@
       ],
       "no_session_link": [],
       "prs_merged": {
-       "agent": 35,
+       "agent": 38,
        "owner": 0,
        "bot": 0
       }
@@ -6551,14 +6586,14 @@
       "name": "Idea",
       "state": "met",
       "detail": "SCRATCHPAD.md, line 10.",
-      "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/SCRATCHPAD.md#L10",
+      "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/SCRATCHPAD.md#L10",
       "mark": "met"
      },
      {
       "key": "built",
       "name": "Built",
       "state": "met",
-      "detail": "1.10.1 is in AppVersion.xcconfig on main. The 5 build and test checks that ran here passed. The test standard is not measured yet.",
+      "detail": "1.10.1 is in AppVersion.xcconfig on main. The 6 build and test checks that ran here passed. The test standard is not measured yet.",
       "url": "https://github.com/bhwilkoff/Tidbits-Trivia/actions",
       "mark": "met"
      },
@@ -6573,10 +6608,10 @@
      {
       "key": "test_build",
       "name": "Test build",
-      "state": "unmet",
-      "detail": "No upload of 1.10.1 to TestFlight was found.",
+      "state": "unknown",
+      "detail": "Whether 1.10.1 is in Play testing could not be read.",
       "url": null,
-      "mark": "agent"
+      "mark": "unknown"
      },
      {
       "key": "store",
@@ -6591,7 +6626,7 @@
       "name": "Announced",
       "state": "unmet",
       "detail": "1.10.1 has no dated Announced row and no on-purpose line.",
-      "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/804bca57f40becc931a8b5acd4142d0df1e4d78c/PROMOTION.md",
+      "url": "https://github.com/bhwilkoff/Tidbits-Trivia/blob/729b203b9a9b057108cbe94736c2b13a81c2d24f/PROMOTION.md",
       "mark": "you"
      }
     ],
@@ -6835,14 +6870,14 @@
     "checks": {
      "state": "met",
      "label": "Passing",
-     "detail": "None of the 15 automated checks that ran here is failing.",
+     "detail": "None of the 17 automated checks that ran here is failing.",
      "link": "https://github.com/bhwilkoff/Tidbits-Trivia/actions",
      "who": null
     },
     "health": {
      "state": "unknown",
-     "label": "Not measured",
-     "detail": "This app has no Pulse page yet, so its ratings and crashes are not read.",
+     "label": "Could not read",
+     "detail": "The app's Pulse data could not be read this time.",
      "link": null,
      "who": null
     },
@@ -6905,14 +6940,14 @@
     "private": false,
     "default_branch": "main",
     "last_commit": {
-     "sha": "faf0070",
-     "date": "2026-12-24T20:34:26Z",
-     "subject": "CI: one issue for the runs that are failing (#157)",
-     "url": "https://github.com/bhwilkoff/Bsky-Dreams/commit/faf00701417c6284085b4961e3afaaef94967bf6"
+     "sha": "a929902",
+     "date": "2026-12-24T21:56:32Z",
+     "subject": "Pulse: today's reading [skip ci]",
+     "url": "https://github.com/bhwilkoff/Bsky-Dreams/commit/a929902ccb02eef2208319a4ab95896cc0ed8440"
     },
-    "commits_7d": 28,
+    "commits_7d": 29,
     "commits_7d_capped": false,
-    "commits_30d": 34,
+    "commits_30d": 36,
     "commits_30d_capped": false,
     "open_prs": 0,
     "open_issues": 0
@@ -6922,9 +6957,9 @@
     "none": true
    },
    "workflows": {
-    "total": 12,
-    "with_runs": 10,
-    "passing": 9,
+    "total": 13,
+    "with_runs": 11,
+    "passing": 10,
     "other": 1,
     "failing": [],
     "code": {
@@ -6938,25 +6973,28 @@
     "build": "61",
     "file": "BskyDreams-iOS/Bsky Dreams/AppVersion.xcconfig"
    },
-   "pulse_data": null,
+   "pulse_data": {
+    "url": null,
+    "unreadable": "it answered 503"
+   },
    "numbers": {
-    "state": "none",
+    "state": "unreadable",
     "detail": false,
     "cells": {
      "apple-downloads": {
-      "state": "off"
+      "state": "unread"
      },
      "play-installs": {
       "state": "na"
      },
      "site-visits": {
-      "state": "off"
+      "state": "unread"
      },
      "search-clicks": {
-      "state": "off"
+      "state": "unread"
      },
      "apple-rating": {
-      "state": "off"
+      "state": "unread"
      },
      "play-rating": {
       "state": "na"
@@ -6964,6 +7002,12 @@
     }
    },
    "merged": [
+    {
+     "number": 158,
+     "title": "Pulse: a daily reading of the stores for the fleet page",
+     "merged_at": "2026-12-24T21:55:37Z",
+     "url": "https://github.com/bhwilkoff/Bsky-Dreams/pull/158"
+    },
     {
      "number": 157,
      "title": "CI: one issue for the runs that are failing",
@@ -7253,8 +7297,8 @@
     "claude_imports_agents": true,
     "shared": {
      "tools": {
-      "in_both": 8,
-      "same": 3,
+      "in_both": 11,
+      "same": 6,
       "differs": [
        "tools/asc_certs.py",
        "tools/asc_profiles.py",
@@ -7263,8 +7307,8 @@
        "tools/submit-appstore.sh"
       ],
       "differs_count": 5,
-      "template_total": 185,
-      "app_total": 13
+      "template_total": 186,
+      "app_total": 16
      },
      "docs": {
       "in_both": 5,
@@ -7277,17 +7321,18 @@
       "app_total": 29
      },
      "workflows": {
-      "in_both": 4,
+      "in_both": 5,
       "same": 0,
       "differs": [
        ".github/workflows/appstore-build.yml",
        ".github/workflows/appstore-submit.yml",
+       ".github/workflows/pulse.yml",
        ".github/workflows/retry-infra-failures.yml",
        ".github/workflows/workflow-health.yml"
       ],
-      "differs_count": 4,
+      "differs_count": 5,
       "template_total": 25,
-      "app_total": 11
+      "app_total": 12
      }
     },
     "plugins": {
@@ -7316,7 +7361,7 @@
      "date": "2026-12-22",
      "synced": 1
     },
-    "template_commit": "ba0c922aa50fc9931b05cac4d78d0916cbbd49a9",
+    "template_commit": "38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5",
     "behind_count": 0,
     "edited_count": 0,
     "accepted_count": 0,
@@ -7337,7 +7382,7 @@
       "dated": null,
       "source": {
        "label": "SCRATCHPAD.md, Open Questions",
-       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/faf00701417c6284085b4961e3afaaef94967bf6/SCRATCHPAD.md#L208"
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/a929902ccb02eef2208319a4ab95896cc0ed8440/SCRATCHPAD.md#L208"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open Questions"
@@ -7350,7 +7395,7 @@
       "dated": null,
       "source": {
        "label": "SCRATCHPAD.md, Open Questions",
-       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/faf00701417c6284085b4961e3afaaef94967bf6/SCRATCHPAD.md#L209"
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/a929902ccb02eef2208319a4ab95896cc0ed8440/SCRATCHPAD.md#L209"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open Questions"
@@ -7363,7 +7408,7 @@
       "dated": "2026-10-08",
       "source": {
        "label": "SCRATCHPAD.md, Open Questions",
-       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/faf00701417c6284085b4961e3afaaef94967bf6/SCRATCHPAD.md#L214"
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/a929902ccb02eef2208319a4ab95896cc0ed8440/SCRATCHPAD.md#L214"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open Questions"
@@ -7376,7 +7421,7 @@
       "dated": null,
       "source": {
        "label": "SCRATCHPAD.md, Open Questions",
-       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/faf00701417c6284085b4961e3afaaef94967bf6/SCRATCHPAD.md#L217"
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/a929902ccb02eef2208319a4ab95896cc0ed8440/SCRATCHPAD.md#L217"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open Questions"
@@ -7389,7 +7434,7 @@
       "dated": null,
       "source": {
        "label": "SCRATCHPAD.md, Open Questions",
-       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/faf00701417c6284085b4961e3afaaef94967bf6/SCRATCHPAD.md#L218"
+       "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/a929902ccb02eef2208319a4ab95896cc0ed8440/SCRATCHPAD.md#L218"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open Questions"
@@ -7463,7 +7508,7 @@
      "2026-10-08",
      "2026-10-08"
     ],
-    "ref": "faf00701417c6284085b4961e3afaaef94967bf6",
+    "ref": "a929902ccb02eef2208319a4ab95896cc0ed8440",
     "parity": {
      "file": "SCRATCHPAD.md",
      "under_way": 0,
@@ -7476,7 +7521,7 @@
        ],
        "source": {
         "label": "SCRATCHPAD.md",
-        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/faf00701417c6284085b4961e3afaaef94967bf6/SCRATCHPAD.md#L41"
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/a929902ccb02eef2208319a4ab95896cc0ed8440/SCRATCHPAD.md#L41"
        }
       },
       {
@@ -7488,7 +7533,7 @@
        ],
        "source": {
         "label": "SCRATCHPAD.md",
-        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/faf00701417c6284085b4961e3afaaef94967bf6/SCRATCHPAD.md#L54"
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/a929902ccb02eef2208319a4ab95896cc0ed8440/SCRATCHPAD.md#L54"
        }
       },
       {
@@ -7499,7 +7544,7 @@
        ],
        "source": {
         "label": "SCRATCHPAD.md",
-        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/faf00701417c6284085b4961e3afaaef94967bf6/SCRATCHPAD.md#L64"
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/a929902ccb02eef2208319a4ab95896cc0ed8440/SCRATCHPAD.md#L64"
        }
       },
       {
@@ -7510,7 +7555,7 @@
        ],
        "source": {
         "label": "SCRATCHPAD.md",
-        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/faf00701417c6284085b4961e3afaaef94967bf6/SCRATCHPAD.md#L66"
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/a929902ccb02eef2208319a4ab95896cc0ed8440/SCRATCHPAD.md#L66"
        }
       },
       {
@@ -7521,7 +7566,7 @@
        ],
        "source": {
         "label": "SCRATCHPAD.md",
-        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/faf00701417c6284085b4961e3afaaef94967bf6/SCRATCHPAD.md#L67"
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/a929902ccb02eef2208319a4ab95896cc0ed8440/SCRATCHPAD.md#L67"
        }
       },
       {
@@ -7532,7 +7577,7 @@
        ],
        "source": {
         "label": "SCRATCHPAD.md",
-        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/faf00701417c6284085b4961e3afaaef94967bf6/SCRATCHPAD.md#L68"
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/a929902ccb02eef2208319a4ab95896cc0ed8440/SCRATCHPAD.md#L68"
        }
       },
       {
@@ -7543,7 +7588,7 @@
        ],
        "source": {
         "label": "SCRATCHPAD.md",
-        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/faf00701417c6284085b4961e3afaaef94967bf6/SCRATCHPAD.md#L70"
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/a929902ccb02eef2208319a4ab95896cc0ed8440/SCRATCHPAD.md#L70"
        }
       },
       {
@@ -7554,7 +7599,7 @@
        ],
        "source": {
         "label": "SCRATCHPAD.md",
-        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/faf00701417c6284085b4961e3afaaef94967bf6/SCRATCHPAD.md#L71"
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/a929902ccb02eef2208319a4ab95896cc0ed8440/SCRATCHPAD.md#L71"
        }
       },
       {
@@ -7566,7 +7611,7 @@
        ],
        "source": {
         "label": "SCRATCHPAD.md",
-        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/faf00701417c6284085b4961e3afaaef94967bf6/SCRATCHPAD.md#L89"
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/a929902ccb02eef2208319a4ab95896cc0ed8440/SCRATCHPAD.md#L89"
        }
       },
       {
@@ -7578,7 +7623,7 @@
        ],
        "source": {
         "label": "SCRATCHPAD.md",
-        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/faf00701417c6284085b4961e3afaaef94967bf6/SCRATCHPAD.md#L90"
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/a929902ccb02eef2208319a4ab95896cc0ed8440/SCRATCHPAD.md#L90"
        }
       },
       {
@@ -7590,15 +7635,15 @@
        ],
        "source": {
         "label": "SCRATCHPAD.md",
-        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/faf00701417c6284085b4961e3afaaef94967bf6/SCRATCHPAD.md#L91"
+        "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/a929902ccb02eef2208319a4ab95896cc0ed8440/SCRATCHPAD.md#L91"
        }
       }
      ]
     }
    },
    "work": {
-    "last_agent_work": "2026-12-24T20:34:26Z",
-    "last_commit": "2026-12-24T20:34:26Z",
+    "last_agent_work": "2026-12-24T21:55:37Z",
+    "last_commit": "2026-12-24T21:56:32Z",
     "weeks": [
      {
       "start": "2026-11-25T12:00:00Z",
@@ -7707,19 +7752,19 @@
      },
      {
       "start": "2026-12-23T12:00:00Z",
-      "hours": 7,
-      "agent_commits": 9,
+      "hours": 8,
+      "agent_commits": 10,
       "other_commits": 0,
-      "automated_commits": 0,
+      "automated_commits": 1,
       "upkeep_commits": 2,
       "ticks": 0,
       "sessions": [
        {
         "url": "https://claude.ai/code/session_01FPuSAjxiQWSUVhZnKTWsX4",
         "name": "Web: an account's data leaves with it, a preferences save reads first, Stream honors moderation (#151)",
-        "commits": 9,
+        "commits": 10,
         "first": "2026-12-24T02:07:13Z",
-        "last": "2026-12-24T20:34:26Z",
+        "last": "2026-12-24T21:55:37Z",
         "also_in": [
          "acr-helper",
          "archive-watch",
@@ -7735,7 +7780,7 @@
       ],
       "no_session_link": [],
       "prs_merged": {
-       "agent": 10,
+       "agent": 11,
        "owner": 0,
        "bot": 0
       }
@@ -7811,7 +7856,7 @@
       "name": "Announced",
       "state": "unmet",
       "detail": "1.53 has no dated Announced row and no on-purpose line.",
-      "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/faf00701417c6284085b4961e3afaaef94967bf6/PROMOTION.md",
+      "url": "https://github.com/bhwilkoff/Bsky-Dreams/blob/a929902ccb02eef2208319a4ab95896cc0ed8440/PROMOTION.md",
       "mark": "you"
      }
     ],
@@ -7948,14 +7993,14 @@
     "checks": {
      "state": "met",
      "label": "Passing",
-     "detail": "None of the 10 automated checks that ran here is failing.",
+     "detail": "None of the 11 automated checks that ran here is failing.",
      "link": "https://github.com/bhwilkoff/Bsky-Dreams/actions",
      "who": null
     },
     "health": {
      "state": "unknown",
-     "label": "Not measured",
-     "detail": "This app has no Pulse page yet, so its ratings and crashes are not read.",
+     "label": "Could not read",
+     "detail": "The app's Pulse data could not be read this time.",
      "link": null,
      "who": null
     },
@@ -8018,48 +8063,31 @@
     "private": false,
     "default_branch": "main",
     "last_commit": {
-     "sha": "730fabb",
-     "date": "2026-12-24T20:48:35Z",
-     "subject": "Two more UI test compiler warnings (#41)",
-     "url": "https://github.com/bhwilkoff/CentMemo/commit/730fabb20becc64bcc131bdb8b9efb775444c0b7"
+     "sha": "cf71bcd",
+     "date": "2026-12-24T21:56:51Z",
+     "subject": "Pulse: today's reading [skip ci]",
+     "url": "https://github.com/bhwilkoff/CentMemo/commit/cf71bcd38a15b2e112f15ac2b425806d5fc03092"
     },
-    "commits_7d": 40,
+    "commits_7d": 42,
     "commits_7d_capped": false,
     "commits_30d": 96,
     "commits_30d_capped": false,
     "open_prs": 1,
-    "open_issues": 1
+    "open_issues": 0
    },
-   "issues": [
-    {
-     "title": "CI: a run is failing",
-     "url": "https://github.com/bhwilkoff/CentMemo/issues/44",
-     "number": 44,
-     "created_at": "2026-12-24T20:37:23Z",
-     "opened_by": "bot"
-    }
-   ],
+   "issues": [],
    "release": {
     "none": true
    },
    "workflows": {
     "total": 13,
-    "with_runs": 10,
-    "passing": 9,
+    "with_runs": 11,
+    "passing": 11,
     "other": 0,
-    "failing": [
-     {
-      "name": "App Store build (cloud)",
-      "path": ".github/workflows/appstore-build.yml",
-      "date": "2026-12-24T19:48:45Z",
-      "url": "https://github.com/bhwilkoff/CentMemo/actions/runs/51643531307"
-     }
-    ],
+    "failing": [],
     "code": {
-     "passing": 2,
-     "failing": [
-      "App Store build (cloud)"
-     ],
+     "passing": 3,
+     "failing": [],
      "no_result": []
     }
    },
@@ -8068,10 +8096,40 @@
     "build": "49",
     "file": "AppVersion.xcconfig"
    },
-   "pulse_data": null,
+   "pulse_data": {
+    "url": null,
+    "generated_at": "2026-12-24T21:56:51Z",
+    "age_hours": 0,
+    "stale": false,
+    "stores": [
+     {
+      "store": "App Store",
+      "platform": "iPhone & iPad",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "class": "flight",
+      "version": "1.0",
+      "live": null,
+      "in_flight": null,
+      "since": null
+     }
+    ],
+    "ratings": [],
+    "reviews": {
+     "new": 0,
+     "days": 14,
+     "lowest": null
+    },
+    "vitals": {
+     "crash_rate": null,
+     "anr_rate": null,
+     "live_clusters": 0,
+     "clusters": 0
+    },
+    "needs": []
+   },
    "numbers": {
-    "state": "none",
-    "detail": false,
+    "state": "read",
+    "detail": true,
     "cells": {
      "apple-downloads": {
       "state": "off"
@@ -8086,7 +8144,7 @@
       "state": "off"
      },
      "apple-rating": {
-      "state": "off"
+      "state": "unread"
      },
      "play-rating": {
       "state": "na"
@@ -8094,6 +8152,18 @@
     }
    },
    "merged": [
+    {
+     "number": 46,
+     "title": "Pulse: a daily reading of the stores for the fleet page",
+     "merged_at": "2026-12-24T21:55:45Z",
+     "url": "https://github.com/bhwilkoff/CentMemo/pull/46"
+    },
+    {
+     "number": 45,
+     "title": "Pulse: publish no reviewer, device, or console link",
+     "merged_at": "2026-12-24T21:13:26Z",
+     "url": "https://github.com/bhwilkoff/CentMemo/pull/45"
+    },
     {
      "number": 41,
      "title": "Two more UI test compiler warnings",
@@ -8321,18 +8391,6 @@
      "title": "Promotion notes: the owner's words, the launch kit, and the limits",
      "merged_at": "2026-12-18T00:07:33Z",
      "url": "https://github.com/bhwilkoff/CentMemo/pull/5"
-    },
-    {
-     "number": 3,
-     "title": "Shared workflows call the template's reusable workflows",
-     "merged_at": "2026-12-17T23:28:57Z",
-     "url": "https://github.com/bhwilkoff/CentMemo/pull/3"
-    },
-    {
-     "number": 4,
-     "title": "Template sync",
-     "merged_at": "2026-12-17T23:28:50Z",
-     "url": "https://github.com/bhwilkoff/CentMemo/pull/4"
     }
    ],
    "surfaces": {
@@ -8471,7 +8529,7 @@
     "shared": {
      "tools": {
       "in_both": 134,
-      "same": 101,
+      "same": 103,
       "differs": [
        "tools/README.md",
        "tools/app_config.py",
@@ -8493,7 +8551,6 @@
        "tools/frame_blind.py",
        "tools/ios_run.py",
        "tools/no_secrets_allowlist.txt",
-       "tools/pulse_collect.py",
        "tools/refresh-skills.sh",
        "tools/report_workflow_health.py",
        "tools/retry_infra_failures.py",
@@ -8502,13 +8559,12 @@
        "tools/test_agent_files.py",
        "tools/test_asc_key.py",
        "tools/test_ios_floor.py",
-       "tools/test_pulse_render.mjs",
        "tools/test_runs_of_show.py",
        "tools/test_version_contract.py",
        "tools/with_asc.sh"
       ],
-      "differs_count": 33,
-      "template_total": 185,
+      "differs_count": 31,
+      "template_total": 186,
       "app_total": 159
      },
      "docs": {
@@ -8571,16 +8627,17 @@
      },
      "workflows": {
       "in_both": 9,
-      "same": 3,
+      "same": 2,
       "differs": [
        ".github/workflows/android-build.yml",
        ".github/workflows/appstore-build.yml",
        ".github/workflows/design-tokens.yml",
+       ".github/workflows/pulse.yml",
        ".github/workflows/retry-infra-failures.yml",
        ".github/workflows/secrets-check.yml",
        ".github/workflows/workflow-health.yml"
       ],
-      "differs_count": 6,
+      "differs_count": 7,
       "template_total": 25,
       "app_total": 12
      }
@@ -8612,7 +8669,7 @@
      "date": "2026-12-23",
      "synced": 2
     },
-    "template_commit": "ba0c922aa50fc9931b05cac4d78d0916cbbd49a9",
+    "template_commit": "38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5",
     "behind_count": 23,
     "edited_count": 7,
     "accepted_count": 0,
@@ -8802,7 +8859,7 @@
       "dated": "2026-11-22",
       "source": {
        "label": "SCRATCHPAD.md, Blocked on Ben",
-       "url": "https://github.com/bhwilkoff/CentMemo/blob/730fabb20becc64bcc131bdb8b9efb775444c0b7/SCRATCHPAD.md#L35"
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/cf71bcd38a15b2e112f15ac2b425806d5fc03092/SCRATCHPAD.md#L35"
       },
       "file": "SCRATCHPAD.md",
       "section": "Blocked on Ben",
@@ -8816,7 +8873,7 @@
       "dated": null,
       "source": {
        "label": "SCRATCHPAD.md, Blocked on Ben",
-       "url": "https://github.com/bhwilkoff/CentMemo/blob/730fabb20becc64bcc131bdb8b9efb775444c0b7/SCRATCHPAD.md#L36"
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/cf71bcd38a15b2e112f15ac2b425806d5fc03092/SCRATCHPAD.md#L36"
       },
       "file": "SCRATCHPAD.md",
       "section": "Blocked on Ben",
@@ -8830,7 +8887,7 @@
       "dated": "2026-11-22",
       "source": {
        "label": "AUTONOMOUS_PROGRESS.md, Blocked on Ben",
-       "url": "https://github.com/bhwilkoff/CentMemo/blob/730fabb20becc64bcc131bdb8b9efb775444c0b7/AUTONOMOUS_PROGRESS.md#L224"
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/cf71bcd38a15b2e112f15ac2b425806d5fc03092/AUTONOMOUS_PROGRESS.md#L224"
       },
       "file": "AUTONOMOUS_PROGRESS.md",
       "section": "Blocked on Ben",
@@ -8844,7 +8901,7 @@
       "dated": null,
       "source": {
        "label": "AUTONOMOUS_PROGRESS.md, Blocked on Ben",
-       "url": "https://github.com/bhwilkoff/CentMemo/blob/730fabb20becc64bcc131bdb8b9efb775444c0b7/AUTONOMOUS_PROGRESS.md#L226"
+       "url": "https://github.com/bhwilkoff/CentMemo/blob/cf71bcd38a15b2e112f15ac2b425806d5fc03092/AUTONOMOUS_PROGRESS.md#L226"
       },
       "file": "AUTONOMOUS_PROGRESS.md",
       "section": "Blocked on Ben",
@@ -9001,7 +9058,7 @@
      "2026-11-25",
      "2026-11-25"
     ],
-    "ref": "730fabb20becc64bcc131bdb8b9efb775444c0b7",
+    "ref": "cf71bcd38a15b2e112f15ac2b425806d5fc03092",
     "parity": {
      "file": "PARITY.md",
      "under_way": 15,
@@ -9014,7 +9071,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/CentMemo/blob/730fabb20becc64bcc131bdb8b9efb775444c0b7/PARITY.md#L115"
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/cf71bcd38a15b2e112f15ac2b425806d5fc03092/PARITY.md#L115"
        }
       },
       {
@@ -9025,7 +9082,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/CentMemo/blob/730fabb20becc64bcc131bdb8b9efb775444c0b7/PARITY.md#L116"
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/cf71bcd38a15b2e112f15ac2b425806d5fc03092/PARITY.md#L116"
        }
       },
       {
@@ -9036,7 +9093,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/CentMemo/blob/730fabb20becc64bcc131bdb8b9efb775444c0b7/PARITY.md#L170"
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/cf71bcd38a15b2e112f15ac2b425806d5fc03092/PARITY.md#L170"
        }
       },
       {
@@ -9047,7 +9104,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/CentMemo/blob/730fabb20becc64bcc131bdb8b9efb775444c0b7/PARITY.md#L176"
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/cf71bcd38a15b2e112f15ac2b425806d5fc03092/PARITY.md#L176"
        }
       },
       {
@@ -9058,15 +9115,15 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/CentMemo/blob/730fabb20becc64bcc131bdb8b9efb775444c0b7/PARITY.md#L177"
+        "url": "https://github.com/bhwilkoff/CentMemo/blob/cf71bcd38a15b2e112f15ac2b425806d5fc03092/PARITY.md#L177"
        }
       }
      ]
     }
    },
    "work": {
-    "last_agent_work": "2026-12-24T20:48:35Z",
-    "last_commit": "2026-12-24T20:48:35Z",
+    "last_agent_work": "2026-12-24T21:55:45Z",
+    "last_commit": "2026-12-24T21:56:51Z",
     "weeks": [
      {
       "start": "2026-11-25T12:00:00Z",
@@ -9233,19 +9290,19 @@
      },
      {
       "start": "2026-12-23T12:00:00Z",
-      "hours": 12,
-      "agent_commits": 18,
+      "hours": 13,
+      "agent_commits": 20,
       "other_commits": 0,
-      "automated_commits": 0,
+      "automated_commits": 1,
       "upkeep_commits": 4,
       "ticks": 0,
       "sessions": [
        {
         "url": "https://claude.ai/code/session_01FPuSAjxiQWSUVhZnKTWsX4",
         "name": "Record 1.0.46 (47) seen on the bench iPhone (#19)",
-        "commits": 18,
+        "commits": 20,
         "first": "2026-12-23T17:42:30Z",
-        "last": "2026-12-24T20:48:35Z",
+        "last": "2026-12-24T21:55:45Z",
         "also_in": [
          "acr-helper",
          "archive-watch",
@@ -9261,7 +9318,7 @@
       ],
       "no_session_link": [],
       "prs_merged": {
-       "agent": 17,
+       "agent": 19,
        "owner": 5,
        "bot": 0
       }
@@ -9281,8 +9338,8 @@
    "pathway": {
     "version": "1.0.48",
     "stage": "test_build",
-    "next": "built",
-    "line": "1.0.48: in testing; not yet built, failing: App Store build (cloud). No dated idea line.",
+    "next": "seen",
+    "line": "1.0.48: in testing; not yet seen on iPhone. No dated idea line.",
     "stages": [
      {
       "key": "idea",
@@ -9295,17 +9352,17 @@
      {
       "key": "built",
       "name": "Built",
-      "state": "unmet",
-      "detail": "1.0.48 is in AppVersion.xcconfig on main. Failing: App Store build (cloud).",
+      "state": "met",
+      "detail": "1.0.48 is in AppVersion.xcconfig on main. The 3 build and test checks that ran here passed. The test standard is not measured yet.",
       "url": "https://github.com/bhwilkoff/CentMemo/actions",
-      "mark": "agent"
+      "mark": "met"
      },
      {
       "key": "seen",
       "name": "Seen on a device",
       "state": "unmet",
       "detail": "Not yet seen on iPhone.",
-      "url": "https://github.com/bhwilkoff/CentMemo/blob/730fabb20becc64bcc131bdb8b9efb775444c0b7/VERSIONS.json",
+      "url": "https://github.com/bhwilkoff/CentMemo/blob/cf71bcd38a15b2e112f15ac2b425806d5fc03092/VERSIONS.json",
       "mark": "agent"
      },
      {
@@ -9313,7 +9370,7 @@
       "name": "Test build",
       "state": "met",
       "detail": "1.0.48 was uploaded to TestFlight.",
-      "url": "https://github.com/bhwilkoff/CentMemo/actions/runs/51630790367",
+      "url": "https://github.com/bhwilkoff/CentMemo/actions/runs/51662313338",
       "mark": "met"
      },
      {
@@ -9329,7 +9386,7 @@
       "name": "Announced",
       "state": "unmet",
       "detail": "1.0.48 has no dated Announced row and no on-purpose line.",
-      "url": "https://github.com/bhwilkoff/CentMemo/blob/730fabb20becc64bcc131bdb8b9efb775444c0b7/PROMOTION.md",
+      "url": "https://github.com/bhwilkoff/CentMemo/blob/cf71bcd38a15b2e112f15ac2b425806d5fc03092/PROMOTION.md",
       "mark": "you"
      }
     ],
@@ -9587,23 +9644,23 @@
    },
    "standards": {
     "stores": {
-     "state": "agent",
-     "label": "Not listed yet",
-     "detail": "The code is at 1.0.48, and no store lists this app yet. This app has no Pulse page, so the page cannot see whether a newer version is in review.",
+     "state": "waiting",
+     "label": "In review",
+     "detail": "1.0 for iPhone & iPad has been with Apple.",
      "link": null,
-     "who": "An agent"
+     "who": "Apple"
     },
     "checks": {
-     "state": "agent",
-     "label": "1 failing",
-     "detail": "The App Store build (cloud) check failed on December 24.",
-     "link": "https://github.com/bhwilkoff/CentMemo/actions/runs/51643531307",
-     "who": "An agent"
+     "state": "met",
+     "label": "Passing",
+     "detail": "None of the 11 automated checks that ran here is failing.",
+     "link": "https://github.com/bhwilkoff/CentMemo/actions",
+     "who": null
     },
     "health": {
-     "state": "unknown",
-     "label": "Not measured",
-     "detail": "This app has no Pulse page yet, so its ratings and crashes are not read.",
+     "state": "met",
+     "label": "Nothing over",
+     "detail": "Pulse reports no crash, review, or rating over its line. No store has given a rating yet.",
      "link": null,
      "who": null
     },
@@ -9834,7 +9891,7 @@
        "tools/test_version_contract.py"
       ],
       "differs_count": 7,
-      "template_total": 185,
+      "template_total": 186,
       "app_total": 13
      },
      "docs": {
@@ -9887,7 +9944,7 @@
      "date": "2026-12-22",
      "synced": 4
     },
-    "template_commit": "ba0c922aa50fc9931b05cac4d78d0916cbbd49a9",
+    "template_commit": "38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5",
     "behind_count": 2,
     "edited_count": 2,
     "accepted_count": 0,
@@ -10413,7 +10470,7 @@
        "tools/test_us_english.py"
       ],
       "differs_count": 3,
-      "template_total": 185,
+      "template_total": 186,
       "app_total": 61
      },
      "docs": {
@@ -10469,7 +10526,7 @@
      "date": "2026-12-22",
      "synced": 4
     },
-    "template_commit": "ba0c922aa50fc9931b05cac4d78d0916cbbd49a9",
+    "template_commit": "38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5",
     "behind_count": 1,
     "edited_count": 2,
     "accepted_count": 0,
@@ -10788,27 +10845,19 @@
     "private": false,
     "default_branch": "main",
     "last_commit": {
-     "sha": "ba0c922",
-     "date": "2026-12-24T20:51:03Z",
-     "subject": "Each app's numbers on the fleet page (#79)",
-     "url": "https://github.com/bhwilkoff/UniversalAppTemplate/commit/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9"
+     "sha": "38d6d4a",
+     "date": "2026-12-24T22:14:35Z",
+     "subject": "Tactile web interfaces: put weight where people already work (#88)",
+     "url": "https://github.com/bhwilkoff/UniversalAppTemplate/commit/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5"
     },
-    "commits_7d": 59,
+    "commits_7d": 62,
     "commits_7d_capped": false,
-    "commits_30d": 122,
+    "commits_30d": 126,
     "commits_30d_capped": false,
     "open_prs": 6,
-    "open_issues": 1
+    "open_issues": 0
    },
-   "issues": [
-    {
-     "title": "CI: a run is failing",
-     "url": "https://github.com/bhwilkoff/UniversalAppTemplate/issues/85",
-     "number": 85,
-     "created_at": "2026-12-24T20:31:00Z",
-     "opened_by": "bot"
-    }
-   ],
+   "issues": [],
    "release": {
     "name": "v1",
     "tag": "v1",
@@ -10818,8 +10867,8 @@
    },
    "workflows": {
     "total": 30,
-    "with_runs": 11,
-    "passing": 11,
+    "with_runs": 10,
+    "passing": 10,
     "other": 0,
     "failing": [],
     "code": {
@@ -10832,6 +10881,36 @@
    "pulse_data": null,
    "numbers": null,
    "merged": [
+    {
+     "number": 88,
+     "title": "Tactile web interfaces: put weight where people already work",
+     "merged_at": "2026-12-24T22:14:35Z",
+     "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/88"
+    },
+    {
+     "number": 87,
+     "title": "Weigh it up: a question the class answers on one balance",
+     "merged_at": "2026-12-24T22:14:12Z",
+     "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/87"
+    },
+    {
+     "number": 89,
+     "title": "Pulse: an app can take the collector on its own",
+     "merged_at": "2026-12-24T21:55:53Z",
+     "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/89"
+    },
+    {
+     "number": 81,
+     "title": "CI: the shared Apple check builds every platform in one job",
+     "merged_at": "2026-12-24T21:40:05Z",
+     "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/81"
+    },
+    {
+     "number": 86,
+     "title": "Pulse: publish no reviewer, device, or console link",
+     "merged_at": "2026-12-24T21:39:52Z",
+     "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/86"
+    },
     {
      "number": 79,
      "title": "Each app's numbers on the fleet page",
@@ -11041,36 +11120,6 @@
      "title": "Workflows move off Node 20 actions",
      "merged_at": "2026-12-23T17:48:52Z",
      "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/36"
-    },
-    {
-     "number": 37,
-     "title": "Workflows move off Node 20 actions",
-     "merged_at": "2026-12-23T17:48:45Z",
-     "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/37"
-    },
-    {
-     "number": 35,
-     "title": "Merge guard: merge only when the checks have passed",
-     "merged_at": "2026-12-23T17:33:20Z",
-     "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/35"
-    },
-    {
-     "number": 34,
-     "title": "MSIX stamp finds the app's Windows folder",
-     "merged_at": "2026-12-23T16:18:03Z",
-     "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/34"
-    },
-    {
-     "number": 33,
-     "title": "testproof: deleted test files no longer crash the check",
-     "merged_at": "2026-12-23T11:50:41Z",
-     "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/33"
-    },
-    {
-     "number": 32,
-     "title": "Tests: delete source-text tests, test behavior where it matters",
-     "merged_at": "2026-12-23T07:30:18Z",
-     "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/32"
     }
    ],
    "surfaces": null,
@@ -11087,7 +11136,7 @@
       "dated": null,
       "source": {
        "label": "SCRATCHPAD.md, Next actions",
-       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/SCRATCHPAD.md#L20"
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/SCRATCHPAD.md#L20"
       },
       "file": "SCRATCHPAD.md",
       "section": "Next actions"
@@ -11100,7 +11149,7 @@
       "dated": null,
       "source": {
        "label": "SCRATCHPAD.md, Next actions",
-       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/SCRATCHPAD.md#L23"
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/SCRATCHPAD.md#L23"
       },
       "file": "SCRATCHPAD.md",
       "section": "Next actions"
@@ -11113,7 +11162,7 @@
       "dated": null,
       "source": {
        "label": "SCRATCHPAD.md, Next actions",
-       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/SCRATCHPAD.md#L27"
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/SCRATCHPAD.md#L27"
       },
       "file": "SCRATCHPAD.md",
       "section": "Next actions"
@@ -11126,7 +11175,7 @@
       "dated": null,
       "source": {
        "label": "SCRATCHPAD.md, Next actions",
-       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/SCRATCHPAD.md#L30"
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/SCRATCHPAD.md#L30"
       },
       "file": "SCRATCHPAD.md",
       "section": "Next actions"
@@ -11142,7 +11191,7 @@
       "dated": null,
       "source": {
        "label": "SCRATCHPAD.md, Open questions",
-       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/SCRATCHPAD.md#L32"
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/SCRATCHPAD.md#L32"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open questions"
@@ -11155,7 +11204,7 @@
       "dated": null,
       "source": {
        "label": "SCRATCHPAD.md, Open questions",
-       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/SCRATCHPAD.md#L124"
+       "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/SCRATCHPAD.md#L124"
       },
       "file": "SCRATCHPAD.md",
       "section": "Open questions"
@@ -11205,7 +11254,7 @@
      "SCRATCHPAD.md"
     ],
     "ticks": [],
-    "ref": "ba0c922aa50fc9931b05cac4d78d0916cbbd49a9",
+    "ref": "38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5",
     "parity": {
      "file": "PARITY.md",
      "under_way": 0,
@@ -11222,7 +11271,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L166"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L166"
        }
       },
       {
@@ -11237,7 +11286,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L167"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L167"
        }
       },
       {
@@ -11252,7 +11301,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L168"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L168"
        }
       },
       {
@@ -11263,7 +11312,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L169"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L169"
        }
       },
       {
@@ -11276,7 +11325,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L178"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L178"
        }
       },
       {
@@ -11289,7 +11338,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L194"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L194"
        }
       },
       {
@@ -11303,7 +11352,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L195"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L195"
        }
       },
       {
@@ -11316,7 +11365,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L206"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L206"
        }
       },
       {
@@ -11329,7 +11378,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L207"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L207"
        }
       },
       {
@@ -11342,7 +11391,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L208"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L208"
        }
       },
       {
@@ -11356,7 +11405,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L216"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L216"
        }
       },
       {
@@ -11367,7 +11416,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L217"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L217"
        }
       },
       {
@@ -11382,7 +11431,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L218"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L218"
        }
       },
       {
@@ -11393,7 +11442,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L313"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L313"
        }
       },
       {
@@ -11404,7 +11453,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L314"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L314"
        }
       },
       {
@@ -11415,7 +11464,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L316"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L316"
        }
       },
       {
@@ -11426,7 +11475,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L329"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L329"
        }
       },
       {
@@ -11437,7 +11486,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L343"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L343"
        }
       },
       {
@@ -11448,7 +11497,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L344"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L344"
        }
       },
       {
@@ -11459,7 +11508,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L345"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L345"
        }
       },
       {
@@ -11470,7 +11519,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L347"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L347"
        }
       },
       {
@@ -11481,7 +11530,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L348"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L348"
        }
       },
       {
@@ -11492,7 +11541,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L356"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L356"
        }
       },
       {
@@ -11503,7 +11552,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L357"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L357"
        }
       },
       {
@@ -11514,7 +11563,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L358"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L358"
        }
       },
       {
@@ -11525,7 +11574,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L359"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L359"
        }
       },
       {
@@ -11536,7 +11585,7 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L360"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L360"
        }
       },
       {
@@ -11547,15 +11596,15 @@
        ],
        "source": {
         "label": "PARITY.md",
-        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/ba0c922aa50fc9931b05cac4d78d0916cbbd49a9/PARITY.md#L361"
+        "url": "https://github.com/bhwilkoff/UniversalAppTemplate/blob/38d6d4ad76fe94bbab3dfd670e7e13e14affe5f5/PARITY.md#L361"
        }
       }
      ]
     }
    },
    "work": {
-    "last_agent_work": "2026-12-24T20:51:03Z",
-    "last_commit": "2026-12-24T20:51:03Z",
+    "last_agent_work": "2026-12-24T22:14:35Z",
+    "last_commit": "2026-12-24T22:14:35Z",
     "weeks": [
      {
       "start": "2026-11-25T12:00:00Z",
@@ -11741,8 +11790,8 @@
      },
      {
       "start": "2026-12-23T12:00:00Z",
-      "hours": 13,
-      "agent_commits": 28,
+      "hours": 15,
+      "agent_commits": 32,
       "other_commits": 0,
       "automated_commits": 0,
       "upkeep_commits": 4,
@@ -11751,9 +11800,9 @@
        {
         "url": "https://claude.ai/code/session_01FPuSAjxiQWSUVhZnKTWsX4",
         "name": "Harness reports hold no credential (#39)",
-        "commits": 27,
+        "commits": 31,
         "first": "2026-12-23T18:04:11Z",
-        "last": "2026-12-24T20:51:03Z",
+        "last": "2026-12-24T22:14:35Z",
         "also_in": [
          "acr-helper",
          "archive-watch",
@@ -11779,7 +11828,7 @@
       ],
       "no_session_link": [],
       "prs_merged": {
-       "agent": 32,
+       "agent": 37,
        "owner": 1,
        "bot": 0
       }
@@ -11802,7 +11851,7 @@
     "checks": {
      "state": "met",
      "label": "Passing",
-     "detail": "None of the 11 automated checks that ran here is failing.",
+     "detail": "None of the 10 automated checks that ran here is failing.",
      "link": "https://github.com/bhwilkoff/UniversalAppTemplate/actions",
      "who": null
     },
@@ -11865,14 +11914,14 @@
     "private": false,
     "default_branch": "main",
     "last_commit": {
-     "sha": "a008e09",
-     "date": "2026-12-24T20:04:24Z",
-     "subject": "Add tactile-web-interfaces to app-platforms (#4)",
-     "url": "https://github.com/bhwilkoff/universal-app-skills/commit/a008e096634612ac8fa59d4611dd988b31e966a6"
+     "sha": "85c691b",
+     "date": "2026-12-24T21:39:19Z",
+     "subject": "Sync from UniversalAppTemplate ba0c922",
+     "url": "https://github.com/bhwilkoff/universal-app-skills/commit/85c691b99f5c31c93f41dc1354559df1db499bc3"
     },
-    "commits_7d": 19,
+    "commits_7d": 20,
     "commits_7d_capped": false,
-    "commits_30d": 36,
+    "commits_30d": 37,
     "commits_30d_capped": false,
     "open_prs": 0,
     "open_issues": 0
@@ -11930,8 +11979,10 @@
    "live_versions": [],
    "drift": {
     "skills": {
-     "same": 85,
-     "differs": [],
+     "same": 84,
+     "differs": [
+      "tactile-web-interfaces"
+     ],
      "missing": [],
      "only_in_app": [],
      "not_ours": [],
@@ -11957,7 +12008,7 @@
       "same": 0,
       "differs": [],
       "differs_count": 0,
-      "template_total": 185,
+      "template_total": 186,
       "app_total": 0
      },
      "docs": {
@@ -11978,7 +12029,7 @@
      }
     },
     "plugins": null,
-    "measure": "holds all 85 of the owner's skills, 85 matching the template and 0 differing; the 3 others in the template are outside authors' skills kept as reviewed copies"
+    "measure": "holds all 85 of the owner's skills, 84 matching the template and 1 differing; the 3 others in the template are outside authors' skills kept as reviewed copies"
    },
    "sync": null,
    "next": {
@@ -12004,12 +12055,12 @@
     ],
     "read": [],
     "ticks": [],
-    "ref": "a008e096634612ac8fa59d4611dd988b31e966a6",
+    "ref": "85c691b99f5c31c93f41dc1354559df1db499bc3",
     "parity": null
    },
    "work": {
     "last_agent_work": "2026-12-24T20:04:24Z",
-    "last_commit": "2026-12-24T20:04:24Z",
+    "last_commit": "2026-12-24T21:39:19Z",
     "weeks": [
      {
       "start": "2026-11-25T12:00:00Z",
@@ -12137,7 +12188,7 @@
       "hours": 1,
       "agent_commits": 1,
       "other_commits": 0,
-      "automated_commits": 5,
+      "automated_commits": 6,
       "upkeep_commits": 2,
       "ticks": 0,
       "sessions": [
@@ -12197,10 +12248,10 @@
      "who": null
     },
     "template": {
-     "state": "met",
-     "label": "Current",
-     "detail": "All 85 of the owner's skills match the template.",
-     "link": "#/template",
+     "state": "unknown",
+     "label": "Could not work out",
+     "detail": "The page could not work this out from what it collected (TypeError).",
+     "link": null,
      "who": null
     },
     "pages": {
@@ -12236,43 +12287,43 @@
  ],
  "pull_requests": [
   {
+   "number": 91,
+   "title": "Fleet kit: the rest of Pulse's depth on an app's pages",
+   "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/91",
+   "created_at": "2026-12-24T22:01:51Z",
+   "author": "bhwilkoff",
+   "author_kind": "agent",
+   "head_sha": "e3698720f84d5eeac7e8e91ae59a48fb58a12d2b",
+   "draft": false,
+   "tier": "claude",
+   "tier_reason": "changes fleet-plugin/kit/page/fleet.js, which is always read before it merges",
+   "files": 5,
+   "changed_lines": 384,
+   "checks": "pending",
+   "held": false,
+   "held_reason": null,
+   "awaiting_claude": true,
+   "repository": "bhwilkoff/UniversalAppTemplate",
+   "app": "human-shaped",
+   "app_name": "Human Shaped"
+  },
+  {
    "number": 83,
    "title": "mac-runner: lend the owner's Mac to eligible compile jobs",
    "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/83",
    "created_at": "2026-12-24T20:13:50Z",
    "author": "bhwilkoff",
    "author_kind": "agent",
-   "head_sha": "7c2d533c4a61079122d4668b3f17fbf4f9043bd5",
+   "head_sha": "581d3163595b9cd0e477a0ca2a8ca6358d2f93a3",
    "draft": false,
    "tier": "owner",
    "tier_reason": "changes .github/actions/select-xcode/select-xcode.sh, which is not a shared file",
    "files": 10,
-   "changed_lines": 1141,
+   "changed_lines": 1588,
    "checks": "pending",
    "held": false,
    "held_reason": null,
    "awaiting_claude": false,
-   "repository": "bhwilkoff/UniversalAppTemplate",
-   "app": "human-shaped",
-   "app_name": "Human Shaped"
-  },
-  {
-   "number": 81,
-   "title": "CI: the shared Apple check builds every platform in one job",
-   "url": "https://github.com/bhwilkoff/UniversalAppTemplate/pull/81",
-   "created_at": "2026-12-24T20:07:51Z",
-   "author": "bhwilkoff",
-   "author_kind": "agent",
-   "head_sha": "033454483de701da3ce36e325ffedb2c669c7c1f",
-   "draft": false,
-   "tier": "claude",
-   "tier_reason": "changes only shared files in the template",
-   "files": 3,
-   "changed_lines": 97,
-   "checks": "passing",
-   "held": false,
-   "held_reason": null,
-   "awaiting_claude": true,
    "repository": "bhwilkoff/UniversalAppTemplate",
    "app": "human-shaped",
    "app_name": "Human Shaped"
@@ -12284,13 +12335,13 @@
    "created_at": "2026-12-24T19:26:30Z",
    "author": "bhwilkoff",
    "author_kind": "agent",
-   "head_sha": "c804d76e86c67e1a58943c8b03a73d0c94b8bb12",
+   "head_sha": "b5480438b26499b0f5a72498518059dc606e4cd9",
    "draft": false,
    "tier": "claude",
    "tier_reason": "changes fleet-plugin/tests/test_mac_paths.py, which is always read before it merges",
    "files": 6,
-   "changed_lines": 147,
-   "checks": "failing",
+   "changed_lines": 144,
+   "checks": "pending",
    "held": false,
    "held_reason": null,
    "awaiting_claude": true,
@@ -12362,153 +12413,6 @@
    "app_name": "Human Shaped"
   },
   {
-   "number": 61,
-   "title": "Build-number check looks at the platform being built",
-   "url": "https://github.com/bhwilkoff/Archive-Watch/pull/61",
-   "created_at": "2026-12-24T20:20:24Z",
-   "author": "bhwilkoff",
-   "author_kind": "agent",
-   "head_sha": "09404871a7d4ee1cec2eb0fa425f8cad52ece647",
-   "draft": false,
-   "tier": "claude",
-   "tier_reason": "changes only shared files, opened by an agent",
-   "files": 3,
-   "changed_lines": 120,
-   "checks": "pending",
-   "held": false,
-   "held_reason": null,
-   "awaiting_claude": true,
-   "repository": "bhwilkoff/Archive-Watch",
-   "app": "archive-watch",
-   "app_name": "Archive Watch"
-  },
-  {
-   "number": 60,
-   "title": "CI: one issue for the runs that are failing",
-   "url": "https://github.com/bhwilkoff/Archive-Watch/pull/60",
-   "created_at": "2026-12-24T20:19:38Z",
-   "author": "bhwilkoff",
-   "author_kind": "agent",
-   "head_sha": "d426c57ee18c565c99573b33eb880f3b6bb1c10b",
-   "draft": false,
-   "tier": "claude",
-   "tier_reason": "changes only shared files, opened by an agent",
-   "files": 1,
-   "changed_lines": 13,
-   "checks": "pending",
-   "held": false,
-   "held_reason": null,
-   "awaiting_claude": true,
-   "repository": "bhwilkoff/Archive-Watch",
-   "app": "archive-watch",
-   "app_name": "Archive Watch"
-  },
-  {
-   "number": 59,
-   "title": "Rights: read the renewals the check missed",
-   "url": "https://github.com/bhwilkoff/Archive-Watch/pull/59",
-   "created_at": "2026-12-24T20:15:46Z",
-   "author": "bhwilkoff",
-   "author_kind": "agent",
-   "head_sha": "e3b862c518cf3f3484cf2997684008bcc57a84ae",
-   "draft": false,
-   "tier": "owner",
-   "tier_reason": "changes shared/editorial/cce_renewals.json and 1 more, which is not a shared file",
-   "files": 11,
-   "changed_lines": 389,
-   "checks": "failing",
-   "held": false,
-   "held_reason": null,
-   "awaiting_claude": false,
-   "repository": "bhwilkoff/Archive-Watch",
-   "app": "archive-watch",
-   "app_name": "Archive Watch"
-  },
-  {
-   "number": 58,
-   "title": "CI: the three app builds run only when the app changed",
-   "url": "https://github.com/bhwilkoff/Archive-Watch/pull/58",
-   "created_at": "2026-12-24T20:14:42Z",
-   "author": "bhwilkoff",
-   "author_kind": "agent",
-   "head_sha": "e11d164c6558a7a9df38fca8c7974537b3210e5b",
-   "draft": false,
-   "tier": "claude",
-   "tier_reason": "changes only shared files, opened by an agent",
-   "files": 1,
-   "changed_lines": 30,
-   "checks": "failing",
-   "held": false,
-   "held_reason": null,
-   "awaiting_claude": true,
-   "repository": "bhwilkoff/Archive-Watch",
-   "app": "archive-watch",
-   "app_name": "Archive Watch"
-  },
-  {
-   "number": 57,
-   "title": "Cover generation: the upload runs on Linux",
-   "url": "https://github.com/bhwilkoff/Archive-Watch/pull/57",
-   "created_at": "2026-12-24T19:28:12Z",
-   "author": "bhwilkoff",
-   "author_kind": "agent",
-   "head_sha": "72a3f6547ecdd1d924f1127d72112a9782aab9d3",
-   "draft": false,
-   "tier": "claude",
-   "tier_reason": "changes only shared files, opened by an agent",
-   "files": 1,
-   "changed_lines": 87,
-   "checks": "pending",
-   "held": false,
-   "held_reason": null,
-   "awaiting_claude": true,
-   "repository": "bhwilkoff/Archive-Watch",
-   "app": "archive-watch",
-   "app_name": "Archive Watch"
-  },
-  {
-   "number": 56,
-   "title": "CI: the Mac runs only the tests that compile Swift",
-   "url": "https://github.com/bhwilkoff/Archive-Watch/pull/56",
-   "created_at": "2026-12-24T19:17:49Z",
-   "author": "bhwilkoff",
-   "author_kind": "agent",
-   "head_sha": "f6cdfb01d2b9d96d4d563ebddf3aa1280c3b9366",
-   "draft": false,
-   "tier": "claude",
-   "tier_reason": "changes only shared files, opened by an agent",
-   "files": 12,
-   "changed_lines": 318,
-   "checks": "failing",
-   "held": false,
-   "held_reason": null,
-   "awaiting_claude": true,
-   "repository": "bhwilkoff/Archive-Watch",
-   "app": "archive-watch",
-   "app_name": "Archive Watch"
-  },
-  {
-   "number": 55,
-   "title": "A page for every film arriving January 1, at /1931/",
-   "url": "https://github.com/bhwilkoff/Archive-Watch/pull/55",
-   "created_at": "2026-12-24T18:19:21Z",
-   "author": "bhwilkoff",
-   "author_kind": "agent",
-   "head_sha": "ace55874ed29e0aaf61b7980683caa8dd7acb85f",
-   "draft": false,
-   "tier": "owner",
-   "tier_reason": "changes DECISIONS.md and 9 more, which is not a shared file",
-   "files": 31,
-   "changed_lines": 34521,
-   "checks": "pending",
-   "held": false,
-   "held_reason": null,
-   "awaiting_claude": false,
-   "repository": "bhwilkoff/Archive-Watch",
-   "app": "archive-watch",
-   "app_name": "Archive Watch"
-  },
-  {
    "number": 54,
    "title": "Design audit fixes for web, Android, Apple and Roku, and a stray resume seek",
    "url": "https://github.com/bhwilkoff/Archive-Watch/pull/54",
@@ -12521,7 +12425,7 @@
    "tier_reason": "changes AppVersion.xcconfig and 24 more, which is not a shared file",
    "files": 32,
    "changed_lines": 1745,
-   "checks": "pending",
+   "checks": "passing",
    "held": false,
    "held_reason": null,
    "awaiting_claude": false,
@@ -12630,27 +12534,6 @@
    "held": false,
    "held_reason": null,
    "awaiting_claude": true,
-   "repository": "bhwilkoff/Ear-Drama",
-   "app": "ear-drama",
-   "app_name": "Ear Drama"
-  },
-  {
-   "number": 54,
-   "title": "Test cards for the App Review tours; one App Store build workflow",
-   "url": "https://github.com/bhwilkoff/Ear-Drama/pull/54",
-   "created_at": "2026-12-24T18:31:04Z",
-   "author": "bhwilkoff",
-   "author_kind": "agent",
-   "head_sha": "2cb0d42a0813185eb455a27810be63202fab0234",
-   "draft": false,
-   "tier": "owner",
-   "tier_reason": "changes apple/UITests/AppReviewNewFlowsUITests.swift, which is not a shared file",
-   "files": 9,
-   "changed_lines": 246,
-   "checks": "pending",
-   "held": false,
-   "held_reason": null,
-   "awaiting_claude": false,
    "repository": "bhwilkoff/Ear-Drama",
    "app": "ear-drama",
    "app_name": "Ear Drama"
