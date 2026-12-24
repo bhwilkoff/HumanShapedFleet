@@ -8,7 +8,9 @@ The owner, December 17, 2026: "How can we make it so that Claude reviews the pul
 
 **Claude reviews.** A pull request that changes only shared files but is not automatic: any such pull request in the template, such as an update to an outside author's skill, and any shared-files pull request opened by an agent or a person. A Claude session reads the diff against the checklist below. A clean one is merged with a comment, and a doubtful one is held. The guard files (below) are in this tier too, and are never automatic, whoever opened the pull request.
 
-**Ask first.** Anything that changes what an app does, or touches stores, credentials, or permission settings. If even one changed file is outside the shared list and is not a guard file, the whole pull request is in this tier. A session asks the owner about it as a multiple-choice question, and once they have answered, Claude merges it, changes it, or closes it as they chose. Claude does not merge these without that answer, and the page lists them so none sits unseen.
+**Ask first.** Anything that changes what an app does, or touches stores, credentials, or permission settings. If even one changed file is outside the shared list and is not a guard file, the whole pull request is in this tier. A session asks the owner about it as a multiple-choice question, and once they have answered, Claude merges it, changes it, or closes it as they chose. Claude does not merge these without that answer, except a reviewed bug fix (below), and the page lists them so none sits unseen.
+
+**Reviewed bug fixes.** The owner, December 24, 2026: "Bug fixes should not need my approval. As long as they have been reviewed, they can be merged without my approval." A bug fix merges and deploys without a question, whatever files it changes, once a Claude session that did not write it has reviewed it and every check has passed. The session comments what it reviewed and that it is a bug fix. A new feature, a change to what a person can choose or is charged, and any store submission or release are not bug fixes and are still asked. A pull request that mixes a fix with one of those is asked.
 
 ## Shared files
 
@@ -73,4 +75,4 @@ A held pull request is released by a comment that begins with the word "Released
 
 ## What the reviewer never does
 
-It never changes a repository setting, never turns on auto-merge, never merges a sync pull request by hand when `--merge-ready` left it open, never edits this file, never touches a repository that is not in `fleet.json`, and never merges a pull request in the Ask first tier: it has no one to ask, so it leaves it for a session that does.
+It never changes a repository setting, never turns on auto-merge, never merges a sync pull request by hand when `--merge-ready` left it open, never edits this file, never touches a repository that is not in `fleet.json`, and never merges a pull request in the Ask first tier: it has no one to ask, so it leaves it for a session that does. That session merges a reviewed bug fix without asking.
