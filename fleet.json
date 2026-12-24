@@ -192,7 +192,6 @@
         "cast"
       ],
       "site": "https://archivewatch.org",
-      "pulse": "https://archivewatch.org/pulse/",
       "version_file": "AppVersion.xcconfig",
       "stores": {
         "apple_app_id": "6776697407",
@@ -303,7 +302,6 @@
         "tizen"
       ],
       "site": "https://eardrama.org",
-      "pulse": "https://eardrama.org/pulse/",
       "version_file": "AppVersion.xcconfig",
       "stores": {
         "apple_bundle_id": "app.eardrama",
