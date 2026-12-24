@@ -201,6 +201,17 @@
       "active": true,
       "platforms_basis": "Checked December 17, 2026: the Xcode project builds iOS, tvOS, and macOS targets; android/ has a Gradle project; roku/ has a manifest and sources; cast/ has the receiver page; the web files sit at the root. PARITY.md has columns for tvOS, iOS, macOS, web, and Android.",
       "pulse_data": "https://archivewatch.org/ops/pulse.json",
+      "pulse_series": [
+        {"id": "titles-opened", "name": "Titles opened on the site", "group": "use", "path": "health.webTitles.daily", "field": "open", "reader": "web_titles"},
+        {"id": "titles-played", "name": "Titles played on the site", "group": "use", "path": "health.webTitles.daily", "field": "play", "reader": "web_titles"},
+        {"id": "rooms", "name": "Watch Together rooms", "group": "use", "path": "health.together.roomsDaily", "field": "rooms", "reader": "together_rooms"},
+        {"id": "guests", "name": "Watch Together guests", "group": "use", "path": "health.together.roomsDaily", "field": "guests", "reader": "together_rooms"},
+        {"id": "feed-plays", "name": "Plays from other players", "group": "use", "path": "health.feeds.daily", "field": "play", "reader": "feeds_usage"},
+        {"id": "feed-channels", "name": "Channels tuned in other players", "group": "use", "path": "health.feeds.daily", "field": "channel", "reader": "feeds_usage"},
+        {"id": "assistant-calls", "name": "Calls from AI assistants", "group": "use", "path": "health.feeds.daily", "field": "mcp", "reader": "feeds_usage"},
+        {"id": "catalog-items", "name": "Titles in the catalog", "group": "use", "path": "history", "field": "catalogItems", "kind": "level", "snapshot": true}
+      ],
+      "pulse_readers": {"web_titles": "Titles on the site", "together_rooms": "Watch Together", "feeds_usage": "Other players and assistants", "catalog": "Catalog"},
       "local_dir": "Archive-Watch",
       "sync": {
         "add_new_files": false,

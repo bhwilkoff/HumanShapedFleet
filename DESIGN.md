@@ -639,3 +639,77 @@ The owner: "the best action-oriented dashboard. It should help in identifying fe
 3. **Released, not yet announced** reads `PROMOTION.md` on the app's main branch: versions in the Announced table, versions on a "not announced, on purpose" line (not when the phrase is quoted), and how many of the owner's three slots still say "For the owner to write". It compares them with the live store versions. One quiet Worth watching line per app, never Needs you; the app's page lists every version and the unwritten lines.
 4. **Rollouts** are issues labeled `rollout` in this repository, one box per app (`ROLLOUTS.md`). The collector reads open ones and those closed in the last 60 days. The Template view shows a grid; an app's page says how many are not yet here.
 5. **The weekly digest** is `tools/digest.py`, run Mondays by `digest.yml`, written to `digests/<ISO week>.md` from the collected data, `data/usage.json`, and git history. No model writes it. It is never sent anywhere.
+
+## 9. Numbers: Pulse on the fleet page (added December 24, 2026)
+
+The owner: "I think the pulse metrics page should be folded into the fleet page with the opportunity to view each app with that level of specificity. However, it will require significant redesign and buildout." On who may see it: "I have no need to hide anything. Radical transparency for anything that doesn't compromise privacy."
+
+Drawn with the dataviz, frontend-design, and product-pulse-dashboard skills. The code is the kit's (`tools/readings.py`, `page/numbers.js`); the data and this section are this fleet's.
+
+### Where things are
+
+| Address | What it shows |
+| --- | --- |
+| `#/` | After the grid, one table: a row for each app with a number, a column for each measure |
+| `#/app/<id>` | The app's page as before, with its few headline numbers at the top |
+| `#/app/<id>/downloads`, `use`, `search`, `stability`, `reviews`, `social` | A dated line for every series, then the splits, reviews, crashes, or mentions |
+| `#/app/<id>/number/<series>` | One number: a large line, its days in a table, and what it counts |
+| `#/app/<id>/sources` | Every source, whether it was read, and when |
+
+- The grid stays first (section 0: "The first screen is one grid"). The numbers come second because they inform; they ask for nothing ("It informs; it never nags").
+- An app's page shows only the groups it has something for. An app with nothing says "No numbers yet." and has no empty tabs. A fleet with no Pulse at all has no table.
+- One control, above the lines, sets the days for all of them: 28, 90, or all.
+- On a phone each app is a block of two columns, and every line is full width. Nothing scrolls sideways.
+
+### Comparing apps
+
+Apps sit side by side only on a measure that one source counts the same way for each: App Store downloads, Google Play installs, site visits, search clicks, and each store's rating. Google Play counts installs per device and Apple counts first downloads, so the two are never added or ranked against each other. Small lines in a column share one scale. A column nobody has a reading for is not drawn.
+
+### Saying honest things about gaps
+
+Section 6 holds: "A source that fails says so in its own place", never a zero or a blank bar.
+
+- Not read, Not set up, No rating yet, No days yet, and Too few to show are five different things and are written as such. Zero is drawn only when a source answered zero.
+- A day not read is a gap in the line. A source that lists only days on which something happened (Fire TV installs, Android crashes) has a zero for a day it skipped, up to its newest day.
+- A day still in progress is left out. A number is compared with the same length before it only when every day of both was read.
+- Each source has its own normal lag. Past it, the number says "as of" its last day.
+
+### Keeping history
+
+A Pulse file keeps about a month of most series. `data/series/<app>.json` keeps every day ever read and is committed at each collection. A newer reading corrects a day; nothing removes one. Archive Watch's was recovered from its 277 commits of `ops/pulse.json`: up to 166 days, where the live file holds 28 to 94. At 30 series it grows by about 60 KB a year before compression, one line of the file for each series.
+
+Splits, reviews, and mentions go to `data/numbers/<app>.json`, which is published and never committed, so a review someone deletes leaves the page at the next collection. The collector writes a `.gitignore` beside them.
+
+### Size
+
+Static files on GitHub Pages, no library. Compressed, December 24: the first view is 119 KB (77 KB of it `fleet.json`), and opening an app adds 16 KB. The limits are 150 KB and 100 KB. An app's files load only when one of its pages opens.
+
+### Privacy, field by field
+
+`readings.py` names what is published. Anything it does not name stays out, including any field Pulse adds later.
+
+| From Pulse | Published | Left out |
+| --- | --- | --- |
+| Downloads, installs, visits, search, crashes by day | Every day | Nothing |
+| Splits by country, device, version, source | Parts of 5 or more | Smaller parts, which are counted in "Everything else". Google Play gives its 12 largest and no total, and the page says so |
+| Searches | The words, as Google gives them; Google already withholds rare ones | Any that hold an address, a phone number, or an account name |
+| Reviews | Store, stars, date, words, whether it was answered | Who wrote it, their device, their country, the console link |
+| Mentions | Where, date, up to 280 characters, the link to the public post | The author's name; it appears only inside the link they made public |
+| Crashes | Kind, method name, people, last day, whether it is in the live version | Messages and traces, which can carry what someone typed; device models |
+| Sources | Read or not, when, and the code it answered | Its own error text, which can name an account or a key |
+| Accounts, console links, quotas, money | | All of it |
+
+Words written by people pass through one filter that takes out addresses, phone numbers, and account names. Learner data never enters: Human Shaped publishes no Pulse, and one made for it may hold counts of sessions and sites, never a person or a cohort small enough to be one.
+
+### The old addresses
+
+`/pulse/` on each app keeps working. When an app's pages here hold everything its Pulse shows (package 3), that address forwards here: `#health` to `stability`, `#voice` to `reviews`, `#search` to `search`, anything else to the app's page. `ops/pulse.json` stays; it is the source. The template keeps its own Pulse page for a person with one app and no fleet.
+
+### What is left to build
+
+Each package merges by itself. Files are in the template unless said.
+
+1. **Clean the source files.** `tools/pulse_collect.py` in the template and in Archive Watch: stop writing a reviewer's name, device, and country, and every console link, into `ops/pulse.json`; the Pulse page shows a review without them. In Archive Watch, a missing Play column becomes null and not 0 (the template's `num_or_none`), because its 28 days of "0 uninstalls" are a column that was not there. Read Google's user-perceived freeze rate beside the overall one, since only that one is held against Google's 0.47% line. *Fails if wrong:* a fixture review with an author and a device leaves either in the output, or a Play export with no uninstall column yields a 0.
+2. **Bring in the other apps.** Pulse on for Tidbits Trivia, Bsky Dreams, CentMemo, and Human Shaped (site and search only), and Ear Drama's missing sources (its Search Console answers 403). Each app: `ops/pulse.config.json`, `pulse.yml`, then `pulse_data` in this `fleet.json`, then `readings_backfill.py` once. *Fails if wrong:* the app's row on `#/` still says Not set up for a source it has.
+3. **The rest of Pulse's depth.** `readings.py` and `numbers.js`: Roku and Fire TV stability, App Store performance, titles by name (Archive Watch's `webTitles` joined to its catalog in its own collector, so the kit stays free of apps), our own posts and their replies, stars, and Pulse's Needs attention and Going well lists as sentences at the top of the app's page. The generic `health.tallies` become series without a manifest line. Adds a check of the two size limits. *Fails if wrong:* a comparison of the keys Pulse draws against those `readings.py` names lists one neither published nor left out on purpose.
+4. **Forward the old addresses.** Archive Watch and Ear Drama's `pulse/index.html` becomes the forward above, after package 3 and the owner's yes; `fleet.json` drops `pulse`, and links that say "Open Pulse" go to the app's page. *Fails if wrong:* `/pulse/#health` does not end on the app's Stability page.
