@@ -25,6 +25,10 @@ Per app, `state_files` in `fleet.json` (default `SCRATCHPAD.md`, `AUTONOMOUS_PRO
 
 `data/usage.json` holds the owner's weekly readings, published from his Mac by `tools/local/usage_publish.py`. The header shows the latest reading that belongs to the current week (reset Wednesday 5:00 AM, America/Denver, from `fleet.json`'s `week`), with a small line of the week's readings, and "No reading yet this week" otherwise. There is no per-app token ledger.
 
+## The owner's Mac as a runner
+
+"Runner on", "runner off", and "runner status" mean `mac-runner on`, `mac-runner off` (`--now` also stops the running job), and `mac-runner status` on his Mac. It takes unsigned compile jobs, one at a time, from the fleet's repositories that opt in. The code and the rules are the template's `fleet-plugin/scripts/mac/mac_runner.py` and `fleet-plugin/README.md`, "The Mac as a runner".
+
 ## Accepted on purpose
 
 `accepted` in `fleet.json` lists differences kept by choice: `app`, `rule`, `items`, `reason`, `since`. Matching items never show; a new item beside them still does; an entry that no longer matches anything is listed as no longer needed on the Template view.
