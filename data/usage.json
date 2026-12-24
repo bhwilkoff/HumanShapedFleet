@@ -75,6 +75,11 @@
    "used_percentage": 0.0,
    "resets_at": 1798632000,
    "read_at": 1798038960
+  },
+  {
+   "used_percentage": 50.0,
+   "resets_at": 1798632000,
+   "read_at": 1798142470
   }
  ]
 }
