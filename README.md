@@ -6,9 +6,9 @@ The page is static and public: `https://fleet.humanshaped.org/`. A scheduled wor
 
 The code is the template's `fleet-plugin/kit/`; this repository holds the data. The workflows call the template's reusable fleet workflows at `main`, and `tools/*.py` run the kit (`tools/_kit.py`). `FLEET_KIT=<path to a kit>` tries a change to it here. Other fleets follow the tag `v1`, which moves after this fleet has run a commit for a day without a failure. Five views, one `VIEWS` list in `fleet.js` (DESIGN.md section 0 is the current design):
 
-- **Fleet** (`#/`): a summary line, For you hand-off cards grouped by Decide, Review, Do by hand, and Write, a grid with one row per app and one column per standard, and Next for each app with Copy prompt.
+- **Fleet** (`#/`): a summary line, For you hand-off cards grouped by Decide, Review, Do by hand, and Write, a grid with one row per app and one column per standard, a table of each app's numbers, and Next for each app with Copy prompt.
 - **Agent work** (`#/work`, `#/work/2026-12-09`): every session, pull request, loop tick, and scheduled run, one week at a time.
-- **Apps** (`#/apps`, `#/app/ear-drama`): one page per app with its hand-offs, standards, next items, features to consider, five weeks of work, and facts.
+- **Apps** (`#/apps`, `#/app/ear-drama`): one page per app with its hand-offs, standards, next items, features to consider, five weeks of work, and facts. An app with Pulse data also has pages for Downloads, Use, Search, Stability, Reviews, Social, and Sources, and one for every number (DESIGN.md section 9).
 - **Pull requests** (`#/prs`) and **Template** (`#/template`): drift, upstream candidates, and Accepted on purpose.
 
 Facts are counted or taken from GitHub, a store, or Pulse. Anything the owner is asked to do is a hand-off an agent wrote in `handoffs/<app id>.json`. Fixed sentences are written once in `fleet.js`.
@@ -70,7 +70,9 @@ Each app also lists the plugins it loads (`plugins` on its entry, as `name@marke
 
 ## Store and product health
 
-An app that publishes Pulse data lists its public JSON as `pulse_data` in `fleet.json` (Archive Watch: `https://archivewatch.org/ops/pulse.json`); `pulse` is the page that renders it. The collector fetches it over https with no credentials and keeps store states, rating, new reviews with the lowest one, crash and vitals figures, and the decide and watch items from Pulse's own rules (no author names, no revenue, no console links). The card shows a Stores line and a From Pulse list; Pulse's decide items go into Needs attention with the app's name. Data older than two days says so. An app with store identifiers and no `pulse_data` reads "No Pulse yet" and is a quiet watch item; a Pulse that cannot be read or parsed is one medium item and never blanks the card. Ear Drama and CentMemo carry the Pulse code but it is dormant, so they publish no data yet.
+An app that publishes Pulse data lists its public JSON as `pulse_data` in `fleet.json` (Archive Watch: `https://archivewatch.org/ops/pulse.json`); `pulse` is the page that renders it. The collector fetches it over https with no credentials and keeps store states, rating, new reviews with the lowest one, crash and vitals figures, and the decide and watch items from Pulse's own rules (no author names, no revenue, no console links). The card shows a Stores line and a From Pulse list; Pulse's decide items go into Needs attention with the app's name. Data older than two days says so. An app with store identifiers and no `pulse_data` reads "No Pulse yet" and is a quiet watch item; a Pulse that cannot be read or parsed is one medium item and never blanks the card.
+
+The same reading feeds each app's numbers (DESIGN.md section 9). `data/series/<app>.json` keeps every day ever read and is committed; `data/numbers/<app>.json` holds splits, reviews, and mentions, is published, and is never committed. `pulse_series` in `fleet.json` lists the daily series only that app has (Archive Watch's rooms, titles, and catalog), and `pulse_readers` gives its own sources plain names. When an app joins, recover its older days once from a local checkout: `FLEET_ROOT=$PWD python3 <kit>/tools/readings_backfill.py <app> <checkout>`.
 
 ## What it never does
 
