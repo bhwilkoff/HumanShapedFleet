@@ -1,3 +1,4 @@
 {"app": "ear-drama", "series": {
-  "apple-rating": {"start":"2026-12-24","values":[5]}
+  "apple-rating": {"start":"2026-12-24","values":[5]},
+  "github-stars": {"start":"2026-12-24","values":[0]}
 }}
