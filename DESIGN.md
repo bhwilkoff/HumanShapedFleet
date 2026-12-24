@@ -669,7 +669,7 @@ Apps sit side by side only on a measure that one source counts the same way for 
 
 Section 6 holds: "A source that fails says so in its own place", never a zero or a blank bar.
 
-- Not read, Not set up, No rating yet, and Too few to show are four different things and are written as such. Zero is drawn only when a source answered zero.
+- Not read, Not set up, No rating yet, No days yet, and Too few to show are five different things and are written as such. Zero is drawn only when a source answered zero.
 - A day not read is a gap in the line. A source that lists only days on which something happened (Fire TV installs, Android crashes) has a zero for a day it skipped, up to its newest day.
 - A day still in progress is left out. A number is compared with the same length before it only when every day of both was read.
 - Each source has its own normal lag. Past it, the number says "as of" its last day.
@@ -678,7 +678,7 @@ Section 6 holds: "A source that fails says so in its own place", never a zero or
 
 A Pulse file keeps about a month of most series. `data/series/<app>.json` keeps every day ever read and is committed at each collection. A newer reading corrects a day; nothing removes one. Archive Watch's was recovered from its 277 commits of `ops/pulse.json`: up to 166 days, where the live file holds 28 to 94. At 30 series it grows by about 60 KB a year before compression, one line of the file for each series.
 
-Splits, reviews, and mentions go to `data/numbers/<app>.json`, which is published and never committed, so a review someone deletes leaves the page at the next collection.
+Splits, reviews, and mentions go to `data/numbers/<app>.json`, which is published and never committed, so a review someone deletes leaves the page at the next collection. The collector writes a `.gitignore` beside them.
 
 ### Size
 
@@ -691,7 +691,7 @@ Static files on GitHub Pages, no library. Compressed, December 24: the first vie
 | From Pulse | Published | Left out |
 | --- | --- | --- |
 | Downloads, installs, visits, search, crashes by day | Every day | Nothing |
-| Splits by country, device, version, source | Parts of 5 or more | Smaller parts, which are counted in "Everything else" |
+| Splits by country, device, version, source | Parts of 5 or more | Smaller parts, which are counted in "Everything else". Google Play gives its 12 largest and no total, and the page says so |
 | Searches | The words, as Google gives them; Google already withholds rare ones | Any that hold an address, a phone number, or an account name |
 | Reviews | Store, stars, date, words, whether it was answered | Who wrote it, their device, their country, the console link |
 | Mentions | Where, date, up to 280 characters, the link to the public post | The author's name; it appears only inside the link they made public |
