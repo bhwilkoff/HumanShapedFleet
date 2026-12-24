@@ -402,6 +402,7 @@
       ],
       "site": "https://tidbitstrivia.com",
       "version_file": "AppVersion.xcconfig",
+      "pulse_data": "https://raw.githubusercontent.com/bhwilkoff/Tidbits-Trivia/main/ops/pulse.json",
       "stores": {
         "apple_bundle_id": "com.learningischange.tidbitstrivia",
         "play_package": "com.tidbitstrivia.app"
@@ -497,6 +498,7 @@
       ],
       "site": "https://bskydreams.com",
       "version_file": "BskyDreams-iOS/Bsky Dreams/AppVersion.xcconfig",
+      "pulse_data": "https://raw.githubusercontent.com/bhwilkoff/Bsky-Dreams/main/ops/pulse.json",
       "stores": {
         "apple_app_id": "6760909675"
       },
@@ -577,6 +579,7 @@
       ],
       "site": "https://centmemo.com",
       "version_file": "AppVersion.xcconfig",
+      "pulse_data": "https://raw.githubusercontent.com/bhwilkoff/CentMemo/main/ops/pulse.json",
       "stores": {
         "apple_bundle_id": "com.learningischange.centmemo"
       },
