@@ -292,11 +292,13 @@
         "tizen"
       ],
       "site": "https://eardrama.org",
+      "pulse": "https://eardrama.org/pulse/",
       "version_file": "AppVersion.xcconfig",
       "stores": {
         "apple_bundle_id": "app.eardrama",
         "play_package": "app.eardrama"
       },
+      "pulse_data": "https://eardrama.org/ops/pulse.json",
       "active": true,
       "platforms_basis": "Checked December 17, 2026: the Xcode project supports iOS, tvOS, macOS, and watchOS; android/ has a Gradle project and workflows; roku/ has a manifest and sources; tv/webos and tv/tizen hold the packages. Windows was removed: windows/ still holds the template's unrenamed AppName projects and no workflow builds it.",
       "state_files": [
