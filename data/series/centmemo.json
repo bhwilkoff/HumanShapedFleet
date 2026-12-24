@@ -1,3 +1,5 @@
 {"app": "centmemo", "series": {
-  "github-stars": {"start":"2026-12-24","values":[0]}
+  "github-stars": {"start":"2026-12-24","values":[0]},
+  "mentions-count": {"start":"2026-12-24","values":[0]},
+  "reviews-count": {"start":"2026-12-24","values":[0]}
 }}
