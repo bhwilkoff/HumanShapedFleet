@@ -386,7 +386,9 @@ class PulseData(unittest.TestCase):
         p = self.summary()
         self.assertEqual(p["ratings"], [{"store": "App Store", "average": 4.6, "count": 30}])
         self.assertEqual(p["reviews"]["new"], 2)
-        self.assertEqual((p["reviews"]["lowest"]["rating"], p["reviews"]["lowest"]["text"]), (2, "It crashes when I open a list"))
+        self.assertEqual(p["reviews"]["lowest"]["rating"], 2)
+        # data/fleet.json is committed, so no review's words are in the summary
+        self.assertNotIn("It crashes when I open a list", json.dumps(p))
 
     def test_vitals_and_live_crash_clusters(self):
         v = self.summary()["vitals"]

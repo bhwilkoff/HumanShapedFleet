@@ -184,7 +184,7 @@ test("the stores line says live and in review in plain words", () => {
 test("the Pulse lines carry rating, new reviews with the lowest, and vitals", () => {
   assert.deepStrictEqual(pulseLines(pulse()), [
     "Rating 4.4 on App Store (11).",
-    "2 new reviews in 14 days; the lowest is 4 stars on Google Play: Surprisingly good.",
+    "2 new reviews in 14 days; the lowest is 4 stars on Google Play.",
     "Android crashes 0.13%, ANRs 1.65%; no live crash clusters.",
   ]);
   assert.match(pulseLines(pulse({ reviews: { new: 0, days: 14, lowest: null } }))[1], /^No new reviews/);
