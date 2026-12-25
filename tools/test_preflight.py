@@ -699,9 +699,9 @@ class Pushing(Planted):
         (self.tmp / "bin").mkdir()
         gh = self.tmp / "bin" / "gh"
         path = f"{gh.parent}{os.pathsep}{self.env['PATH']}"
-        for script, said in (("echo '[{\"url\": \"u/1\"}]'", "has an open pull request (u/1)"),
+        for script, said in (("echo '[{\"html_url\": \"u/1\"}]'", "has an open pull request (u/1)"),
                              ("echo no login >&2; exit 4", "gh could not say")):
-            gh.write_text(f"#!/bin/sh\n{script}\n")
+            gh.write_text(f'#!/bin/sh\n[ "$1" = api ] || exit 9\n{script}\n')      # `gh pr` is blocked in the cloud
             gh.chmod(0o755)
             code, out = self.tool("--park", PATH=path)
             self.assertEqual(code, 1, out)
