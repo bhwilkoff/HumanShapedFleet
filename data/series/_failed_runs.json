@@ -1,0 +1,1839 @@
+{
+ "days": {
+  "2026-12-10": {
+   "bhwilkoff/ACR-Helper": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Archive-Watch": {
+    "not_started": 0,
+    "ours": 4,
+    "top": "Deploy Pages"
+   },
+   "bhwilkoff/Bsky-Dreams": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/CentMemo": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Ear-Drama": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/GarageDoor": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/HumanShapedFleet": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Tidbits-Trivia": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/UniversalAppTemplate": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/universal-app-skills": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   }
+  },
+  "2026-12-11": {
+   "bhwilkoff/ACR-Helper": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Archive-Watch": {
+    "not_started": 0,
+    "ours": 2,
+    "top": "Cover generation"
+   },
+   "bhwilkoff/Bsky-Dreams": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/CentMemo": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Ear-Drama": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/GarageDoor": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/HumanShapedFleet": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Tidbits-Trivia": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/UniversalAppTemplate": {
+    "not_started": 0,
+    "ours": 1,
+    "top": "pages build and deployment"
+   },
+   "bhwilkoff/universal-app-skills": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   }
+  },
+  "2026-12-12": {
+   "bhwilkoff/ACR-Helper": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Archive-Watch": {
+    "not_started": 0,
+    "ours": 2,
+    "top": "Cover generation"
+   },
+   "bhwilkoff/Bsky-Dreams": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/CentMemo": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Ear-Drama": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/GarageDoor": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/HumanShapedFleet": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Tidbits-Trivia": {
+    "not_started": 0,
+    "ours": 1,
+    "top": "Windows build + snapshots"
+   },
+   "bhwilkoff/UniversalAppTemplate": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/universal-app-skills": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   }
+  },
+  "2026-12-13": {
+   "bhwilkoff/ACR-Helper": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Archive-Watch": {
+    "not_started": 0,
+    "ours": 3,
+    "top": "Cover generation"
+   },
+   "bhwilkoff/Bsky-Dreams": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/CentMemo": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Ear-Drama": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/GarageDoor": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/HumanShapedFleet": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Tidbits-Trivia": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/UniversalAppTemplate": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/universal-app-skills": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   }
+  },
+  "2026-12-14": {
+   "bhwilkoff/ACR-Helper": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Archive-Watch": {
+    "not_started": 0,
+    "ours": 1,
+    "top": "Cover generation"
+   },
+   "bhwilkoff/Bsky-Dreams": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/CentMemo": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Ear-Drama": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/GarageDoor": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/HumanShapedFleet": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Tidbits-Trivia": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/UniversalAppTemplate": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/universal-app-skills": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   }
+  },
+  "2026-12-15": {
+   "bhwilkoff/ACR-Helper": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Archive-Watch": {
+    "not_started": 0,
+    "ours": 3,
+    "top": "Verify playback (strict / AVFoundation)"
+   },
+   "bhwilkoff/Bsky-Dreams": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/CentMemo": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Ear-Drama": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/GarageDoor": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/HumanShapedFleet": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Tidbits-Trivia": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/UniversalAppTemplate": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/universal-app-skills": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   }
+  },
+  "2026-12-16": {
+   "bhwilkoff/ACR-Helper": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Archive-Watch": {
+    "not_started": 0,
+    "ours": 3,
+    "top": "Cover generation"
+   },
+   "bhwilkoff/Bsky-Dreams": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/CentMemo": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Ear-Drama": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/GarageDoor": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/HumanShapedFleet": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Tidbits-Trivia": {
+    "not_started": 2,
+    "ours": 1,
+    "top": "App Store build (cloud)"
+   },
+   "bhwilkoff/UniversalAppTemplate": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/universal-app-skills": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   }
+  },
+  "2026-12-17": {
+   "bhwilkoff/ACR-Helper": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Archive-Watch": {
+    "not_started": 0,
+    "ours": 2,
+    "top": "Social post"
+   },
+   "bhwilkoff/Bsky-Dreams": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/CentMemo": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Ear-Drama": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/GarageDoor": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/HumanShapedFleet": {
+    "not_started": 0,
+    "ours": 4,
+    "top": "Collect and publish"
+   },
+   "bhwilkoff/Tidbits-Trivia": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/UniversalAppTemplate": {
+    "not_started": 0,
+    "ours": 4,
+    "top": "Secrets check"
+   },
+   "bhwilkoff/universal-app-skills": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   }
+  },
+  "2026-12-18": {
+   "bhwilkoff/ACR-Helper": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Archive-Watch": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Bsky-Dreams": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/CentMemo": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Ear-Drama": {
+    "not_started": 0,
+    "ours": 8,
+    "top": "Android Build"
+   },
+   "bhwilkoff/GarageDoor": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/HumanShapedFleet": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Tidbits-Trivia": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/UniversalAppTemplate": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/universal-app-skills": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   }
+  },
+  "2026-12-19": {
+   "bhwilkoff/ACR-Helper": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Archive-Watch": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Bsky-Dreams": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/CentMemo": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Ear-Drama": {
+    "not_started": 0,
+    "ours": 48,
+    "top": "Android Build"
+   },
+   "bhwilkoff/GarageDoor": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/HumanShapedFleet": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Tidbits-Trivia": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/UniversalAppTemplate": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/universal-app-skills": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   }
+  },
+  "2026-12-20": {
+   "bhwilkoff/ACR-Helper": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Archive-Watch": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Bsky-Dreams": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/CentMemo": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Ear-Drama": {
+    "not_started": 0,
+    "ours": 20,
+    "top": "Web fit"
+   },
+   "bhwilkoff/GarageDoor": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/HumanShapedFleet": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Tidbits-Trivia": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/UniversalAppTemplate": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/universal-app-skills": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   }
+  },
+  "2026-12-21": {
+   "bhwilkoff/ACR-Helper": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Archive-Watch": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Bsky-Dreams": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/CentMemo": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Ear-Drama": {
+    "not_started": 11,
+    "ours": 8,
+    "top": "Web fit"
+   },
+   "bhwilkoff/GarageDoor": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/HumanShapedFleet": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Tidbits-Trivia": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/UniversalAppTemplate": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/universal-app-skills": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   }
+  },
+  "2026-12-22": {
+   "bhwilkoff/ACR-Helper": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Archive-Watch": {
+    "not_started": 2,
+    "ours": 6,
+    "top": "Tests"
+   },
+   "bhwilkoff/Bsky-Dreams": {
+    "not_started": 2,
+    "ours": 2,
+    "top": "Press page"
+   },
+   "bhwilkoff/CentMemo": {
+    "not_started": 1,
+    "ours": 1,
+    "top": "Press page"
+   },
+   "bhwilkoff/Ear-Drama": {
+    "not_started": 2,
+    "ours": 3,
+    "top": "Web fit"
+   },
+   "bhwilkoff/GarageDoor": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/HumanShapedFleet": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Tidbits-Trivia": {
+    "not_started": 0,
+    "ours": 2,
+    "top": "Deploy web to Pages"
+   },
+   "bhwilkoff/UniversalAppTemplate": {
+    "not_started": 3,
+    "ours": 5,
+    "top": "Tests"
+   },
+   "bhwilkoff/universal-app-skills": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   }
+  },
+  "2026-12-23": {
+   "bhwilkoff/ACR-Helper": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Archive-Watch": {
+    "not_started": 2,
+    "ours": 5,
+    "top": "Apple build check"
+   },
+   "bhwilkoff/Bsky-Dreams": {
+    "not_started": 3,
+    "ours": 3,
+    "top": "Apple build check"
+   },
+   "bhwilkoff/CentMemo": {
+    "not_started": 1,
+    "ours": 3,
+    "top": "Apple build check"
+   },
+   "bhwilkoff/Ear-Drama": {
+    "not_started": 0,
+    "ours": 13,
+    "top": "Android Build"
+   },
+   "bhwilkoff/GarageDoor": {
+    "not_started": 0,
+    "ours": 4,
+    "top": "Checks"
+   },
+   "bhwilkoff/HumanShapedFleet": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Tidbits-Trivia": {
+    "not_started": 1,
+    "ours": 16,
+    "top": "Windows build + snapshots"
+   },
+   "bhwilkoff/UniversalAppTemplate": {
+    "not_started": 0,
+    "ours": 7,
+    "top": "Retry infrastructure failures"
+   },
+   "bhwilkoff/universal-app-skills": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   }
+  },
+  "2026-12-24": {
+   "bhwilkoff/ACR-Helper": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Archive-Watch": {
+    "not_started": 2,
+    "ours": 13,
+    "top": "Tests"
+   },
+   "bhwilkoff/Bsky-Dreams": {
+    "not_started": 1,
+    "ours": 0,
+    "top": "Apple build check"
+   },
+   "bhwilkoff/CentMemo": {
+    "not_started": 0,
+    "ours": 2,
+    "top": "App Store build (cloud)"
+   },
+   "bhwilkoff/Ear-Drama": {
+    "not_started": 4,
+    "ours": 7,
+    "top": "Retry infrastructure failures"
+   },
+   "bhwilkoff/GarageDoor": {
+    "not_started": 0,
+    "ours": 1,
+    "top": "Checks"
+   },
+   "bhwilkoff/HumanShapedFleet": {
+    "not_started": 0,
+    "ours": 3,
+    "top": "Collect and publish"
+   },
+   "bhwilkoff/Tidbits-Trivia": {
+    "not_started": 0,
+    "ours": 7,
+    "top": "Apple build + Core tests"
+   },
+   "bhwilkoff/UniversalAppTemplate": {
+    "not_started": 3,
+    "ours": 5,
+    "top": "tests (site)"
+   },
+   "bhwilkoff/universal-app-skills": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   }
+  }
+ },
+ "read_at": "2026-12-25T03:48:09Z",
+ "runs": {
+  "48612726380": [
+   "ours",
+   1
+  ],
+  "48641819656": [
+   "ours",
+   1
+  ],
+  "48648114288": [
+   "ours",
+   1
+  ],
+  "48706024104": [
+   "ours",
+   1
+  ],
+  "48858883046": [
+   "ours",
+   1
+  ],
+  "48882010568": [
+   "ours",
+   1
+  ],
+  "48924728158": [
+   "ours",
+   1
+  ],
+  "49022225559": [
+   "ours",
+   1
+  ],
+  "49053327432": [
+   "ours",
+   1
+  ],
+  "49054037187": [
+   "ours",
+   1
+  ],
+  "49155076575": [
+   "ours",
+   1
+  ],
+  "49194871222": [
+   "ours",
+   1
+  ],
+  "49219341828": [
+   "ours",
+   1
+  ],
+  "49403321198": [
+   "ours",
+   1
+  ],
+  "49490031552": [
+   "ours",
+   1
+  ],
+  "49688041354": [
+   "ours",
+   1
+  ],
+  "49720735417": [
+   "ours",
+   1
+  ],
+  "49837698802": [
+   "ours",
+   1
+  ],
+  "49839954062": [
+   "ours",
+   1
+  ],
+  "49865483687": [
+   "ours",
+   1
+  ],
+  "49869869640": [
+   "not_started",
+   1
+  ],
+  "49873150889": [
+   "not_started",
+   1
+  ],
+  "49890355562": [
+   "ours",
+   1
+  ],
+  "50138825591": [
+   "ours",
+   1
+  ],
+  "50139302148": [
+   "ours",
+   1
+  ],
+  "50141665164": [
+   "ours",
+   1
+  ],
+  "50141679360": [
+   "ours",
+   1
+  ],
+  "50141746613": [
+   "ours",
+   1
+  ],
+  "50159133422": [
+   "ours",
+   1
+  ],
+  "50182086596": [
+   "ours",
+   1
+  ],
+  "50183424213": [
+   "ours",
+   1
+  ],
+  "50205508587": [
+   "ours",
+   1
+  ],
+  "50221972236": [
+   "ours",
+   1
+  ],
+  "50388986127": [
+   "ours",
+   1
+  ],
+  "50388986184": [
+   "ours",
+   1
+  ],
+  "50390606878": [
+   "ours",
+   1
+  ],
+  "50392244173": [
+   "ours",
+   1
+  ],
+  "50392282052": [
+   "ours",
+   1
+  ],
+  "50441913496": [
+   "ours",
+   1
+  ],
+  "50442023089": [
+   "ours",
+   1
+  ],
+  "50444901527": [
+   "ours",
+   1
+  ],
+  "50497374486": [
+   "ours",
+   1
+  ],
+  "50498062287": [
+   "ours",
+   1
+  ],
+  "50505991159": [
+   "ours",
+   1
+  ],
+  "50506475594": [
+   "ours",
+   1
+  ],
+  "50507308497": [
+   "ours",
+   1
+  ],
+  "50508770695": [
+   "ours",
+   1
+  ],
+  "50508770737": [
+   "ours",
+   1
+  ],
+  "50509112597": [
+   "ours",
+   1
+  ],
+  "50509912297": [
+   "ours",
+   1
+  ],
+  "50509912325": [
+   "ours",
+   1
+  ],
+  "50517481362": [
+   "ours",
+   1
+  ],
+  "50522902071": [
+   "ours",
+   1
+  ],
+  "50523887146": [
+   "ours",
+   1
+  ],
+  "50525583932": [
+   "ours",
+   1
+  ],
+  "50527916425": [
+   "ours",
+   1
+  ],
+  "50527916436": [
+   "ours",
+   1
+  ],
+  "50527916524": [
+   "ours",
+   1
+  ],
+  "50528153182": [
+   "ours",
+   1
+  ],
+  "50531386831": [
+   "ours",
+   1
+  ],
+  "50535082059": [
+   "ours",
+   1
+  ],
+  "50535463007": [
+   "ours",
+   1
+  ],
+  "50535648043": [
+   "ours",
+   1
+  ],
+  "50537715740": [
+   "ours",
+   1
+  ],
+  "50537715773": [
+   "ours",
+   1
+  ],
+  "50537715787": [
+   "ours",
+   1
+  ],
+  "50538037470": [
+   "ours",
+   1
+  ],
+  "50540359738": [
+   "ours",
+   1
+  ],
+  "50541485061": [
+   "ours",
+   1
+  ],
+  "50553261761": [
+   "ours",
+   1
+  ],
+  "50556160197": [
+   "ours",
+   1
+  ],
+  "50556160205": [
+   "ours",
+   1
+  ],
+  "50560903819": [
+   "ours",
+   1
+  ],
+  "50560903829": [
+   "ours",
+   1
+  ],
+  "50567006078": [
+   "ours",
+   1
+  ],
+  "50567229299": [
+   "ours",
+   1
+  ],
+  "50568060754": [
+   "ours",
+   1
+  ],
+  "50568855463": [
+   "ours",
+   1
+  ],
+  "50569848174": [
+   "ours",
+   1
+  ],
+  "50570432517": [
+   "ours",
+   1
+  ],
+  "50571084280": [
+   "ours",
+   1
+  ],
+  "50576989616": [
+   "ours",
+   1
+  ],
+  "50576989617": [
+   "ours",
+   1
+  ],
+  "50577270723": [
+   "ours",
+   1
+  ],
+  "50580192410": [
+   "ours",
+   1
+  ],
+  "50581940125": [
+   "ours",
+   1
+  ],
+  "50583761825": [
+   "ours",
+   1
+  ],
+  "50585497387": [
+   "ours",
+   1
+  ],
+  "50590281693": [
+   "ours",
+   1
+  ],
+  "50595596701": [
+   "ours",
+   1
+  ],
+  "50595596732": [
+   "ours",
+   1
+  ],
+  "50595959872": [
+   "ours",
+   1
+  ],
+  "50595959875": [
+   "ours",
+   1
+  ],
+  "50671614930": [
+   "ours",
+   1
+  ],
+  "50671615009": [
+   "ours",
+   1
+  ],
+  "50676029642": [
+   "ours",
+   1
+  ],
+  "50679664308": [
+   "ours",
+   1
+  ],
+  "50680286457": [
+   "ours",
+   1
+  ],
+  "50680633448": [
+   "ours",
+   1
+  ],
+  "50681994130": [
+   "ours",
+   1
+  ],
+  "50681994192": [
+   "ours",
+   1
+  ],
+  "50681994229": [
+   "ours",
+   1
+  ],
+  "50687081004": [
+   "ours",
+   1
+  ],
+  "50689021847": [
+   "ours",
+   1
+  ],
+  "50700064543": [
+   "ours",
+   1
+  ],
+  "50704472427": [
+   "ours",
+   1
+  ],
+  "50708999540": [
+   "ours",
+   1
+  ],
+  "50708999609": [
+   "ours",
+   1
+  ],
+  "50708999659": [
+   "ours",
+   1
+  ],
+  "50925287215": [
+   "not_started",
+   1
+  ],
+  "50925287333": [
+   "not_started",
+   1
+  ],
+  "50935135887": [
+   "not_started",
+   1
+  ],
+  "50935520139": [
+   "not_started",
+   1
+  ],
+  "50941661506": [
+   "not_started",
+   1
+  ],
+  "50941661621": [
+   "not_started",
+   1
+  ],
+  "50950374646": [
+   "ours",
+   1
+  ],
+  "50951745627": [
+   "not_started",
+   1
+  ],
+  "50951745655": [
+   "not_started",
+   1
+  ],
+  "50952344914": [
+   "not_started",
+   1
+  ],
+  "50952355915": [
+   "not_started",
+   1
+  ],
+  "50957786829": [
+   "ours",
+   1
+  ],
+  "50958460128": [
+   "ours",
+   1
+  ],
+  "50958460153": [
+   "not_started",
+   1
+  ],
+  "50961251307": [
+   "ours",
+   1
+  ],
+  "50962752782": [
+   "ours",
+   1
+  ],
+  "50976538130": [
+   "ours",
+   1
+  ],
+  "50977728030": [
+   "ours",
+   1
+  ],
+  "50979837656": [
+   "ours",
+   1
+  ],
+  "51065685778": [
+   "not_started",
+   2
+  ],
+  "51118001057": [
+   "not_started",
+   2
+  ],
+  "51137358758": [
+   "ours",
+   1
+  ],
+  "51138094443": [
+   "not_started",
+   2
+  ],
+  "51144297370": [
+   "ours",
+   1
+  ],
+  "51144308245": [
+   "ours",
+   1
+  ],
+  "51144361609": [
+   "ours",
+   1
+  ],
+  "51145882130": [
+   "ours",
+   1
+  ],
+  "51146660601": [
+   "ours",
+   1
+  ],
+  "51150618718": [
+   "ours",
+   1
+  ],
+  "51156547171": [
+   "ours",
+   1
+  ],
+  "51164483098": [
+   "ours",
+   3
+  ],
+  "51167839477": [
+   "not_started",
+   2
+  ],
+  "51167908141": [
+   "not_started",
+   1
+  ],
+  "51191182341": [
+   "ours",
+   1
+  ],
+  "51195238448": [
+   "not_started",
+   1
+  ],
+  "51202016685": [
+   "ours",
+   1
+  ],
+  "51202890882": [
+   "not_started",
+   2
+  ],
+  "51203954203": [
+   "ours",
+   1
+  ],
+  "51218223414": [
+   "ours",
+   1
+  ],
+  "51218223703": [
+   "not_started",
+   2
+  ],
+  "51229500839": [
+   "ours",
+   1
+  ],
+  "51232904721": [
+   "ours",
+   1
+  ],
+  "51263478982": [
+   "ours",
+   1
+  ],
+  "51263479517": [
+   "not_started",
+   1
+  ],
+  "51263577769": [
+   "ours",
+   1
+  ],
+  "51263596736": [
+   "ours",
+   1
+  ],
+  "51263612613": [
+   "ours",
+   1
+  ],
+  "51269215558": [
+   "not_started",
+   1
+  ],
+  "51289075240": [
+   "ours",
+   1
+  ],
+  "51289075429": [
+   "ours",
+   1
+  ],
+  "51289083093": [
+   "ours",
+   1
+  ],
+  "51317346657": [
+   "ours",
+   1
+  ],
+  "51326765657": [
+   "not_started",
+   4
+  ],
+  "51397577264": [
+   "not_started",
+   5
+  ],
+  "51416222925": [
+   "ours",
+   1
+  ],
+  "51435762116": [
+   "ours",
+   2
+  ],
+  "51436275722": [
+   "ours",
+   1
+  ],
+  "51438648333": [
+   "not_started",
+   3
+  ],
+  "51440821276": [
+   "ours",
+   1
+  ],
+  "51446786542": [
+   "ours",
+   1
+  ],
+  "51447277009": [
+   "not_started",
+   3
+  ],
+  "51447478733": [
+   "ours",
+   1
+  ],
+  "51448052515": [
+   "ours",
+   2
+  ],
+  "51448053088": [
+   "ours",
+   1
+  ],
+  "51448104643": [
+   "ours",
+   1
+  ],
+  "51448547037": [
+   "not_started",
+   1
+  ],
+  "51449379920": [
+   "ours",
+   1
+  ],
+  "51449428331": [
+   "ours",
+   1
+  ],
+  "51449834986": [
+   "ours",
+   1
+  ],
+  "51449983100": [
+   "ours",
+   1
+  ],
+  "51450651343": [
+   "ours",
+   1
+  ],
+  "51450674701": [
+   "ours",
+   2
+  ],
+  "51451104205": [
+   "ours",
+   1
+  ],
+  "51451299341": [
+   "ours",
+   1
+  ],
+  "51451480532": [
+   "ours",
+   1
+  ],
+  "51453435915": [
+   "ours",
+   1
+  ],
+  "51453838659": [
+   "not_started",
+   3
+  ],
+  "51453941057": [
+   "ours",
+   1
+  ],
+  "51453971823": [
+   "ours",
+   1
+  ],
+  "51456398692": [
+   "ours",
+   1
+  ],
+  "51456887242": [
+   "ours",
+   1
+  ],
+  "51457035698": [
+   "ours",
+   1
+  ],
+  "51457182006": [
+   "ours",
+   1
+  ],
+  "51457348821": [
+   "not_started",
+   3
+  ],
+  "51458669576": [
+   "ours",
+   1
+  ],
+  "51458933588": [
+   "ours",
+   1
+  ],
+  "51460580955": [
+   "ours",
+   1
+  ],
+  "51465871068": [
+   "ours",
+   2
+  ],
+  "51467857607": [
+   "ours",
+   1
+  ],
+  "51467861138": [
+   "ours",
+   1
+  ],
+  "51468684390": [
+   "ours",
+   1
+  ],
+  "51468698497": [
+   "ours",
+   1
+  ],
+  "51470470896": [
+   "ours",
+   1
+  ],
+  "51470472869": [
+   "ours",
+   1
+  ],
+  "51483695543": [
+   "ours",
+   3
+  ],
+  "51483843385": [
+   "ours",
+   1
+  ],
+  "51483950518": [
+   "ours",
+   1
+  ],
+  "51484081055": [
+   "ours",
+   1
+  ],
+  "51496438153": [
+   "ours",
+   1
+  ],
+  "51498212961": [
+   "ours",
+   1
+  ],
+  "51498499754": [
+   "ours",
+   1
+  ],
+  "51507643667": [
+   "ours",
+   1
+  ],
+  "51508053413": [
+   "ours",
+   1
+  ],
+  "51508897872": [
+   "ours",
+   1
+  ],
+  "51509230423": [
+   "ours",
+   1
+  ],
+  "51509489700": [
+   "ours",
+   1
+  ],
+  "51594911045": [
+   "not_started",
+   6
+  ],
+  "51603044138": [
+   "not_started",
+   3
+  ],
+  "51605013764": [
+   "ours",
+   1
+  ],
+  "51605394402": [
+   "not_started",
+   4
+  ],
+  "51608931541": [
+   "ours",
+   1
+  ],
+  "51611678506": [
+   "ours",
+   1
+  ],
+  "51615455304": [
+   "ours",
+   1
+  ],
+  "51623935772": [
+   "not_started",
+   4
+  ],
+  "51632431191": [
+   "ours",
+   1
+  ],
+  "51633334259": [
+   "ours",
+   3
+  ],
+  "51643531307": [
+   "ours",
+   3
+  ],
+  "51645526946": [
+   "ours",
+   1
+  ],
+  "51650584651": [
+   "ours",
+   1
+  ],
+  "51653271326": [
+   "ours",
+   2
+  ],
+  "51658749296": [
+   "ours",
+   3
+  ],
+  "51660390972": [
+   "not_started",
+   1
+  ],
+  "51662583508": [
+   "ours",
+   1
+  ],
+  "51665194485": [
+   "ours",
+   1
+  ],
+  "51669212449": [
+   "ours",
+   1
+  ],
+  "51671753504": [
+   "not_started",
+   3
+  ],
+  "51672037935": [
+   "ours",
+   1
+  ],
+  "51672322782": [
+   "ours",
+   1
+  ],
+  "51674733044": [
+   "ours",
+   1
+  ],
+  "51674814281": [
+   "ours",
+   1
+  ],
+  "51675944627": [
+   "not_started",
+   2
+  ],
+  "51676775961": [
+   "ours",
+   1
+  ],
+  "51682092014": [
+   "ours",
+   1
+  ],
+  "51682364346": [
+   "ours",
+   1
+  ],
+  "51688052035": [
+   "ours",
+   1
+  ],
+  "51689001709": [
+   "ours",
+   1
+  ],
+  "51689356724": [
+   "ours",
+   1
+  ],
+  "51689357118": [
+   "not_started",
+   1
+  ],
+  "51689357130": [
+   "not_started",
+   1
+  ],
+  "51689474231": [
+   "ours",
+   1
+  ],
+  "51692876180": [
+   "ours",
+   1
+  ],
+  "51694559759": [
+   "ours",
+   1
+  ],
+  "51695039184": [
+   "ours",
+   1
+  ],
+  "51696020496": [
+   "ours",
+   1
+  ],
+  "51700693930": [
+   "ours",
+   1
+  ],
+  "51703788826": [
+   "ours",
+   1
+  ],
+  "51706917401": [
+   "ours",
+   1
+  ],
+  "51709235162": [
+   "ours",
+   1
+  ],
+  "51709240423": [
+   "ours",
+   1
+  ],
+  "51709240432": [
+   "ours",
+   1
+  ],
+  "51709240437": [
+   "ours",
+   1
+  ],
+  "51709240885": [
+   "ours",
+   1
+  ],
+  "51710000248": [
+   "ours",
+   1
+  ],
+  "51712848732": [
+   "not_started",
+   1
+  ]
+ }
+}

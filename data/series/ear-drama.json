@@ -1,7 +1,7 @@
 {"app": "ear-drama", "series": {
-  "apple-rating": {"start":"2026-12-24","values":[5]},
-  "apple-ratings-count": {"start":"2026-12-24","values":[1]},
-  "github-stars": {"start":"2026-12-24","values":[0]},
-  "mentions-count": {"start":"2026-12-24","values":[0]},
-  "reviews-count": {"start":"2026-12-24","values":[0]}
+  "apple-rating": {"start":"2026-12-24","values":[5,5]},
+  "apple-ratings-count": {"start":"2026-12-24","values":[1,1]},
+  "github-stars": {"start":"2026-12-24","values":[0,0]},
+  "mentions-count": {"start":"2026-12-24","values":[0,0]},
+  "reviews-count": {"start":"2026-12-24","values":[0,0]}
 }}
