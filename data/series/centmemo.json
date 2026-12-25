@@ -1,5 +1,10 @@
 {"app": "centmemo", "series": {
+  "apple-downloads": {"start":"2026-11-24","values":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+  "apple-downloads-ipad": {"start":"2026-11-24","values":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+  "apple-downloads-iphone": {"start":"2026-11-24","values":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+  "apple-downloads-mac": {"start":"2026-11-24","values":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+  "apple-downloads-tv": {"start":"2026-11-24","values":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
   "github-stars": {"start":"2026-12-24","values":[0]},
-  "mentions-count": {"start":"2026-12-24","values":[0]},
-  "reviews-count": {"start":"2026-12-24","values":[0]}
+  "mentions-count": {"start":"2026-12-24","values":[0,0]},
+  "reviews-count": {"start":"2026-12-24","values":[0,0]}
 }}
