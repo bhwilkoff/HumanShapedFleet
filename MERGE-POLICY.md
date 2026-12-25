@@ -49,7 +49,7 @@ A reviewer, a person or a Claude session, reads the diff and the list of changed
 
 1. Does the list of changed files stay inside the shared list, the built page, and the guard files above? It must. Any other file makes the pull request ask-first, so hold it.
 2. Did the review queue list it? A reviewer handles only the Claude tier; automatic ones merge themselves and ask-first ones are never merged by this review.
-3. Do the checks pass? They must. If they fail, hold it with the failing check's name. If they are still running, leave it for the next review.
+3. Do the checks pass? They must. If they fail, hold it with the failing check's name. If they are still running, leave it for the next review. If a check is failing on main, nothing else merges there until it is fixed: `merge.py` refuses, and lets through the pull request that passes the same check.
 4. Is the diff under 1,500 changed lines? It must be. A larger one cannot be read cheaply, so hold it and say it was too large.
 5. For a changed outside skill: is the license file unchanged, and is every change inside that one skill's folder? Both must be yes.
 6. Does the diff add any script, hook, command, workflow step, or link that downloads or runs something, or that sends data anywhere? It must not. An existing one that the diff leaves alone does not count. A guard file is judged by questions 10 to 14 instead, and those still allow no download and no sending of data.

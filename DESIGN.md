@@ -63,6 +63,7 @@ Top to bottom:
 
 1. **One summary line**: how many apps, how many cells are met, how many
    hand-offs wait, when collected.
+   Directly under it, failed runs (section 10).
 2. **For you**: hand-off cards, at most five shown, the rest behind "All N".
    Grouped by what the owner does, not by app: **Decide**, **Review**,
    **Do by hand**, **Write**. Within a group, things that block other work
@@ -715,3 +716,21 @@ An app's pages here hold everything its Pulse showed, so `/pulse/` on Archive Wa
 ### What is left to build
 
 Nothing. The four packages (clean the source files, bring in the other apps, the rest of Pulse's depth, forward the old addresses) are done. A new part of Pulse is either drawn or listed in `LEFT_OUT` in `readings.py` with its reason, and a test holds the kit to that.
+
+## 10. Failed runs a day (added December 24, 2026)
+
+The owner, December 24, 2026: "An occasional failure is okay, but dozens per day is not an effective or
+efficient way to build software." The number is here so a regression is noticed. The code is the kit's
+(`tools/failed_runs.py`, `failedRuns` in `page/fleet.js`); how it counts is in the kit's README.
+
+- Under the summary line, one line and a bar for each of the 14 days ending yesterday: "Failed runs
+  yesterday: 3. Target: 5 or fewer." Ours only; `failed_runs_target` in `fleet.json` changes the 5.
+- A number read before the day ended says so: "as of 8:59 PM", in the fleet's time zone.
+- A day over the target has a dot above its bar as well as color. A day not read draws nothing. "Not
+  measured" is written, never 0. The bars have a text equivalent.
+- Choosing it opens the over-target sentence, then yesterday and today by repository, ours and "GitHub
+  never started" apart, each linked to that repository's failed runs.
+- Over the target yesterday, the sentence names the repository and workflow that failed most. It also
+  shows under Worth watching on that app's page, and clears itself. When a repository could not be read
+  and the rest are already over, it starts "At least". Nothing else joins the first screen.
+- A repository that answers 404 is gone or private: it leaves the count and the history.
