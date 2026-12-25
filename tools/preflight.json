@@ -1,8 +1,13 @@
 {
   "checks": [
-    {"name": "The fleet's tests, against the kit on the template's main", "workflow": "collect.yml", "needs": ["node"],
-     "paths": ["tests/**", "tools/**", "data/**", "fleet.json", "*.md", "handoffs/**", "wrap.html"],
-     "run": "python3 -m unittest discover -s tests && node --test tests/*.test.js"}
+    {
+      "name": "The fleet's tests, against the kit on the template's main",
+      "workflow": "collect.yml",
+      "needs": [
+        "node"
+      ],
+      "run": "python3 -m unittest discover -s tests && node --test tests/*.test.js"
+    }
   ],
   "github_only": {}
 }
