@@ -652,7 +652,11 @@ Drawn with the dataviz, frontend-design, and product-pulse-dashboard skills. The
 | --- | --- |
 | `#/` | After the grid, one table: a row for each app with a number, a column for each measure |
 | `#/app/<id>` | The app's page as before, with its few headline numbers at the top |
-| `#/app/<id>/downloads`, `use`, `search`, `stability`, `reviews`, `social` | A dated line for every series, then the splits, reviews, crashes, or mentions |
+| `#/app/<id>/downloads`, `use`, `search`, `stability`, `reviews`, `social` | A dated line for every series, then the splits, reviews, crashes, or mentions. Downloads holds the Google Play listing, Search the rising and falling searches and the sitemaps, Stability the Roku versions seen on devices |
+| `#/app/<id>/program` | Posts: each network's counts, posts each day, and every post |
+| `#/app/<id>/stores` | Each store track: state, version, build, and what is waiting |
+| `#/app/<id>/workflows` | Scheduled runs that gave nothing, and what was seen |
+| `#/app/<id>/crash/<cluster>` | One crash or freeze: our own line of code, people, builds, and the state of its fix |
 | `#/app/<id>/number/<series>` | One number: a large line, its days in a table, and what it counts |
 | `#/app/<id>/sources` | Every source, whether it was read, and when |
 
@@ -695,21 +699,19 @@ Static files on GitHub Pages, no library. Compressed, December 24: the first vie
 | Searches | The words, as Google gives them; Google already withholds rare ones | Any that hold an address, a phone number, or an account name |
 | Reviews | Store, stars, date, words, whether it was answered | Who wrote it, their device, their country, the console link |
 | Mentions | Where, date, up to 280 characters, the link to the public post | The author's name; it appears only inside the link they made public |
-| Crashes | Kind, method name, people, last day, whether it is in the live version | Messages and traces, which can carry what someone typed; device models |
+| Crashes | Kind, method name, error class, our own line of code, people, reports, builds, Android API, last day, the fix as written | Messages and traces, which can carry what someone typed; device models; console links |
+| Store tracks | State, version, build, what is waiting, since when | The hand-written note, which can hold a store account number |
+| Posts | Title, network, day, format, slot, counts, and a link while it is up | A network's own error text; the link to a deleted post |
 | Sources | Read or not, when, and the code it answered | Its own error text, which can name an account or a key |
-| Accounts, console links, quotas, money | | All of it |
+| Accounts, console links, money | | All of it |
+| Cloud quota use | | Left out on purpose |
 
 Words written by people pass through one filter that takes out addresses, phone numbers, and account names. Learner data never enters: Human Shaped publishes no Pulse, and one made for it may hold counts of sessions and sites, never a person or a cohort small enough to be one.
 
 ### The old addresses
 
-`/pulse/` on each app keeps working. When an app's pages here hold everything its Pulse shows (package 3), that address forwards here: `#health` to `stability`, `#voice` to `reviews`, `#search` to `search`, anything else to the app's page. `ops/pulse.json` stays; it is the source. The template keeps its own Pulse page for a person with one app and no fleet.
+An app's pages here hold everything its Pulse showed, so `/pulse/` on Archive Watch and Ear Drama forwards here (December 24, 2026): `#health` to `stability`, `#voice` to `reviews`, `#search` to `search`, `#reach` to `downloads`, `#engagement` to `use`, `#program` to `program`, `#ops` to `workflows`, a crash's address to that crash, and anything else to the app's page. `ops/pulse.json` stays; it is the source. The template keeps its own Pulse page for a person with one app and no fleet.
 
 ### What is left to build
 
-Each package merges by itself. Files are in the template unless said.
-
-1. **Clean the source files.** `tools/pulse_collect.py` in the template and in Archive Watch: stop writing a reviewer's name, device, and country, and every console link, into `ops/pulse.json`; the Pulse page shows a review without them. In Archive Watch, a missing Play column becomes null and not 0 (the template's `num_or_none`), because its 28 days of "0 uninstalls" are a column that was not there. Read Google's user-perceived freeze rate beside the overall one, since only that one is held against Google's 0.47% line. *Fails if wrong:* a fixture review with an author and a device leaves either in the output, or a Play export with no uninstall column yields a 0.
-2. **Bring in the other apps.** Pulse on for Tidbits Trivia, Bsky Dreams, CentMemo, and Human Shaped (site and search only), and Ear Drama's missing sources (its Search Console answers 403). Each app: `ops/pulse.config.json`, `pulse.yml`, then `pulse_data` in this `fleet.json`, then `readings_backfill.py` once. *Fails if wrong:* the app's row on `#/` still says Not set up for a source it has.
-3. **The rest of Pulse's depth.** `readings.py` and `numbers.js`: Roku and Fire TV stability, App Store performance, titles by name (Archive Watch's `webTitles` joined to its catalog in its own collector, so the kit stays free of apps), our own posts and their replies, stars, and Pulse's Needs attention and Going well lists as sentences at the top of the app's page. The generic `health.tallies` become series without a manifest line. Adds a check of the two size limits. *Fails if wrong:* a comparison of the keys Pulse draws against those `readings.py` names lists one neither published nor left out on purpose.
-4. **Forward the old addresses.** Archive Watch and Ear Drama's `pulse/index.html` becomes the forward above, after package 3 and the owner's yes; `fleet.json` drops `pulse`, and links that say "Open Pulse" go to the app's page. *Fails if wrong:* `/pulse/#health` does not end on the app's Stability page.
+Nothing. The four packages (clean the source files, bring in the other apps, the rest of Pulse's depth, forward the old addresses) are done. A new part of Pulse is either drawn or listed in `LEFT_OUT` in `readings.py` with its reason, and a test holds the kit to that.
