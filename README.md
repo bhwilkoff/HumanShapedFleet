@@ -25,6 +25,8 @@ Per app, `state_files` in `fleet.json` (default `SCRATCHPAD.md`, `AUTONOMOUS_PRO
 
 `data/usage.json` holds the owner's weekly readings, published from his Mac by `tools/local/usage_publish.py`. The header shows the latest reading that belongs to the current week (reset Wednesday 5:00 AM, America/Denver, from `fleet.json`'s `week`), with a small line of the week's readings, and "No reading yet this week" otherwise. There is no per-app token ledger.
 
+`data/skills.json` holds counts of how often agents loaded the skills their work needed. `python3 tools/local/skill_use.py --publish` adds a reading from the owner's Mac, only with `"publish_skills": true` in `fleet.json`. It holds counts, app names, fleet agent types, and routed skill names, and no prompt, path, or session id. The weekly digest carries the latest.
+
 ## The owner's Mac as a runner
 
 "Runner on", "runner off", and "runner status" mean `mac-runner on`, `mac-runner off` (`--now` also stops the running job), and `mac-runner status` on his Mac. It takes unsigned compile jobs, one at a time, from the fleet's repositories that opt in. The code and the rules are the template's `fleet-plugin/scripts/mac/mac_runner.py` and `fleet-plugin/README.md`, "The Mac as a runner".

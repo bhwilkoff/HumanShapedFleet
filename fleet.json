@@ -835,6 +835,7 @@
   ],
   "fleet_repository": "bhwilkoff/HumanShapedFleet",
   "publish_usage": true,
+  "publish_skills": true,
   "auto_merge_syncs": true,
   "template_ref": "main",
   "offer_kit": true
