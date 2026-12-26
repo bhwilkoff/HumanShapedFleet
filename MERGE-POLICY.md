@@ -61,7 +61,8 @@ A reviewer, a person or a Claude session, reads the diff and the list of changed
 12. Does any guard make a network call, or write anywhere but `~/.humanshaped/fleet/`? It must not. The session brief may run `git fetch` and read GitHub; nothing else may.
 13. Does every agent file name its model, and is it `haiku`, `sonnet`, `opus`, or `fable`? Both must be yes. `inherit` is not a model.
 14. For `.claude/settings.json`: does every hook the diff adds run a script already in that repository or in the fleet plugin, and is every marketplace it adds, and the marketplace of every plugin it turns on, one that `fleet.json` names under `plugins`? Both must be yes. If a hook file is removed, does the plugin already do that hook's work? It must. If you cannot tell from the diff, hold it and say which of these the diff does not show.
-15. If every answer was right, merge it with the command the queue printed, which names the commit it listed, so that GitHub refuses the merge if anything was pushed since. Add a comment that says "Reviewed against MERGE-POLICY.md: clean." plus one plain sentence on what changed. Otherwise comment "Held:" followed by the reason in one sentence and leave it open.
+15. Do the changed files need a skill (`skill_routes.py for-diff` in a checkout of the branch, or `merge.py for-pr`)? If so, does the diff follow it, and does a `Skills:` line in a commit, the description, or a comment name it? Both must be yes.
+16. If every answer was right, merge it with the command the queue printed, which names the commit it listed, so that GitHub refuses the merge if anything was pushed since. Add a comment that says "Reviewed against MERGE-POLICY.md: clean." plus one plain sentence on what changed. Otherwise comment "Held:" followed by the reason in one sentence and leave it open.
 
 ## Untrusted content
 
