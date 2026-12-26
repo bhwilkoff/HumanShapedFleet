@@ -39,7 +39,7 @@ class Planted(unittest.TestCase):
         self.app = self.tmp / "app"
         self.app.mkdir()
         self.env = {k: v for k, v in os.environ.items()
-                    if not k.startswith(("GIT_", "PREFLIGHT", "FLEET_", "DEVICE_", "PIP_", "VIRTUAL_ENV"))}
+                    if not k.startswith(("GIT_", "PREFLIGHT", "FLEET_", "DEVICE_", "PIP_", "VIRTUAL_ENV", "MAC_RUNNER"))}
         self.env.update(HOME=str(self.tmp), FLEET_STATE_DIR=str(self.tmp / "state"), CI="1",
                         DEVICE_LEASE_DIR=str(self.tmp / "leases"), GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
                         GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.com",
@@ -489,6 +489,19 @@ class Running(Planted):
         self.tool()
         self.assertEqual(self.runs(), ["ran", "ran"])
 
+    # MEASURES (function): changing the script a check runs starts that check, whatever its paths say
+    # IF RED (2): fix the choice; a broken test file would pass here and first fail on GitHub
+    # SEEN RED: tools/preflight.py: `if touched(project.filters(c)) or any(` -> `if touched(project.filters(c)) or False and any(`
+    # RUN: python3 tools/test_preflight.py Running.test_a_changed_script_starts_its_check
+    def test_a_changed_script_starts_its_check(self):
+        self.project(checks=[self.check(run="sh tools/x.sh", paths=["web/**"])])
+        self.commit({"tools/other.sh": "true\n"})
+        self.tool()
+        self.assertEqual(self.runs(), [])
+        self.commit({"tools/x.sh": "echo ran >> ../runs\n"})
+        self.tool()
+        self.assertEqual(self.runs(), ["ran"])
+
     # MEASURES (function): a browser check runs where the browser is, and is named where it is not
     # IF RED (2): fix the probe; a stranger's first check would fail for a browser they never installed
     # SEEN RED: tools/preflight.py: `return chosen if "/Google Chrome.app/" not in chosen and Path(chosen).exists() else ""` -> `return ""`
@@ -544,6 +557,17 @@ class Running(Planted):
             with P.heavy_turn(self.app) as why:
                 self.assertEqual((why, os.environ.get("PLANTED_HOLDER")), ("", "1"))
         self.assertNotIn("PLANTED_HOLDER", os.environ)
+
+    # MEASURES (function): an app build started by a push check is kept to the Mac's size, like any other
+    # IF RED (2): fix it; the checks before a push would start full-size builds on the owner's Mac
+    # SEEN RED: tools/preflight.py: `os.environ.update(lease.build_env())` -> `pass`
+    # RUN: python3 tools/test_preflight.py Running.test_a_heavy_check_is_sized_to_the_mac
+    def test_a_heavy_check_is_sized_to_the_mac(self):
+        self.write("tools/devlease.py", self.LEASE + "def build_env():\n    return {**os.environ, 'PLANTED_SIZE': '2'}\n")
+        with mock.patch.object(P.sys, "platform", "darwin"):
+            with P.heavy_turn(self.app):
+                self.assertEqual((P.clean_env().get("PLANTED_SIZE"), os.environ.get("PLANTED_HOLDER")), ("2", "1"))
+        self.assertNotIn("PLANTED_SIZE", os.environ)
 
     # MEASURES (function): a check that says the computer is busy is neither passed nor failed
     # IF RED (2): fix the reading of exit 75; a loaded computer would be told its code is broken
@@ -628,6 +652,76 @@ class Running(Planted):
         self.assertEqual(len(P.State(self.app).read()["passed"]), 1)
 
 
+class MacRunnerSwitch(Planted):
+    """A Mac that set up mac-runner builds apps before a push only while it is on."""
+
+    def app_and_unit(self, unit="echo unit >> ../runs"):
+        self.project(checks=[self.check(run=unit), self.check("app build", "echo build >> ../runs", heavy=True)])
+        return self.change()
+
+    def runner(self, on):
+        """What `mac-runner on` and `mac-runner off` leave behind."""
+        root = self.tmp / ".mac-runner"
+        root.mkdir(exist_ok=True)
+        (root / "config.json").write_text("{}")
+        (root / "on").touch() if on else (root / "on").unlink(missing_ok=True)
+
+    def recorded(self):
+        return len(P.State(self.app).read()["passed"])
+
+    # MEASURES (feature): with the runner off, an app build is left to GitHub by name, and never counts as passed
+    # IF RED (3): stop; the owner's Mac builds while switched off, or an unbuilt app reads as checked
+    # SEEN RED: tools/preflight.py: `        if left_to_github(check):` -> `        if False:`
+    # RUN: python3 tools/test_preflight.py MacRunnerSwitch.test_off_skips_the_build_and_records_no_pass
+    def test_off_skips_the_build_and_records_no_pass(self):
+        self.app_and_unit()
+        self.runner(on=False)
+        code, out = self.tool()
+        self.assertEqual((code, self.runs(), self.recorded()), (0, ["unit"], 1), out)
+        self.assertRegex(out, r"app build +skipped \(heavy build, and mac-runner is off\)")
+        self.assertIn("Not built here, because mac-runner is off: app build.", out)
+        self.assertIn("GitHub will find any build error", out)
+        self.runner(on=True)
+        code, out = self.tool()
+        self.assertEqual((code, self.runs(), self.recorded()), (0, ["unit", "build"], 2), out)
+
+    # MEASURES (function): a computer that never set up mac-runner builds as before
+    # IF RED (3): stop; everyone who copies the template would lose the build before a push
+    # SEEN RED: tools/preflight.py: `return (root / "config.json").is_file() and not` -> `return not`
+    # RUN: python3 tools/test_preflight.py MacRunnerSwitch.test_a_computer_without_mac_runner_still_builds
+    def test_a_computer_without_mac_runner_still_builds(self):
+        self.app_and_unit()
+        code, out = self.tool()
+        self.assertEqual((code, self.runs()), (0, ["unit", "build"]), out)
+        self.assertNotIn("mac-runner", out)
+
+    # MEASURES (feature): a push with only the build left goes through and says so, to the hook and the push guard
+    # IF RED (3): stop; every push of app code would be held while the runner is off, or go out in silence
+    # SEEN RED: tools/preflight.py: `if not left_to_github(c)]` -> `]`
+    # RUN: python3 tools/test_preflight.py MacRunnerSwitch.test_off_lets_the_push_go_on_the_light_checks
+    def test_off_lets_the_push_go_on_the_light_checks(self):
+        head = self.app_and_unit()
+        self.runner(on=False)
+        with mock.patch.dict(os.environ, {"MAC_RUNNER_ROOT": str(self.tmp / ".mac-runner")}):
+            self.assertEqual(P.unproved(self.app, head), ["unit"])
+            self.assertEqual(self.tool()[0], 0)
+            self.assertEqual(P.unproved(self.app, head), [])
+        push = f"refs/heads/work {head} refs/heads/work {'0' * 40}\n"
+        code, out = self.tool("--hook", stdin=push)
+        self.assertEqual((code, self.runs()), (0, ["unit"]), out)
+        self.assertIn("Not built here, because mac-runner is off: app build.", out)
+
+    # MEASURES (function): the runner being off lets no light check off
+    # IF RED (3): stop; failing tests would reach GitHub
+    # SEEN RED: tools/preflight.py: `return bool(check.get("heavy")) and runner_off()` -> `return runner_off()`
+    # RUN: python3 tools/test_preflight.py MacRunnerSwitch.test_off_still_holds_a_push_on_a_failing_light_check
+    def test_off_still_holds_a_push_on_a_failing_light_check(self):
+        head = self.app_and_unit("echo unit >> ../runs; exit 1")
+        self.runner(on=False)
+        code, out = self.tool("--hook", stdin=f"refs/heads/work {head} refs/heads/work {'0' * 40}\n")
+        self.assertEqual((code, self.runs()), (1, ["unit"]), out)
+
+
 class Pushing(Planted):
     def pre_push(self, sha, ref="refs/heads/work", local="refs/heads/work"):
         return self.tool("--hook", stdin=f"{local} {sha} {ref} {'0' * 40}\n")
@@ -699,15 +793,16 @@ class Pushing(Planted):
         (self.tmp / "bin").mkdir()
         gh = self.tmp / "bin" / "gh"
         path = f"{gh.parent}{os.pathsep}{self.env['PATH']}"
-        for script, said in (("echo '[{\"html_url\": \"u/1\"}]'", "has an open pull request (u/1)"),
+        for script, said in (("echo u/1", "has an open pull request (u/1)"),
                              ("echo no login >&2; exit 4", "gh could not say")):
-            gh.write_text(f'#!/bin/sh\n[ "$1" = api ] || exit 9\n{script}\n')      # `gh pr` is blocked in the cloud
+            # `gh pr` is blocked in the cloud, and only this branch's pull requests count.
+            gh.write_text(f"""#!/bin/sh\ncase "$*" in api*'.head.ref == "work"'*) ;; *) exit 9 ;; esac\n{script}\n""")
             gh.chmod(0o755)
             code, out = self.tool("--park", PATH=path)
             self.assertEqual(code, 1, out)
             self.assertIn(said, out)
             self.assertNotEqual(self.pre_push(head)[0], 0)
-        gh.write_text("#!/bin/sh\necho '[]'\n")
+        gh.write_text("#!/bin/sh\n")
         code, out = self.tool("--park", PATH=path)
         self.assertEqual(code, 0, out)
         self.assertEqual(self.pre_push(head)[0], 0)
@@ -778,7 +873,8 @@ class ThisRepository(unittest.TestCase):
             print("ok: this app has not set up tools/preflight.json yet (docs/BEFORE-YOU-PUSH.md).")
             return
         runs = [c["run"] for c in json.loads((ROOT / "tools/preflight.json").read_text())["checks"]]
-        for left in (name for run in runs for name in re.findall(r"TOOLS_TESTS_LEAVE_OUT=(\S+)", run)):
+        found = [m[1] or m[2] for run in runs for m in re.finditer(r'TOOLS_TESTS_LEAVE_OUT=(?:"([^"]+)"|(\S+))', run)]
+        for left in " ".join(found).split():
             self.assertIn(f"python3 tools/{left}", runs)
 
     # MEASURES (function): every workflow here has a local check or a reason, and keeps the rules
