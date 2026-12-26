@@ -19,7 +19,7 @@ class Change(unittest.TestCase):
                "extraKnownMarketplaces": {"mine": {}, "apple": {}}}
         got = plugins.change(now, ["method@mine", "swiftui@apple"], CFG)
         self.assertEqual(got["enabledPlugins"], {"all@apple": False, "swiftui@apple": True, "tv@mine": False})
-        self.assertEqual(got["extraKnownMarketplaces"], {})
+        self.assertEqual(got["extraKnownMarketplaces"], {"mine": {"autoUpdate": True}})
 
     def test_a_web_app_with_no_settings_gets_no_apple_entries(self):
         got = plugins.change({}, ["method@mine"], CFG)
@@ -49,6 +49,17 @@ class FleetLists(unittest.TestCase):
     def test_every_skill_an_app_uses_has_its_plugin(self):
         for i, e in self.entries.items():
             self.assertEqual(plugins.missing_plugins(e, self.cfg), [], i)
+
+    # MEASURES (feature): every app, and this repository, turns on the fleet plugin and every skill plugin
+    # IF RED (2): hold the merge; a cloud session, another computer, or a copy would work without the guards and skills
+    # SEEN RED: fleet.json: `"fleet@universal-app-skills",` -> ``
+    def test_every_app_turns_on_the_fleet_plugin_and_every_skill_plugin(self):
+        own = {f"{n}@{self.cfg['marketplace']}" for n in self.cfg["plugins"]}
+        self.assertIn(f"fleet@{self.cfg['marketplace']}", own)
+        for i, e in self.entries.items():
+            self.assertLessEqual(own, set(e["plugins"]), i)
+        here = json.loads((ROOT / ".claude" / "settings.json").read_text())["enabledPlugins"]
+        self.assertEqual({n for n, on in here.items() if on}, own)
 
     def test_dropping_a_used_skills_plugin_is_caught(self):
         e = dict(self.entries["archive-watch"])

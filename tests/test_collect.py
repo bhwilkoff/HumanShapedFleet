@@ -491,7 +491,7 @@ class Manifest(unittest.TestCase):
 
     def test_plugin_config(self):
         c = self.m["plugins"]
-        self.assertEqual(len(c["plugins"]), 7)
+        self.assertEqual(len(c["plugins"]), 8)
         for key in ("repo", "marketplace", "apple_repo", "apple_marketplace", "apple_plugin"):
             self.assertTrue(c.get(key), key)
 

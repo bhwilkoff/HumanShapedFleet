@@ -16,7 +16,8 @@
       "app-data",
       "app-shipping",
       "app-learning",
-      "app-social"
+      "app-social",
+      "fleet"
     ],
     "apple_repo": "dpearson2699/swift-ios-skills",
     "apple_marketplace": "swift-ios-skills",
@@ -34,10 +35,14 @@
       "apple-kit-skills"
     ],
     "core": [
+      "fleet@universal-app-skills",
       "app-method@universal-app-skills",
       "app-platforms@universal-app-skills",
+      "app-tv@universal-app-skills",
       "app-data@universal-app-skills",
-      "app-shipping@universal-app-skills"
+      "app-shipping@universal-app-skills",
+      "app-learning@universal-app-skills",
+      "app-social@universal-app-skills"
     ],
     "skill_home": {
       "androidtv-compose-focus": "app-tv@universal-app-skills",
@@ -87,11 +92,14 @@
       "kind": "app",
       "repository": "bhwilkoff/UniversalAppTemplate",
       "plugins": [
+        "fleet@universal-app-skills",
         "app-method@universal-app-skills",
         "app-platforms@universal-app-skills",
+        "app-tv@universal-app-skills",
         "app-data@universal-app-skills",
         "app-shipping@universal-app-skills",
-        "app-learning@universal-app-skills"
+        "app-learning@universal-app-skills",
+        "app-social@universal-app-skills"
       ],
       "uses": {
         "in-room-presenting": "research/inroom/PLAN.md",
@@ -148,6 +156,7 @@
       "kind": "app",
       "repository": "bhwilkoff/Archive-Watch",
       "plugins": [
+        "fleet@universal-app-skills",
         "app-method@universal-app-skills",
         "app-platforms@universal-app-skills",
         "app-tv@universal-app-skills",
@@ -259,11 +268,13 @@
       "kind": "app",
       "repository": "bhwilkoff/Ear-Drama",
       "plugins": [
+        "fleet@universal-app-skills",
         "app-method@universal-app-skills",
         "app-platforms@universal-app-skills",
         "app-tv@universal-app-skills",
         "app-data@universal-app-skills",
         "app-shipping@universal-app-skills",
+        "app-learning@universal-app-skills",
         "app-social@universal-app-skills",
         "swiftui-skills@swift-ios-skills",
         "swift-core-skills@swift-ios-skills",
@@ -365,12 +376,14 @@
       "kind": "app",
       "repository": "bhwilkoff/Tidbits-Trivia",
       "plugins": [
+        "fleet@universal-app-skills",
         "app-method@universal-app-skills",
         "app-platforms@universal-app-skills",
         "app-tv@universal-app-skills",
         "app-data@universal-app-skills",
         "app-shipping@universal-app-skills",
         "app-learning@universal-app-skills",
+        "app-social@universal-app-skills",
         "swiftui-skills@swift-ios-skills",
         "swift-core-skills@swift-ios-skills",
         "ios-app-framework-skills@swift-ios-skills",
@@ -471,10 +484,14 @@
       "kind": "app",
       "repository": "bhwilkoff/Bsky-Dreams",
       "plugins": [
+        "fleet@universal-app-skills",
         "app-method@universal-app-skills",
         "app-platforms@universal-app-skills",
+        "app-tv@universal-app-skills",
         "app-data@universal-app-skills",
         "app-shipping@universal-app-skills",
+        "app-learning@universal-app-skills",
+        "app-social@universal-app-skills",
         "swiftui-skills@swift-ios-skills",
         "swift-core-skills@swift-ios-skills",
         "ios-app-framework-skills@swift-ios-skills",
@@ -547,11 +564,14 @@
       "kind": "app",
       "repository": "bhwilkoff/CentMemo",
       "plugins": [
+        "fleet@universal-app-skills",
         "app-method@universal-app-skills",
         "app-platforms@universal-app-skills",
+        "app-tv@universal-app-skills",
         "app-data@universal-app-skills",
         "app-shipping@universal-app-skills",
         "app-learning@universal-app-skills",
+        "app-social@universal-app-skills",
         "swiftui-skills@swift-ios-skills",
         "swift-core-skills@swift-ios-skills",
         "ios-app-framework-skills@swift-ios-skills",
@@ -618,10 +638,14 @@
       "kind": "tool",
       "repository": "bhwilkoff/GarageDoor",
       "plugins": [
+        "fleet@universal-app-skills",
         "app-method@universal-app-skills",
         "app-platforms@universal-app-skills",
+        "app-tv@universal-app-skills",
         "app-data@universal-app-skills",
         "app-shipping@universal-app-skills",
+        "app-learning@universal-app-skills",
+        "app-social@universal-app-skills",
         "swiftui-skills@swift-ios-skills",
         "swift-core-skills@swift-ios-skills",
         "ios-engineering-skills@swift-ios-skills"
@@ -656,11 +680,14 @@
       "kind": "tool",
       "repository": "bhwilkoff/ACR-Helper",
       "plugins": [
+        "fleet@universal-app-skills",
         "app-method@universal-app-skills",
         "app-platforms@universal-app-skills",
+        "app-tv@universal-app-skills",
         "app-data@universal-app-skills",
         "app-shipping@universal-app-skills",
         "app-learning@universal-app-skills",
+        "app-social@universal-app-skills",
         "ios-app-framework-skills@swift-ios-skills"
       ],
       "uses": {
@@ -691,6 +718,7 @@
       "kind": "template",
       "repository": "bhwilkoff/UniversalAppTemplate",
       "plugins": [
+        "fleet@universal-app-skills",
         "app-method@universal-app-skills",
         "app-platforms@universal-app-skills",
         "app-tv@universal-app-skills",
