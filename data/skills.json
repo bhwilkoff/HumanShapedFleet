@@ -1,0 +1,342 @@
+{
+ "note": "How often agents loaded the skills their work needed. Counts only.",
+ "readings": [
+  {
+   "date": "2026-12-25",
+   "days": 14,
+   "agents": 586,
+   "writers": 364,
+   "writers_loaded": 41,
+   "needed": 1016,
+   "needed_loaded": 69,
+   "reviewers": 62,
+   "reviewers_read": 3,
+   "refusals": 0,
+   "named": 1,
+   "named_unloaded": 1,
+   "by_app": {
+    "Ear Drama": [
+     20,
+     131
+    ],
+    "Tidbits Trivia": [
+     0,
+     11
+    ],
+    "other": [
+     20,
+     172
+    ],
+    "Universal App Template": [
+     1,
+     50
+    ]
+   },
+   "by_type": {
+    "fleet:builder": [
+     15,
+     68
+    ],
+    "general-purpose": [
+     16,
+     209
+    ],
+    "fleet:designer": [
+     6,
+     7
+    ],
+    "fleet:reviewer": [
+     1,
+     14
+    ],
+    "workflow agent": [
+     3,
+     65
+    ],
+    "fleet:deep": [
+     0,
+     1
+    ]
+   },
+   "by_skill": {
+    "zero-cost-hosted-backend": [
+     1,
+     39
+    ],
+    "web-platform-patterns": [
+     10,
+     222
+    ],
+    "internet-archive-source": [
+     1,
+     22
+    ],
+    "android-production-gotchas": [
+     9,
+     84
+    ],
+    "mobile-first-density-design": [
+     27,
+     190
+    ],
+    "swiftui-patterns": [
+     0,
+     55
+    ],
+    "smarttv-web-app": [
+     0,
+     14
+    ],
+    "ten-foot-detail-design": [
+     3,
+     39
+    ],
+    "tvos-platform-patterns": [
+     3,
+     39
+    ],
+    "macos-platform-patterns": [
+     1,
+     21
+    ],
+    "ios-production-gotchas": [
+     2,
+     43
+    ],
+    "swift-testing": [
+     0,
+     21
+    ],
+    "ci-fleet-engineering": [
+     5,
+     104
+    ],
+    "store-submission-playbook": [
+     2,
+     23
+    ],
+    "play-cli-submission": [
+     0,
+     8
+    ],
+    "apple-app-store-cli-submission": [
+     0,
+     6
+    ],
+    "app-intents": [
+     0,
+     1
+    ],
+    "resilient-media-streaming": [
+     0,
+     6
+    ],
+    "pdfkit": [
+     0,
+     1
+    ],
+    "make-it-look-like-itself": [
+     0,
+     6
+    ],
+    "androidtv-compose-focus": [
+     0,
+     5
+    ],
+    "authentication": [
+     0,
+     2
+    ],
+    "windows-production-gotchas": [
+     1,
+     11
+    ],
+    "roku-brightscript-app": [
+     1,
+     12
+    ],
+    "pencilkit": [
+     0,
+     1
+    ],
+    "tactile-web-interfaces": [
+     3,
+     3
+    ],
+    "zoom-apps": [
+     0,
+     19
+    ],
+    "claude-connector-mcp": [
+     0,
+     4
+    ],
+    "shared-canvas-editing": [
+     0,
+     1
+    ],
+    "google-meet-addon": [
+     0,
+     4
+    ],
+    "swiftdata": [
+     0,
+     1
+    ],
+    "live-capture-and-broadcast": [
+     0,
+     2
+    ],
+    "screencapturekit": [
+     0,
+     1
+    ],
+    "swiftui-webkit": [
+     0,
+     2
+    ],
+    "installed-app-oauth": [
+     0,
+     1
+    ],
+    "web-content-extraction": [
+     0,
+     2
+    ],
+    "camera-recognition-pipeline": [
+     0,
+     1
+    ]
+   },
+   "no_row": [
+    "callkit-voip",
+    "cloudkit-sync",
+    "codable-patterns",
+    "eventkit-calendar",
+    "homekit-matter",
+    "ios-security",
+    "live-activities",
+    "mapkit-location",
+    "metrickit-diagnostics",
+    "musickit-audio",
+    "passkit-wallet",
+    "pencilkit-drawing",
+    "photos-camera-media",
+    "realitykit-ar"
+   ],
+   "unused_matched": [
+    "app-intents",
+    "authentication",
+    "camera-recognition-pipeline",
+    "cryptokit",
+    "ios-networking",
+    "live-capture-and-broadcast",
+    "pdfkit",
+    "pencilkit",
+    "photokit",
+    "screencapturekit",
+    "swift-testing",
+    "swiftdata",
+    "swiftui-patterns",
+    "swiftui-webkit",
+    "web-content-extraction"
+   ],
+   "unused_unmatched": [
+    "accessorysetupkit",
+    "activitykit",
+    "adattributionkit",
+    "alarmkit",
+    "app-clips",
+    "app-store-review",
+    "app-sunset-playbook",
+    "apple-on-device-ai",
+    "appmigrationkit",
+    "audioaccessorykit",
+    "avkit",
+    "background-processing",
+    "browserenginekit",
+    "canonical-entity-identity",
+    "carplay",
+    "cloudkit",
+    "contacts-framework",
+    "core-bluetooth",
+    "core-data",
+    "core-motion",
+    "core-nfc",
+    "coreai",
+    "coreml",
+    "crashreportextension",
+    "cryptotokenkit",
+    "debugging-instruments",
+    "device-integrity",
+    "dockkit",
+    "energykit",
+    "evaluations",
+    "eventkit",
+    "focus-engine",
+    "healthkit",
+    "homekit",
+    "image-cdn-discipline",
+    "ios-ettrace-performance",
+    "ios-localization",
+    "ios-memgraph-analysis",
+    "ios-share-extension",
+    "ios-simulator",
+    "mapkit",
+    "marketplace-adjacent-design",
+    "media-device-routing",
+    "mediaintelligence",
+    "mediaintents",
+    "metrickit",
+    "money-story-design",
+    "multiplatform-expansion-method",
+    "musickit",
+    "musicunderstanding",
+    "natural-language",
+    "nowplaying",
+    "paperkit",
+    "passkit",
+    "permissionkit",
+    "provenance-honest-market-data",
+    "push-notifications",
+    "realitykit",
+    "realitykit-3d-card-rendering",
+    "relevancekit",
+    "scenekit",
+    "sensorkit",
+    "shared-data-plane-contract",
+    "shareplay-production-lessons",
+    "speech-recognition",
+    "spritekit",
+    "storekit",
+    "suggestedactions",
+    "swift-api-design-guidelines",
+    "swift-architecture",
+    "swift-charts",
+    "swift-codable",
+    "swift-formatstyle",
+    "swift-language",
+    "swift-security",
+    "swiftlint",
+    "swiftui-animation",
+    "swiftui-gestures",
+    "swiftui-liquid-glass",
+    "swiftui-navigation",
+    "swiftui-performance",
+    "swiftui-uikit-interop",
+    "tabletopkit",
+    "third-party-revocation-resilience",
+    "tipkit",
+    "trustinsights",
+    "two-agent-handoff",
+    "uniform-imagery-design",
+    "usdkit",
+    "values-based-feed-ranking",
+    "vision-framework",
+    "weatherkit",
+    "web-catalog-data-layer",
+    "widgetkit"
+   ]
+  }
+ ]
+}
