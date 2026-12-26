@@ -4,9 +4,9 @@
   "apple-downloads-iphone": {"start":"2026-11-24","values":[0,0,0,0,0,0,1,2,0,0,0,0,0,1,1,0,1,0,1,1,0,2,0,0,2,0,1,2,4,1,2]},
   "apple-downloads-mac": {"start":"2026-11-24","values":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0]},
   "apple-downloads-tv": {"start":"2026-11-24","values":[0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,1,1,0,0,0,0,0]},
-  "apple-rating": {"start":"2026-12-24","values":[5,5]},
-  "apple-ratings-count": {"start":"2026-12-24","values":[1,1]},
-  "github-stars": {"start":"2026-12-24","values":[0,0]},
-  "mentions-count": {"start":"2026-12-24","values":[0,0]},
-  "reviews-count": {"start":"2026-12-24","values":[0,0]}
+  "apple-rating": {"start":"2026-12-24","values":[5,5,5]},
+  "apple-ratings-count": {"start":"2026-12-24","values":[1,1,1]},
+  "github-stars": {"start":"2026-12-24","values":[0,0,0]},
+  "mentions-count": {"start":"2026-12-24","values":[0,0,0]},
+  "reviews-count": {"start":"2026-12-24","values":[0,0,0]}
 }}
