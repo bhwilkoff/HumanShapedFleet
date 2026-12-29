@@ -944,7 +944,7 @@
    },
    "bhwilkoff/Archive-Watch": {
     "not_started": 0,
-    "ours": 11,
+    "ours": 14,
     "top": "Tests"
    },
    "bhwilkoff/Bsky-Dreams": {
@@ -953,12 +953,12 @@
     "top": null
    },
    "bhwilkoff/CentMemo": {
-    "not_started": 0,
-    "ours": 5,
-    "top": "App Store submit (version, review, screenshots)"
+    "not_started": 2,
+    "ours": 10,
+    "top": "Screens on the other Macs"
    },
    "bhwilkoff/Ear-Drama": {
-    "not_started": 5,
+    "not_started": 6,
     "ours": 6,
     "top": "Android read frames"
    },
@@ -987,58 +987,62 @@
     "ours": 0,
     "top": null
    }
+  },
+  "2026-12-29": {
+   "bhwilkoff/ACR-Helper": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Archive-Watch": {
+    "not_started": 1,
+    "ours": 2,
+    "top": "Amazon release"
+   },
+   "bhwilkoff/Bsky-Dreams": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/CentMemo": {
+    "not_started": 4,
+    "ours": 3,
+    "top": "App Store submit (version, review, screenshots)"
+   },
+   "bhwilkoff/Ear-Drama": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/GarageDoor": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/HumanShapedFleet": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Tidbits-Trivia": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/UniversalAppTemplate": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/universal-app-skills": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   }
   }
  },
- "read_at": "2026-12-29T01:58:14Z",
+ "read_at": "2026-12-29T15:05:21Z",
  "runs": {
-  "51913516092": [
-   "ours",
-   1
-  ],
-  "51920981918": [
-   "ours",
-   1
-  ],
-  "51944178491": [
-   "ours",
-   1
-  ],
-  "51996422452": [
-   "ours",
-   1
-  ],
-  "51998304901": [
-   "ours",
-   1
-  ],
-  "52002139913": [
-   "ours",
-   2
-  ],
-  "52008497542": [
-   "ours",
-   1
-  ],
-  "52012820433": [
-   "not_started",
-   2
-  ],
-  "52020019841": [
-   "ours",
-   1
-  ],
-  "52023119464": [
-   "ours",
-   1
-  ],
-  "52025542736": [
-   "ours",
-   1
-  ],
-  "52028551527": [
-   "ours",
-   2
-  ],
   "52106077945": [
    "ours",
    1
@@ -1101,7 +1105,7 @@
   ],
   "52325280223": [
    "not_started",
-   3
+   4
   ],
   "52327688135": [
    "ours",
@@ -1109,7 +1113,7 @@
   ],
   "52333279037": [
    "not_started",
-   3
+   4
   ],
   "52362331796": [
    "ours",
@@ -1147,6 +1151,10 @@
    "ours",
    1
   ],
+  "52392350116": [
+   "not_started",
+   3
+  ],
   "52393807772": [
    "ours",
    1
@@ -1175,7 +1183,87 @@
    "ours",
    1
   ],
+  "52414045192": [
+   "ours",
+   5
+  ],
   "52420266837": [
+   "ours",
+   1
+  ],
+  "52427162667": [
+   "ours",
+   1
+  ],
+  "52436885389": [
+   "ours",
+   1
+  ],
+  "52436982841": [
+   "ours",
+   2
+  ],
+  "52446168449": [
+   "not_started",
+   1
+  ],
+  "52448248332": [
+   "ours",
+   1
+  ],
+  "52449689589": [
+   "ours",
+   1
+  ],
+  "52453186497": [
+   "ours",
+   1
+  ],
+  "52456915277": [
+   "ours",
+   1
+  ],
+  "52464283314": [
+   "not_started",
+   2
+  ],
+  "52477080027": [
+   "ours",
+   1
+  ],
+  "52490695197": [
+   "not_started",
+   2
+  ],
+  "52494063428": [
+   "ours",
+   1
+  ],
+  "52495096265": [
+   "not_started",
+   1
+  ],
+  "52498590072": [
+   "not_started",
+   1
+  ],
+  "52498590089": [
+   "not_started",
+   1
+  ],
+  "52516952544": [
+   "ours",
+   1
+  ],
+  "52529198191": [
+   "not_started",
+   4
+  ],
+  "52547306347": [
+   "ours",
+   1
+  ],
+  "52547461907": [
    "ours",
    1
   ]
