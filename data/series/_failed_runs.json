@@ -1114,9 +1114,9 @@
     "top": null
    },
    "bhwilkoff/Ear-Drama": {
-    "not_started": 0,
-    "ours": 1,
-    "top": "Apple build check"
+    "not_started": 1,
+    "ours": 3,
+    "top": "Android Build"
    },
    "bhwilkoff/GarageDoor": {
     "not_started": 0,
@@ -1130,13 +1130,13 @@
    },
    "bhwilkoff/Tidbits-Trivia": {
     "not_started": 0,
-    "ours": 1,
+    "ours": 2,
     "top": "Screen pictures"
    },
    "bhwilkoff/UniversalAppTemplate": {
     "not_started": 0,
-    "ours": 0,
-    "top": null
+    "ours": 1,
+    "top": "diag rotation"
    },
    "bhwilkoff/universal-app-skills": {
     "not_started": 0,
@@ -1145,7 +1145,7 @@
    }
   }
  },
- "read_at": "2026-12-31T14:36:46Z",
+ "read_at": "2026-12-31T23:39:31Z",
  "runs": {
   "52477080027": [
    "ours",
@@ -1362,6 +1362,26 @@
   "52940698349": [
    "ours",
    3
+  ],
+  "53005025947": [
+   "ours",
+   2
+  ],
+  "53010011511": [
+   "ours",
+   1
+  ],
+  "53012158809": [
+   "ours",
+   2
+  ],
+  "53012167283": [
+   "not_started",
+   1
+  ],
+  "53047371043": [
+   "ours",
+   1
   ]
  }
 }
