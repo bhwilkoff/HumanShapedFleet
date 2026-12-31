@@ -1,14 +1,6 @@
 {
   "app": "centmemo",
   "checked_on": "2026-12-18",
-  "next": {
-    "title": "Ship an iPhone and Mac build with the new account deletion step",
-    "why": "The server and website have it; the apps people install do not yet.",
-    "source": {
-      "label": "Pull request 8",
-      "url": "https://github.com/bhwilkoff/CentMemo/pull/8"
-    }
-  },
   "for_you": [
     {
       "id": "centmemo-delete-test-account",

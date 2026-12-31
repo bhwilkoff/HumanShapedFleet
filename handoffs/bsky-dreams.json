@@ -1,14 +1,6 @@
 {
   "app": "bsky-dreams",
   "checked_on": "2026-12-18",
-  "next": {
-    "title": "Bring the iPhone reader and preferences up to what the website does",
-    "why": "The reader forgets what you have read and preferences do not follow you between devices; the main code now matches the App Store, so this can start.",
-    "source": {
-      "label": "Pull request 135, version 1.51 brought into the main line",
-      "url": "https://github.com/bhwilkoff/Bsky-Dreams/pull/135"
-    }
-  },
   "for_you": [
     {
       "id": "bsky-dreams-web-sign-in-storage",
