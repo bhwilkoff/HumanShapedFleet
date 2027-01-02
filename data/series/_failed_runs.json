@@ -1152,8 +1152,8 @@
    },
    "bhwilkoff/Archive-Watch": {
     "not_started": 0,
-    "ours": 0,
-    "top": null
+    "ours": 2,
+    "top": "Apple build check"
    },
    "bhwilkoff/Bsky-Dreams": {
     "not_started": 0,
@@ -1182,12 +1182,12 @@
    },
    "bhwilkoff/Tidbits-Trivia": {
     "not_started": 0,
-    "ours": 0,
-    "top": null
+    "ours": 1,
+    "top": "Windows build + snapshots"
    },
    "bhwilkoff/UniversalAppTemplate": {
     "not_started": 0,
-    "ours": 3,
+    "ours": 10,
     "top": "Tests"
    },
    "bhwilkoff/universal-app-skills": {
@@ -1195,170 +1195,62 @@
     "ours": 1,
     "top": "Sync skills from the template"
    }
+  },
+  "2027-01-02": {
+   "bhwilkoff/ACR-Helper": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Archive-Watch": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Bsky-Dreams": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/CentMemo": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Ear-Drama": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/GarageDoor": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/HumanShapedFleet": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/Tidbits-Trivia": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/UniversalAppTemplate": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   },
+   "bhwilkoff/universal-app-skills": {
+    "not_started": 0,
+    "ours": 0,
+    "top": null
+   }
   }
  },
- "read_at": "2027-01-01T23:42:42Z",
+ "read_at": "2027-01-02T13:47:39Z",
  "runs": {
-  "52810189496": [
-   "ours",
-   1
-  ],
-  "52827041573": [
-   "not_started",
-   2
-  ],
-  "52832341905": [
-   "ours",
-   1
-  ],
-  "52836014349": [
-   "ours",
-   1
-  ],
-  "52836014821": [
-   "ours",
-   1
-  ],
-  "52841731030": [
-   "not_started",
-   1
-  ],
-  "52841889674": [
-   "not_started",
-   1
-  ],
-  "52847998389": [
-   "ours",
-   1
-  ],
-  "52847999412": [
-   "not_started",
-   1
-  ],
-  "52859659008": [
-   "ours",
-   1
-  ],
-  "52860607332": [
-   "not_started",
-   2
-  ],
-  "52861366186": [
-   "ours",
-   1
-  ],
-  "52866522692": [
-   "ours",
-   1
-  ],
-  "52867162203": [
-   "ours",
-   1
-  ],
-  "52872391879": [
-   "ours",
-   2
-  ],
-  "52877593715": [
-   "ours",
-   4
-  ],
-  "52885502331": [
-   "ours",
-   1
-  ],
-  "52886794645": [
-   "ours",
-   1
-  ],
-  "52889236821": [
-   "ours",
-   1
-  ],
-  "52889487254": [
-   "ours",
-   1
-  ],
-  "52890229039": [
-   "ours",
-   1
-  ],
-  "52890815851": [
-   "ours",
-   3
-  ],
-  "52894400127": [
-   "ours",
-   1
-  ],
-  "52894656613": [
-   "ours",
-   1
-  ],
-  "52894656675": [
-   "ours",
-   1
-  ],
-  "52897153293": [
-   "ours",
-   1
-  ],
-  "52897701088": [
-   "ours",
-   1
-  ],
-  "52897705343": [
-   "ours",
-   1
-  ],
-  "52898943909": [
-   "ours",
-   1
-  ],
-  "52899257784": [
-   "ours",
-   1
-  ],
-  "52899715067": [
-   "not_started",
-   1
-  ],
-  "52901602742": [
-   "ours",
-   1
-  ],
-  "52902454312": [
-   "ours",
-   1
-  ],
-  "52905607598": [
-   "ours",
-   1
-  ],
-  "52905724405": [
-   "ours",
-   1
-  ],
-  "52908659517": [
-   "ours",
-   1
-  ],
-  "52908879639": [
-   "ours",
-   1
-  ],
-  "52908894491": [
-   "ours",
-   1
-  ],
-  "52910636753": [
-   "ours",
-   1
-  ],
-  "52918982864": [
-   "ours",
-   1
-  ],
   "52924208228": [
    "ours",
    1
@@ -1499,11 +1391,51 @@
    "ours",
    1
   ],
+  "53210269170": [
+   "ours",
+   3
+  ],
   "53216521383": [
    "ours",
    1
   ],
   "53217302145": [
+   "ours",
+   1
+  ],
+  "53226972629": [
+   "ours",
+   1
+  ],
+  "53226972710": [
+   "ours",
+   1
+  ],
+  "53233154548": [
+   "ours",
+   1
+  ],
+  "53233154606": [
+   "ours",
+   1
+  ],
+  "53236309681": [
+   "ours",
+   1
+  ],
+  "53236927855": [
+   "ours",
+   1
+  ],
+  "53238799411": [
+   "ours",
+   1
+  ],
+  "53257764132": [
+   "ours",
+   1
+  ],
+  "53257764140": [
    "ours",
    1
   ]
